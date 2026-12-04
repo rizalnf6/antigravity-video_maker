@@ -1,0 +1,45 @@
+# Agentic Video Framework — Workspace Instructions
+
+This repository is a multi-skill framework for analyzing reference videos and generating new videos (motion graphics, 3D Three.js scenes, and depth-parallax still-to-film compositions) across multiple projects.
+
+## Installed Skills (`.agents/skills/`)
+
+All skills are installed locally at project scope in `.agents/skills/`:
+
+1. **Reference Ingestion & Reverse-Engineering**
+   - `watch` — Download/extract timestamped frames and transcripts from video URLs or local files (`yt-dlp`, `ffmpeg`, Whisper/Gemini).
+   - `rea-video` — Reverse-engineer any video shot-by-shot into layered `VIDEO.md` + `report.html` (live footage, AI, 3D, code/template, mixed).
+2. **Directing & Shot Planning**
+   - `shot-director` — Convert creative briefs and reference breakdowns into beat-grid clocks, structure, and 6-layer executable shot specs.
+3. **Production Engines**
+   - `bang-motion` — Browser motion graphics (`index.html` with GSAP + CSS/SVG/Three.js, openers, promos, SaaS product tours, kinetic typography, 6 explainer styles).
+   - `threejs-*` (13 skills) — Three.js r186 & WebGPU/TSL (`threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-textures`, `threejs-loaders`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-asset-pipeline`).
+   - `still-to-film` — WebGL2 depth-parallax camera (`HyperFrames`), depth plates, water/energy masks, finishing & QA.
+4. **Verification & Rendering**
+   - `webapp-testing` — Playwright automation (`scripts/with_server.py`) for DOM checks, console logs, and screenshots.
+   - `bang-motion/scripts/snap.mjs` & `export-frames.mjs` — Frame-accurate timeline snapshots and 60fps PNG sequence -> MP4 export.
+
+## Standard Pipeline for Any Video Project
+
+When the user provides a reference video or asks to build a new video project:
+
+1. **Analyze Reference (`references/<ref-name>/`)**
+   - If the user provides a URL or video file, use `watch` and/or `rea-video` to produce frames, transcript, `VIDEO.md`, and `report.html`.
+   - Extract the reusable **style grammar** (pacing/BPM, shot lengths, camera moves, typography hierarchy, color/lighting rules, transition types) without copying brand assets verbatim.
+2. **Plan & Direct (`projects/<project-name>/`)**
+   - Use `shot-director` to create `brief.md` and `shot-list.md` combining the project goal with the chosen reference style(s).
+3. **Build (`projects/<project-name>/`)**
+   - Choose the right engine (or hybrid):
+     - **2D/2.5D Motion Graphics & Explainers**: follow `bang-motion` (single `index.html`, `window.OPENER = { W, H, ready, seek(t) }`, `?debug=1` scrub bar, `?clean=1` export mode).
+     - **3D Scenes / Shaders / Product Renders**: follow `threejs-*` r186 APIs (WebGLRenderer or WebGPURenderer + TSL) and integrate with timeline-driven `seek(t)`.
+     - **Still-to-Film / Depth Parallax**: follow `still-to-film` (`prep_plate.py`, `HyperFrames`, `finish.py`, `flash_check.py`).
+4. **Verify & Export**
+   - Never judge motion from code alone. Capture key timestamp snapshots (`snap.mjs` or Playwright via `webapp-testing`) and inspect them visually.
+   - Export to MP4 (`export-frames.mjs` + `ffmpeg`) only when requested or for final delivery.
+
+## Environment Paths
+
+- Python venv: `.venv\Scripts\python.exe` (has `rea-video`, `videomd`, `rapidocr`, `onnxruntime`, `opencv-python-headless`, `pillow`, `scipy`, `playwright`, `yt-dlp`).
+- Media binaries in `.venv\Scripts\`: `ffmpeg.exe`, `ffprobe.exe`, `yt-dlp.exe` (prepend `e:\agentic_video\.venv\Scripts` to `PATH` before running `watch`, `rea-video`, `still-to-film`, or `bang-motion` export scripts).
+- `rea-video` CLI: `.venv\Scripts\rea-video.exe` (editable install from `packages\rea-video`).
+- Node dependencies: `node_modules/` (`puppeteer` with cached Chrome, `three`).

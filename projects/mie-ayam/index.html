@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mie Ayam — Chinese Noodles in Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="../../node_modules/gsap/dist/gsap.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';document.head.appendChild(s)"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0b0c10;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  #stage {
+    position: fixed; left: 50%; top: 50%;
+    width: 1080px; height: 1920px;
+    transform: translate(-50%, -50%) scale(1);
+    overflow: hidden;
+    background: #1a1826;
+  }
+  #gl {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1920px;
+    display: block;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 5;
+    background:
+      linear-gradient(180deg, rgba(10,10,16,0.32) 0%, transparent 16%, transparent 78%, rgba(10,10,16,0.48) 100%),
+      radial-gradient(ellipse 92% 85% at 50% 48%, transparent 58%, rgba(6,7,12,0.42) 100%);
+  }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  .map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%) scale(0);
+    opacity: 0;
+    display: flex; flex-direction: column; align-items: center;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.55));
+  }
+  .map-pin .tag {
+    background: #FFFDF7; color: #161820;
+    border: 5px solid #161820; border-radius: 16px;
+    padding: 8px 20px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .map-pin.fujian .tag { background: #FF8C6B; }
+  .map-pin.indonesia .tag { background: #FFD166; }
+  .map-pin .stem { width: 6px; height: 22px; background: #161820; }
+  .map-pin .dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #E64833; border: 4px solid #FFFDF7;
+    box-shadow: 0 0 0 4px #161820;
+  }
+
+  /* BAKMI = MEAT NOODLES Stamp Card (Top safe zone) */
+  #banner-bakmi {
+    position: absolute; left: 50%; top: 76px;
+    transform: translate(-50%, 0) scale(0.85);
+    opacity: 0;
+    background: linear-gradient(180deg, #FFF5DB 0%, #F7DF9C 100%);
+    color: #1A1410;
+    border: 6px solid #161820;
+    border-radius: 22px;
+    padding: 16px 38px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 8px 0 #161820;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #banner-bakmi .kicker {
+    font-size: 23px; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #A63A24; margin-bottom: 4px;
+  }
+  #banner-bakmi .title {
+    font-family: "Fredoka", sans-serif;
+    font-size: 56px; font-weight: 700; line-height: 1.05;
+  }
+
+  /* MIE AYAM Finale Banner */
+  #banner-finale {
+    position: absolute; left: 50%; top: 74px;
+    transform: translate(-50%, 0) scale(0.85);
+    opacity: 0;
+    text-align: center;
+    width: 920px;
+  }
+  #banner-finale .q-main {
+    font-family: "Fredoka", sans-serif;
+    font-size: 92px; font-weight: 700; line-height: 1.04;
+    color: #FFD166;
+    -webkit-text-stroke: 14px #111318;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 10px 0 #111318) drop-shadow(0 20px 30px rgba(0,0,0,0.55));
+  }
+  #banner-finale .sub-pill {
+    display: inline-block; margin-top: 14px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 32px; font-weight: 700;
+    padding: 8px 28px; border-radius: 999px;
+    background: #FFFDF7; border: 5px solid #111318; color: #111318;
+    box-shadow: 0 6px 0 #111318;
+  }
+
+  .dish-badge {
+    position: absolute; left: 50%; top: 70px;
+    transform: translate(-50%, 0) scale(0.95);
+    opacity: 0;
+    background: rgba(18, 20, 28, 0.88);
+    border: 4px solid #FFFDF7;
+    color: #FFFDF7;
+    border-radius: 999px;
+    padding: 10px 30px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 32px; font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    white-space: nowrap;
+  }
+  .dish-badge span { color: #FFD166; }
+
+  /* Pork -> Chicken Swap Badge in Shot 3A */
+  #swap-tag {
+    position: absolute; left: 50%; top: 960px;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    background: #FFFDF7; color: #161820;
+    border: 5px solid #161820; border-radius: 18px;
+    padding: 10px 26px;
+    font-family: "Fredoka", sans-serif; font-size: 32px; font-weight: 700;
+    box-shadow: 0 8px 0 #161820;
+    white-space: nowrap;
+  }
+  #swap-tag .strike {
+    position: relative; display: inline-block; color: #7A7F8A;
+  }
+  #swap-tag .strike::after {
+    content: ""; position: absolute; left: -6px; right: -6px; top: 50%;
+    height: 6px; background: #E64833; transform: rotate(-6deg);
+  }
+
+  /* Rickclips-style Lower-Third VO Captions */
+  #caption-wrap {
+    position: absolute; left: 50%; bottom: 250px;
+    transform: translateX(-50%);
+    width: 940px; text-align: center;
+    pointer-events: none;
+  }
+  #caption {
+    display: inline-block;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 66px; font-weight: 800; line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #FFFFFF;
+    -webkit-text-stroke: 15px #0E1015;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 8px 0 #0E1015) drop-shadow(0 16px 26px rgba(0,0,0,0.65));
+    transform-origin: center center;
+    opacity: 0;
+  }
+  #caption em { font-style: normal; color: #FFD166; }
+
+  #ui {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: none; align-items: center; gap: 12px;
+    padding: 10px 18px; border-radius: 14px;
+    background: rgba(14,16,22,0.92); color: #d6dce8;
+    border: 1px solid rgba(255,255,255,0.14);
+    font: 600 14px system-ui, sans-serif; z-index: 60;
+  }
+  #ui.on { display: flex; }
+  #ui button {
+    background: #2b3142; color: #fff; border: 0;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700;
+  }
+  #ui input { width: 320px; accent-color: #FFD166; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 6.5ch; text-align: right; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="vignette"></div>
+  <div id="hud">
+    <div id="badge-dish" class="dish-badge"></div>
+
+    <div id="pin-fujian" class="map-pin fujian">
+      <div class="tag">FUJIAN</div>
+      <div class="stem"></div>
+      <div class="dot"></div>
+    </div>
+    <div id="pin-indonesia" class="map-pin indonesia">
+      <div class="tag">INDONESIA</div>
+      <div class="stem"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div id="banner-bakmi">
+      <div class="kicker">Hokkien · Bak (Meat) + Mi (Noodles)</div>
+      <div class="title">BAKMI = MEAT NOODLES</div>
+    </div>
+
+    <div id="swap-tag"><span class="strike">Pork &amp; Lard</span> → <b>Chicken!</b></div>
+
+    <div id="banner-finale">
+      <div class="q-main">MIE AYAM</div>
+      <div class="sub-pill">Indonesian Street-Food Favorite</div>
+    </div>
+
+    <div id="caption-wrap">
+      <div id="caption"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ui">
+  <button id="btn-play">Pause</button>
+  <button id="btn-restart">Restart</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="clock">0.00s</span>
+</div>
+
+<audio id="vo" src="assets/final-mix.mp3" preload="auto"></audio>
+
+<script type="module">
+import * as THREE from 'three';
+
+const W = 1080, H = 1920, DURATION = 30.0;
+const Q = new URLSearchParams(location.search);
+const $ = (s, r = document) => r.querySelector(s);
+
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+};
+
+const stageEl = $('#stage');
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stageEl.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+
+/* ==================== THREE.JS RENDERER & LIGHTING ==================== */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#242030');
+scene.fog = new THREE.FogExp2('#242030', 0.018);
+
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 80);
+const camState = { px: 0, py: 2.2, pz: 6.0, tx: 0, ty: 1.3, tz: 0, fov: 50 };
+
+const hemiLight = new THREE.HemisphereLight('#FFF5E4', '#382E46', 1.38);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight('#FFE5BD', 1.85);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 26;
+keyLight.shadow.camera.left = -7;
+keyLight.shadow.camera.right = 7;
+keyLight.shadow.camera.top = 7;
+keyLight.shadow.camera.bottom = -7;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight('#B8D4FF', 0.95);
+fillLight.position.set(-4, 4, 6);
+scene.add(fillLight);
+
+const warmPoint = new THREE.PointLight('#FF9642', 2.4, 16, 1.4);
+warmPoint.position.set(0, 2.5, 1.5);
+scene.add(warmPoint);
+
+/* ==================== PROCEDURAL TEXTURES ==================== */
+function makeSteamTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 6, 64, 64, 60);
+  g.addColorStop(0, 'rgba(255,252,245,0.65)');
+  g.addColorStop(0.5, 'rgba(255,250,240,0.22)');
+  g.addColorStop(1, 'rgba(255,250,240,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const STEAM_TEX = makeSteamTexture();
+
+function makeTileWallTexture(baseHex, lineHex, cols = 6, rows = 8) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = baseHex;
+  x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = lineHex;
+  x.lineWidth = 4;
+  const cw = 512 / cols, ch = 512 / rows;
+  for (let r = 0; r <= rows; r++) { x.beginPath(); x.moveTo(0, r * ch); x.lineTo(512, r * ch); x.stroke(); }
+  for (let col = 0; col <= cols; col++) { x.beginPath(); x.moveTo(col * cw, 0); x.lineTo(col * cw, 512); x.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  return t;
+}
+
+/* ==================== STICKMAN PROCEDURAL RIG ==================== */
+class StickmanSprite {
+  constructor(opts = {}) {
+    this.opts = {
+      shirt: '#2E8B78',
+      shirtShade: '#206759',
+      accent: '#E8A838',
+      apron: false,
+      sash: false,
+      hat: 'hair-tuft',
+      hairColor: '#4B3222',
+      buttons: true,
+      ...opts
+    };
+    this.cv = document.createElement('canvas');
+    this.cv.width = 512; this.cv.height = 768;
+    this.ctx = this.cv.getContext('2d');
+    this.tex = new THREE.CanvasTexture(this.cv);
+    this.tex.colorSpace = THREE.SRGBColorSpace;
+    this.tex.minFilter = THREE.LinearFilter;
+    this.tex.magFilter = THREE.LinearFilter;
+
+    const geo = new THREE.PlaneGeometry(2.1, 3.15);
+    const mat = new THREE.MeshStandardMaterial({
+      map: this.tex, transparent: true, alphaTest: 0.08,
+      roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide
+    });
+    this.mesh = new THREE.Mesh(geo, mat);
+    this.mesh.castShadow = true;
+
+    this.state = {
+      lean: 0, headTilt: 0, bob: 0,
+      lArmA: -0.45, lForeA: 0.3, rArmA: 0.45, rForeA: -0.3,
+      lLegA: -0.06, rLegA: 0.06,
+      brow: 'neutral', eyes: 'dots', mouth: 'smile',
+      sweat: 0, blush: 0.25, flip: false
+    };
+    this.draw(0);
+  }
+
+  draw(t) {
+    const ctx = this.ctx, Wc = 512, Hc = 768;
+    ctx.clearRect(0, 0, Wc, Hc);
+    const s = this.state, o = this.opts;
+    const blinkCycle = (t + (o.blinkOffset || 0)) % 3.4;
+    const isBlinking = blinkCycle > 3.26 || s.eyes === 'blink';
+
+    ctx.save();
+    ctx.translate(Wc / 2, Hc - 44 + s.bob);
+    if (s.flip) ctx.scale(-1, 1);
+
+    ctx.fillStyle = 'rgba(10,10,16,0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 8, 82, 15, 0, 0, Math.PI * 2); ctx.fill();
+
+    const ink = '#101218', hipY = -200;
+    const limb = (x1, y1, len1, a1, len2, a2, w = 15) => {
+      const x2 = x1 + Math.sin(a1) * len1, y2 = y1 + Math.cos(a1) * len1;
+      const x3 = x2 + Math.sin(a1 + a2) * len2, y3 = y2 + Math.cos(a1 + a2) * len2;
+      ctx.strokeStyle = ink; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke();
+      return { x: x3, y: y3 };
+    };
+
+    const lFoot = limb(-30, hipY, 98, s.lLegA, 96, -s.lLegA * 0.35, 15);
+    const rFoot = limb(30, hipY, 98, s.rLegA, 96, -s.rLegA * 0.35, 15);
+    ctx.strokeStyle = ink; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lFoot.x, lFoot.y); ctx.lineTo(lFoot.x - 16, lFoot.y + 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rFoot.x, rFoot.y); ctx.lineTo(rFoot.x + 18, rFoot.y + 2); ctx.stroke();
+
+    ctx.save();
+    ctx.translate(0, hipY);
+    ctx.rotate(s.lean);
+
+    const rHand = limb(68, -130, 80, s.rArmA, 72, s.rForeA, 14);
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(rHand.x, rHand.y, 11, 0, Math.PI * 2); ctx.fill();
+    const lHand = limb(-68, -130, 80, s.lArmA, 72, s.lForeA, 14);
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(lHand.x, lHand.y, 11, 0, Math.PI * 2); ctx.fill();
+
+    ctx.beginPath(); ctx.roundRect(-70, -170, 140, 182, 66);
+    ctx.fillStyle = o.shirt; ctx.fill();
+
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = o.shirtShade;
+    ctx.beginPath(); ctx.roundRect(14, -176, 68, 195, 28); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath(); ctx.ellipse(-40, -96, 15, 44, 0.12, 0, Math.PI * 2); ctx.fill();
+
+    if (o.apron) {
+      ctx.fillStyle = '#F7F1E3'; ctx.strokeStyle = ink; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.roundRect(-50, -120, 100, 136, 18); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-22, -74, 44, 32, 8); ctx.stroke();
+    } else if (o.sash) {
+      ctx.fillStyle = o.accent; ctx.strokeStyle = ink; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.rect(-74, -52, 148, 24); ctx.fill(); ctx.stroke();
+    }
+    if (o.buttons) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(-22, -168); ctx.lineTo(0, -140); ctx.lineTo(22, -168); ctx.stroke();
+      for (let bi = 0; bi < 3; bi++) {
+        ctx.fillStyle = '#FFFDF7'; ctx.beginPath(); ctx.arc(0, -110 + bi * 25, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 3; ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = ink; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.roundRect(-70, -170, 140, 182, 66); ctx.stroke();
+
+    ctx.save();
+    ctx.translate(0, -236);
+    ctx.rotate(s.headTilt);
+
+    ctx.beginPath(); ctx.ellipse(0, -40, 114, 106, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#FAFAFA'; ctx.fill();
+
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = 'rgba(180,190,210,0.28)';
+    ctx.beginPath(); ctx.ellipse(38, -10, 104, 96, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FAFAFA';
+    ctx.beginPath(); ctx.ellipse(-10, -28, 102, 94, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (s.blush > 0) {
+      ctx.fillStyle = `rgba(244,120,110,${s.blush})`;
+      ctx.beginPath(); ctx.ellipse(-60, -18, 17, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(60, -18, 17, 10, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    if (o.hat === 'hair-tuft' || o.hat === 'chef-band' || o.hat === 'parted') {
+      ctx.fillStyle = o.hairColor; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-116, -86);
+      ctx.quadraticCurveTo(-78, -162, 0, -158);
+      ctx.quadraticCurveTo(82, -162, 116, -86);
+      ctx.quadraticCurveTo(54, -116, 0, -104);
+      ctx.quadraticCurveTo(-54, -116, -116, -86);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = ink; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.ellipse(0, -40, 114, 106, 0, 0, Math.PI * 2); ctx.stroke();
+
+    if (o.hat === 'hair-tuft') {
+      ctx.fillStyle = o.hairColor; ctx.strokeStyle = ink; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(-18, -142); ctx.quadraticCurveTo(-4, -182, 14, -174);
+      ctx.quadraticCurveTo(28, -156, 22, -140); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (o.hat === 'chef-band') {
+      ctx.fillStyle = '#2B7BB9'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.roundRect(-106, -122, 212, 24, 12); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(102, -110, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (o.hat === 'kopiah') {
+      ctx.fillStyle = '#1E2029'; ctx.strokeStyle = ink; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(-88, -106); ctx.lineTo(-76, -168);
+      ctx.quadraticCurveTo(0, -180, 76, -168); ctx.lineTo(88, -106);
+      ctx.quadraticCurveTo(0, -120, -88, -106); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#E8B84B'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(-82, -116); ctx.quadraticCurveTo(0, -128, 82, -116); ctx.stroke();
+    } else if (o.hat === 'straw') {
+      ctx.fillStyle = '#D9A75A'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.ellipse(0, -122, 138, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-72, -126); ctx.quadraticCurveTo(0, -190, 72, -126); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    const fy = -34;
+    if (isBlinking) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-48, fy); ctx.lineTo(-22, fy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(22, fy); ctx.lineTo(48, fy); ctx.stroke();
+    } else if (s.eyes === 'wide') {
+      for (const ex of [-36, 36]) {
+        ctx.fillStyle = '#FFF'; ctx.strokeStyle = ink; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.arc(ex, fy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex, fy, 7, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (s.eyes === 'happy' || s.eyes === 'sparkle') {
+      ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(-36, fy + 6, 16, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(36, fy + 6, 16, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      if (s.eyes === 'sparkle') {
+        ctx.fillStyle = '#FFD166';
+        for (const sx of [-70, 70]) { ctx.beginPath(); ctx.arc(sx, fy - 18, 8, 0, Math.PI * 2); ctx.fill(); }
+      }
+    } else if (s.eyes === 'smug') {
+      for (const ex of [-35, 35]) {
+        ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(ex, fy + 3, 12, 9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = ink; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(ex - 16, fy - 4); ctx.lineTo(ex + 16, fy - 4); ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.arc(-35, fy, 11.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(35, fy, 11.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    if (s.brow === 'smug') {
+      ctx.beginPath(); ctx.moveTo(-54, fy - 24); ctx.quadraticCurveTo(-34, fy - 34, -18, fy - 22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(18, fy - 28); ctx.quadraticCurveTo(36, fy - 40, 56, fy - 26); ctx.stroke();
+    } else if (s.brow === 'focused') {
+      ctx.beginPath(); ctx.moveTo(-54, fy - 28); ctx.lineTo(-18, fy - 18); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(54, fy - 28); ctx.lineTo(18, fy - 18); ctx.stroke();
+    } else if (s.brow === 'amazed') {
+      ctx.beginPath(); ctx.arc(-36, fy - 28, 18, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(36, fy - 28, 18, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(-50, fy - 24); ctx.quadraticCurveTo(-34, fy - 32, -20, fy - 24); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20, fy - 24); ctx.quadraticCurveTo(34, fy - 32, 50, fy - 24); ctx.stroke();
+    }
+
+    const my = fy + 40;
+    ctx.strokeStyle = ink; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
+    if (s.mouth === 'grin') {
+      ctx.fillStyle = '#FFF';
+      ctx.beginPath(); ctx.moveTo(-32, my - 4); ctx.lineTo(32, my - 4);
+      ctx.quadraticCurveTo(26, my + 24, 0, my + 24); ctx.quadraticCurveTo(-26, my + 24, -32, my - 4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (s.mouth === 'o' || s.mouth === 'open') {
+      ctx.fillStyle = '#2A1215';
+      ctx.beginPath(); ctx.ellipse(0, my + 4, s.mouth === 'o' ? 14 : 22, s.mouth === 'o' ? 18 : 16, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else if (s.mouth === 'smirk') {
+      ctx.beginPath(); ctx.moveTo(-22, my + 4); ctx.quadraticCurveTo(6, my + 12, 26, my - 4); ctx.stroke();
+    } else if (s.mouth === 'determined') {
+      ctx.beginPath(); ctx.moveTo(-20, my + 4); ctx.lineTo(20, my + 2); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(0, my - 6, 22, 0.25, Math.PI - 0.25); ctx.stroke();
+    }
+
+    if (s.sweat > 0.05) {
+      ctx.globalAlpha = s.sweat;
+      ctx.fillStyle = '#89D4FF'; ctx.strokeStyle = ink; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(84, -86); ctx.quadraticCurveTo(102, -56, 84, -48);
+      ctx.quadraticCurveTo(66, -56, 84, -86); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore();
+    ctx.restore();
+    ctx.restore();
+    this.tex.needsUpdate = true;
+  }
+}
+
+/* ==================== SHARED 3D FOOD & PROP BUILDERS ==================== */
+const M = {
+  woodDark: new THREE.MeshStandardMaterial({ color: '#583825', roughness: 0.8 }),
+  woodWarm: new THREE.MeshStandardMaterial({ color: '#8A5835', roughness: 0.72 }),
+  woodLight: new THREE.MeshStandardMaterial({ color: '#C8925A', roughness: 0.68 }),
+  ceramicWhite: new THREE.MeshStandardMaterial({ color: '#FAF6EC', roughness: 0.28 }),
+  ceramicRim: new THREE.MeshStandardMaterial({ color: '#D6453A', roughness: 0.35 }),
+  noodle: new THREE.MeshStandardMaterial({ color: '#F6C65B', roughness: 0.48 }),
+  noodleWarm: new THREE.MeshStandardMaterial({ color: '#E3A436', roughness: 0.5 }),
+  bokChoy: new THREE.MeshStandardMaterial({ color: '#4CA654', roughness: 0.55 }),
+  scallion: new THREE.MeshStandardMaterial({ color: '#68C458', roughness: 0.5 }),
+  chickenRaw: new THREE.MeshStandardMaterial({ color: '#F0C088', roughness: 0.6 }),
+  chickenGlazed: new THREE.MeshStandardMaterial({ color: '#6E3316', roughness: 0.24, metalness: 0.08 }),
+  kecapStream: new THREE.MeshStandardMaterial({ color: '#241008', roughness: 0.15, metalness: 0.15 }),
+  porkMuted: new THREE.MeshStandardMaterial({ color: '#D88478', roughness: 0.65 }),
+  gerobakBlue: new THREE.MeshStandardMaterial({ color: '#2B7BB9', roughness: 0.55 }),
+  metal: new THREE.MeshStandardMaterial({ color: '#C4CAD4', roughness: 0.28, metalness: 0.72 }),
+  inkMat: new THREE.MeshStandardMaterial({ color: '#111318', roughness: 0.9 })
+};
+
+function makeSteamSprites(count, parent) {
+  const arr = [];
+  for (let i = 0; i < count; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: STEAM_TEX, transparent: true, opacity: 0.45, depthWrite: false }));
+    sp.scale.set(0.45, 0.45, 1);
+    parent.add(sp);
+    arr.push(sp);
+  }
+  return arr;
+}
+
+function makeCartSignTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 192;
+  const x = c.getContext('2d');
+  x.fillStyle = '#2B7BB9'; x.fillRect(0, 0, 512, 192);
+  x.fillStyle = '#FFFDF7'; x.strokeStyle = '#111318'; x.lineWidth = 8;
+  x.beginPath(); x.roundRect(26, 28, 460, 136, 22); x.fill(); x.stroke();
+  x.fillStyle = '#D6453A'; x.font = '900 66px sans-serif'; x.textAlign = 'center';
+  x.fillText('MIE AYAM', 256, 108);
+  x.fillStyle = '#1E5B8C'; x.font = '700 26px sans-serif';
+  x.fillText('BAKMI · PANGSIT · HALAL', 256, 146);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeNoodleBowl(withChicken = true) {
+  const g = new THREE.Group();
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.62, 0.78, 28), M.ceramicWhite);
+  outer.position.y = 0.39; outer.castShadow = true; outer.receiveShadow = true;
+  g.add(outer);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.04, 0.045, 10, 28), M.ceramicRim);
+  rim.rotation.x = Math.PI / 2; rim.position.y = 0.77;
+  g.add(rim);
+
+  // Noodle mound inside (lower dome so curly strands sit visibly on top!)
+  const baseMound = new THREE.Mesh(new THREE.SphereGeometry(0.88, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), M.noodleWarm);
+  baseMound.scale.set(1, 0.30, 1); baseMound.position.y = 0.62;
+  g.add(baseMound);
+
+  // Rich curly 3D wheat noodle coils sitting clearly on top of mound
+  for (let i = 0; i < 14; i++) {
+    const a0 = (i / 14) * Math.PI * 2;
+    const r0 = 0.25 + (i % 3) * 0.18;
+    const pts = [];
+    for (let k = 0; k < 5; k++) {
+      const a = a0 + k * 0.55;
+      const r = r0 + Math.sin(k * 1.8 + i) * 0.14;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, 0.84 + Math.sin(k * 2.1 + i) * 0.055, Math.sin(a) * r));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const strand = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.036, 7, false), i % 2 ? M.noodle : M.noodleWarm);
+    strand.castShadow = true;
+    g.add(strand);
+  }
+
+  // Fresh bok choy leaves on left rim
+  for (let i = 0; i < 4; i++) {
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), M.bokChoy);
+    leaf.scale.set(1.25, 0.32, 0.8);
+    leaf.position.set(-0.52 + i * 0.14, 0.86 + (i % 2) * 0.04, 0.25 - i * 0.15);
+    leaf.rotation.y = i * 0.45;
+    g.add(leaf);
+  }
+
+  if (withChicken) {
+    for (let i = 0; i < 9; i++) {
+      const ch = new THREE.Mesh(new THREE.DodecahedronGeometry(0.115 + hash(i) * 0.03), M.chickenGlazed);
+      ch.position.set(0.16 + (hash(i + 1) - 0.5) * 0.68, 0.94 + (i % 2) * 0.04, (hash(i + 2) - 0.5) * 0.58);
+      ch.castShadow = true;
+      g.add(ch);
+    }
+    for (let i = 0; i < 8; i++) {
+      const sc = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.018, 6, 10), M.scallion);
+      sc.rotation.x = Math.PI / 2;
+      sc.position.set((hash(i + 15) - 0.5) * 0.82, 1.02, (hash(i + 18) - 0.5) * 0.62);
+      g.add(sc);
+    }
+  }
+  return g;
+}
+
+function makeChopsticksWithNoodles() {
+  const g = new THREE.Group();
+  for (const offset of [-0.075, 0.075]) {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.038, 1.78, 10), M.woodLight);
+    stick.rotation.z = -0.34 + offset * 0.55;
+    stick.position.set(0.28, 0.72 + offset * 0.35, offset * 0.6);
+    g.add(stick);
+  }
+  // Curly S-wave golden noodles draped naturally from chopstick tips
+  for (let i = 0; i < 9; i++) {
+    const xOff = (i - 4) * 0.048;
+    const zOff = (hash(i + 4) - 0.5) * 0.12;
+    const phase = i * 0.9;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(xOff * 0.6, 0.14, zOff * 0.5),
+      new THREE.Vector3(xOff + Math.sin(phase) * 0.09, -0.22, zOff + 0.07),
+      new THREE.Vector3(xOff - Math.cos(phase) * 0.10, -0.58, zOff - 0.06),
+      new THREE.Vector3(xOff + Math.sin(phase + 1) * 0.08, -0.94, zOff + 0.05),
+      new THREE.Vector3(xOff * 0.9, -1.25, zOff)
+    ]);
+    const strand = new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.024, 7, false), i % 2 ? M.noodle : M.noodleWarm);
+    strand.castShadow = true;
+    g.add(strand);
+  }
+  return g;
+}
+
+/* ==================== BUILD THE 6 DIORAMA SCENES ==================== */
+const sceneGroups = [];
+function makeShotGroup(name) {
+  const g = new THREE.Group();
+  g.name = name;
+  g.visible = false;
+  scene.add(g);
+  sceneGroups.push(g);
+  return g;
+}
+
+/* ---------- SHOT 1: NOODLE CHOPSTICK LIFT CLOSE-UP (0 - 5s) ---------- */
+const S1 = makeShotGroup('shot1');
+{
+  const wallMat = new THREE.MeshStandardMaterial({ map: makeTileWallTexture('#3B2A26', '#2A1D1B', 6, 8), roughness: 0.85 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 0.4), wallMat);
+  wall.position.set(0, 3.6, -2.6);
+  S1.add(wall);
+
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 5.5), M.woodWarm);
+  counter.position.set(0, 0, 0.2); counter.receiveShadow = true;
+  S1.add(counter);
+
+  S1.diner = new StickmanSprite({ shirt: '#D95338', shirtShade: '#A93823', hat: 'hair-tuft', blinkOffset: 0.3 });
+  S1.diner.mesh.position.set(0, 1.48, -1.15);
+  S1.diner.mesh.scale.setScalar(1.0);
+  S1.add(S1.diner.mesh);
+
+  S1.bowl = makeNoodleBowl(true);
+  S1.bowl.position.set(0, 0.30, 0.72);
+  S1.add(S1.bowl);
+
+  S1.lifted = makeChopsticksWithNoodles();
+  S1.lifted.position.set(0, 1.05, 0.78);
+  S1.add(S1.lifted);
+
+  S1.steam = makeSteamSprites(7, S1);
+}
+
+/* ---------- SHOT 2: FUJIAN -> INDONESIA MAP & BAKMI (5 - 12s) ---------- */
+const S2 = makeShotGroup('shot2');
+{
+  const desk = new THREE.Mesh(new THREE.BoxGeometry(14, 0.6, 11), M.woodDark);
+  desk.position.set(0, -0.3, 0); desk.receiveShadow = true;
+  S2.add(desk);
+
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(16, 12, 0.4), new THREE.MeshStandardMaterial({ color: '#1F2538', roughness: 0.85 }));
+  wall.position.set(0, 4.8, -3.5);
+  S2.add(wall);
+
+  for (let i = 0; i < 22; i++) {
+    const star = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), new THREE.MeshBasicMaterial({ color: '#FFF5CC' }));
+    star.position.set((hash(i + 90) - 0.5) * 7.5, 2.8 + hash(i + 100) * 3.0, -3.2);
+    S2.add(star);
+  }
+
+  // Red paper lantern top-left
+  const lanternGrp = new THREE.Group();
+  lanternGrp.position.set(-1.38, 3.15, -1.1);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.8, 8), M.inkMat);
+  cord.position.y = 1.15; lanternGrp.add(cord);
+  const lanternBody = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 18, 14),
+    new THREE.MeshStandardMaterial({ color: '#E64833', emissive: '#FF5522', emissiveIntensity: 0.95, roughness: 0.38 })
+  );
+  lanternBody.scale.set(1, 1.2, 1); lanternGrp.add(lanternBody);
+  const lCap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.08, 12), new THREE.MeshStandardMaterial({ color: '#F0B840' }));
+  lCap.position.y = 0.44; lanternGrp.add(lCap);
+  const lBot = lCap.clone(); lBot.position.y = -0.44; lanternGrp.add(lBot);
+  S2.lantern = lanternGrp;
+  S2.add(lanternGrp);
+
+  const sea = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.16, 3.6), new THREE.MeshStandardMaterial({ color: '#1D5E78', roughness: 0.35 }));
+  sea.position.set(0, 0.08, 0.3); sea.receiveShadow = true;
+  S2.add(sea);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.12, 3.9), M.woodWarm);
+  frame.position.set(0, 0.05, 0.3);
+  S2.add(frame);
+
+  // Fujian / South China Coast (top-left of map)
+  const fujShape = new THREE.Shape();
+  fujShape.moveTo(-2.4, 1.45);
+  fujShape.lineTo(-0.35, 1.45);
+  fujShape.quadraticCurveTo(-0.2, 0.85, -0.75, 0.55);
+  fujShape.quadraticCurveTo(-1.45, 0.45, -2.4, 0.65);
+  fujShape.closePath();
+  const fujGeo = new THREE.ExtrudeGeometry(fujShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2 });
+  const fujMesh = new THREE.Mesh(fujGeo, new THREE.MeshStandardMaterial({ color: '#D49A5A', roughness: 0.72 }));
+  fujMesh.rotation.x = -Math.PI / 2; fujMesh.position.set(0, 0.14, 0.45);
+  fujMesh.castShadow = true; S2.add(fujMesh);
+
+  // Indonesian Archipelago (Sumatra + Java in bottom-right / center-south)
+  const sumShape = new THREE.Shape();
+  sumShape.moveTo(-1.35, -0.35); sumShape.lineTo(-0.45, -0.95);
+  sumShape.lineTo(-0.65, -1.15); sumShape.lineTo(-1.55, -0.52); sumShape.closePath();
+  const sumGeo = new THREE.ExtrudeGeometry(sumShape, { depth: 0.20, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+  const sumMesh = new THREE.Mesh(sumGeo, new THREE.MeshStandardMaterial({ color: '#70BE6E', roughness: 0.65 }));
+  sumMesh.rotation.x = -Math.PI / 2; sumMesh.position.set(0, 0.14, 0.45);
+  sumMesh.castShadow = true; S2.add(sumMesh);
+
+  const javaShape = new THREE.Shape();
+  javaShape.moveTo(-0.35, -1.15); javaShape.lineTo(1.75, -1.32);
+  javaShape.lineTo(1.80, -1.04); javaShape.lineTo(-0.28, -0.92); javaShape.closePath();
+  const javaGeo = new THREE.ExtrudeGeometry(javaShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2 });
+  const javaMesh = new THREE.Mesh(javaGeo, new THREE.MeshStandardMaterial({ color: '#70BE6E', roughness: 0.65 }));
+  javaMesh.rotation.x = -Math.PI / 2; javaMesh.position.set(0, 0.14, 0.45);
+  javaMesh.castShadow = true; S2.add(javaMesh);
+
+  // Junk boat sailing Fujian -> Indonesia
+  const boat = new THREE.Group();
+  boat.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.13, 0.20), M.woodWarm));
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.52, 8), M.woodLight);
+  mast.position.y = 0.28; boat.add(mast);
+  const sail = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.03), new THREE.MeshStandardMaterial({ color: '#D94330', roughness: 0.6 }));
+  sail.position.set(0.04, 0.32, 0); sail.rotation.y = 0.25; boat.add(sail);
+  boat.position.set(-1.15, 0.22, -0.25);
+  S2.boat = boat;
+  S2.add(boat);
+
+  S2.routeDots = [];
+  const routePts = [[-1.15, -0.25], [-0.85, 0.05], [-0.52, 0.35], [-0.18, 0.65], [0.15, 0.95], [0.48, 1.25]];
+  for (let i = 0; i < routePts.length; i++) {
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 10, 10),
+      new THREE.MeshStandardMaterial({ color: '#FFD166', emissive: '#FFAE22', emissiveIntensity: 0.9 })
+    );
+    dot.position.set(routePts[i][0], 0.30, routePts[i][1]);
+    dot.scale.setScalar(0.001);
+    S2.add(dot);
+    S2.routeDots.push(dot);
+  }
+
+  S2.fujianAnchor = new THREE.Object3D();
+  S2.fujianAnchor.position.set(-1.25, 0.44, -0.50);
+  S2.add(S2.fujianAnchor);
+
+  S2.indoAnchor = new THREE.Object3D();
+  S2.indoAnchor.position.set(0.65, 0.44, 1.50);
+  S2.add(S2.indoAnchor);
+
+  S2.migrant = new StickmanSprite({ shirt: '#C94436', shirtShade: '#982E23', hat: 'straw', sash: true, buttons: false, blinkOffset: 0.2 });
+  S2.migrant.mesh.position.set(-0.92, 1.38, -1.65);
+  S2.migrant.mesh.scale.setScalar(0.92);
+  S2.add(S2.migrant.mesh);
+
+  S2.cook = new StickmanSprite({ shirt: '#2B7BB9', shirtShade: '#1D598A', hat: 'kopiah', blinkOffset: 1.5 });
+  S2.cook.mesh.position.set(0.92, 1.38, -1.65);
+  S2.cook.mesh.scale.setScalar(0.92);
+  S2.add(S2.cook.mesh);
+}
+
+/* ---------- SHOT 3A: PORK/LARD -> HALAL CHICKEN & KECAP SWITCH (12 - 15.3s) ---------- */
+const S3A = makeShotGroup('shot3A');
+{
+  const wallMat = new THREE.MeshStandardMaterial({ map: makeTileWallTexture('#3B312B', '#2A221E', 6, 8), roughness: 0.85 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 0.4), wallMat);
+  wall.position.set(0, 3.8, -2.5);
+  S3A.add(wall);
+
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(10, 0.7, 4.5), M.woodWarm);
+  counter.position.set(0, 0.1, 0.2); counter.receiveShadow = true;
+  S3A.add(counter);
+
+  S3A.chef = new StickmanSprite({ shirt: '#2B7BB9', shirtShade: '#1D598A', apron: true, hat: 'kopiah', blinkOffset: 0.5 });
+  S3A.chef.mesh.position.set(0, 1.55, -1.05);
+  S3A.chef.mesh.scale.setScalar(1.0);
+  S3A.add(S3A.chef.mesh);
+
+  // Left: traditional bowl (slides aside)
+  const porkBowl = new THREE.Group();
+  porkBowl.add(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.35, 0.32, 20), M.ceramicWhite));
+  for (let i = 0; i < 5; i++) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.14), M.porkMuted);
+    p.position.set((hash(i) - 0.5) * 0.38, 0.18, (hash(i + 7) - 0.5) * 0.32);
+    porkBowl.add(p);
+  }
+  porkBowl.position.set(-0.68, 0.62, 0.55);
+  S3A.porkBowl = porkBowl;
+  S3A.add(porkBowl);
+
+  // Right: fresh Chicken bowl + Kecap Manis bottle (tucked cleanly inside frame)
+  const halalSet = new THREE.Group();
+  const cBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.36, 0.32, 22), M.ceramicWhite);
+  halalSet.add(cBowl);
+  for (let i = 0; i < 8; i++) {
+    const ch = new THREE.Mesh(new THREE.DodecahedronGeometry(0.105), M.chickenRaw);
+    ch.position.set((hash(i + 20) - 0.5) * 0.44, 0.20, (hash(i + 28) - 0.5) * 0.38);
+    halalSet.add(ch);
+  }
+  const bottle = new THREE.Group();
+  const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.68, 16), new THREE.MeshStandardMaterial({ color: '#1F110B', roughness: 0.2 }));
+  bBody.position.y = 0.20; bottle.add(bBody);
+  const bNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.13, 0.26, 14), new THREE.MeshStandardMaterial({ color: '#1F110B', roughness: 0.2 }));
+  bNeck.position.y = 0.64; bottle.add(bNeck);
+  const bLabel = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.32, 16), new THREE.MeshStandardMaterial({ color: '#E8B84B', roughness: 0.5 }));
+  bLabel.position.y = 0.22; bottle.add(bLabel);
+  bottle.position.set(0.52, 0.02, -0.05);
+  halalSet.add(bottle);
+
+  halalSet.position.set(0.54, 0.62, 0.55);
+  S3A.halalSet = halalSet;
+  S3A.add(halalSet);
+}
+
+/* ---------- SHOT 3B: SIMMERING CHICKEN IN KECAP MANIS WOK (15.3 - 19.9s) ---------- */
+const S3B = makeShotGroup('shot3B');
+{
+  const wallMat = new THREE.MeshStandardMaterial({ map: makeTileWallTexture('#2D2020', '#1E1414', 6, 8), roughness: 0.88 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 0.4), wallMat);
+  wall.position.set(0, 3.8, -2.8);
+  S3B.add(wall);
+
+  const stove = new THREE.Mesh(new THREE.BoxGeometry(5, 1.0, 3.5), new THREE.MeshStandardMaterial({ color: '#2E3138', roughness: 0.7 }));
+  stove.position.set(0, -0.2, 0);
+  S3B.add(stove);
+
+  const embers = new THREE.Mesh(
+    new THREE.CircleGeometry(1.1, 20),
+    new THREE.MeshStandardMaterial({ color: '#FF5511', emissive: '#FF4400', emissiveIntensity: 1.8 })
+  );
+  embers.rotation.x = -Math.PI / 2; embers.position.set(0, 0.32, 0.25);
+  S3B.add(embers);
+
+  const wokGeo = new THREE.SphereGeometry(1.42, 28, 16, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48);
+  const wok = new THREE.Mesh(wokGeo, new THREE.MeshStandardMaterial({ color: '#242830', roughness: 0.35, metalness: 0.6, side: THREE.DoubleSide }));
+  wok.position.set(0, 1.15, 0.25);
+  S3B.add(wok);
+
+  // Dark simmering kecap manis sauce pool
+  const saucePool = new THREE.Mesh(
+    new THREE.CircleGeometry(1.10, 24),
+    new THREE.MeshStandardMaterial({ color: '#3B190B', roughness: 0.14, metalness: 0.12, emissive: '#1E0800', emissiveIntensity: 0.3 })
+  );
+  saucePool.rotation.x = -Math.PI / 2; saucePool.position.set(0, 0.46, 0.25);
+  S3B.add(saucePool);
+
+  S3B.chef = new StickmanSprite({ shirt: '#2B7BB9', shirtShade: '#1D598A', apron: true, hat: 'chef-band', blinkOffset: 0.3 });
+  S3B.chef.mesh.position.set(-0.62, 1.82, -1.45);
+  S3B.chef.mesh.scale.setScalar(0.98);
+  S3B.add(S3B.chef.mesh);
+
+  // Chicken chunks inside wok
+  S3B.chunks = [];
+  for (let i = 0; i < 14; i++) {
+    const ch = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14 + hash(i) * 0.04), M.chickenGlazed.clone());
+    ch.position.set((hash(i + 30) - 0.5) * 1.1, 0.56, 0.25 + (hash(i + 45) - 0.5) * 0.8);
+    ch.castShadow = true;
+    S3B.add(ch);
+    S3B.chunks.push(ch);
+  }
+
+  // Tilted Kecap Manis bottle pouring dark glossy stream
+  const pourGrp = new THREE.Group();
+  const pb = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.19, 0.72, 16), new THREE.MeshStandardMaterial({ color: '#1F110B', roughness: 0.2 }));
+  pourGrp.add(pb);
+  const pn = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.14, 0.28, 14), new THREE.MeshStandardMaterial({ color: '#1F110B', roughness: 0.2 }));
+  pn.position.y = 0.48; pourGrp.add(pn);
+  const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.34, 16), new THREE.MeshStandardMaterial({ color: '#E8B84B', roughness: 0.5 }));
+  pourGrp.add(pl);
+  pourGrp.position.set(0.95, 1.85, 0.35);
+  pourGrp.rotation.z = 2.05;
+  S3B.pourBottle = pourGrp;
+  S3B.add(pourGrp);
+
+  const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 1.25, 10), M.kecapStream);
+  stream.position.set(0.35, 1.15, 0.35);
+  stream.rotation.z = 0.12;
+  S3B.stream = stream;
+  S3B.add(stream);
+
+  S3B.steam = makeSteamSprites(8, S3B);
+}
+
+/* ---------- SHOT 3C: SPOONING GLAZED CHICKEN ONTO NOODLES (19.9 - 24s) ---------- */
+const S3C = makeShotGroup('shot3C');
+{
+  const wallMat = new THREE.MeshStandardMaterial({ map: makeTileWallTexture('#362A25', '#251C18', 6, 8), roughness: 0.85 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 0.4), wallMat);
+  wall.position.set(0, 3.6, -2.6);
+  S3C.add(wall);
+
+  const table = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 5.5), M.woodWarm);
+  table.position.set(0, 0, 0.2); table.receiveShadow = true;
+  S3C.add(table);
+
+  S3C.chef = new StickmanSprite({ shirt: '#2B7BB9', shirtShade: '#1D598A', apron: true, hat: 'chef-band', blinkOffset: 0.8 });
+  S3C.chef.mesh.position.set(-0.2, 1.48, -1.15);
+  S3C.chef.mesh.scale.setScalar(1.0);
+  S3C.add(S3C.chef.mesh);
+
+  // Bowl with noodles only at start, then glazed chicken lands on top!
+  S3C.bowl = makeNoodleBowl(false);
+  S3C.bowl.position.set(0, 0.30, 0.70);
+  S3C.add(S3C.bowl);
+
+  // Glazed chicken chunks sitting in spoon first, then settling onto bowl
+  const ladleGrp = new THREE.Group();
+  const cup = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), M.metal);
+  cup.scale.set(1, 0.75, 1);
+  ladleGrp.add(cup);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.8, 10), M.metal);
+  handle.rotation.z = -1.1; handle.position.set(0.95, 0.42, 0);
+  ladleGrp.add(handle);
+  ladleGrp.position.set(0.95, 1.55, 0.72);
+  S3C.ladle = ladleGrp;
+  S3C.add(ladleGrp);
+
+  S3C.scoopChicken = [];
+  for (let i = 0; i < 8; i++) {
+    const ch = new THREE.Mesh(new THREE.DodecahedronGeometry(0.115), M.chickenGlazed);
+    ch.position.set(0.95 + (hash(i + 5) - 0.5) * 0.32, 1.58, 0.72 + (hash(i + 9) - 0.5) * 0.28);
+    ch.castShadow = true;
+    S3C.add(ch);
+    S3C.scoopChicken.push(ch);
+  }
+  S3C.steam = makeSteamSprites(5, S3C);
+}
+
+/* ---------- SHOT 4: GEROBAK MIE AYAM FINALE (24 - 30s) ---------- */
+const S4 = makeShotGroup('shot4');
+{
+  const sky = new THREE.Mesh(new THREE.BoxGeometry(16, 12, 0.4), new THREE.MeshStandardMaterial({ color: '#1F2538', roughness: 0.85 }));
+  sky.position.set(0, 4.8, -3.5);
+  S4.add(sky);
+
+  const street = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 10), new THREE.MeshStandardMaterial({ color: '#2B2F3C', roughness: 0.85 }));
+  street.position.set(0, -0.2, 0); street.receiveShadow = true;
+  S4.add(street);
+
+  // Iconic Indonesian Blue & Wood Gerobak Mie Ayam!
+  const cart = new THREE.Group();
+  const baseBox = new THREE.Mesh(new THREE.BoxGeometry(2.95, 1.25, 1.4), M.gerobakBlue);
+  baseBox.position.y = 0.65; baseBox.castShadow = true; baseBox.receiveShadow = true;
+  cart.add(baseBox);
+
+  // MIE AYAM Signboard on front panel of cart
+  const signPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.9, 0.72),
+    new THREE.MeshBasicMaterial({ map: makeCartSignTexture() })
+  );
+  signPlane.position.set(0.15, 0.68, 0.71);
+  cart.add(signPlane);
+
+  const counterTop = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.1, 1.55), M.woodLight);
+  counterTop.position.y = 1.3; counterTop.receiveShadow = true;
+  cart.add(counterTop);
+
+  // Glass display hutch on left side with noodle bundle inside
+  const hutchFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(0.92, 1.05, 0.95),
+    new THREE.MeshStandardMaterial({ color: '#9BD2F0', transparent: true, opacity: 0.35, roughness: 0.1 })
+  );
+  hutchFrame.position.set(-0.88, 1.88, -0.1);
+  cart.add(hutchFrame);
+  for (let ni = 0; ni < 3; ni++) {
+    const bundle = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), M.noodle);
+    bundle.position.set(-1.05 + ni * 0.18, 1.65, -0.05);
+    cart.add(bundle);
+  }
+
+  // Tall roof canopy clear above vendor head
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.14, 1.7), M.gerobakBlue);
+  roof.position.y = 3.22; roof.castShadow = true;
+  cart.add(roof);
+  for (const px of [-1.42, 1.42]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 1.92, 10), M.woodWarm);
+    post.position.set(px, 2.26, 0.62); cart.add(post);
+  }
+  // Glowing cart bulb tucked neatly to right-top of roof (clear of vendor face!)
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshBasicMaterial({ color: '#FFF2A6' }));
+  bulb.position.set(0.85, 3.04, 0.5); cart.add(bulb);
+
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.50, 20), M.metal);
+  pot.position.set(0.95, 1.58, -0.15); cart.add(pot);
+
+  for (const wx of [-0.95, 0.95]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.12, 18), M.inkMat);
+    wheel.rotation.x = Math.PI / 2; wheel.position.set(wx, 0.30, 0.72);
+    cart.add(wheel);
+  }
+  cart.position.set(0.15, 0, -0.6);
+  S4.cart = cart;
+  S4.add(cart);
+
+  S4.vendor = new StickmanSprite({ shirt: '#2B7BB9', shirtShade: '#1D598A', apron: true, hat: 'chef-band', blinkOffset: 0.4 });
+  S4.vendor.mesh.position.set(0.2, 2.18, -0.85);
+  S4.vendor.mesh.scale.setScalar(0.88);
+  S4.add(S4.vendor.mesh);
+
+  S4.customer = new StickmanSprite({ shirt: '#E0714F', shirtShade: '#B34D30', hat: 'hair-tuft', blinkOffset: 1.3 });
+  S4.customer.mesh.position.set(-1.35, 1.48, 0.65);
+  S4.customer.mesh.scale.setScalar(0.86);
+  S4.add(S4.customer.mesh);
+
+  S4.heroBowl = makeNoodleBowl(true);
+  S4.heroBowl.scale.setScalar(0.74);
+  S4.heroBowl.position.set(0.25, 1.35, -0.15);
+  S4.add(S4.heroBowl);
+
+  S4.steam = makeSteamSprites(7, S4);
+}
+
+/* ==================== DETERMINISTIC GSAP TIMELINE ==================== */
+const tl = gsap.timeline({ paused: true });
+function showOnly(target, at) { sceneGroups.forEach(g => tl.set(g, { visible: g === target }, at)); }
+
+const captionEl = $('#caption');
+const CAPTIONS = [
+  [0.15, 1.75, 'How did <em>Chinese noodles</em>'],
+  [1.75, 3.10, 'become an <em>Indonesian</em>'],
+  [3.10, 4.55, '<em>street-food</em> favorite?'],
+  [5.05, 6.45, '<em>Hokkien migrants</em>'],
+  [6.45, 7.95, 'brought wheat noodles to <em>Indonesia.</em>'],
+  [7.95, 10.48, 'Even the word <em>bakmi</em> comes from Hokkien,'],
+  [10.48, 11.95, 'meaning <em>“meat noodles.”</em>'],
+  [12.12, 13.65, 'Traditional versions'],
+  [13.65, 15.25, 'often used <em>pork and lard.</em>'],
+  [15.25, 17.10, 'To suit <em>Muslim diners,</em>'],
+  [17.10, 20.05, 'cooks in Indonesia created versions with <em>chicken,</em>'],
+  [20.05, 22.65, 'sometimes simmered in <em>sweet soy sauce.</em>'],
+  [24.15, 26.20, 'You can taste that <em>Chinese influence</em>'],
+  [26.20, 29.60, 'in a bowl of Indonesian <em>mie ayam.</em>']
+];
+
+function updateCaption(t) {
+  let active = null;
+  for (const c of CAPTIONS) { if (t >= c[0] && t <= c[1]) { active = c; break; } }
+  if (!active) { captionEl.style.opacity = '0'; return; }
+  if (captionEl.dataset.txt !== active[2]) {
+    captionEl.dataset.txt = active[2];
+    captionEl.innerHTML = active[2];
+  }
+  const age = t - active[0];
+  const sc = age < 0.14 ? 0.84 + 0.16 * (1 - Math.pow(1 - age / 0.14, 3)) : 1.0;
+  const fadeOut = (active[1] - t) < 0.08 ? Math.max(0, (active[1] - t) / 0.08) : 1;
+  captionEl.style.opacity = String(fadeOut);
+  captionEl.style.transform = `scale(${sc.toFixed(3)})`;
+}
+
+const dishBadge = $('#badge-dish');
+function setDishBadge(t, text, show) {
+  if (!show) { dishBadge.style.opacity = '0'; return; }
+  if (dishBadge.dataset.txt !== text) { dishBadge.dataset.txt = text; dishBadge.innerHTML = text; }
+  dishBadge.style.opacity = '1';
+  dishBadge.style.transform = 'translate(-50%, 0) scale(1)';
+}
+
+/* Shot 1 (0 - 5.0s) — Noodle Lift */
+showOnly(S1, 0);
+tl.fromTo(camState, { px: 0.08, py: 2.35, pz: 5.5, tx: 0, ty: 1.42, tz: 0 },
+  { px: 0, py: 2.15, pz: 4.85, tx: 0, ty: 1.48, tz: 0.15, duration: 4.8, ease: 'power1.inOut' }, 0);
+tl.to(S1.lifted.position, { y: 1.88, duration: 2.2, ease: 'power2.out' }, 0.9);
+
+/* Shot 2 (5.0 - 12.0s) — Fujian -> Indonesia Map */
+showOnly(S2, 5.0);
+tl.set(camState, { px: 0, py: 3.1, pz: 8.1, tx: 0, ty: 1.25, tz: -0.2 }, 5.0);
+tl.to(camState, { px: 0, py: 4.5, pz: 6.9, tx: 0, ty: 0.85, tz: 0.05, duration: 6.8, ease: 'sine.inOut' }, 5.0);
+tl.to(S2.boat.position, { x: 0.42, z: 1.15, duration: 2.6, ease: 'power2.inOut' }, 5.25);
+S2.routeDots.forEach((d, idx) => {
+  tl.to(d.scale, { x: 1, y: 1, z: 1, duration: 0.25, ease: 'back.out(2)' }, 5.3 + idx * 0.35);
+});
+tl.to('#pin-fujian', { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 5.35);
+tl.to('#pin-indonesia', { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 7.55);
+tl.to('#banner-bakmi', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, 8.25);
+tl.set(['#pin-fujian', '#pin-indonesia'], { opacity: 0, scale: 0 }, 12.0);
+tl.set('#banner-bakmi', { opacity: 0 }, 12.0);
+
+/* Shot 3A (12.0 - 15.3s) — Pork -> Chicken Switch */
+showOnly(S3A, 12.0);
+tl.set(camState, { px: 0.1, py: 2.45, pz: 5.8, tx: 0, ty: 1.48, tz: 0 }, 12.0);
+tl.to(camState, { px: 0, py: 2.25, pz: 5.2, tx: 0, ty: 1.42, tz: 0.1, duration: 3.1, ease: 'power1.inOut' }, 12.0);
+tl.to('#swap-tag', { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 12.45);
+tl.to(S3A.porkBowl.position, { x: -2.4, duration: 0.7, ease: 'power2.in' }, 13.5);
+tl.to(S3A.halalSet.position, { x: -0.15, duration: 0.85, ease: 'back.out(1.5)' }, 13.7);
+tl.set('#swap-tag', { opacity: 0, scale: 0 }, 15.3);
+
+/* Shot 3B (15.3 - 19.9s) — Simmering Chicken in Kecap Manis */
+showOnly(S3B, 15.3);
+tl.set(camState, { px: -0.15, py: 1.9, pz: 5.7, tx: 0, ty: 1.5, tz: -0.1 }, 15.3);
+tl.to(camState, { px: 0.08, py: 2.1, pz: 5.0, tx: 0, ty: 1.52, tz: 0, duration: 4.4, ease: 'power1.inOut' }, 15.3);
+tl.to(S3B.pourBottle.rotation, { z: 2.35, duration: 0.6, ease: 'power2.out' }, 15.7);
+tl.to(S3B.pourBottle.position, { y: 2.3, x: 1.6, duration: 0.6, ease: 'power2.in' }, 17.8);
+tl.to(S3B.stream, { visible: false }, 17.9);
+
+/* Shot 3C (19.9 - 24.0s) — Spooning Chicken onto Noodles */
+showOnly(S3C, 19.9);
+tl.set(camState, { px: 0.1, py: 2.4, pz: 5.4, tx: 0, ty: 1.38, tz: 0 }, 19.9);
+tl.to(camState, { px: 0, py: 2.18, pz: 4.75, tx: 0, ty: 1.32, tz: 0.15, duration: 3.9, ease: 'power1.inOut' }, 19.9);
+tl.to(S3C.ladle.position, { x: 0.1, y: 1.35, duration: 1.1, ease: 'power2.inOut' }, 20.1);
+tl.to(S3C.ladle.rotation, { x: 0.75, duration: 0.65, ease: 'power2.inOut' }, 21.25);
+S3C.scoopChicken.forEach((ch, idx) => {
+  tl.to(ch.position, {
+    x: 0.08 + (hash(idx + 3) - 0.5) * 0.55,
+    y: 1.45,
+    z: 0.70 + (hash(idx + 8) - 0.5) * 0.45,
+    duration: 1.1, ease: 'power2.inOut'
+  }, 20.1);
+  tl.to(ch.position, {
+    y: 1.24 + (idx % 2) * 0.05,
+    duration: 0.55, ease: 'bounce.out'
+  }, 21.3 + idx * 0.04);
+});
+
+/* Shot 4 (24.0 - 30.0s) — Gerobak Mie Ayam Finale */
+showOnly(S4, 24.0);
+tl.set(camState, { px: -0.15, py: 2.45, pz: 7.4, tx: -0.15, ty: 1.72, tz: -0.2 }, 24.0);
+tl.to(camState, { px: -0.12, py: 2.35, pz: 6.85, tx: -0.12, ty: 1.68, tz: 0, duration: 5.8, ease: 'power1.inOut' }, 24.0);
+tl.to(S4.heroBowl.position, { x: 0.25, y: 1.35, z: 0.16, duration: 1.5, ease: 'back.out(1.4)' }, 24.45);
+tl.to('#banner-finale', { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.7)' }, 25.15);
+
+tl.to({}, { duration: 0.01 }, DURATION);
+
+/* ==================== DETERMINISTIC PER-FRAME UPDATE ==================== */
+const tmpVec = new THREE.Vector3();
+function projectPin(obj, el) {
+  obj.getWorldPosition(tmpVec);
+  tmpVec.project(camera);
+  el.style.left = `${((tmpVec.x * 0.5 + 0.5) * W).toFixed(1)}px`;
+  el.style.top = `${((-tmpVec.y * 0.5 + 0.5) * H).toFixed(1)}px`;
+}
+
+function render(t) {
+  camera.position.set(camState.px, camState.py, camState.pz);
+  camera.lookAt(camState.tx, camState.ty, camState.tz);
+  camera.fov = camState.fov;
+  camera.updateProjectionMatrix();
+
+  if (t < 5.0) {
+    scene.background.set('#281E20'); scene.fog.color.set('#281E20');
+    warmPoint.color.set('#FFA34D'); warmPoint.position.set(0.5, 2.7, 1.4); warmPoint.intensity = 2.4;
+    setDishBadge(t, '<span>WHEAT NOODLES</span> · Street Favorite', t > 0.25);
+
+    const lifted = t > 1.8;
+    S1.diner.state.eyes = lifted ? 'sparkle' : 'wide';
+    S1.diner.state.brow = 'happy';
+    S1.diner.state.mouth = lifted ? 'grin' : 'o';
+    S1.diner.state.lArmA = -1.25;
+    S1.diner.state.rArmA = 1.25;
+    S1.diner.state.bob = Math.sin(t * 6) * 4;
+    S1.diner.draw(t);
+
+    S1.steam.forEach((sp, i) => {
+      const cyc = (t * 0.85 + i * 0.19) % 1;
+      sp.position.set((hash(i + 15) - 0.5) * 0.7, 1.0 + cyc * 1.1, 0.72);
+      sp.scale.setScalar(0.35 + cyc * 0.45);
+      sp.material.opacity = Math.sin(cyc * Math.PI) * 0.38;
+    });
+  } else if (t < 12.0) {
+    scene.background.set('#192030'); scene.fog.color.set('#192030');
+    warmPoint.color.set('#FF6B3D'); warmPoint.position.set(-1.38, 2.9, -0.8); warmPoint.intensity = 3.0;
+    setDishBadge(t, '', false);
+
+    S2.lantern.rotation.z = Math.sin(t * 2.2) * 0.05;
+    S2.boat.position.y = 0.22 + Math.sin(t * 4) * 0.025;
+    S2.boat.rotation.z = Math.sin(t * 3.5) * 0.04;
+
+    S2.migrant.state.lArmA = -0.45;
+    S2.migrant.state.rArmA = 1.15 + Math.sin(t * 3) * 0.1;
+    S2.migrant.draw(t);
+
+    S2.cook.state.rArmA = 0.45;
+    S2.cook.state.lArmA = -1.15 - Math.cos(t * 3) * 0.1;
+    S2.cook.state.eyes = t > 8.2 ? 'happy' : 'dots';
+    S2.cook.state.mouth = 'grin';
+    S2.cook.draw(t);
+
+    projectPin(S2.fujianAnchor, $('#pin-fujian'));
+    projectPin(S2.indoAnchor, $('#pin-indonesia'));
+  } else if (t < 15.3) {
+    scene.background.set('#2B2320'); scene.fog.color.set('#2B2320');
+    warmPoint.color.set('#FFB463'); warmPoint.position.set(0.4, 2.6, 1.3); warmPoint.intensity = 2.4;
+    setDishBadge(t, '<span>HALAL ADAPTATION</span> · Chicken &amp; Soy', true);
+
+    const switched = t > 13.7;
+    S3A.chef.state.eyes = switched ? 'happy' : 'dots';
+    S3A.chef.state.brow = switched ? 'happy' : 'focused';
+    S3A.chef.state.mouth = switched ? 'grin' : 'determined';
+    S3A.chef.state.lArmA = switched ? -1.35 : -0.5;
+    S3A.chef.state.rArmA = switched ? 1.35 : 0.5;
+    S3A.chef.state.headTilt = switched ? 0.04 : Math.sin(t * 10) * 0.06;
+    S3A.chef.draw(t);
+  } else if (t < 19.9) {
+    scene.background.set('#221818'); scene.fog.color.set('#221818');
+    warmPoint.color.set('#FF6B1A'); warmPoint.position.set(0, 0.9, 0.4);
+    warmPoint.intensity = 3.1 + Math.sin(t * 18) * 0.4;
+    setDishBadge(t, '<span>KECAP MANIS</span> · Simmering Chicken', true);
+
+    S3B.chef.state.eyes = 'happy';
+    S3B.chef.state.mouth = 'grin';
+    S3B.chef.state.lArmA = -0.55;
+    S3B.chef.state.rArmA = 1.2 + Math.sin(t * 5) * 0.12;
+    S3B.chef.draw(t);
+
+    S3B.chunks.forEach((ch, i) => {
+      ch.position.y = 0.55 + Math.sin(t * 7 + i) * 0.03;
+      ch.rotation.y = t * 1.5 + i;
+    });
+    S3B.steam.forEach((sp, i) => {
+      const cyc = (t * 0.9 + i * 0.16) % 1;
+      sp.position.set(Math.sin(t * 2 + i) * 0.3 + (hash(i) - 0.5) * 0.85, 0.72 + cyc * 1.8, 0.3 + (hash(i + 8) - 0.5) * 0.4);
+      sp.scale.setScalar(0.36 + cyc * 0.55);
+      sp.material.opacity = Math.sin(cyc * Math.PI) * 0.42;
+    });
+  } else if (t < 24.0) {
+    scene.background.set('#2A211D'); scene.fog.color.set('#2A211D');
+    warmPoint.color.set('#FFC778'); warmPoint.position.set(-0.4, 2.7, 1.5); warmPoint.intensity = 2.4;
+    setDishBadge(t, '<span>TOPPING</span> · Spooned Over Noodles', true);
+
+    const topped = t > 21.6;
+    S3C.chef.state.eyes = topped ? 'sparkle' : 'dots';
+    S3C.chef.state.mouth = topped ? 'grin' : 'smile';
+    S3C.chef.state.rArmA = 1.15;
+    S3C.chef.draw(t);
+
+    S3C.steam.forEach((sp, i) => {
+      const cyc = (t * 0.85 + i * 0.2) % 1;
+      sp.position.set((hash(i + 25) - 0.5) * 0.55, 1.1 + cyc * 0.85, 0.70);
+      sp.scale.setScalar(0.3 + cyc * 0.38);
+      sp.material.opacity = Math.sin(cyc * Math.PI) * 0.38;
+    });
+  } else {
+    scene.background.set('#1C2133'); scene.fog.color.set('#1C2133');
+    warmPoint.color.set('#FFE08A'); warmPoint.position.set(0, 2.6, 0.4); warmPoint.intensity = 3.0;
+    setDishBadge(t, '', false);
+
+    S4.vendor.state.eyes = 'happy';
+    S4.vendor.state.mouth = 'grin';
+    S4.vendor.state.lArmA = -1.25;
+    S4.vendor.state.rArmA = 1.25;
+    S4.vendor.state.bob = Math.sin(t * 5) * 4;
+    S4.vendor.draw(t);
+
+    S4.customer.state.eyes = 'sparkle';
+    S4.customer.state.mouth = 'grin';
+    S4.customer.state.rArmA = 1.35 + Math.sin(t * 6) * 0.1;
+    S4.customer.draw(t);
+
+    S4.steam.forEach((sp, i) => {
+      const cyc = (t * 0.85 + i * 0.18) % 1;
+      const isPot = i % 2 === 0;
+      sp.position.set(isPot ? 1.05 + (hash(i) - 0.5) * 0.3 : 0.1 + (hash(i) - 0.5) * 0.4, (isPot ? 1.85 : 2.0) + cyc * 0.9, isPot ? -0.7 : 0.28);
+      sp.scale.setScalar(0.32 + cyc * 0.42);
+      sp.material.opacity = Math.sin(cyc * Math.PI) * 0.4;
+    });
+  }
+
+  updateCaption(t);
+  renderer.render(scene, camera);
+}
+
+/* ==================== PLAYBACK, SCRUB & EXPORT API ==================== */
+const clock = $('#clock'), scrub = $('#scrub'), btnPlay = $('#btn-play'), voEl = $('#vo');
+let scrubbing = false;
+
+(function loop() {
+  const t = tl.time();
+  render(t);
+  clock.textContent = t.toFixed(2) + 's';
+  if (!scrubbing) scrub.value = String((t / DURATION) * 1000);
+  requestAnimationFrame(loop);
+})();
+
+function togglePlay() {
+  if (tl.paused() || tl.progress() >= 1) {
+    if (tl.progress() >= 1) tl.progress(0);
+    tl.play();
+    if (voEl.src) { voEl.currentTime = tl.time(); voEl.play().catch(() => {}); }
+    btnPlay.textContent = 'Pause';
+  } else {
+    tl.pause();
+    if (voEl.src) voEl.pause();
+    btnPlay.textContent = 'Play';
+  }
+}
+btnPlay.onclick = togglePlay;
+$('#btn-restart').onclick = () => { tl.pause(0); tl.play(); btnPlay.textContent = 'Pause'; };
+scrub.addEventListener('pointerdown', () => { scrubbing = true; tl.pause(); btnPlay.textContent = 'Play'; });
+addEventListener('pointerup', () => scrubbing = false);
+scrub.addEventListener('input', () => {
+  tl.pause();
+  const nt = (scrub.value / 1000) * DURATION;
+  tl.time(nt, false);
+  render(nt);
+});
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (/^[rR]$/.test(e.key)) { tl.pause(0); tl.play(); btnPlay.textContent = 'Pause'; }
+  if (/^[hH]$/.test(e.key)) $('#ui').classList.toggle('on');
+});
+if (Q.has('debug')) $('#ui').classList.add('on');
+tl.eventCallback('onComplete', () => {
+  tl.play(0);
+  if (voEl.src && !Q.has('clean')) { voEl.currentTime = 0; voEl.play().catch(() => {}); }
+});
+
+const seek = (t) => {
+  tl.pause();
+  tl.time(t, false);
+  if (gsap.ticker.tick) gsap.ticker.tick();
+  render(t);
+};
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: false };
+
+document.fonts.ready.then(() => {
+  window.OPENER.ready = true;
+  if (!Q.has('clean')) {
+    tl.play(0);
+    if (voEl.src) {
+      voEl.play().catch(() => {
+        tl.pause(0); btnPlay.textContent = 'Play';
+        const unlock = () => {
+          removeEventListener('pointerdown', unlock);
+          removeEventListener('keydown', unlock);
+          voEl.currentTime = 0; voEl.play().catch(() => {});
+          tl.play(0); btnPlay.textContent = 'Pause';
+        };
+        addEventListener('pointerdown', unlock, { once: true });
+        addEventListener('keydown', unlock, { once: true });
+      });
+    }
+  }
+});
+</script>
+</body>
+</html>
