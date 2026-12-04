@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "slug": "bakmi-noodles",
+    "duration": 27.89,
+    "splits": [
+      7.81,
+      17.93
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "bakmi-jawa-candlenut",
+    "duration": 25.33,
+    "splits": [
+      4.53,
+      15.21
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "lumpia-bamboo-shoots",
+    "duration": 25.41,
+    "splits": [
+      5.65,
+      15.41
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "bakpia-yogyakarta",
+    "duration": 25.65,
+    "splits": [
+      5.01,
+      14.77
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "wedang-ronde-ginger",
+    "duration": 25.89,
+    "splits": [
+      5.33,
+      17.33
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "tahu-chinese-loanword",
+    "duration": 26.21,
+    "splits": [
+      4.77,
+      15.73
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "tauco-fermented-soybeans",
+    "duration": 25.41,
+    "splits": [
+      4.25,
+      14.45
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "kecap-manis-sweeter",
+    "duration": 26.37,
+    "splits": [
+      6.93,
+      18.45
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "bakso-meat-word",
+    "duration": 25.65,
+    "splits": [
+      4.93,
+      17.81
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "bakpao-sweet-side",
+    "duration": 24.85,
+    "splits": [
+      4.37,
+      16.13
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "cap-cai-vegetables",
+    "duration": 26.37,
+    "splits": [
+      6.61,
+      12.85
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "kwetiau-wide-flat",
+    "duration": 24.85,
+    "splits": [
+      4.93,
+      16.77
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "bihun-rice-noodles",
+    "duration": 24.37,
+    "splits": [
+      5.01,
+      14.45
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "mie-yamin-sweet-soy",
+    "duration": 23.33,
+    "splits": [
+      4.53,
+      15.13
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "siomay-bandung",
+    "duration": 26.45,
+    "splits": [
+      5.01,
+      15.69
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "kue-keranjang-imlek",
+    "duration": 24.13,
+    "splits": [
+      5.81,
+      16.85
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "cakwe-fried-dough",
+    "duration": 24.37,
+    "splits": [
+      4.17,
+      17.57
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "kue-ku-tortoise",
+    "duration": 24.13,
+    "splits": [
+      4.89,
+      17.89
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "lontong-cap-go-meh",
+    "duration": 24.85,
+    "splits": [
+      7.49,
+      17.49
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "onde-onde-sesame",
+    "duration": 26.29,
+    "splits": [
+      5.73,
+      17.29
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "glodok-market-lanes",
+    "duration": 26.05,
+    "splits": [
+      5.65,
+      17.73
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "jin-de-yuan-temple",
+    "duration": 25.65,
+    "splits": [
+      5.65,
+      14.69
+    ]
+  }
+]

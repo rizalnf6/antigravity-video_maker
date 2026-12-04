@@ -1,0 +1,31 @@
+{
+  "generated_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "count": 22,
+  "character_count": 9411,
+  "character_limit": 10000,
+  "remaining": 589,
+  "stopped_reason": "API error at ep23: {\n  \"error\": {\n    \"code\": 401,\n    \"details\": {\n      \"detail\": {\n        \"code\": \"quota_exceeded\",\n        \"request_id\": \"de1eda7f755264c80d41e02db800373d\",\n        \"status\": \"quota_exceeded\",\n        \"type\": \"invalid_request\"\n      }\n    },\n    \"help\": \"Credentials were supplied via: keyring entry elevenlabs:OAuth (populated by `elevenlabs auth login`).\",\n    \"message\": \"This request exceeds your quota of 10000. You have 222 credits remaining, while 344 credits are required for this request.\",\n    \"reason\": \"quota_exceeded\"\n  }\n}"
+}

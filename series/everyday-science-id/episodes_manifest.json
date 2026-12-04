@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "slug": "ke-mana-perginya-warna-hijau",
+    "scene": "leaf_pigments",
+    "duration": 21.84
+  },
+  {
+    "id": 2,
+    "slug": "tugas-lebah-di-antara-gigitan",
+    "scene": "bee_pollination",
+    "duration": 19.52
+  },
+  {
+    "id": 3,
+    "slug": "mengapa-hujan-pertama-berbau-tanah",
+    "scene": "petrichor_drop",
+    "duration": 20.48
+  },
+  {
+    "id": 4,
+    "slug": "mengapa-awan-tidak-jatuh",
+    "scene": "cloud_droplets",
+    "duration": 20.56
+  },
+  {
+    "id": 5,
+    "slug": "mengapa-ngengat-mengitari-lampu",
+    "scene": "moth_light",
+    "duration": 19.12
+  },
+  {
+    "id": 6,
+    "slug": "alat-kecil-di-lidah-kucing",
+    "scene": "cat_tongue",
+    "duration": 18.16
+  },
+  {
+    "id": 7,
+    "slug": "cara-tokek-berjalan-di-kaca",
+    "scene": "gecko_toe",
+    "duration": 19.68
+  },
+  {
+    "id": 8,
+    "slug": "mengapa-burung-aman-di-kabel-listrik",
+    "scene": "bird_wire",
+    "duration": 20.0
+  },
+  {
+    "id": 9,
+    "slug": "mengapa-burung-hantu-terbang-senyap",
+    "scene": "owl_wing",
+    "duration": 20.0
+  },
+  {
+    "id": 10,
+    "slug": "cara-laba-laba-terbang-tanpa-sayap",
+    "scene": "spider_balloon",
+    "duration": 19.12
+  },
+  {
+    "id": 11,
+    "slug": "mengapa-langit-bisa-biru-dan-merah",
+    "scene": "sky_scattering",
+    "duration": 20.16
+  },
+  {
+    "id": 12,
+    "slug": "mengapa-es-mengapung-di-minuman",
+    "scene": "ice_crystal",
+    "duration": 20.24
+  },
+  {
+    "id": 13,
+    "slug": "mengapa-logam-terasa-lebih-dingin",
+    "scene": "metal_vs_wood",
+    "duration": 20.48
+  },
+  {
+    "id": 14,
+    "slug": "apa-yang-dibalik-cermin",
+    "scene": "mirror_flip",
+    "duration": 19.92
+  },
+  {
+    "id": 15,
+    "slug": "mengapa-kopi-kering-jadi-cincin",
+    "scene": "coffee_ring",
+    "duration": 18.96
+  },
+  {
+    "id": 16,
+    "slug": "panci-tekan-dalam-popcorn",
+    "scene": "popcorn_pressure",
+    "duration": 19.28
+  },
+  {
+    "id": 17,
+    "slug": "mengapa-bawang-membuat-menangis",
+    "scene": "onion_tears",
+    "duration": 19.04
+  },
+  {
+    "id": 18,
+    "slug": "mengapa-apel-berubah-cokelat",
+    "scene": "apple_browning",
+    "duration": 19.84
+  },
+  {
+    "id": 19,
+    "slug": "mengapa-roti-lebih-cepat-keras-di-kulkas",
+    "scene": "bread_fridge",
+    "duration": 19.36
+  },
+  {
+    "id": 20,
+    "slug": "cara-sabun-mengangkat-minyak",
+    "scene": "soap_micelle",
+    "duration": 19.6
+  },
+  {
+    "id": 21,
+    "slug": "bentuk-tersembunyi-dalam-ritsleting",
+    "scene": "zipper_y",
+    "duration": 18.24
+  },
+  {
+    "id": 22,
+    "slug": "mengapa-piringan-microwave-berputar",
+    "scene": "microwave_waves",
+    "duration": 18.24
+  },
+  {
+    "id": 23,
+    "slug": "mengapa-kacamata-berembun",
+    "scene": "glasses_fog",
+    "duration": 19.44
+  },
+  {
+    "id": 24,
+    "slug": "mengapa-kode-qr-rusak-tetap-terbaca",
+    "scene": "qr_recovery",
+    "duration": 18.16
+  },
+  {
+    "id": 25,
+    "slug": "mengapa-balon-mengangkat-rambut",
+    "scene": "balloon_static",
+    "duration": 18.48
+  },
+  {
+    "id": 26,
+    "slug": "mengapa-hidung-mampet-makanan-hambar",
+    "scene": "stuffy_nose",
+    "duration": 19.68
+  },
+  {
+    "id": 27,
+    "slug": "mengapa-telinga-berbunyi-di-pesawat",
+    "scene": "ear_pressure",
+    "duration": 18.48
+  },
+  {
+    "id": 28,
+    "slug": "mengapa-membaca-di-mobil-bikin-pusing",
+    "scene": "car_dizziness",
+    "duration": 19.44
+  },
+  {
+    "id": 29,
+    "slug": "mengapa-bulan-terlihat-di-siang-hari",
+    "scene": "daylight_moon",
+    "duration": 19.12
+  },
+  {
+    "id": 30,
+    "slug": "mengapa-bulan-tampak-besar-di-cakrawala",
+    "scene": "moon_illusion",
+    "duration": 18.32
+  }
+]

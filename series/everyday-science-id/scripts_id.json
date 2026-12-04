@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "slug": "ke-mana-perginya-warna-hijau",
+    "category": "ALAM & CUACA",
+    "title": "Ke Mana Perginya Warna Hijau?",
+    "vo": "Warna di daun ini sebenarnya bersembunyi di depan mata. Di musim panas, klorofil memberi warna hijau untuk menangkap cahaya matahari. Saat hari memendek, pohon berhenti membuat klorofil. Hijau pun memudar, menampakkan pigmen kuning dan oranye yang memang sudah ada. Beberapa daun bahkan membuat pigmen merah baru.",
+    "callouts": ["KLOROFIL", "KUNING & ORANYE", "PIGMEN MERAH BARU"],
+    "scene": "leaf_pigments"
+  },
+  {
+    "id": 2,
+    "slug": "tugas-lebah-di-antara-gigitan",
+    "category": "ALAM & CUACA",
+    "title": "Tugas Lebah di Antara Gigitan",
+    "vo": "Seekor lebah bisa ikut membuat makan siangmu tanpa menghasilkan madu. Saat lebah hinggap mencari nektar, butiran serbuk sari menempel di tubuhnya. Di bunga sejenis berikutnya, sebagian serbuk itu gugur. Penyerbukan inilah yang membantu apel, almon, dan beri tumbuh berbuah.",
+    "callouts": ["SERBUK SARI", "ANTARBUNGA", "PENYERBUKAN ALAMI"],
+    "scene": "bee_pollination"
+  },
+  {
+    "id": 3,
+    "slug": "mengapa-hujan-pertama-berbau-tanah",
+    "category": "ALAM & CUACA",
+    "title": "Mengapa Hujan Pertama Berbau Tanah?",
+    "vo": "Satu tetes hujan bisa melontarkan aroma tanah ke udara. Bau segar itu disebut petrikor, berasal dari senyawa geosmin milik mikroba tanah. Saat air menghantam tanah kering berpori, gelembung udara terperangkap, lalu pecah ke atas menjadi kabut halus yang langsung sampai ke hidung kita.",
+    "callouts": ["PETRIKOR", "GELEMBUNG UDARA", "KABUT AROMA"],
+    "scene": "petrichor_drop"
+  },
+  {
+    "id": 4,
+    "slug": "mengapa-awan-tidak-jatuh",
+    "category": "ALAM & CUACA",
+    "title": "Mengapa Awan Tidak Jatuh?",
+    "vo": "Jika awan penuh air, mengapa tidak langsung jatuh? Awan berisi jutaan titik air atau kristal es super kecil yang tersebar luas di udara. Partikel sekecil itu turun sangat lambat dan ditopang arus udara naik. Baru setelah menyatu menjadi tetesan besar yang berat, air jatuh sebagai hujan.",
+    "callouts": ["TITIK AIR MIKRO", "ARUS UDARA NAIK", "HUJAN TURUN"],
+    "scene": "cloud_droplets"
+  },
+  {
+    "id": 5,
+    "slug": "mengapa-ngengat-mengitari-lampu",
+    "category": "ALAM & CUACA",
+    "title": "Mengapa Ngengat Mengitari Lampu?",
+    "vo": "Lampu teras bisa membuat ngengat kehilangan arah atas dan bawah. Serangga terbang terbiasa mengarahkan punggungnya ke bagian langit paling terang agar tetap tegak. Namun, cahaya lampu dari samping menipu sistem kendali terbangnya, membuat ngengat terus miring dan berputar mengelilingi bohlam.",
+    "callouts": ["LANGIT TERANG", "CAHAYA SAMPING", "ARAH TERBANG KACAU"],
+    "scene": "moth_light"
+  },
+  {
+    "id": 6,
+    "slug": "alat-kecil-di-lidah-kucing",
+    "category": "KEMAMPUAN HEWAN",
+    "title": "Alat Kecil di Lidah Kucing",
+    "vo": "Lidah kucing adalah sisir pintar pembawa cairan. Permukaannya dipenuhi duri kecil melengkung ke belakang dengan cekungan berongga di ujungnya. Rongga ini menyerap air liur, lalu menyalurkannya jauh ke dalam lapisan bulu agar tetap bersih dan sejuk di setiap jilatan.",
+    "callouts": ["DURI BERONGGA", "SERAP AIR LIUR", "MASUK KE BULU"],
+    "scene": "cat_tongue"
+  },
+  {
+    "id": 7,
+    "slug": "cara-tokek-berjalan-di-kaca",
+    "category": "KEMAMPUAN HEWAN",
+    "title": "Cara Tokek Berjalan di Kaca",
+    "vo": "Tokek memanjat kaca licin berkat jutaan rambut mikroskopis di kakinya. Rambut ini bercabang hingga ujung super halus yang menempel sangat dekat ke permukaan. Pada jarak itu, gaya tarik lemah van der Waals bekerja. Digabung jutaan titik kontak, cengkeramannya mampu menahan berat tubuh tokek.",
+    "callouts": ["RAMBUT MIKRO", "GAYA VAN DER WAALS", "JUTAAN KONTAK"],
+    "scene": "gecko_toe"
+  },
+  {
+    "id": 8,
+    "slug": "mengapa-burung-aman-di-kabel-listrik",
+    "category": "KEMAMPUAN HEWAN",
+    "title": "Mengapa Burung Aman di Kabel?",
+    "vo": "Mengapa kabel bertegangan tinggi tidak menyetrum burung ini? Karena kedua kakinya berpijak pada satu kabel yang sama, tegangannya hampir sama rata. Tanpa beda potensial di tubuhnya, nyaris tak ada arus listrik yang mengalir. Bahaya baru muncul jika ia menyentuh kabel lain atau tiang pembumian.",
+    "callouts": ["SATU KABEL SAMA", "TEGANGAN SETARA", "TANPA BEDA POTENSIAL"],
+    "scene": "bird_wire"
+  },
+  {
+    "id": 9,
+    "slug": "mengapa-burung-hantu-terbang-senyap",
+    "category": "KEMAMPUAN HEWAN",
+    "title": "Mengapa Burung Hantu Senyap?",
+    "vo": "Sayap burung hantu punya peredam suara alami. Tepi depan sayapnya bergerigi halus seperti sisir untuk memecah aliran udara keras. Sementara pinggiran bulunya berumbai lembut berlapis beludru guna meredam gesekan sayap. Terbang senyap membantu burung hantu mendengar mangsa tanpa ketahuan.",
+    "callouts": ["TEPI BERGERIGI", "RUMBAI BELUDRU", "ALIRAN UDARA HALUS"],
+    "scene": "owl_wing"
+  },
+  {
+    "id": 10,
+    "slug": "cara-laba-laba-terbang-tanpa-sayap",
+    "category": "KEMAMPUAN HEWAN",
+    "title": "Cara Laba-Laba Terbang Tanpa Sayap",
+    "vo": "Beberapa laba-laba melesat ke udara mengandalkan benang sutra halus. Ia naik ke ujung rumput tinggi lalu melepaskan serat tipis ke angin. Bukan hanya embusan udara, medan listrik alami di atmosfer pun ikut menarik serat bermuatan itu hingga laba-laba melayang jauh bagai balon.",
+    "callouts": ["SERAT SUTRA", "ANGIN & MEDAN LISTRIK", "TEKNIK BALON"],
+    "scene": "spider_balloon"
+  },
+  {
+    "id": 11,
+    "slug": "mengapa-langit-bisa-biru-dan-merah",
+    "category": "CAHAYA & MATERI",
+    "title": "Mengapa Langit Bisa Biru & Merah?",
+    "vo": "Langit biru siang hari dan senja merah berasal dari cahaya matahari yang sama. Molekul udara menghamburkan gelombang cahaya biru jauh lebih kuat ke segala arah. Menjelang senja, cahaya menembus lapisan udara lebih tebal. Karena biru sudah terpencar habis, tersisa cahaya merah dan jingga.",
+    "callouts": ["HAMBURAN BIRU", "JALUR LEBIH PANJANG", "SENJA MERAH"],
+    "scene": "sky_scattering"
+  },
+  {
+    "id": 12,
+    "slug": "mengapa-es-mengapung-di-minuman",
+    "category": "CAHAYA & MATERI",
+    "title": "Mengapa Es Mengapung di Air?",
+    "vo": "Es batu mengapung karena memakan ruang lebih luas. Saat membeku, molekul air mengunci diri membentuk pola kristal berongga terbuka. Jumlah air yang sama kini memiliki volume lebih besar sehingga massa jenisnya lebih ringan daripada air cair di sekitarnya, menjaga dasar danau tetap cair.",
+    "callouts": ["KRISTAL BERONGGA", "VOLUME MEMBESAR", "MASSA JENIS RINGAN"],
+    "scene": "ice_crystal"
+  },
+  {
+    "id": 13,
+    "slug": "mengapa-logam-terasa-lebih-dingin",
+    "category": "CAHAYA & MATERI",
+    "title": "Mengapa Logam Terasa Lebih Dingin?",
+    "vo": "Suhu kayu dan logam ini persis sama, tapi mengapa logam terasa jauh lebih dingin? Tangan kita lebih hangat dari keduanya. Logam menghantarkan panas sangat cepat sehingga panas kulit langsung tersedot keluar. Kayu menahan aliran panas lebih lambat, jadi tangan menangkap laju hilangnya panas.",
+    "callouts": ["SUHU SAMA", "KONDUKTOR CEPAT", "ALIRAN PANAS KULIT"],
+    "scene": "metal_vs_wood"
+  },
+  {
+    "id": 14,
+    "slug": "apa-yang-dibalik-cermin",
+    "category": "CAHAYA & MATERI",
+    "title": "Apa yang Sebenarnya Dibalik Cermin?",
+    "vo": "Cermin sebenarnya tidak membalikkan tangan kanan menjadi kiri. Cermin datar hanya membalik arah depan dan belakang, tegak lurus masuk ke kaca. Kesan tertukar muncul karena otak kita membayangkan diri berputar menghadap ke depan. Coba tunjuk lurus ke cermin, bayanganmu menunjuk sisi yang sama.",
+    "callouts": ["ARAH DEPAN-BELAKANG", "BUKAN KIRI-KANAN", "SISI RUANG SAMA"],
+    "scene": "mirror_flip"
+  },
+  {
+    "id": 15,
+    "slug": "mengapa-kopi-kering-jadi-cincin",
+    "category": "CAHAYA & MATERI",
+    "title": "Mengapa Kopi Mengering Membentuk Cincin?",
+    "vo": "Tetesan kopi membentuk noda cincinnya sendiri saat mengering. Pinggiran tetesan menempel diam di permukaan sementara air terus menguap paling cepat di tepi. Cairan dari tengah mengalir keluar menggantikannya, membawa partikel halus kopi menumpuk di sepanjang garis tepi hingga kering.",
+    "callouts": ["TEPI TETAP DIAM", "ALIRAN KE LUAR", "CINCIN PARTIKEL"],
+    "scene": "coffee_ring"
+  },
+  {
+    "id": 16,
+    "slug": "panci-tekan-dalam-popcorn",
+    "category": "KIMIA DAPUR",
+    "title": "Panci Tekan di Dalam Popcorn",
+    "vo": "Setiap butir jagung popcorn menyimpan panci tekan mini di dalamnya. Saat dipanaskan, air di dalam biji berubah menjadi uap. Kulit kerasnya menahan uap hingga tekanan melonjak dan pati melunak. Ketika kulit pecah, penurunan tekanan mendadak mengembangkan pati menjadi busa renyah.",
+    "callouts": ["KULIT KERAS", "TEKANAN UAP", "BUSA PATI RENYAH"],
+    "scene": "popcorn_pressure"
+  },
+  {
+    "id": 17,
+    "slug": "mengapa-bawang-membuat-menangis",
+    "category": "KIMIA DAPUR",
+    "title": "Mengapa Bawang Bikin Menangis?",
+    "vo": "Mengiris bawang langsung memicu pembuatan gas pengiritasi mata. Pisau memecah sel bawang sehingga enzim dan senyawa belerang bertemu lalu bereaksi menjadi zat mudah menguap. Saat uap itu menyentuh permukaan mata, kelenjar air mata langsung bekerja cepat untuk membilasnya keluar.",
+    "callouts": ["SEL PECAH", "UAP BELERANG", "BILASAN AIR MATA"],
+    "scene": "onion_tears"
+  },
+  {
+    "id": 18,
+    "slug": "mengapa-apel-berubah-cokelat",
+    "category": "KIMIA DAPUR",
+    "title": "Mengapa Potongan Apel Jadi Cokelat?",
+    "vo": "Irisan apel berubah warna sebelum makan siang selesai. Mengirisnya memecah sel buah, mempertemukan enzim polifenol oksidase dengan oksigen udara dan senyawa alami apel. Reaksi ini membentuk pigmen cokelat. Meneteskan sedikit perasan lemon memperlambat enzim agar apel tetap segar.",
+    "callouts": ["OKSIGEN UDARA", "ENZIM PENCOKELATAN", "ASAM LEMON MENAHAN"],
+    "scene": "apple_browning"
+  },
+  {
+    "id": 19,
+    "slug": "mengapa-roti-lebih-cepat-keras-di-kulkas",
+    "category": "KIMIA DAPUR",
+    "title": "Mengapa Roti Cepat Keras di Kulkas?",
+    "vo": "Kulkas justru mempercepat roti tawar menjadi keras meski terbungkus rapat. Setelah dipanggang, rantai pati roti perlahan menyusun ulang menjadi struktur kristal yang kaku. Suhu dingin kulkas mempercepat proses ini, sementara membekukannya di freezer justru menghentikannya jauh lebih lama.",
+    "callouts": ["PATI MENGERAS", "SUHU KULKAS", "FREEZER MENAHAN"],
+    "scene": "bread_fridge"
+  },
+  {
+    "id": 20,
+    "slug": "cara-sabun-mengangkat-minyak",
+    "category": "KIMIA DAPUR",
+    "title": "Cara Sabun Mengangkat Minyak",
+    "vo": "Bagaimana sabun melepas minyak membandel? Molekul sabun punya dua ujung berbeda: satu tertarik ke air, ujung lainnya mengikat lemak. Molekul ini mengerumuni butiran minyak dengan ujung pengikat air menghadap keluar, membuat lemak menyebar lalu mudah tersapu aliran air bilasan.",
+    "callouts": ["DUA UJUNG MOLEKUL", "MENGELILINGI MINYAK", "TERBILAS AIR"],
+    "scene": "soap_micelle"
+  },
+  {
+    "id": 21,
+    "slug": "bentuk-tersembunyi-dalam-ritsleting",
+    "category": "BENDA SEHARI-HARI",
+    "title": "Bentuk Tersembunyi di Ritsleting",
+    "vo": "Penarik ritsleting menyembunyikan saluran berbentuk huruf Y di dalamnya. Dua deret gigi masuk lewat cabang lebar, lalu didorong saling mendekat hingga saling mengunci rapat di ujung sempit. Saat ditarik mundur, sekat tengahnya memisahkan kembali kedua deretan gigi tersebut.",
+    "callouts": ["SALURAN HURUF Y", "GIGI SALING KUNCI", "TERPISAH RAPI"],
+    "scene": "zipper_y"
+  },
+  {
+    "id": 22,
+    "slug": "mengapa-piringan-microwave-berputar",
+    "category": "BENDA SEHARI-HARI",
+    "title": "Mengapa Piringan Microwave Berputar?",
+    "vo": "Piringan berputar ini mengatasi pemanasan yang tidak merata. Gelombang mikro memantul di dalam ruang oven membentuk titik panas kuat dan titik lemah yang diam di tempat. Piringan memutar makanan melewati zona panas dan dingin bergantian supaya matang jauh lebih merata.",
+    "callouts": ["POLA GELOMBANG DIAM", "PIRINGAN BERPUTAR", "PANAS LEBIH RATA"],
+    "scene": "microwave_waves"
+  },
+  {
+    "id": 23,
+    "slug": "mengapa-kacamata-berembun",
+    "category": "BENDA SEHARI-HARI",
+    "title": "Mengapa Kacamata Berembun?",
+    "vo": "Kacamatamu baru saja menangkap air dari udara tipis. Berpindah dari ruangan ber-AC ke udara luar yang hangat lembap membuat lensa masih dingin. Lensa mendinginkan udara tepat di permukaannya sehingga uap air mengembun menjadi jutaan titik cair yang membiaskan cahaya jadi buram.",
+    "callouts": ["LENSA DINGIN", "KONDENSASI UAP", "CAHAYA TERBIASKAN"],
+    "scene": "glasses_fog"
+  },
+  {
+    "id": 24,
+    "slug": "mengapa-kode-qr-rusak-tetap-terbaca",
+    "category": "BENDA SEHARI-HARI",
+    "title": "Mengapa Kode QR Rusak Tetap Terbaca?",
+    "vo": "Bagaimana kode QR robek ini masih bisa dipindai? Kotak hitam putihnya tidak cuma menyimpan data utama, tapi juga data cadangan koreksi galat. Pemindai memakainya untuk memulihkan bagian yang hilang, selama kotak penanda di ketiga sudutnya masih terlihat utuh.",
+    "callouts": ["KOREKSI GALAT", "DATA CADANGAN", "TIGA KOTAK SUDUT"],
+    "scene": "qr_recovery"
+  },
+  {
+    "id": 25,
+    "slug": "mengapa-balon-mengangkat-rambut",
+    "category": "BENDA SEHARI-HARI",
+    "title": "Mengapa Balon Mengangkat Rambut?",
+    "vo": "Mengapa satu balon bisa mengangkat seluruh rambutmu? Menggosok balon memindahkan elektron ke permukaan balon hingga bermuatan negatif, sementara rambut menjadi positif. Muatan berlawanan saling menarik ke arah balon, sedangkan helai rambut yang bermuatan sama saling tolak menolak.",
+    "callouts": ["PINDAH ELEKTRON", "BERLAWANAN MENARIK", "SEJENIS MENOLAK"],
+    "scene": "balloon_static"
+  },
+  {
+    "id": 26,
+    "slug": "mengapa-hidung-mampet-makanan-hambar",
+    "category": "INDRA & RUANG",
+    "title": "Mengapa Hidung Mampet Bikin Hambar?",
+    "vo": "Saat pilek, mengapa rasa stroberi terasa hambar? Saat mengunyah, aroma makanan naik lewat belakang tenggorokan menuju hidung. Otak memadukan aroma itu dengan rasa dasar dari lidah. Hidung tersumbat memblokir jalur aroma, menyisakan rasa manis saja tanpa ciri khas buahnya.",
+    "callouts": ["RASA + AROMA", "JALUR TENGGOROKAN", "AROMA TERHAMBAT"],
+    "scene": "stuffy_nose"
+  },
+  {
+    "id": 27,
+    "slug": "mengapa-telinga-berbunyi-di-pesawat",
+    "category": "INDRA & RUANG",
+    "title": "Mengapa Telinga Berbunyi di Pesawat?",
+    "vo": "Bunyi letupan kecil di telinga terjadi saat tekanan udara menyesuaikan diri. Saat pesawat naik atau turun, tekanan kabin berubah lebih cepat daripada udara di telinga tengah. Menelan ludah membuka saluran Eustachius sejenak, mengalirkan udara agar tekanan kembali seimbang.",
+    "callouts": ["BEDA TEKANAN", "SALURAN EUSTACHIUS", "TEKANAN SEIMBANG"],
+    "scene": "ear_pressure"
+  },
+  {
+    "id": 28,
+    "slug": "mengapa-membaca-di-mobil-bikin-pusing",
+    "category": "INDRA & RUANG",
+    "title": "Mengapa Baca di Mobil Bikin Pusing?",
+    "vo": "Halaman buku yang diam bisa memperburuk mabuk perjalanan. Saat membaca di mobil, matamu melapor ke otak bahwa pandangan tampak diam stabil. Namun cairan di telinga bagian dalam terus merasakan guncangan dan belokan. Sinyal yang saling bertabrakan itulah pemicu rasa pusing.",
+    "callouts": ["MATA LIHAT DIAM", "TELINGA RASA GERAK", "SINYAL BERTABRAKAN"],
+    "scene": "car_dizziness"
+  },
+  {
+    "id": 29,
+    "slug": "mengapa-bulan-terlihat-di-siang-hari",
+    "category": "INDRA & RUANG",
+    "title": "Mengapa Bulan Ada di Siang Hari?",
+    "vo": "Mengapa Bulan sering tampak jelas di tengah siang bolong? Selama mengitari Bumi, waktu terbit Bulan terus bergeser sehingga kerap melintas di atas cakrawala pada jam siang. Karena memantulkan cahaya matahari cukup terang, Bulan tetap terlihat meski bersaing dengan birunya langit.",
+    "callouts": ["PANTULAN SURYA", "ORBIT BERGESER", "BULAN SIANG HARI"],
+    "scene": "daylight_moon"
+  },
+  {
+    "id": 30,
+    "slug": "mengapa-bulan-tampak-besar-di-cakrawala",
+    "category": "INDRA & RUANG",
+    "title": "Mengapa Bulan Besar di Cakrawala?",
+    "vo": "Bulan raksasa di cakrawala ternyata berukuran nyaris sama di foto. Jika dipotret saat baru terbit dan saat tinggi di langit memakai lensa yang sama, diameternya identik. Namun otak kita tertipu membandingkannya dengan gedung dan pohon di kejauhan, disebut ilusi Bulan.",
+    "callouts": ["UKURAN FOTO SAMA", "ILUSI PERBANDINGAN", "ILUSI BULAN"],
+    "scene": "moon_illusion"
+  }
+]

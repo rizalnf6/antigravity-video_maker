@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sains Sehari-hari 01 — Ke Mana Perginya Warna Hijau?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #0d131f; overflow: hidden; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  #stage {
+    position: fixed; left: 50%; top: 50%; width: 1080px; height: 1920px;
+    transform: translate(-50%, -50%) scale(1); overflow: hidden; background: #162236;
+  }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.085; mix-blend-mode: overlay; z-index: 6;
+    background-image: radial-gradient(rgba(255,250,235,0.65) 1px, transparent 0),
+                      radial-gradient(rgba(16,22,35,0.55) 1px, transparent 0);
+    background-size: 6px 6px, 9px 9px;
+    background-position: 0 0, 3px 3px;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 7;
+    background: radial-gradient(ellipse 92% 84% at 50% 48%, transparent 56%, rgba(8, 12, 22, 0.56) 100%);
+  }
+
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+
+  #top-meta {
+    position: absolute; left: 72px; top: 96px; right: 72px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    opacity: 0; transform: translateY(-10px);
+  }
+  .kicker-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 20px; border-radius: 999px;
+    background: rgba(20, 30, 48, 0.72); border: 2px solid rgba(255, 220, 140, 0.55);
+    color: #FCE29C; font-size: 22px; font-weight: 800; letter-spacing: 0.12em;
+    backdrop-filter: blur(6px);
+  }
+  .episode-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 46px; font-weight: 700; line-height: 1.12;
+    color: #FFF9EC; text-shadow: 0 4px 18px rgba(10, 14, 24, 0.72);
+    max-width: 780px;
+  }
+
+  /* Editorial SVG Callouts */
+  #callout-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  .callout-box {
+    position: absolute; opacity: 0; transform: scale(0.92);
+    background: rgba(18, 27, 44, 0.82); border: 2.5px solid #FCE29C;
+    border-radius: 14px; padding: 10px 20px; color: #FFFDF5;
+    box-shadow: 0 10px 26px rgba(8, 12, 22, 0.5);
+  }
+  .callout-box.gold { border-color: #F6C83A; background: rgba(34, 24, 14, 0.86); }
+  .callout-box .tag-main {
+    font-family: "Fredoka", sans-serif; font-size: 26px; font-weight: 700;
+    letter-spacing: 0.06em; color: #F6C83A; line-height: 1.15;
+  }
+  .callout-box .tag-sub { font-size: 20px; font-weight: 700; color: #E2ECF8; opacity: 0.92; }
+
+  /* Zelva-Style Yellow Bold Outlined Captions */
+  #caption-wrap {
+    position: absolute; left: 50%; bottom: 390px; transform: translateX(-50%);
+    width: 900px; text-align: center; pointer-events: none;
+  }
+  #caption {
+    display: inline-block; font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 62px; font-weight: 800; line-height: 1.14; letter-spacing: -0.015em;
+    color: #F6C83A; -webkit-text-stroke: 14px #10131C; paint-order: stroke fill;
+    filter: drop-shadow(0 6px 0 #10131C) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+    transform-origin: center center; opacity: 0;
+  }
+  #caption em { font-style: normal; color: #FFF9E6; }
+
+  #ui {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: none;
+    align-items: center; gap: 12px; padding: 10px 18px; border-radius: 14px;
+    background: rgba(14, 18, 28, 0.92); color: #dce4f2;
+    border: 1px solid rgba(255, 255, 255, 0.16); font: 600 14px system-ui, sans-serif; z-index: 50;
+  }
+  #ui.on { display: flex; }
+  #ui button { background: #2d3852; color: #fff; border: 0; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  #ui input { width: 320px; accent-color: #F6C83A; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="art" width="1080" height="1920"></canvas>
+  <div id="grain"></div>
+  <div class="vignette"></div>
+  <div id="hud">
+    <div id="top-meta">
+      <div class="kicker-pill">SAINS SEHARI-HARI · 01</div>
+      <div class="episode-title">Ke Mana Perginya Warna Hijau?</div>
+    </div>
+
+    <svg id="callout-layer" viewBox="0 0 1080 1920">
+      <line id="line-chlor" x1="355" y1="875" x2="230" y2="615" stroke="#A6E3B4" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" opacity="0"/>
+      <circle id="dot-chlor" cx="355" cy="875" r="8" fill="#6EDB88" stroke="#10131C" stroke-width="4" opacity="0"/>
+      <line id="line-pig" x1="740" y1="875" x2="790" y2="1195" stroke="#F6C83A" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" opacity="0"/>
+      <circle id="dot-pig" cx="740" cy="875" r="8" fill="#F6C83A" stroke="#10131C" stroke-width="4" opacity="0"/>
+    </svg>
+
+    <div id="box-chlor" class="callout-box" style="left: 72px; top: 525px;">
+      <div class="tag-main" style="color:#8CF0A2;">KLOROFIL</div>
+      <div class="tag-sub">Lapisan hijau memudar</div>
+    </div>
+
+    <div id="box-pig" class="callout-box gold" style="right: 84px; top: 1200px; text-align:right;">
+      <div class="tag-main">PIGMEN KUNING</div>
+      <div class="tag-sub">Sudah ada sejak awal</div>
+    </div>
+
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="ui">
+  <button id="btn-play">Pause</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="clock">0.00s</span>
+</div>
+<audio id="vo" src="final-mix.mp3" preload="auto"></audio>
+
+<script>
+const SAMPLE_DATA = {"duration": 5.0, "captions": [[0.22, 1.09, "Warna di <em>daun</em>"], [1.1, 2.88, "ini sebenarnya <em>bersembunyi</em>"], [2.94, 3.73, "tepat di depan"], [3.74, 4.56, "mata."]]};
+
+const W = 1080, H = 1920;
+const DURATION = SAMPLE_DATA.duration;
+const Q = new URLSearchParams(location.search);
+const $ = (s) => document.querySelector(s);
+
+const stageEl = $('#stage');
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stageEl.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+
+const cv = $('#art');
+const ctx = cv.getContext('2d');
+
+// Deterministic pseudo-random dust motes & painterly texture
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+};
+const motes = Array.from({ length: 42 }, (_, i) => ({
+  x: hash(i + 1) * W,
+  y: hash(i + 50) * H * 0.85,
+  r: 2 + hash(i + 99) * 5.5,
+  vx: 14 + hash(i + 140) * 26,
+  vy: -10 - hash(i + 180) * 18,
+  alpha: 0.25 + hash(i + 220) * 0.55,
+  phase: hash(i + 260) * Math.PI * 2,
+}));
+
+const state = {
+  camZoom: 1.0,
+  camX: 0,
+  camY: 16,
+  reveal: 0.20,      // fraction of leaf uncovering golden pigment
+  sunPulse: 0.85,
+  sway: 0,
+};
+
+function drawLeafPath(c, len, halfW) {
+  // Organic pointed oak/linden silhouette along +x axis from (0,0) stem base to tip (len, 0)
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.bezierCurveTo(len * 0.18, -halfW * 0.92, len * 0.52, -halfW * 1.12, len * 0.78, -halfW * 0.42);
+  c.bezierCurveTo(len * 0.88, -halfW * 0.18, len * 0.96, -halfW * 0.06, len, 0);
+  c.bezierCurveTo(len * 0.96, halfW * 0.06, len * 0.88, halfW * 0.18, len * 0.78, halfW * 0.42);
+  c.bezierCurveTo(len * 0.52, halfW * 1.12, len * 0.18, halfW * 0.92, 0, 0);
+  c.closePath();
+}
+
+function drawPaintedLeaf(c, opts) {
+  const { len, halfW, reveal, angle, x, y, blurred } = opts;
+  c.save();
+  c.translate(x, y);
+  c.rotate(angle);
+  if (blurred) c.filter = `blur(${blurred}px)`;
+
+  // Subtle warm drop shadow beneath leaf
+  c.save();
+  c.translate(10, 18);
+  drawLeafPath(c, len, halfW);
+  c.fillStyle = 'rgba(12, 16, 28, 0.34)';
+  c.fill();
+  c.restore();
+
+  // Base Leaf Fill: Hidden Golden-Amber Pigments (Xantofil & Karotenoid)
+  drawLeafPath(c, len, halfW);
+  const goldGrad = c.createLinearGradient(0, -halfW, len, halfW * 0.7);
+  goldGrad.addColorStop(0.0, '#F7D24B');
+  goldGrad.addColorStop(0.55, '#EEA232');
+  goldGrad.addColorStop(1.0, '#D96426');
+  c.fillStyle = goldGrad;
+  c.fill();
+
+  // Clip inside leaf for painterly pigment speckles + receding Chlorophyll green layer
+  c.save();
+  drawLeafPath(c, len, halfW);
+  c.clip();
+
+  // Warm painterly spots inside golden layer
+  for (let i = 0; i < 18; i++) {
+    const sx = (0.1 + 0.82 * hash(i + 12)) * len;
+    const sy = (hash(i + 44) - 0.5) * halfW * 1.4;
+    const sr = 18 + hash(i + 88) * 34;
+    const rg = c.createRadialGradient(sx, sy, 2, sx, sy, sr);
+    rg.addColorStop(0, i % 2 === 0 ? 'rgba(255,232,125,0.42)' : 'rgba(214,88,36,0.34)');
+    rg.addColorStop(1, 'rgba(255,232,125,0)');
+    c.fillStyle = rg;
+    c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+  }
+
+  // Green Chlorophyll Top Layer receding diagonally from the sunlit tip/edge inward
+  const splitX = len * (1.06 - reveal * 0.92);
+  c.beginPath();
+  c.moveTo(-40, -halfW * 1.4);
+  c.lineTo(splitX + 60, -halfW * 1.4);
+  // Organic scalloped edge between green chlorophyll & uncovered yellow
+  const steps = 16;
+  for (let s = 0; s <= steps; s++) {
+    const t = s / steps;
+    const py = -halfW * 1.2 + t * (halfW * 2.4);
+    const wave = Math.sin(t * Math.PI * 5 + 1.2) * 28 + Math.cos(t * Math.PI * 3) * 18;
+    const px = splitX - t * 95 + wave;
+    c.lineTo(px, py);
+  }
+  c.lineTo(-40, halfW * 1.4);
+  c.closePath();
+
+  const greenGrad = c.createLinearGradient(0, -halfW, splitX, halfW);
+  greenGrad.addColorStop(0.0, '#1D5E3A');
+  greenGrad.addColorStop(0.55, '#2E854E');
+  greenGrad.addColorStop(0.88, '#55A852');
+  greenGrad.addColorStop(1.0, '#8DC64B');
+  c.fillStyle = greenGrad;
+  c.fill();
+
+  // Warm Zelva sunlight rim highlight along upper edge
+  c.strokeStyle = 'rgba(255, 232, 150, 0.72)';
+  c.lineWidth = 10;
+  c.beginPath();
+  c.moveTo(len * 0.08, -4);
+  c.bezierCurveTo(len * 0.24, -halfW * 0.90, len * 0.56, -halfW * 1.04, len * 0.92, -10);
+  c.stroke();
+
+  // Ink veins (midrib + curved secondary ribs + fine pen hatching)
+  c.strokeStyle = '#18241C';
+  c.lineCap = 'round';
+  c.lineWidth = 6.5;
+  c.beginPath();
+  c.moveTo(-12, 0);
+  c.quadraticCurveTo(len * 0.5, -10, len * 0.97, 0);
+  c.stroke();
+
+  c.lineWidth = 3.2;
+  for (let v = 1; v <= 7; v++) {
+    const vx = len * (v * 0.115);
+    const vyMid = -Math.sin(v * 0.35) * 4;
+    const span = halfW * Math.sin((v / 8.2) * Math.PI) * 0.76;
+    c.beginPath(); c.moveTo(vx, vyMid); c.quadraticCurveTo(vx + 36, -span * 0.55, vx + 68, -span); c.stroke();
+    c.beginPath(); c.moveTo(vx, vyMid); c.quadraticCurveTo(vx + 32, span * 0.55, vx + 64, span); c.stroke();
+  }
+
+  // Fine editorial ink shadow hatch along bottom lobe
+  c.strokeStyle = 'rgba(18, 24, 34, 0.32)';
+  c.lineWidth = 2;
+  for (let h = 0; h < 22; h++) {
+    const hx = len * (0.14 + h * 0.032);
+    const hy = halfW * (0.48 + Math.sin(h) * 0.12);
+    c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx + 18, hy + 26); c.stroke();
+  }
+
+  c.restore();
+
+  // Bold Editorial Ink Contour
+  drawLeafPath(c, len, halfW);
+  c.strokeStyle = '#141926';
+  c.lineWidth = 6;
+  c.stroke();
+
+  c.restore();
+}
+
+function render(t) {
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Twilight Sky & Horizon Gradient (Cool dusk blues + Warm amber rim)
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0.0, '#131E30');
+  sky.addColorStop(0.42, '#243C5B');
+  sky.addColorStop(0.68, '#416382');
+  sky.addColorStop(0.84, '#B57054');
+  sky.addColorStop(1.0, '#2A3348');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft Glowing Sun Orb behind upper-left forest
+  const sunX = 190 - state.camX * 0.3;
+  const sunY = 390 - state.camY * 0.3;
+  const sunGlow = ctx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 560);
+  sunGlow.addColorStop(0.0, `rgba(255, 240, 186, ${0.95 * state.sunPulse})`);
+  sunGlow.addColorStop(0.22, `rgba(255, 184, 96, ${0.58 * state.sunPulse})`);
+  sunGlow.addColorStop(0.55, `rgba(235, 118, 72, ${0.22 * state.sunPulse})`);
+  sunGlow.addColorStop(1.0, 'rgba(36, 60, 91, 0)');
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Distant atmospheric painted forest canopy, hills & soft-edged trunks
+  ctx.save();
+  ctx.translate(state.camX * 0.25, state.camY * 0.25);
+  ctx.filter = 'blur(5px)';
+  const trunks = [
+    { x: 55, w: 54 }, { x: 205, w: 38 }, { x: 375, w: 62 },
+    { x: 730, w: 46 }, { x: 905, w: 68 }, { x: 1030, w: 42 },
+  ];
+  trunks.forEach((tr, idx) => {
+    ctx.fillStyle = idx % 2 === 0 ? 'rgba(18, 28, 46, 0.58)' : 'rgba(28, 44, 68, 0.45)';
+    ctx.beginPath();
+    ctx.moveTo(tr.x - tr.w * 0.65, H);
+    ctx.quadraticCurveTo(tr.x - tr.w * 0.3, H * 0.45, tr.x - tr.w * 0.35, -20);
+    ctx.lineTo(tr.x + tr.w * 0.35, -20);
+    ctx.quadraticCurveTo(tr.x + tr.w * 0.3, H * 0.45, tr.x + tr.w * 0.72, H);
+    ctx.closePath();
+    ctx.fill();
+  });
+  // Soft distant silhouette hills at warm horizon
+  ctx.fillStyle = 'rgba(26, 36, 56, 0.72)';
+  ctx.beginPath();
+  ctx.moveTo(-60, H);
+  ctx.lineTo(-60, 1490);
+  ctx.bezierCurveTo(220, 1410, 480, 1520, 760, 1445);
+  ctx.bezierCurveTo(920, 1405, 1040, 1460, 1140, 1430);
+  ctx.lineTo(1140, H);
+  ctx.closePath();
+  ctx.fill();
+  ctx.filter = 'none';
+
+  // Soft warm forest mist band
+  const mist = ctx.createLinearGradient(0, 950, 0, 1780);
+  mist.addColorStop(0, 'rgba(130, 165, 198, 0)');
+  mist.addColorStop(0.55, 'rgba(218, 154, 112, 0.24)');
+  mist.addColorStop(1, 'rgba(20, 28, 44, 0.84)');
+  ctx.fillStyle = mist;
+  ctx.fillRect(-60, 950, W + 120, 900);
+  ctx.restore();
+
+  // Background out-of-focus bokeh leaves
+  drawPaintedLeaf(ctx, { x: -40 + state.camX * 0.45, y: 1210, len: 420, halfW: 165, angle: -0.45, reveal: 0.32, blurred: 6 });
+  drawPaintedLeaf(ctx, { x: 840 + state.camX * 0.45, y: 540, len: 360, halfW: 140, angle: 2.65, reveal: 0.14, blurred: 7 });
+
+  // 2. Camera Transform for Midground Hero Branch & Leaf
+  ctx.save();
+  ctx.translate(W / 2, H * 0.50);
+  ctx.scale(state.camZoom, state.camZoom);
+  ctx.translate(-W / 2 + state.camX, -H * 0.50 + state.camY);
+
+  // Feathered Diagonal Golden Volumetric Light Rays
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.filter = 'blur(26px)';
+  for (let r = 0; r < 4; r++) {
+    const rx = -120 + r * 260;
+    const rayGrad = ctx.createLinearGradient(rx, 0, rx + 540, 1550);
+    rayGrad.addColorStop(0, 'rgba(255, 224, 148, 0.26)');
+    rayGrad.addColorStop(0.65, 'rgba(255, 175, 92, 0.10)');
+    rayGrad.addColorStop(1, 'rgba(255, 175, 92, 0)');
+    ctx.fillStyle = rayGrad;
+    ctx.beginPath();
+    ctx.moveTo(rx, -40);
+    ctx.lineTo(rx + 185, -40);
+    ctx.lineTo(rx + 680, 1650);
+    ctx.lineTo(rx + 420, 1650);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Hand-Inked Twig Supporting the Hero Leaf
+  ctx.save();
+  ctx.strokeStyle = '#141926';
+  ctx.lineWidth = 22;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-120, 830);
+  ctx.quadraticCurveTo(110, 900, 260, 915);
+  ctx.stroke();
+  ctx.strokeStyle = '#5D4033';
+  ctx.lineWidth = 14;
+  ctx.stroke();
+  // Warm amber top rim on branch
+  ctx.strokeStyle = '#E59B56';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-110, 822);
+  ctx.quadraticCurveTo(110, 892, 252, 908);
+  ctx.stroke();
+
+  // Companion background leaf behind hero
+  drawPaintedLeaf(ctx, { x: 140, y: 868, len: 310, halfW: 118, angle: -0.92 + state.sway * 0.5, reveal: 0.12 });
+
+  // HERO MACRO LEAF (centerpiece with real-time Klorofil retreat -> Yellow Pigment reveal)
+  drawPaintedLeaf(ctx, {
+    x: 245,
+    y: 912,
+    len: 660,
+    halfW: 258,
+    angle: -0.14 + state.sway,
+    reveal: state.reveal,
+  });
+  ctx.restore();
+
+  ctx.restore(); // end midground cam
+
+  // 3. Drifting Golden Sunlit Dust Motes
+  ctx.save();
+  motes.forEach((m) => {
+    const mx = (m.x + m.vx * t) % (W + 40);
+    const my = (m.y + m.vy * t + Math.sin(t * 2.2 + m.phase) * 14 + H) % H;
+    const pulse = 0.55 + 0.45 * Math.sin(t * 3.1 + m.phase);
+    ctx.fillStyle = `rgba(255, 228, 152, ${(m.alpha * pulse).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // 4. Foreground Bokeh Leaf Silhouette (fastest parallax plane for 2.5D depth)
+  drawPaintedLeaf(ctx, {
+    x: 1180 + state.camX * 2.1,
+    y: 1680 + state.camY * 1.8,
+    len: 480,
+    halfW: 195,
+    angle: -2.45 + state.sway * 1.4,
+    reveal: 0.05,
+    blurred: 11,
+  });
+
+  // Update Captions (word-synced in Indonesian)
+  const capEl = $('#caption');
+  let active = null;
+  for (const c of SAMPLE_DATA.captions) {
+    if (t >= c[0] && t <= c[1]) { active = c; break; }
+  }
+  if (!active) {
+    capEl.style.opacity = '0';
+  } else {
+    if (capEl.dataset.txt !== active[2]) {
+      capEl.dataset.txt = active[2];
+      capEl.innerHTML = active[2];
+    }
+    const age = t - active[0];
+    const pop = age < 0.12 ? 0.86 + 0.14 * (1 - Math.pow(1 - age / 0.12, 3)) : 1.0;
+    const fade = (active[1] - t) < 0.08 ? Math.max(0, (active[1] - t) / 0.08) : 1.0;
+    capEl.style.opacity = String(fade);
+    capEl.style.transform = `scale(${pop.toFixed(3)})`;
+  }
+}
+
+const tl = gsap.timeline({ paused: true });
+tl.to('#top-meta', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.10);
+tl.to(state, { camZoom: 1.12, camX: -28, camY: -12, sunPulse: 1.05, duration: DURATION, ease: 'sine.inOut' }, 0);
+tl.to(state, { sway: 0.045, duration: 2.5, ease: 'sine.inOut' }, 0);
+tl.to(state, { sway: -0.025, duration: 2.5, ease: 'sine.inOut' }, 2.5);
+
+// Beat 1 -> Beat 2 Mechanism Reveal: Chlorophyll pulls back to reveal yellow pigment inside same frame
+tl.to(state, { reveal: 0.72, duration: 2.6, ease: 'power2.inOut' }, 1.55);
+
+// Diagram callouts in Indonesian
+tl.to(['#line-chlor', '#dot-chlor'], { opacity: 1, duration: 0.35 }, 0.70);
+tl.to('#box-chlor', { opacity: 1, scale: 1, duration: 0.40, ease: 'back.out(1.6)' }, 0.78);
+
+tl.to(['#line-pig', '#dot-pig'], { opacity: 1, duration: 0.35 }, 2.35);
+tl.to('#box-pig', { opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.6)' }, 2.42);
+tl.to({}, { duration: 0.01 }, DURATION);
+
+const clock = $('#clock'), scrub = $('#scrub'), btnPlay = $('#btn-play'), voEl = $('#vo');
+let scrubbing = false;
+(function loop() {
+  const t = tl.time();
+  render(t);
+  clock.textContent = t.toFixed(2) + 's';
+  if (!scrubbing) scrub.value = String((t / DURATION) * 1000);
+  requestAnimationFrame(loop);
+})();
+
+btnPlay.onclick = () => {
+  if (tl.paused() || tl.progress() >= 1) {
+    if (tl.progress() >= 1) tl.progress(0);
+    tl.play();
+    if (voEl.src) { voEl.currentTime = tl.time(); voEl.play().catch(() => {}); }
+    btnPlay.textContent = 'Pause';
+  } else {
+    tl.pause();
+    if (voEl.src) voEl.pause();
+    btnPlay.textContent = 'Play';
+  }
+};
+scrub.addEventListener('pointerdown', () => { scrubbing = true; tl.pause(); btnPlay.textContent = 'Play'; });
+addEventListener('pointerup', () => scrubbing = false);
+scrub.addEventListener('input', () => { tl.pause(); const nt = (scrub.value / 1000) * DURATION; tl.time(nt, false); render(nt); });
+if (Q.has('debug')) $('#ui').classList.add('on');
+tl.eventCallback('onComplete', () => { tl.play(0); if (voEl.src && !Q.has('clean')) { voEl.currentTime = 0; voEl.play().catch(() => {}); } });
+
+const seek = (t) => { tl.pause(); tl.time(t, false); if (gsap.ticker.tick) gsap.ticker.tick(); render(t); };
+window.OPENER = { W, H, DURATION, tl, seek, ready: false };
+document.fonts.ready.then(() => { window.OPENER.ready = true; if (!Q.has('clean')) tl.play(0); });
+</script>
+</body>
+</html>

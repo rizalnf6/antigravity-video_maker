@@ -1,0 +1,204 @@
+{
+  "total_verified": 22,
+  "failures": [],
+  "episodes": [
+    {
+      "ep": "ep01",
+      "file": "ep01_bakmi-noodles.mp4",
+      "duration_s": 27.89,
+      "size_mb": 6.51,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep02",
+      "file": "ep02_bakmi-jawa-candlenut.mp4",
+      "duration_s": 25.33,
+      "size_mb": 5.84,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.3,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep03",
+      "file": "ep03_lumpia-bamboo-shoots.mp4",
+      "duration_s": 25.41,
+      "size_mb": 5.82,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep04",
+      "file": "ep04_bakpia-yogyakarta.mp4",
+      "duration_s": 25.65,
+      "size_mb": 5.11,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep05",
+      "file": "ep05_wedang-ronde-ginger.mp4",
+      "duration_s": 25.89,
+      "size_mb": 6.06,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.1,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep06",
+      "file": "ep06_tahu-chinese-loanword.mp4",
+      "duration_s": 26.21,
+      "size_mb": 6.64,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.5,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep07",
+      "file": "ep07_tauco-fermented-soybeans.mp4",
+      "duration_s": 25.41,
+      "size_mb": 5.78,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep08",
+      "file": "ep08_kecap-manis-sweeter.mp4",
+      "duration_s": 26.37,
+      "size_mb": 6.41,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep09",
+      "file": "ep09_bakso-meat-word.mp4",
+      "duration_s": 25.65,
+      "size_mb": 5.72,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep10",
+      "file": "ep10_bakpao-sweet-side.mp4",
+      "duration_s": 24.85,
+      "size_mb": 5.31,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.3,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep11",
+      "file": "ep11_cap-cai-vegetables.mp4",
+      "duration_s": 26.37,
+      "size_mb": 5.98,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep12",
+      "file": "ep12_kwetiau-wide-flat.mp4",
+      "duration_s": 24.85,
+      "size_mb": 5.81,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.3,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep13",
+      "file": "ep13_bihun-rice-noodles.mp4",
+      "duration_s": 24.37,
+      "size_mb": 6.18,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep14",
+      "file": "ep14_mie-yamin-sweet-soy.mp4",
+      "duration_s": 23.33,
+      "size_mb": 6.07,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.1,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep15",
+      "file": "ep15_siomay-bandung.mp4",
+      "duration_s": 26.45,
+      "size_mb": 6.58,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep16",
+      "file": "ep16_kue-keranjang-imlek.mp4",
+      "duration_s": 24.13,
+      "size_mb": 6.08,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.3,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep17",
+      "file": "ep17_cakwe-fried-dough.mp4",
+      "duration_s": 24.37,
+      "size_mb": 5.03,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep18",
+      "file": "ep18_kue-ku-tortoise.mp4",
+      "duration_s": 24.13,
+      "size_mb": 4.67,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep19",
+      "file": "ep19_lontong-cap-go-meh.mp4",
+      "duration_s": 24.85,
+      "size_mb": 5.91,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.9,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep20",
+      "file": "ep20_onde-onde-sesame.mp4",
+      "duration_s": 26.29,
+      "size_mb": 5.46,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -5.2,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep21",
+      "file": "ep21_glodok-market-lanes.mp4",
+      "duration_s": 26.05,
+      "size_mb": 5.86,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.9,
+      "flash_ok": true
+    },
+    {
+      "ep": "ep22",
+      "file": "ep22_jin-de-yuan-temple.mp4",
+      "duration_s": 25.65,
+      "size_mb": 5.7,
+      "video": "1080x1920@30/1",
+      "sfx_max_db": -4.8,
+      "flash_ok": true
+    }
+  ]
+}
