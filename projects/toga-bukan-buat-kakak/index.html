@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Toga yang Bukan Buat Kakak — 3D CGI + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #10141c; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  /* Watermark top-right throughout entire video */
+  #watermark {
+    position: absolute; top: 30px; right: 34px; z-index: 30;
+    font-size: 28px; font-weight: 800; letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.78);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 2px #000;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 6px 16px; border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+  }
+
+  /* Opening caption: "Ilustrasi cerita, Desember 2026" (top, 0-2s only) */
+  #opening-cap {
+    position: absolute; top: 92px; left: 50%; transform: translateX(-50%);
+    z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.84);
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px; padding: 12px 30px;
+    color: #ffffff; font-size: 36px; font-weight: 800;
+    letter-spacing: 0.02em; white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Colored Topic Label Capsule (y = 10.2%, max 3 lines) */
+  #topic-label {
+    position: absolute; top: 190px; left: 50%; transform: translateX(-50%) scale(0.92);
+    z-index: 25; opacity: 0;
+    display: inline-flex; align-items: center; gap: 14px;
+    max-width: 940px; padding: 14px 28px; border-radius: 24px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 32px; font-weight: 900; line-height: 1.18;
+    text-transform: uppercase; text-align: center;
+    letter-spacing: 0.015em;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  }
+  #topic-label.red    { background: #dc2626; }
+  #topic-label.blue   { background: #1d4ed8; }
+  #topic-label.green  { background: #15803d; }
+  #topic-label.orange { background: #ea580c; }
+  #topic-icon { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  #topic-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* 2D Red Circle Marker for Shot 3 Problem Insert */
+  #red-circle-2d {
+    position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%);
+    width: 620px; height: 430px; z-index: 18; opacity: 0;
+  }
+
+  /* Dynamic Comic Dialogue Bubbles anchored above speaking character */
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.85);
+    max-width: 760px; background: #ffffff; color: #0f172a;
+    border: 5px solid #111827; border-radius: 26px;
+    padding: 14px 24px; font-size: 31px; font-weight: 900;
+    line-height: 1.16; text-align: center; text-transform: uppercase;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #111827;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+  #bubble-who {
+    display: block; font-size: 21px; font-weight: 900;
+    letter-spacing: 0.08em; margin-bottom: 4px; color: #475569;
+  }
+
+  /* FIXED 1-Word Dynamic Narration Caption (y = 77%, 90px FIXED across ALL shots!) */
+  #caption-wrap {
+    position: absolute; top: 1478px; left: 50%; transform: translateX(-50%);
+    width: 960px; height: 150px; z-index: 28;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 90px; font-weight: 900; line-height: 1.05;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 6px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85), 0 0 4px #000000;
+    opacity: 0; transform: scale(0.92);
+  }
+  .hl-orange {
+    display: inline-block; background: #ea580c; color: #ffffff;
+    padding: 4px 24px 8px; border-radius: 20px;
+    border: 5px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.45);
+    box-shadow: 0 10px 22px rgba(234, 88, 12, 0.45);
+  }
+  .hl-blue {
+    display: inline-block; background: #2563eb; color: #ffffff;
+    padding: 4px 24px 8px; border-radius: 20px;
+    border: 5px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.45);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+  }
+
+  /* Subtle cinematic vignette */
+  #vignette {
+    position: absolute; inset: 0; z-index: 12;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 56%, rgba(0,0,0,0.34) 100%);
+  }
+
+  /* Debug scrubber */
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace; border: 1px solid rgba(255,255,255,0.2);
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="vignette"></div>
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-label" class="red">
+      <div id="topic-icon"></div>
+      <div id="topic-text">TOGA ITU BUKAN UNTUKNYA</div>
+    </div>
+    <svg id="red-circle-2d" viewBox="0 0 620 430" fill="none">
+      <ellipse id="red-circle-path" cx="310" cy="215" rx="275" ry="175"
+        stroke="#ef4444" stroke-width="18" stroke-linecap="round"
+        stroke-dasharray="1460" stroke-dashoffset="1460"
+        transform="rotate(-4 310 215)"
+        style="filter: drop-shadow(0 6px 14px rgba(239,68,68,0.55));" />
+    </svg>
+    <div id="bubble"><span id="bubble-who">SALSA</span><span id="bubble-msg">...</span></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="81" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+const SEGS = Object.fromEntries(tdata.segments.map(s => [s.id, s]));
+
+// ============================================================================
+// THREE.JS RENDERER, SCENE, CAMERA & LIGHTING RIG
+// ============================================================================
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#dce4ef');
+scene.fog = new THREE.Fog('#dce4ef', 18, 46);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+camera.position.set(0, 2.4, 9.5);
+const camTarget = new THREE.Vector3(0, 1.5, 0);
+
+// Global Dynamic Lights (reconfigured per emotional phase & location)
+const ambLight = new THREE.AmbientLight('#e2e8f0', 0.85);
+scene.add(ambLight);
+
+const hemiLight = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.45);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight('#fff8eb', 1.35);
+keyLight.position.set(5, 10, 7);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 35;
+keyLight.shadow.camera.left = -12;
+keyLight.shadow.camera.right = 12;
+keyLight.shadow.camera.top = 12;
+keyLight.shadow.camera.bottom = -12;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#93c5fd', 0.4);
+rimLight.position.set(-6, 5, -6);
+scene.add(rimLight);
+
+const spotLight = new THREE.SpotLight('#ffd89b', 0.0, 24, Math.PI / 5.5, 0.45, 1.0);
+spotLight.position.set(0, 8.5, 2.0);
+spotLight.castShadow = true;
+spotLight.shadow.mapSize.set(1024, 1024);
+scene.add(spotLight);
+scene.add(spotLight.target);
+
+const localPoint = new THREE.PointLight('#ffca7a', 0.0, 14, 1.4);
+localPoint.castShadow = true;
+localPoint.shadow.mapSize.set(1024, 1024);
+scene.add(localPoint);
+
+// ============================================================================
+// UTILITY: SHARP CANVAS TEXTURES FOR 3D IN-WORLD OBJECTS
+// ============================================================================
+function makeCanvasTex(w, h, drawFn) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  drawFn(ctx, w, h);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  tex.needsUpdate = true;
+  return { tex, cv, ctx };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// ============================================================================
+// CANONICAL 2D FLAT-OUTLINE CHARACTER RIG BUILDER
+// STRICT: ZERO MOUTH ANIMATION (static minimal stroke) & ZERO BLACK SILHOUETTES
+// ============================================================================
+function createCharacterRig(config) {
+  // config: { id, height, widthScale, skin, drawBody(ctx,w,h,opts), drawHeadExtra(ctx,w,h,opts), armColor, armStripe, hasCane, hasBouquet }
+  const root = new THREE.Group();
+  const h = config.height;
+  const wScale = config.widthScale || 1.0;
+
+  // Body Canvas (supports toggling outfit state, e.g., Salsa aula vs flashback, Arman with toga)
+  const bodyCv = document.createElement('canvas');
+  bodyCv.width = 512; bodyCv.height = 768;
+  const bodyCtx = bodyCv.getContext('2d');
+  const bodyTex = new THREE.CanvasTexture(bodyCv);
+  bodyTex.colorSpace = THREE.SRGBColorSpace;
+
+  let lastBodyKey = '';
+  function renderBody(variant = 'default') {
+    if (lastBodyKey === variant) return;
+    lastBodyKey = variant;
+    bodyCtx.clearRect(0, 0, 512, 768);
+    config.drawBody(bodyCtx, 512, 768, variant);
+    bodyTex.needsUpdate = true;
+  }
+  renderBody('default');
+
+  const bodyMat = new THREE.MeshStandardMaterial({
+    map: bodyTex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide,
+    roughness: 0.78, metalness: 0.02,
+  });
+  const bodyMesh = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.78 * wScale, h * 1.12), bodyMat);
+  bodyMesh.position.y = h * 0.56;
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  root.add(bodyMesh);
+
+  // Head Canvas — dynamic eyes, eyebrows, animated tears; STATIC ZERO-ANIMATION mouth!
+  const headCv = document.createElement('canvas');
+  headCv.width = 384; headCv.height = 384;
+  const headCtx = headCv.getContext('2d');
+  const headTex = new THREE.CanvasTexture(headCv);
+  headTex.colorSpace = THREE.SRGBColorSpace;
+
+  let lastFaceKey = '';
+  function setFace(expr = 'neutral', tears = 0, lookX = 0, variant = 'default') {
+    const tearQ = Math.round(tears * 12) / 12;
+    const key = `${expr}|${tearQ}|${Math.round(lookX * 4)}|${variant}`;
+    if (key === lastFaceKey) return;
+    lastFaceKey = key;
+
+    const ctx = headCtx;
+    ctx.clearRect(0, 0, 384, 384);
+    const cx = 192, cy = 204, r = 92;
+
+    // Back hijab / hair layer if any
+    if (config.drawHeadBack) config.drawHeadBack(ctx, cx, cy, r, variant);
+
+    // Base head circle (warm cartoon skin, thick dark outline)
+    ctx.fillStyle = config.skin || '#fde2c4';
+    ctx.strokeStyle = '#181b22';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Rosy cheeks (Salsa & Ibu or emotional flush)
+    if (config.rosyCheeks || expr === 'happy_cry' || expr === 'cry') {
+      ctx.fillStyle = 'rgba(244, 114, 148, 0.38)';
+      ctx.beginPath(); ctx.ellipse(cx - 48, cy + 20, 18, 11, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 48, cy + 20, 18, 11, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Front hair / hijab / kopiah / glasses / mustache
+    if (config.drawHeadFront) config.drawHeadFront(ctx, cx, cy, r, variant);
+
+    // EYES (main expressive channel!)
+    const exL = cx - 32 + lookX * 8;
+    const exR = cx + 32 + lookX * 8;
+    const ey = cy - 4;
+    ctx.strokeStyle = '#181b22';
+    ctx.fillStyle = '#181b22';
+    ctx.lineCap = 'round';
+
+    if (expr === 'happy' || expr === 'happy_cry' || expr === 'gentle_cry') {
+      // Warm upward-curved closed/smiling eyes (^)
+      ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.arc(exL, ey + 8, 16, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(exR, ey + 8, 16, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    } else if (expr === 'closed_sad') {
+      // Soft downward-curved closed eyes
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(exL, ey - 4, 15, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(exR, ey - 4, 15, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+    } else if (expr === 'shock') {
+      // Wide shocked eyes with white sclera + sharp small pupils
+      ctx.fillStyle = '#ffffff'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(exL, ey, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(exR, ey, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#181b22';
+      ctx.beginPath(); ctx.arc(exL + lookX * 3, ey, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(exR + lookX * 3, ey, 7, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Standard expressive cartoon eyes with specular shine dot
+      const er = expr === 'sad' || expr === 'worried' || expr === 'cry' ? 11 : 10;
+      ctx.beginPath(); ctx.arc(exL, ey, er, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(exR, ey, er, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(exL - 3, ey - 3, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(exR - 3, ey - 3, 3.6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // EYEBROWS (expressive angles)
+    ctx.strokeStyle = '#181b22';
+    ctx.lineWidth = 8;
+    const by = ey - 24;
+    ctx.beginPath();
+    if (expr === 'sad' || expr === 'worried' || expr === 'cry' || expr === 'gentle_cry' || expr === 'closed_sad') {
+      // Inner brows lifted in empathy/sorrow
+      ctx.moveTo(exL - 18, by + 6); ctx.lineTo(exL + 15, by - 7);
+      ctx.moveTo(exR - 15, by - 7); ctx.lineTo(exR + 18, by + 6);
+    } else if (expr === 'shock') {
+      // High raised brows
+      ctx.moveTo(exL - 18, by - 12); ctx.quadraticCurveTo(exL, by - 22, exL + 18, by - 12);
+      ctx.moveTo(exR - 18, by - 12); ctx.quadraticCurveTo(exR, by - 22, exR + 18, by - 12);
+    } else if (expr === 'happy' || expr === 'happy_cry') {
+      // Softly lifted warm brows
+      ctx.moveTo(exL - 16, by - 2); ctx.quadraticCurveTo(exL, by - 11, exL + 16, by - 2);
+      ctx.moveTo(exR - 16, by - 2); ctx.quadraticCurveTo(exR, by - 11, exR + 16, by - 2);
+    } else if (expr === 'cough') {
+      // Pained / weary inner-lifted brows (NOT angry!)
+      ctx.moveTo(exL - 16, by + 6); ctx.lineTo(exL + 14, by - 6);
+      ctx.moveTo(exR - 14, by - 6); ctx.lineTo(exR + 16, by + 6);
+    } else {
+      // Calm neutral brows
+      ctx.moveTo(exL - 16, by); ctx.lineTo(exL + 16, by);
+      ctx.moveTo(exR - 16, by); ctx.lineTo(exR + 16, by);
+    }
+    ctx.stroke();
+
+    // STATIC TINY MOUTH LINE (100% STATIC, NEVER ANIMATED — complies strictly with "tidak punya animasi mulut")
+    ctx.strokeStyle = '#332924';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, cy + 40);
+    ctx.lineTo(cx + 10, cy + 40);
+    ctx.stroke();
+
+    // Ayah thin mustache drawn above static mouth line
+    if (config.mustache) {
+      ctx.strokeStyle = '#272a33';
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy + 29);
+      ctx.quadraticCurveTo(cx - 8, cy + 23, cx, cy + 28);
+      ctx.quadraticCurveTo(cx + 8, cy + 23, cx + 24, cy + 29);
+      ctx.stroke();
+    }
+
+    // MC square glasses drawn over eyes
+    if (config.glasses) {
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 6;
+      ctx.fillStyle = 'rgba(219, 234, 254, 0.25)';
+      roundRect(ctx, exL - 22, ey - 16, 44, 32, 6); ctx.fill(); ctx.stroke();
+      roundRect(ctx, exR - 22, ey - 16, 44, 32, 6); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(exL + 22, ey - 2); ctx.lineTo(exR - 22, ey - 2); ctx.stroke();
+    }
+
+    // GLISTENING ANIMATED TEARDROPS
+    if (tears > 0.02) {
+      const dropY1 = ey + 14 + (tears % 1) * 44;
+      const dropY2 = ey + 14 + ((tears + 0.45) % 1) * 44;
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = '#0369a1';
+      ctx.lineWidth = 3.5;
+      // Lower eyelid sheen
+      ctx.beginPath(); ctx.ellipse(exL, ey + 12, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(exR, ey + 12, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // Falling tear drops
+      for (const [tx, ty] of [[exL - 6, dropY1], [exR + 6, dropY2]]) {
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 11);
+        ctx.quadraticCurveTo(tx + 9, ty + 4, tx, ty + 11);
+        ctx.quadraticCurveTo(tx - 9, ty + 4, tx, ty - 11);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.arc(tx - 2, ty + 2, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+      }
+    }
+
+    headTex.needsUpdate = true;
+  }
+  setFace('neutral', 0, 0, 'default');
+
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, h * 0.86, 0.04);
+  const headMat = new THREE.MeshStandardMaterial({
+    map: headTex, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide,
+    roughness: 0.72, metalness: 0.02,
+  });
+  const headMesh = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.46, h * 0.46), headMat);
+  headMesh.position.y = h * 0.14;
+  headMesh.castShadow = true;
+  headPivot.add(headMesh);
+  root.add(headPivot);
+
+  // Articulated 2D Flat-Outline Arms (left & right shoulder pivots)
+  function makeArm(side) {
+    const piv = new THREE.Group();
+    piv.position.set(side * h * 0.17 * wScale, h * 0.79, 0.06);
+    const armTex = makeCanvasTex(160, 384, (ctx, w, hh) => {
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#181b22';
+      ctx.lineWidth = 44;
+      ctx.beginPath(); ctx.moveTo(80, 46); ctx.lineTo(80, 290); ctx.stroke();
+      ctx.strokeStyle = config.armColor || '#e66d1f';
+      ctx.lineWidth = 28;
+      ctx.beginPath(); ctx.moveTo(80, 46); ctx.lineTo(80, 290); ctx.stroke();
+      if (config.armStripe) {
+        ctx.fillStyle = config.armStripe;
+        ctx.fillRect(62, 165, 36, 20);
+        ctx.fillRect(62, 198, 36, 12);
+      }
+      // Cartoon hand
+      ctx.fillStyle = config.skin || '#fde2c4';
+      ctx.strokeStyle = '#181b22';
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(80, 314, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }).tex;
+    const mat = new THREE.MeshStandardMaterial({ map: armTex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.8 });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.18, h * 0.42), mat);
+    mesh.position.y = -h * 0.16;
+    mesh.castShadow = true;
+    piv.add(mesh);
+    return piv;
+  }
+  const armL = makeArm(-1);
+  const armR = makeArm(1);
+  root.add(armL, armR);
+
+  // Optional hand props attached cleanly to right arm
+  if (config.hasCane) {
+    const cane = new THREE.Group();
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.018, h * 0.62, 10),
+      new THREE.MeshStandardMaterial({ color: '#784421', roughness: 0.75 })
+    );
+    shaft.position.y = -h * 0.30;
+    shaft.castShadow = true;
+    const handle = new THREE.Mesh(
+      new THREE.TorusGeometry(0.055, 0.02, 8, 14, Math.PI),
+      new THREE.MeshStandardMaterial({ color: '#5c3216', roughness: 0.7 })
+    );
+    handle.position.set(0.045, 0.01, 0);
+    cane.add(shaft, handle);
+    cane.position.set(0.02, -h * 0.33, 0.04);
+    armR.add(cane);
+  }
+
+  let bouquetGroup = null;
+  if (config.hasBouquet) {
+    bouquetGroup = new THREE.Group();
+    const wrap = new THREE.Mesh(
+      new THREE.ConeGeometry(0.11, 0.24, 12),
+      new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.8 })
+    );
+    wrap.rotation.x = Math.PI;
+    wrap.position.y = -0.05;
+    bouquetGroup.add(wrap);
+    const fCols = ['#fb7185', '#facc15', '#f472b6', '#ffffff', '#60a5fa'];
+    fCols.forEach((fc, idx) => {
+      const a = (idx / fCols.length) * Math.PI * 2;
+      const fl = new THREE.Mesh(
+        new THREE.SphereGeometry(0.052, 10, 10),
+        new THREE.MeshStandardMaterial({ color: fc, roughness: 0.6 })
+      );
+      fl.position.set(Math.cos(a) * 0.06, 0.08 + (idx % 2) * 0.03, Math.sin(a) * 0.05);
+      bouquetGroup.add(fl);
+    });
+    bouquetGroup.position.set(0, -h * 0.32, 0.09);
+    armL.add(bouquetGroup);
+  }
+
+  // Anchors for speech bubble (above head)
+  const bubbleAnchor = new THREE.Object3D();
+  bubbleAnchor.position.set(0, h * 1.24, 0.08);
+  root.add(bubbleAnchor);
+
+  return { root, bodyMesh, headPivot, armL, armR, bubbleAnchor, bouquetGroup, setFace, renderBody, height: h };
+}
+
+// ---------- 1. ARMAN (Dominant: ORANGE jacket + silver reflectors + faded blue jeans + gray sling bag) ----------
+function makeArman() {
+  return createCharacterRig({
+    id: 'arman', height: 1.72, widthScale: 1.0, skin: '#f5cfa8',
+    armColor: '#e66d1f', armStripe: '#e2e8f0',
+    drawHeadBack(ctx, cx, cy, r, variant) {
+      if (variant === 'toga') {
+        // Mortarboard graduation cap back shadow/rim
+        ctx.fillStyle = '#2d3545'; ctx.strokeStyle = '#141820'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx - 110, cy - 86); ctx.lineTo(cx, cy - 122); ctx.lineTo(cx + 110, cy - 86); ctx.lineTo(cx, cy - 52); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+    },
+    drawHeadFront(ctx, cx, cy, r, variant) {
+      // Short black hair with side-swept bangs ("rambut hitam pendek berponi menyamping")
+      ctx.fillStyle = '#1f242d'; ctx.strokeStyle = '#111318'; ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, r + 4, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.quadraticCurveTo(cx + 62, cy - 35, cx + 18, cy - 42);
+      ctx.quadraticCurveTo(cx - 25, cy - 16, cx - 86, cy - 36);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Subtle slate hair shine so never flat black block
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(cx - 10, cy - 18, r - 18, Math.PI * 1.22, Math.PI * 1.62); ctx.stroke();
+
+      if (variant === 'toga') {
+        // Mortarboard cap + gold tassel
+        ctx.fillStyle = '#333d4f'; ctx.strokeStyle = '#11151d'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx - 108, cy - 84); ctx.lineTo(cx, cy - 120); ctx.lineTo(cx + 108, cy - 84); ctx.lineTo(cx, cy - 52); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Gold tassel hanging on right side
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx + 14, cy - 84); ctx.lineTo(cx + 88, cy - 68); ctx.lineTo(cx + 94, cy - 8); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx + 94, cy - 2, 10, 0, Math.PI * 2); ctx.fill();
+      }
+    },
+    drawBody(ctx, w, h, variant) {
+      // Slightly hunched posture silhouette
+      // Legs: faded blue jeans (#4b6b94)
+      ctx.lineCap = 'round';
+      for (const lx of [w * 0.41, w * 0.59]) {
+        ctx.strokeStyle = '#181b22'; ctx.lineWidth = 68;
+        ctx.beginPath(); ctx.moveTo(lx, h * 0.58); ctx.lineTo(lx, h * 0.90); ctx.stroke();
+        ctx.strokeStyle = '#4b6b94'; ctx.lineWidth = 50;
+        ctx.beginPath(); ctx.moveTo(lx, h * 0.58); ctx.lineTo(lx, h * 0.90); ctx.stroke();
+        // Worn shoes
+        ctx.fillStyle = '#475569'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 9;
+        roundRect(ctx, lx - 34, h * 0.88, 72, 42, 16); ctx.fill(); ctx.stroke();
+      }
+
+      // Torso: Worn orange courier jacket (#e66d1f) with bright silver reflector stripes
+      ctx.fillStyle = '#e66d1f'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 12;
+      roundRect(ctx, w * 0.27, h * 0.22, w * 0.46, h * 0.41, 44); ctx.fill(); ctx.stroke();
+
+      // Slight wear shading & center zip
+      ctx.fillStyle = '#c85a14';
+      ctx.fillRect(w * 0.29, h * 0.49, w * 0.42, 26);
+      ctx.strokeStyle = '#181b22'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(w * 0.50, h * 0.23); ctx.lineTo(w * 0.50, h * 0.62); ctx.stroke();
+
+      // Silver reflector stripes (iconic!)
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+      ctx.fillRect(w * 0.285, h * 0.35, w * 0.43, 24); ctx.strokeRect(w * 0.285, h * 0.35, w * 0.43, 24);
+      ctx.fillRect(w * 0.285, h * 0.41, w * 0.43, 14);
+
+      // Gray crossbody sling bag ("tas selempang abu-abu")
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 24;
+      ctx.beginPath(); ctx.moveTo(w * 0.31, h * 0.23); ctx.lineTo(w * 0.71, h * 0.57); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 14;
+      ctx.beginPath(); ctx.moveTo(w * 0.31, h * 0.23); ctx.lineTo(w * 0.71, h * 0.57); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 9;
+      roundRect(ctx, w * 0.61, h * 0.50, 96, 108, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(w * 0.63, h * 0.53, 76, 18);
+
+      // If wearing Salsa's oversized graduation toga (Shots 8b, 9, 10)
+      if (variant === 'toga') {
+        // Oversized charcoal graduation gown (NOT solid black — clear folds + orange jacket collar peeking out!)
+        ctx.fillStyle = '#2e3645'; ctx.strokeStyle = '#141820'; ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.24, h * 0.25);
+        ctx.lineTo(w * 0.76, h * 0.25);
+        ctx.lineTo(w * 0.85, h * 0.79);
+        ctx.lineTo(w * 0.15, h * 0.79);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Pleat highlights
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(w * 0.36, h * 0.36); ctx.lineTo(w * 0.30, h * 0.76); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.64, h * 0.36); ctx.lineTo(w * 0.70, h * 0.76); ctx.stroke();
+        // Orange jacket V-neck & silver stripe clearly peeking underneath!
+        ctx.fillStyle = '#e66d1f';
+        ctx.beginPath(); ctx.moveTo(w * 0.37, h * 0.23); ctx.lineTo(w * 0.63, h * 0.23); ctx.lineTo(w * 0.50, h * 0.44); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(w * 0.43, h * 0.32, w * 0.14, 16);
+        // Yellow "CUMLAUDE" sash draped across chest
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.27, h * 0.25); ctx.lineTo(w * 0.39, h * 0.25);
+        ctx.lineTo(w * 0.73, h * 0.68); ctx.lineTo(w * 0.60, h * 0.72);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.save();
+        ctx.translate(w * 0.49, h * 0.47); ctx.rotate(0.76);
+        ctx.fillStyle = '#713f12'; ctx.font = '900 26px Montserrat, Arial Black, sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText('CUMLAUDE', 0, 8);
+        ctx.restore();
+      }
+    },
+  });
+}
+
+// ---------- 2. SALSA (85% Arman, rosy cheeks, LIGHT BLUE hijab; Aula toga+CUMLAUDE vs Flashback white shirt+black skirt) ----------
+function makeSalsa() {
+  return createCharacterRig({
+    id: 'salsa', height: 1.46, widthScale: 0.94, skin: '#fde4cd', rosyCheeks: true,
+    armColor: '#38bdf8', hasBouquet: true,
+    drawHeadBack(ctx, cx, cy, r, variant) {
+      // Light blue hijab flowing neatly around head & shoulders (#7dd3fc)
+      ctx.fillStyle = '#7dd3fc'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 2, r + 24, Math.PI * 0.82, Math.PI * 2.18);
+      ctx.lineTo(cx + 122, cy + 148);
+      ctx.quadraticCurveTo(cx, cy + 168, cx - 122, cy + 148);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    },
+    drawHeadFront(ctx, cx, cy, r, variant) {
+      // Clean hijab inner rim framing forehead
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 4, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+
+      if (variant === 'aula') {
+        // Mortarboard graduation cap + gold tassel
+        ctx.fillStyle = '#2e3645'; ctx.strokeStyle = '#11151d'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx - 102, cy - 86); ctx.lineTo(cx, cy - 122); ctx.lineTo(cx + 102, cy - 86); ctx.lineTo(cx, cy - 54); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx + 12, cy - 86); ctx.lineTo(cx + 84, cy - 68); ctx.lineTo(cx + 90, cy - 10); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx + 90, cy - 4, 10, 0, Math.PI * 2); ctx.fill();
+      }
+    },
+    drawBody(ctx, w, h, variant) {
+      // Shoes
+      for (const lx of [w * 0.42, w * 0.58]) {
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 8;
+        roundRect(ctx, lx - 28, h * 0.89, 60, 36, 14); ctx.fill(); ctx.stroke();
+      }
+
+      if (variant === 'aula') {
+        // Graduation toga (charcoal #2e3645 with visible folds, NOT flat black!) + yellow "CUMLAUDE" sash + light blue hijab drape
+        ctx.fillStyle = '#2e3645'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.28, h * 0.24); ctx.lineTo(w * 0.72, h * 0.24);
+        ctx.lineTo(w * 0.82, h * 0.88); ctx.lineTo(w * 0.18, h * 0.88);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Slate pleat lines
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(w * 0.39, h * 0.38); ctx.lineTo(w * 0.34, h * 0.84); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.61, h * 0.38); ctx.lineTo(w * 0.66, h * 0.84); ctx.stroke();
+        // Gold V-collar trim
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.moveTo(w * 0.36, h * 0.24); ctx.lineTo(w * 0.50, h * 0.41); ctx.lineTo(w * 0.64, h * 0.24); ctx.stroke();
+        // Yellow "CUMLAUDE" sash
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.29, h * 0.26); ctx.lineTo(w * 0.41, h * 0.26);
+        ctx.lineTo(w * 0.71, h * 0.70); ctx.lineTo(w * 0.58, h * 0.74);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.save();
+        ctx.translate(w * 0.50, h * 0.49); ctx.rotate(0.76);
+        ctx.fillStyle = '#713f12'; ctx.font = '900 25px Montserrat, Arial Black, sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText('CUMLAUDE', 0, 8);
+        ctx.restore();
+      } else {
+        // Flashback OR post-toga: white shirt, dark skirt, small backpack (in flashback), light blue hijab drape
+        // Dark slate skirt
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.31, h * 0.54); ctx.lineTo(w * 0.69, h * 0.54);
+        ctx.lineTo(w * 0.76, h * 0.88); ctx.lineTo(w * 0.24, h * 0.88);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // White shirt
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 11;
+        roundRect(ctx, w * 0.30, h * 0.24, w * 0.40, h * 0.33, 36); ctx.fill(); ctx.stroke();
+        // Small blue-gray backpack straps (in flashback)
+        if (variant === 'flashback') {
+          ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 16;
+          ctx.beginPath(); ctx.moveTo(w * 0.35, h * 0.26); ctx.lineTo(w * 0.34, h * 0.52); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w * 0.65, h * 0.26); ctx.lineTo(w * 0.66, h * 0.52); ctx.stroke();
+        }
+      }
+      // Signature Light Blue Hijab chest drape (dominant BLUE color visible in ALL variants!)
+      ctx.fillStyle = '#7dd3fc'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.30, h * 0.21);
+      ctx.quadraticCurveTo(w * 0.50, h * 0.38, w * 0.70, h * 0.21);
+      ctx.quadraticCurveTo(w * 0.50, h * 0.16, w * 0.30, h * 0.21);
+      ctx.fill(); ctx.stroke();
+    },
+  });
+}
+
+// ---------- 3. IBU (Short & round, dark brown hijab, brick-red floral daster, cream apron) ----------
+function makeIbu() {
+  return createCharacterRig({
+    id: 'ibu', height: 1.38, widthScale: 1.24, skin: '#f3cfa7', rosyCheeks: true,
+    armColor: '#b84a39',
+    drawHeadBack(ctx, cx, cy, r) {
+      // Dark brown hijab (#5c3a21)
+      ctx.fillStyle = '#5c3a21'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 2, r + 24, Math.PI * 0.80, Math.PI * 2.20);
+      ctx.lineTo(cx + 128, cy + 146);
+      ctx.quadraticCurveTo(cx, cy + 170, cx - 128, cy + 146);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    },
+    drawHeadFront(ctx, cx, cy, r) {
+      ctx.strokeStyle = '#7c5030'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 4, Math.PI * 1.04, Math.PI * 1.96); ctx.stroke();
+    },
+    drawBody(ctx, w, h) {
+      // Sandals
+      for (const lx of [w * 0.40, w * 0.60]) {
+        ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 8;
+        roundRect(ctx, lx - 30, h * 0.89, 64, 34, 14); ctx.fill(); ctx.stroke();
+      }
+      // Plump rounded brick-red floral daster (#b84a39)
+      ctx.fillStyle = '#b84a39'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.24, h * 0.24);
+      ctx.quadraticCurveTo(w * 0.50, h * 0.18, w * 0.76, h * 0.24);
+      ctx.quadraticCurveTo(w * 0.88, h * 0.58, w * 0.82, h * 0.89);
+      ctx.lineTo(w * 0.18, h * 0.89);
+      ctx.quadraticCurveTo(w * 0.12, h * 0.58, w * 0.24, h * 0.24);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Floral pattern dots on brick-red daster
+      const flowers = [[0.28,0.42],[0.72,0.44],[0.25,0.65],[0.75,0.68],[0.30,0.80],[0.70,0.82]];
+      flowers.forEach(([fx, fy]) => {
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(w * fx, h * fy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.arc(w * fx, h * fy, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      // Cream kitchen apron ("celemek")
+      ctx.fillStyle = '#f5ebd6'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 9;
+      roundRect(ctx, w * 0.31, h * 0.34, w * 0.38, h * 0.44, 22); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e7d8b9';
+      roundRect(ctx, w * 0.38, h * 0.56, w * 0.24, h * 0.12, 12); ctx.fill(); ctx.stroke();
+      // Dark brown hijab drape over chest
+      ctx.fillStyle = '#5c3a21'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.28, h * 0.21);
+      ctx.quadraticCurveTo(w * 0.50, h * 0.37, w * 0.72, h * 0.21);
+      ctx.quadraticCurveTo(w * 0.50, h * 0.15, w * 0.28, h * 0.21);
+      ctx.fill(); ctx.stroke();
+    },
+  });
+}
+
+// ---------- 4. AYAH (Tallest yet thin & hunched, black kopiah, thin mustache, faded green plaid shirt, wooden cane) ----------
+function makeAyah() {
+  return createCharacterRig({
+    id: 'ayah', height: 1.90, widthScale: 0.86, skin: '#efc49a',
+    armColor: '#6b8e6e', mustache: true, hasCane: true,
+    drawHeadFront(ctx, cx, cy, r) {
+      // Hair sides graying slightly
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.arc(cx - 84, cy - 16, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 84, cy - 16, 16, 0, Math.PI * 2); ctx.fill();
+      // Black kopiah (#222730 with crisp light sheen edge so never flat black block)
+      ctx.fillStyle = '#222730'; ctx.strokeStyle = '#0f1218'; ctx.lineWidth = 8;
+      roundRect(ctx, cx - 86, cy - 118, 172, 68, 16); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx - 66, cy - 102); ctx.lineTo(cx + 66, cy - 102); ctx.stroke();
+    },
+    drawBody(ctx, w, h) {
+      // Thin legs (brown-gray slacks)
+      ctx.lineCap = 'round';
+      for (const lx of [w * 0.42, w * 0.58]) {
+        ctx.strokeStyle = '#181b22'; ctx.lineWidth = 56;
+        ctx.beginPath(); ctx.moveTo(lx, h * 0.58); ctx.lineTo(lx, h * 0.90); ctx.stroke();
+        ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 40;
+        ctx.beginPath(); ctx.moveTo(lx, h * 0.58); ctx.lineTo(lx, h * 0.90); ctx.stroke();
+        ctx.fillStyle = '#3f3f46'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 8;
+        roundRect(ctx, lx - 30, h * 0.88, 66, 38, 14); ctx.fill(); ctx.stroke();
+      }
+      // Thin hunched torso: Faded green plaid shirt ("kemeja kotak-kotak hijau pudar")
+      ctx.fillStyle = '#6b8e6e'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 11;
+      roundRect(ctx, w * 0.29, h * 0.22, w * 0.42, h * 0.40, 38); ctx.fill(); ctx.stroke();
+      // Plaid grid lines
+      ctx.save();
+      roundRect(ctx, w * 0.30, h * 0.23, w * 0.40, h * 0.38, 34); ctx.clip();
+      ctx.strokeStyle = '#4a6b4d'; ctx.lineWidth = 8;
+      for (let x = w * 0.34; x <= w * 0.68; x += 34) {
+        ctx.beginPath(); ctx.moveTo(x, h * 0.22); ctx.lineTo(x, h * 0.62); ctx.stroke();
+      }
+      for (let y = h * 0.28; y <= h * 0.60; y += 36) {
+        ctx.beginPath(); ctx.moveTo(w * 0.28, y); ctx.lineTo(w * 0.72, y); ctx.stroke();
+      }
+      ctx.strokeStyle = '#a3bfa5'; ctx.lineWidth = 3;
+      for (let x = w * 0.36; x <= w * 0.68; x += 68) {
+        ctx.beginPath(); ctx.moveTo(x, h * 0.22); ctx.lineTo(x, h * 0.62); ctx.stroke();
+      }
+      ctx.restore();
+      // Collar & buttons
+      ctx.fillStyle = '#89ab8c'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(w * 0.40, h * 0.22); ctx.lineTo(w * 0.50, h * 0.30); ctx.lineTo(w * 0.60, h * 0.22); ctx.stroke();
+    },
+  });
+}
+
+// ---------- 5. MC (Upright behind podium, slicked hair, square glasses, toga + yellow sash) ----------
+function makeMC() {
+  return createCharacterRig({
+    id: 'mc', height: 1.78, widthScale: 1.0, skin: '#f6d4b2',
+    armColor: '#333d4f', glasses: true,
+    drawHeadFront(ctx, cx, cy, r) {
+      // Slicked-back hair ("rambut klimis")
+      ctx.fillStyle = '#1f2937'; ctx.strokeStyle = '#111827'; ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 12, r + 5, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.quadraticCurveTo(cx, cy - 58, cx - 90, cy - 30);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(cx - 46, cy - 72); ctx.quadraticCurveTo(cx, cy - 92, cx + 48, cy - 70); ctx.stroke();
+    },
+    drawBody(ctx, w, h) {
+      ctx.fillStyle = '#2e3645'; ctx.strokeStyle = '#181b22'; ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.26, h * 0.22); ctx.lineTo(w * 0.74, h * 0.22);
+      ctx.lineTo(w * 0.80, h * 0.90); ctx.lineTo(w * 0.20, h * 0.90);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // White shirt collar + yellow sash
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(w * 0.41, h * 0.22); ctx.lineTo(w * 0.59, h * 0.22); ctx.lineTo(w * 0.50, h * 0.36); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.29, h * 0.23); ctx.lineTo(w * 0.41, h * 0.23);
+      ctx.lineTo(w * 0.71, h * 0.68); ctx.lineTo(w * 0.59, h * 0.72);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    },
+  });
+}
+
+// Helper for non-silhouette audience/graduates in Aula Wisuda (distinct charcoal gowns + colorful sashes/hijabs)
+function makeAudienceGrad(accentColor, isHijab) {
+  const g = new THREE.Group();
+  const tex = makeCanvasTex(256, 384, (ctx, w, h) => {
+    // Charcoal gown (NEVER pure black!)
+    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#141820'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(68, 150); ctx.lineTo(188, 150); ctx.lineTo(212, 360); ctx.lineTo(44, 360); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Colored sash/collar
+    ctx.strokeStyle = accentColor; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(86, 154); ctx.lineTo(128, 224); ctx.lineTo(170, 154); ctx.stroke();
+    // Head
+    if (isHijab) {
+      ctx.fillStyle = accentColor; ctx.strokeStyle = '#141820'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(128, 96, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = '#f3cfa7'; ctx.strokeStyle = '#141820'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(128, 98, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Eyes
+    ctx.fillStyle = '#181b22';
+    ctx.beginPath(); ctx.arc(114, 96, 5, 0, Math.PI * 2); ctx.arc(142, 96, 5, 0, Math.PI * 2); ctx.fill();
+    // Mortarboard cap + gold tassel
+    ctx.fillStyle = '#2d3748'; ctx.strokeStyle = '#141820'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(64, 52); ctx.lineTo(128, 30); ctx.lineTo(192, 52); ctx.lineTo(128, 70); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(136, 52); ctx.lineTo(180, 62); ctx.lineTo(182, 92); ctx.stroke();
+  }).tex;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.85 });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 1.32), mat);
+  m.position.y = 0.68;
+  m.castShadow = true;
+  g.add(m);
+  return g;
+}
+
+// ============================================================================
+// BUILD 5 DISTINCT 3D LOCATION GROUPS
+// ============================================================================
+const aulaGroup = new THREE.Group();
+const diningGroup = new THREE.Group();
+const porchGroup = new THREE.Group();
+const warehouseGroup = new THREE.Group();
+const campusGroup = new THREE.Group();
+scene.add(aulaGroup, diningGroup, porchGroup, warehouseGroup, campusGroup);
+
+// Instantiate canonical characters (re-parented cleanly per active location!)
+const arman = makeArman();
+const salsa = makeSalsa();
+const ibu = makeIbu();
+const ayah = makeAyah();
+const mc = makeMC();
+
+// ----------------------------------------------------------------------------
+// LOCATION 1: AULA WISUDA (Shots 1, 7, 8, 9, 10)
+// ----------------------------------------------------------------------------
+const aulaFloorTex = makeCanvasTex(512, 512, (ctx, w, h) => {
+  ctx.fillStyle = '#d6c6b0'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#c2ae94'; ctx.lineWidth = 3;
+  for (let i = 0; i < w; i += 64) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke(); }
+  for (let j = 0; j < h; j += 128) { ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke(); }
+}).tex;
+aulaFloorTex.wrapS = aulaFloorTex.wrapT = THREE.RepeatWrapping;
+aulaFloorTex.repeat.set(8, 10);
+
+const aulaFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(24, 28),
+  new THREE.MeshStandardMaterial({ map: aulaFloorTex, roughness: 0.65 })
+);
+aulaFloor.rotation.x = -Math.PI / 2;
+aulaFloor.receiveShadow = true;
+aulaGroup.add(aulaFloor);
+
+// Walls
+const aulaBackWall = new THREE.Mesh(
+  new THREE.BoxGeometry(24, 11, 0.5),
+  new THREE.MeshStandardMaterial({ color: '#e5dfd3', roughness: 0.85 })
+);
+aulaBackWall.position.set(0, 5.5, -8.2);
+aulaBackWall.receiveShadow = true;
+aulaGroup.add(aulaBackWall);
+
+for (const sx of [-9.5, 9.5]) {
+  const sw = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5, 11, 26),
+    new THREE.MeshStandardMaterial({ color: '#dcd4c6', roughness: 0.88 })
+  );
+  sw.position.set(sx, 5.5, 2);
+  sw.receiveShadow = true;
+  aulaGroup.add(sw);
+}
+
+// Elevated Blue-Carpeted Stage ("panggung berkarpet biru")
+const stageBase = new THREE.Mesh(
+  new THREE.BoxGeometry(14.5, 0.72, 5.2),
+  new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.9 })
+);
+stageBase.position.set(0, 0.36, -5.2);
+stageBase.receiveShadow = true;
+stageBase.castShadow = true;
+aulaGroup.add(stageBase);
+
+const stageCarpet = new THREE.Mesh(
+  new THREE.BoxGeometry(14.2, 0.05, 5.0),
+  new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.95 })
+);
+stageCarpet.position.set(0, 0.74, -5.2);
+stageCarpet.receiveShadow = true;
+aulaGroup.add(stageCarpet);
+
+// Center aisle runner carpet
+const aisleRunner = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.0, 14.0),
+  new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.9 })
+);
+aisleRunner.rotation.x = -Math.PI / 2;
+aisleRunner.position.set(0, 0.015, 4.4);
+aisleRunner.receiveShadow = true;
+aulaGroup.add(aisleRunner);
+
+// Giant Sharp 3D Banner: "WISUDA PERIODE III, DESEMBER 2026"
+const bannerTex = makeCanvasTex(1600, 440, (ctx, w, h) => {
+  const grd = ctx.createLinearGradient(0, 0, w, h);
+  grd.addColorStop(0, '#1e3a8a'); grd.addColorStop(0.5, '#1d4ed8'); grd.addColorStop(1, '#1e3a8a');
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 18;
+  ctx.strokeRect(20, 20, w - 40, h - 40);
+  ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 4;
+  ctx.strokeRect(38, 38, w - 76, h - 76);
+  // Subtle decorative cap emblem
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath(); ctx.moveTo(w/2 - 64, 92); ctx.lineTo(w/2, 68); ctx.lineTo(w/2 + 64, 92); ctx.lineTo(w/2, 114); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 94px Montserrat, Arial Black, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('WISUDA PERIODE III', w / 2, 238);
+  ctx.fillStyle = '#fde047';
+  ctx.font = '800 66px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('DESEMBER 2026', w / 2, 344);
+}).tex;
+const bannerMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(9.6, 2.64),
+  new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.55 })
+);
+bannerMesh.position.set(0, 4.15, -7.85);
+aulaGroup.add(bannerMesh);
+
+// Wooden Podium + Microphone on Stage Left
+const podium = new THREE.Group();
+const podBody = new THREE.Mesh(
+  new THREE.BoxGeometry(0.85, 1.18, 0.55),
+  new THREE.MeshStandardMaterial({ color: '#6b3e26', roughness: 0.65 })
+);
+podBody.position.y = 0.59; podBody.castShadow = true; podBody.receiveShadow = true;
+const podTop = new THREE.Mesh(
+  new THREE.BoxGeometry(1.02, 0.08, 0.72),
+  new THREE.MeshStandardMaterial({ color: '#4a2918', roughness: 0.5 })
+);
+podTop.position.set(0, 1.22, 0.04); podTop.rotation.x = 0.14;
+const micStem = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.015, 0.015, 0.36, 8),
+  new THREE.MeshStandardMaterial({ color: '#1f2937', metalness: 0.7, roughness: 0.3 })
+);
+micStem.position.set(0.22, 1.38, 0.14); micStem.rotation.x = -0.3;
+const micHead = new THREE.Mesh(
+  new THREE.SphereGeometry(0.04, 10, 10),
+  new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.8, roughness: 0.25 })
+);
+micHead.position.set(0.22, 1.54, 0.08);
+podium.add(podBody, podTop, micStem, micHead);
+podium.position.set(-2.0, 0.76, -4.1);
+aulaGroup.add(podium);
+
+// Rows of Chairs & Seated Graduates (clean center aisle x = -1.1..+1.1)
+const audienceMembers = [];
+const accentPalette = ['#facc15', '#38bdf8', '#f472b6', '#34d399', '#fb923c', '#a78bfa'];
+for (let row = 0; row < 4; row++) {
+  const rz = -0.8 + row * 1.95;
+  for (const side of [-1, 1]) {
+    for (let col = 0; col < 3; col++) {
+      const rx = side * (1.85 + col * 1.25);
+      // Chair
+      const ch = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.86, 0.55),
+        new THREE.MeshStandardMaterial({ color: '#7f1d1d', roughness: 0.85 })
+      );
+      ch.position.set(rx, 0.43, rz + 0.16);
+      ch.castShadow = true; ch.receiveShadow = true;
+      aulaGroup.add(ch);
+      // Skip front-right seats (row 0, side 1, col 0 & 1) where Ibu & Ayah sit in Shot 9!
+      if (row === 0 && side === 1 && col < 2) continue;
+      const g = makeAudienceGrad(accentPalette[(row * 3 + col + (side > 0 ? 2 : 0)) % accentPalette.length], (row + col) % 2 === 0);
+      g.position.set(rx, 0.22, rz);
+      g.userData = { baseY: 0.22, side, phase: row * 1.3 + col * 0.7 };
+      aulaGroup.add(g);
+      audienceMembers.push(g);
+    }
+  }
+}
+
+// Golden Spotlight Beam Cone visual (visible in Payoff Shots 7-9!)
+const beamMat = new THREE.MeshBasicMaterial({
+  color: '#fde68a', transparent: true, opacity: 0.0,
+  side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const spotBeam = new THREE.Mesh(new THREE.ConeGeometry(1.9, 9.2, 24, 1, true), beamMat);
+spotBeam.position.set(2.4, 4.6, 6.2);
+aulaGroup.add(spotBeam);
+
+// ----------------------------------------------------------------------------
+// LOCATION 2: RUANG MAKAN (Shots 2 & 3)
+// ----------------------------------------------------------------------------
+const diningFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(16, 16),
+  new THREE.MeshStandardMaterial({ color: '#cbb99e', roughness: 0.82 })
+);
+diningFloor.rotation.x = -Math.PI / 2;
+diningFloor.receiveShadow = true;
+diningGroup.add(diningFloor);
+
+const diningWallMat = new THREE.MeshStandardMaterial({ color: '#ebe1cf', roughness: 0.92 });
+const dBackWall = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 0.4), diningWallMat);
+dBackWall.position.set(0, 4, -4.5); dBackWall.receiveShadow = true;
+const dLeftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 8, 16), diningWallMat);
+dLeftWall.position.set(-5.8, 4, 0); dLeftWall.receiveShadow = true;
+diningGroup.add(dBackWall, dLeftWall);
+
+// Wooden Dining Table
+const dTableTop = new THREE.Mesh(
+  new THREE.BoxGeometry(3.4, 0.14, 1.7),
+  new THREE.MeshStandardMaterial({ color: '#8b5a2b', roughness: 0.65 })
+);
+dTableTop.position.set(0, 0.84, 0);
+dTableTop.castShadow = true; dTableTop.receiveShadow = true;
+diningGroup.add(dTableTop);
+for (const [lx, lz] of [[-1.5, -0.7], [1.5, -0.7], [-1.5, 0.7], [1.5, 0.7]]) {
+  const leg = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 0.84, 0.12),
+    new THREE.MeshStandardMaterial({ color: '#6b421c', roughness: 0.7 })
+  );
+  leg.position.set(lx, 0.42, lz); leg.castShadow = true;
+  diningGroup.add(leg);
+}
+
+// Pendant Hanging Lamp ("lampu gantung")
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.2, 8), new THREE.MeshStandardMaterial({ color: '#1f2937' }));
+cord.position.set(0, 4.3, 0);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(0.48, 0.36, 18), new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.5 }));
+shade.position.set(0, 3.25, 0);
+const diningBulbMat = new THREE.MeshBasicMaterial({ color: '#fff3c4' });
+const diningBulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), diningBulbMat);
+diningBulb.position.set(0, 3.08, 0);
+diningGroup.add(cord, shade, diningBulb);
+
+// Empty Ceramic Plates ("piring kosong") & Study Books on sides (keep center clear for bill/envelope insert!)
+for (const px of [-1.25, 1.25]) {
+  const plate = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.16, 0.035, 20),
+    new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.3 })
+  );
+  plate.position.set(px, 0.93, 0.44); plate.castShadow = true;
+  diningGroup.add(plate);
+}
+const studyBook1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.40), new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.7 }));
+studyBook1.position.set(-1.12, 0.94, -0.22); studyBook1.rotation.y = 0.18;
+const studyBook2 = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.05, 0.38), new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.7 }));
+studyBook2.position.set(1.12, 0.94, -0.22); studyBook2.rotation.y = -0.15;
+diningGroup.add(studyBook1, studyBook2);
+
+// Ayah's Wooden Chair on Right
+const ayahChair = new THREE.Group();
+const acSeat = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.75), new THREE.MeshStandardMaterial({ color: '#784421' }));
+acSeat.position.y = 0.54;
+const acBack = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.85, 0.08), new THREE.MeshStandardMaterial({ color: '#784421' }));
+acBack.position.set(0, 0.96, -0.34);
+ayahChair.add(acSeat, acBack);
+ayahChair.position.set(2.55, 0, -0.35);
+diningGroup.add(ayahChair);
+
+// 3D UKT Bill Prop on Table (Shot 2 Insert: "UKT SEMESTER 5: Rp3.800.000" + 3D Yellow Highlighter!)
+const uktBillGroup = new THREE.Group();
+const uktBillTex = makeCanvasTex(960, 680, (ctx, w, h) => {
+  ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 10; ctx.strokeRect(12, 12, w - 24, h - 24);
+  // Header strip
+  ctx.fillStyle = '#1e3a8a'; ctx.fillRect(28, 28, w - 56, 108);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 44px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('SURAT TAGIHAN KULIAH', w / 2, 96);
+  ctx.fillStyle = '#334155'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('PERIODE: DESEMBER 2026', 64, 210);
+  ctx.fillStyle = '#0f172a'; ctx.font = '900 50px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('UKT SEMESTER 5:', 64, 326);
+  ctx.fillStyle = '#b91c1c'; ctx.font = '900 84px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('Rp3.800.000', 64, 444);
+  ctx.fillStyle = '#475569'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('Total per mahasiswa: Rp3,8 juta', 64, 526);
+  ctx.fillStyle = '#64748b'; ctx.font = '800 28px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('STATUS: BELUM LUNAS  •  2 ANAK', 64, 602);
+}).tex;
+const uktBillMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.18, 0.84),
+  new THREE.MeshStandardMaterial({ map: uktBillTex, roughness: 0.8 })
+);
+uktBillMesh.rotation.x = -Math.PI / 2;
+uktBillMesh.position.y = 0.008;
+uktBillGroup.add(uktBillMesh);
+
+// 3D Yellow Highlighter Circle drawn cleanly ON the 3D bill mesh!
+const hlCircleCv = document.createElement('canvas');
+hlCircleCv.width = 960; hlCircleCv.height = 680;
+const hlCircleCtx = hlCircleCv.getContext('2d');
+const hlCircleTex = new THREE.CanvasTexture(hlCircleCv);
+hlCircleTex.colorSpace = THREE.SRGBColorSpace;
+function updateBillHighlight(prog) {
+  hlCircleCtx.clearRect(0, 0, 960, 680);
+  if (prog <= 0.01) { hlCircleTex.needsUpdate = true; return; }
+  hlCircleCtx.strokeStyle = 'rgba(250, 204, 21, 0.88)';
+  hlCircleCtx.lineWidth = 26;
+  hlCircleCtx.lineCap = 'round';
+  hlCircleCtx.beginPath();
+  hlCircleCtx.ellipse(360, 412, 315, 76, -0.02, -Math.PI * 0.85, -Math.PI * 0.85 + Math.PI * 2.08 * Math.min(1, prog));
+  hlCircleCtx.stroke();
+  hlCircleTex.needsUpdate = true;
+}
+const billHlOverlay = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.18, 0.84),
+  new THREE.MeshBasicMaterial({ map: hlCircleTex, transparent: true, depthWrite: false })
+);
+billHlOverlay.rotation.x = -Math.PI / 2;
+billHlOverlay.position.y = 0.018;
+uktBillGroup.add(billHlOverlay);
+
+// 3D Yellow Highlighter Pen ("spidol kuning 3D")
+function makeYellowMarker3D() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.036, 0.038, 0.42, 14),
+    new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.35 })
+  );
+  body.position.y = 0.26;
+  const collar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.024, 0.036, 0.06, 14),
+    new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.4 })
+  );
+  collar.position.y = 0.04;
+  const tip = new THREE.Mesh(
+    new THREE.ConeGeometry(0.022, 0.06, 10),
+    new THREE.MeshBasicMaterial({ color: '#fef08a' })
+  );
+  tip.rotation.x = Math.PI;
+  tip.position.y = -0.005;
+  g.add(body, collar, tip);
+  g.rotation.z = -0.42;
+  g.rotation.x = 0.25;
+  return g;
+}
+const billMarker = makeYellowMarker3D();
+billMarker.visible = false;
+uktBillGroup.add(billMarker);
+uktBillGroup.position.set(0, 0.915, 0.05);
+diningGroup.add(uktBillGroup);
+
+// Shot 3 Props: "SURAT PHK" Envelope + Open Coin Envelope ("uang receh")
+const phkGroup = new THREE.Group();
+const phkTex = makeCanvasTex(760, 460, (ctx, w, h) => {
+  ctx.fillStyle = '#d6b482'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#785a32'; ctx.lineWidth = 10; ctx.strokeRect(10, 10, w - 20, h - 20);
+  // Flap lines
+  ctx.beginPath(); ctx.moveTo(10, 10); ctx.lineTo(w / 2, 165); ctx.lineTo(w - 10, 10); ctx.stroke();
+  // Red stamp box
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(110, 185, 540, 195);
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 12; ctx.strokeRect(110, 185, 540, 195);
+  ctx.fillStyle = '#dc2626'; ctx.font = '900 84px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('SURAT PHK', w / 2, 290);
+  ctx.fillStyle = '#334155'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('PEMUTUSAN HUBUNGAN KERJA', w / 2, 352);
+}).tex;
+const phkEnv = new THREE.Mesh(
+  new THREE.BoxGeometry(0.86, 0.024, 0.54),
+  new THREE.MeshStandardMaterial({ map: phkTex, roughness: 0.85 })
+);
+phkEnv.position.set(-0.56, 0.012, -0.36);
+phkEnv.rotation.y = 0.16;
+phkGroup.add(phkEnv);
+
+// Open Coin Envelope with 3D metallic coins ("amplop berisi uang receh")
+const coinEnvTex = makeCanvasTex(640, 420, (ctx, w, h) => {
+  ctx.fillStyle = '#e7dec8'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#78716c'; ctx.lineWidth = 10; ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.fillStyle = '#475569'; ctx.font = '900 44px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('SISA TABUNGAN', w / 2, 110);
+  ctx.fillStyle = '#dc2626'; ctx.font = '800 34px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('UANG RECEH TERSISA', w / 2, 168);
+}).tex;
+const coinEnv = new THREE.Mesh(
+  new THREE.BoxGeometry(0.92, 0.022, 0.62),
+  new THREE.MeshStandardMaterial({ map: coinEnvTex, roughness: 0.85 })
+);
+coinEnv.position.set(0.18, 0.015, 0.14);
+phkGroup.add(coinEnv);
+
+const coinPositions = [[0.02, 0.24], [0.16, 0.28], [0.30, 0.20], [0.10, 0.14], [0.24, 0.34], [0.38, 0.29], [-0.04, 0.16]];
+coinPositions.forEach(([cx, cz], idx) => {
+  const coin = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.056, 0.056, 0.016, 20),
+    new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? '#e2e8f0' : '#fbbf24', metalness: 0.72, roughness: 0.26 })
+  );
+  coin.position.set(cx, 0.034 + (idx === 4 ? 0.016 : 0), cz);
+  coin.castShadow = true;
+  phkGroup.add(coin);
+});
+phkGroup.position.set(0, 0.915, 0.02);
+phkGroup.visible = false;
+diningGroup.add(phkGroup);
+
+// ----------------------------------------------------------------------------
+// LOCATION 3: TERAS MALAM (Shots 4 & 5)
+// ----------------------------------------------------------------------------
+const porchFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 8),
+  new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.88 })
+);
+porchFloor.rotation.x = -Math.PI / 2;
+porchFloor.position.set(0, 0, -0.5);
+porchFloor.receiveShadow = true;
+porchGroup.add(porchFloor);
+
+// Asphalt night street in front of porch
+const streetFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(36, 18),
+  new THREE.MeshStandardMaterial({ color: '#1e2430', roughness: 0.95 })
+);
+streetFloor.rotation.x = -Math.PI / 2;
+streetFloor.position.set(4, -0.18, 8.5);
+streetFloor.receiveShadow = true;
+porchGroup.add(streetFloor);
+
+// Porch curb step
+const porchStep = new THREE.Mesh(
+  new THREE.BoxGeometry(14, 0.20, 0.5),
+  new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.9 })
+);
+porchStep.position.set(0, -0.09, 3.2);
+porchGroup.add(porchStep);
+
+// House Front Wall & Front Door with Warm Sliver Inside
+const houseWall = new THREE.Mesh(
+  new THREE.BoxGeometry(14, 6.2, 0.5),
+  new THREE.MeshStandardMaterial({ color: '#47433c', roughness: 0.92 })
+);
+houseWall.position.set(0, 3.1, -3.5);
+houseWall.receiveShadow = true;
+porchGroup.add(houseWall);
+
+const doorFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(1.55, 2.55, 0.20),
+  new THREE.MeshStandardMaterial({ color: '#3b2414', roughness: 0.8 })
+);
+doorFrame.position.set(-1.35, 1.28, -3.22);
+porchGroup.add(doorFrame);
+
+const doorGlow = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.25, 2.35),
+  new THREE.MeshBasicMaterial({ color: '#f5b963' })
+);
+doorGlow.position.set(-1.35, 1.24, -3.11);
+porchGroup.add(doorGlow);
+
+// Wooden Bench on Porch
+const bench = new THREE.Mesh(
+  new THREE.BoxGeometry(1.75, 0.48, 0.62),
+  new THREE.MeshStandardMaterial({ color: '#5c3a21', roughness: 0.85 })
+);
+bench.position.set(0.35, 0.24, -1.35);
+bench.castShadow = true; bench.receiveShadow = true;
+porchGroup.add(bench);
+
+// Single Dim Yellow Hanging Porch Bulb ("satu lampu kuning redup")
+const pCord = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.4, 8), new THREE.MeshStandardMaterial({ color: '#111827' }));
+pCord.position.set(0.2, 4.1, -0.9);
+const pBulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), new THREE.MeshBasicMaterial({ color: '#fcd34d' }));
+pBulb.position.set(0.2, 3.4, -0.9);
+porchGroup.add(pCord, pBulb);
+
+// 3D Used Motorbike with Courier Delivery Box ("motor bekas berbox kurir")
+const motoGroup = new THREE.Group();
+const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.14, 18);
+const wheelMat = new THREE.MeshStandardMaterial({ color: '#1f2937', roughness: 0.85 });
+const wFront = new THREE.Mesh(wheelGeo, wheelMat); wFront.rotation.x = Math.PI / 2; wFront.position.set(0.76, 0.34, 0); wFront.castShadow = true;
+const wBack = new THREE.Mesh(wheelGeo, wheelMat); wBack.rotation.x = Math.PI / 2; wBack.position.set(-0.72, 0.34, 0); wBack.castShadow = true;
+const motoBody = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.42, 0.34), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.6 }));
+motoBody.position.set(0.05, 0.66, 0); motoBody.castShadow = true;
+const motoFront = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.72, 0.32), new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.55 }));
+motoFront.position.set(0.58, 0.86, 0); motoFront.rotation.z = 0.22;
+const motoSeat = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.34), new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 }));
+motoSeat.position.set(-0.12, 0.90, 0);
+const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.72, 8), new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.7 }));
+handleBar.rotation.x = Math.PI / 2; handleBar.position.set(0.50, 1.18, 0);
+
+// Courier Box on Rear Rack (generic "KURIR" label — NO real brand!)
+const boxTex = makeCanvasTex(384, 384, (ctx, w, h) => {
+  ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#181b22'; ctx.lineWidth = 14; ctx.strokeRect(8, 8, w - 16, h - 16);
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(16, 250, w - 32, 34);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 72px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('KURIR', w / 2, 180);
+}).tex;
+const courierBox = new THREE.Mesh(
+  new THREE.BoxGeometry(0.62, 0.58, 0.54),
+  new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.65 })
+);
+courierBox.position.set(-0.76, 1.18, 0); courierBox.castShadow = true;
+
+// Headlight & Beam Cone (lit in Shot 5 riding out!)
+const headLamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+headLamp.position.set(0.74, 0.96, 0);
+const headBeamMat = new THREE.MeshBasicMaterial({ color: '#fef9c3', transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+const headBeam = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4.2, 16, 1, true), headBeamMat);
+headBeam.rotation.z = Math.PI / 2;
+headBeam.position.set(2.85, 0.78, 0);
+motoGroup.add(wFront, wBack, motoBody, motoFront, motoSeat, handleBar, courierBox, headLamp, headBeam);
+motoGroup.position.set(2.35, 0, 0.45);
+porchGroup.add(motoGroup);
+
+// Shot 4 Insert Prop: Tearing 3D UKT Bill (Left & Right Halves!)
+const tearGroup = new THREE.Group();
+function makeTearHalf(isRight) {
+  const tex = makeCanvasTex(480, 680, (ctx, w, h) => {
+    ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 10;
+    if (!isRight) {
+      ctx.strokeRect(12, 12, w + 40, h - 24);
+      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(28, 28, w - 28, 108);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 42px Montserrat, Arial Black, sans-serif'; ctx.fillText('SURAT TAGIH', 48, 96);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 48px Montserrat, Arial Black, sans-serif'; ctx.fillText('UKT SEM 5:', 48, 300);
+      ctx.fillStyle = '#b91c1c'; ctx.font = '900 76px Montserrat, Arial Black, sans-serif'; ctx.fillText('Rp3.800', 48, 418);
+      ctx.fillStyle = '#475569'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif'; ctx.fillText('Desember 2026', 48, 520);
+    } else {
+      ctx.strokeRect(-52, 12, w + 40, h - 24);
+      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 28, w - 28, 108);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 42px Montserrat, Arial Black, sans-serif'; ctx.fillText('AN KULIAH', 10, 96);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 48px Montserrat, Arial Black, sans-serif'; ctx.fillText('ARMAN', 16, 300);
+      ctx.fillStyle = '#b91c1c'; ctx.font = '900 76px Montserrat, Arial Black, sans-serif'; ctx.fillText('.000', 10, 418);
+      ctx.fillStyle = '#64748b'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif'; ctx.fillText('Rp3,8 juta', 16, 520);
+    }
+    // Jagged tear edge
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    const edgeX = isRight ? 4 : w - 4;
+    for (let y = 0; y <= h; y += 34) {
+      ctx.lineTo(edgeX + (y % 68 === 0 ? 0 : (isRight ? 10 : -10)), y);
+    }
+    ctx.stroke();
+  }).tex;
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.46, 0.65),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide })
+  );
+  // Hand gripping edge
+  const hand = new THREE.Mesh(
+    new THREE.SphereGeometry(0.085, 12, 12),
+    new THREE.MeshStandardMaterial({ color: '#f5cfa8', roughness: 0.75 })
+  );
+  hand.position.set(isRight ? 0.22 : -0.22, -0.08, 0.05);
+  m.add(hand);
+  return m;
+}
+const tearL = makeTearHalf(false);
+const tearR = makeTearHalf(true);
+tearGroup.add(tearL, tearR);
+tearGroup.position.set(0.35, 1.38, -0.25);
+tearGroup.visible = false;
+porchGroup.add(tearGroup);
+
+// ----------------------------------------------------------------------------
+// LOCATION 4: GUDANG MALAM (Shot 6)
+// ----------------------------------------------------------------------------
+const whFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(18, 18),
+  new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.92 })
+);
+whFloor.rotation.x = -Math.PI / 2; whFloor.receiveShadow = true;
+warehouseGroup.add(whFloor);
+
+const whBackWall = new THREE.Mesh(
+  new THREE.BoxGeometry(18, 8, 0.5),
+  new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.95 })
+);
+whBackWall.position.set(0, 4, -4.5); whBackWall.receiveShadow = true;
+warehouseGroup.add(whBackWall);
+
+// Iron Door with Sharp 3D Painted Text: "TUTUP" ("pintu besi bertulisan TUTUP")
+const doorTutupTex = makeCanvasTex(640, 820, (ctx, w, h) => {
+  ctx.fillStyle = '#3f4c5e'; ctx.fillRect(0, 0, w, h);
+  // Corrugated horizontal ribs
+  for (let y = 0; y < h; y += 36) {
+    ctx.fillStyle = y % 72 === 0 ? '#334155' : '#475569';
+    ctx.fillRect(0, y, w, 18);
+  }
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 18; ctx.strokeRect(9, 9, w - 18, h - 18);
+  // Painted sign board bolted to iron door
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(92, 260, w - 184, 180);
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 14; ctx.strokeRect(92, 260, w - 184, 180);
+  ctx.fillStyle = '#dc2626'; ctx.font = '900 112px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('TUTUP', w / 2, 390);
+}).tex;
+const ironDoor = new THREE.Mesh(
+  new THREE.BoxGeometry(2.8, 3.6, 0.14),
+  new THREE.MeshStandardMaterial({ map: doorTutupTex, roughness: 0.55, metalness: 0.35 })
+);
+ironDoor.position.set(0, 1.8, -4.18);
+ironDoor.receiveShadow = true;
+warehouseGroup.add(ironDoor);
+
+// Cool Bluish Neon Tube Lights overhead
+const neonTube = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.055, 0.055, 4.6, 12),
+  new THREE.MeshBasicMaterial({ color: '#dbeafe' })
+);
+neonTube.rotation.z = Math.PI / 2;
+neonTube.position.set(0, 4.85, -1.2);
+warehouseGroup.add(neonTube);
+
+// Stacked 3D Rice Sacks ("karung beras")
+function makeRiceSack(x, y, z, ry = 0) {
+  const s = new THREE.Mesh(
+    new THREE.BoxGeometry(0.86, 0.38, 0.54),
+    new THREE.MeshStandardMaterial({ color: '#d6ccb8', roughness: 0.92 })
+  );
+  s.position.set(x, y, z); s.rotation.y = ry;
+  s.castShadow = true; s.receiveShadow = true;
+  warehouseGroup.add(s);
+}
+for (let row = 0; row < 4; row++) {
+  makeRiceSack(-2.6, 0.19 + row * 0.37, -2.5, 0.08 * row);
+  makeRiceSack(-1.65, 0.19 + row * 0.37, -2.6, -0.05 * row);
+}
+for (let row = 0; row < 3; row++) {
+  makeRiceSack(-2.3, 0.19 + row * 0.37, -1.6, 0.12);
+}
+
+// Concrete Steps on Right (for Arman eating nasi bungkus alone)
+for (let i = 0; i < 3; i++) {
+  const step = new THREE.Mesh(
+    new THREE.BoxGeometry(2.6, 0.34, 0.65),
+    new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.92 })
+  );
+  step.position.set(2.55, 0.17 + i * 0.34, -1.2 - i * 0.60);
+  step.castShadow = true; step.receiveShadow = true;
+  warehouseGroup.add(step);
+}
+
+// Carried Rice Sack prop (attached near Arman in Shot 6a)
+const carriedSack = new THREE.Mesh(
+  new THREE.BoxGeometry(0.76, 0.34, 0.44),
+  new THREE.MeshStandardMaterial({ color: '#e2d7c1', roughness: 0.9 })
+);
+carriedSack.castShadow = true;
+carriedSack.visible = false;
+warehouseGroup.add(carriedSack);
+
+// 3D Paper-wrapped Nasi Bungkus (Shot 6b)
+const nasiBungkus = new THREE.Group();
+const nbWrap = new THREE.Mesh(
+  new THREE.BoxGeometry(0.32, 0.10, 0.24),
+  new THREE.MeshStandardMaterial({ color: '#b48a5a', roughness: 0.85 })
+);
+const nbRice = new THREE.Mesh(
+  new THREE.SphereGeometry(0.095, 10, 8),
+  new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.9 })
+);
+nbRice.scale.set(1.2, 0.55, 1.0); nbRice.position.y = 0.06;
+nasiBungkus.add(nbWrap, nbRice);
+nasiBungkus.position.set(2.45, 0.96, -0.82);
+nasiBungkus.visible = false;
+warehouseGroup.add(nasiBungkus);
+
+// Shot 6c Insert: Sharp 3D Smartphone ("PEMBAYARAN UKT: SALSA, BERHASIL" + 3D Yellow Highlighter!)
+const phoneGroup = new THREE.Group();
+const phoneBody = new THREE.Mesh(
+  new THREE.BoxGeometry(0.72, 1.32, 0.06),
+  new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.3, metalness: 0.5 })
+);
+phoneGroup.add(phoneBody);
+
+const phoneScreenTex = makeCanvasTex(640, 1140, (ctx, w, h) => {
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, w, h);
+  // Green header bar
+  ctx.fillStyle = '#15803d'; ctx.fillRect(0, 0, w, 210);
+  // Check circle
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(w / 2, 108, 52, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#15803d'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(w / 2 - 22, 108); ctx.lineTo(w / 2 - 4, 128); ctx.lineTo(w / 2 + 26, 88); ctx.stroke();
+  // Text content
+  ctx.fillStyle = '#1e293b'; ctx.font = '900 42px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('PEMBAYARAN UKT:', w / 2, 315);
+  ctx.fillStyle = '#1d4ed8'; ctx.font = '900 72px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('SALSA', w / 2, 420);
+  // Status pill
+  roundRect(ctx, 110, 468, 420, 96, 48); ctx.fillStyle = '#dcfce7'; ctx.fill();
+  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = '#15803d'; ctx.font = '900 54px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('BERHASIL', w / 2, 535);
+  // Divider & details
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(60, 620); ctx.lineTo(w - 60, 620); ctx.stroke();
+  ctx.fillStyle = '#0f172a'; ctx.font = '900 58px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('Rp3.800.000', w / 2, 720);
+  ctx.fillStyle = '#475569'; ctx.font = '800 34px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('(Rp3,8 juta — UKT Sem 5)', w / 2, 785);
+  ctx.fillStyle = '#64748b'; ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('DESEMBER 2026 • LUNAS', w / 2, 880);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '800 26px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('RESI: UKT-2026-1208', w / 2, 950);
+}).tex;
+const phoneScreen = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.64, 1.16),
+  new THREE.MeshBasicMaterial({ map: phoneScreenTex })
+);
+phoneScreen.position.z = 0.036;
+phoneGroup.add(phoneScreen);
+
+// 3D Yellow Highlighter Overlay ON the 3D Phone Screen circling "SALSA" & "BERHASIL"
+const phoneHlCv = document.createElement('canvas');
+phoneHlCv.width = 640; phoneHlCv.height = 1140;
+const phoneHlCtx = phoneHlCv.getContext('2d');
+const phoneHlTex = new THREE.CanvasTexture(phoneHlCv);
+phoneHlTex.colorSpace = THREE.SRGBColorSpace;
+function updatePhoneHighlight(prog) {
+  phoneHlCtx.clearRect(0, 0, 640, 1140);
+  if (prog <= 0.01) { phoneHlTex.needsUpdate = true; return; }
+  phoneHlCtx.strokeStyle = 'rgba(250, 204, 21, 0.90)';
+  phoneHlCtx.lineWidth = 22;
+  phoneHlCtx.lineCap = 'round';
+  phoneHlCtx.beginPath();
+  phoneHlCtx.ellipse(320, 468, 255, 138, -0.03, -Math.PI * 0.85, -Math.PI * 0.85 + Math.PI * 2.08 * Math.min(1, prog));
+  phoneHlCtx.stroke();
+  phoneHlTex.needsUpdate = true;
+}
+const phoneHlOverlay = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.64, 1.16),
+  new THREE.MeshBasicMaterial({ map: phoneHlTex, transparent: true, depthWrite: false })
+);
+phoneHlOverlay.position.z = 0.044;
+phoneGroup.add(phoneHlOverlay);
+
+const phoneMarker = makeYellowMarker3D();
+phoneMarker.rotation.set(0.95, 0, -0.35);
+phoneMarker.visible = false;
+phoneGroup.add(phoneMarker);
+phoneGroup.position.set(2.55, 1.65, 1.2);
+phoneGroup.visible = false;
+warehouseGroup.add(phoneGroup);
+
+// ----------------------------------------------------------------------------
+// LOCATION 5: MEJA BELAJAR -> JALAN KAMPUS PAGI (Shot 11)
+// ----------------------------------------------------------------------------
+// Sub-group A: Warm study desk with laptop & books
+const deskSubGroup = new THREE.Group();
+const deskRoomFloor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: '#d8c3a5', roughness: 0.85 }));
+deskRoomFloor.rotation.x = -Math.PI / 2;
+const deskRoomWall = new THREE.Mesh(new THREE.BoxGeometry(12, 7, 0.4), new THREE.MeshStandardMaterial({ color: '#f3e5d0', roughness: 0.9 }));
+deskRoomWall.position.set(0, 3.5, -2.8);
+const studyDesk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 1.2), new THREE.MeshStandardMaterial({ color: '#8b5a2b', roughness: 0.65 }));
+studyDesk.position.set(0, 0.86, 0.25); studyDesk.castShadow = true; studyDesk.receiveShadow = true;
+// Open 3D Laptop
+const lapBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.42), new THREE.MeshStandardMaterial({ color: '#64748b', metalness: 0.5, roughness: 0.35 }));
+lapBase.position.set(-0.18, 0.94, 0.22);
+const lapScreenTex = makeCanvasTex(384, 240, (ctx, w, h) => {
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#38bdf8'; ctx.fillRect(18, 18, w - 36, 42);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 28px Montserrat, Arial Black, sans-serif'; ctx.fillText('MATERI KULIAH', 32, 48);
+  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(24, 84, 240, 16); ctx.fillRect(24, 114, 290, 16); ctx.fillRect(24, 144, 210, 16);
+  ctx.fillStyle = '#f97316'; ctx.fillRect(24, 184, 140, 26);
+}).tex;
+const lapLid = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.40, 0.03), new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.4 }));
+lapLid.position.set(-0.18, 1.12, 0.02); lapLid.rotation.x = -0.22;
+const lapScr = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.34), new THREE.MeshBasicMaterial({ map: lapScreenTex }));
+lapScr.position.set(0, 0, 0.018); lapLid.add(lapScr);
+// Stacked books next to laptop
+const bkA = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.30), new THREE.MeshStandardMaterial({ color: '#2563eb' }));
+bkA.position.set(0.58, 0.96, 0.24);
+const bkB = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.07, 0.28), new THREE.MeshStandardMaterial({ color: '#ea580c' }));
+bkB.position.set(0.58, 1.035, 0.24); bkB.rotation.y = 0.12;
+deskSubGroup.add(deskRoomFloor, deskRoomWall, studyDesk, lapBase, lapLid, bkA, bkB);
+campusGroup.add(deskSubGroup);
+
+// Sub-group B: Bright Saturated Morning Campus Road & Generic Gate ("KAMPUS")
+const roadSubGroup = new THREE.Group();
+const campusGround = new THREE.Mesh(new THREE.PlaneGeometry(40, 44), new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.95 }));
+campusGround.rotation.x = -Math.PI / 2; campusGround.receiveShadow = true;
+const campusPath = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 34), new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.82 }));
+campusPath.rotation.x = -Math.PI / 2; campusPath.position.set(0, 0.02, -4); campusPath.receiveShadow = true;
+roadSubGroup.add(campusGround, campusPath);
+
+// Lush Green Trees lining morning walkway
+for (const tz of [2.5, -1.5, -5.5, -9.5]) {
+  for (const sx of [-3.6, 3.6]) {
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 2.2, 8), new THREE.MeshStandardMaterial({ color: '#784421', roughness: 0.9 }));
+    tr.position.set(sx, 1.1, tz); tr.castShadow = true;
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.15, 12, 10), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.85 }));
+    crown.position.set(sx, 2.75, tz); crown.castShadow = true;
+    roadSubGroup.add(tr, crown);
+  }
+}
+
+// Generic Architectural Campus Gate (NO real university name!)
+const pillarMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.6 });
+const pilL = new THREE.Mesh(new THREE.BoxGeometry(0.85, 4.4, 0.85), pillarMat); pilL.position.set(-2.6, 2.2, -11.5); pilL.castShadow = true;
+const pilR = new THREE.Mesh(new THREE.BoxGeometry(0.85, 4.4, 0.85), pillarMat); pilR.position.set(2.6, 2.2, -11.5); pilR.castShadow = true;
+const gateArch = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.05, 0.95), new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.5 }));
+gateArch.position.set(0, 4.55, -11.5); gateArch.castShadow = true;
+const gateSignTex = makeCanvasTex(960, 220, (ctx, w, h) => {
+  ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 10; ctx.strokeRect(12, 12, w - 24, h - 24);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 108px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('KAMPUS', w / 2, 148);
+}).tex;
+const gateSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.92), new THREE.MeshBasicMaterial({ map: gateSignTex }));
+gateSign.position.set(0, 4.55, -11.0);
+// Background generic campus building
+const campusBldg = new THREE.Mesh(new THREE.BoxGeometry(11, 5.2, 3), new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.75 }));
+campusBldg.position.set(0, 2.6, -18.5);
+roadSubGroup.add(pilL, pilR, gateArch, gateSign, campusBldg);
+roadSubGroup.visible = false;
+campusGroup.add(roadSubGroup);
+
+// ============================================================================
+// TOPIC LABELS & ICONS (Every shot with new info has a colored capsule!)
+// ============================================================================
+const ICONS = {
+  alert: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  book:  `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" width="38" height="38" fill="#fff" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  cap:   `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+};
+
+// Exact topic labels timed tightly to timeline_data.json shots & segments
+const TOPIC_SCHEDULE = [
+  { s: 0.15, e: S['1'].end - 0.08, cls: 'red', icon: 'alert', text: 'TOGA ITU BUKAN UNTUKNYA' },
+  { s: S['2'].start + 0.10, e: SEGS.s02a.end + 0.12, cls: 'blue', icon: 'book', text: 'KULIAH BERDUA' },
+  { s: SEGS.s02b.start, e: S['2'].end - 0.08, cls: 'green', icon: 'heart', text: 'AYAH MASIH KUAT' },
+  { s: S['3'].start + 0.10, e: SEGS.s03a.start + 1.85, cls: 'red', icon: 'alert', text: 'DIPHK' },
+  { s: SEGS.s03a.start + 1.90, e: S['3'].end - 0.08, cls: 'red', icon: 'alert', text: 'TABUNGAN HABIS' },
+  { s: S['4'].start + 0.10, e: S['4'].end - 0.08, cls: 'red', icon: 'alert', text: 'DUA ANAK SEKALIGUS NGGAK MUNGKIN' },
+  { s: S['5'].start + 0.10, e: S['5'].end - 0.08, cls: 'green', icon: 'heart', text: 'KAMU HARUS JADI' },
+  { s: S['6'].start + 0.10, e: S['6'].end - 0.08, cls: 'blue', icon: 'clock', text: 'KERJA PAGI SAMPAI MALAM' },
+  { s: S['7'].start + 0.10, e: SEGS.s07a.end + 0.10, cls: 'blue', icon: 'cap', text: 'LULUSAN TERBAIK' },
+  { s: SEGS.s07b.start, e: S['7'].end - 0.08, cls: 'green', icon: 'heart', text: 'BERHUTANG PADA KAKAK' },
+  { s: S['8'].start + 0.10, e: S['8'].end - 0.08, cls: 'green', icon: 'cap', text: 'TOGA UNTUK KAKAK' },
+  { s: S['9'].start + 0.10, e: S['9'].end - 0.08, cls: 'green', icon: 'spark', text: 'SEISI AULA BERTEPUK TANGAN' },
+  { s: S['10'].start + 0.10, e: SEGS.s10a.start + 1.90, cls: 'red', icon: 'heart', text: 'PAHIT, TAPI INDAH' },
+  { s: SEGS.s10a.start + 1.95, e: S['10'].end - 0.08, cls: 'blue', icon: 'heart', text: 'ORANG TERDEKAT MENAHAN LAPAR AGAR KAMU KENYANG' },
+  { s: S['11'].start + 0.10, e: S['11'].start + (S['11'].end - S['11'].start) * 0.48, cls: 'orange', icon: 'book', text: 'BELAJAR LAGI' },
+  { s: S['11'].start + (S['11'].end - S['11'].start) * 0.50, e: DURATION, cls: 'orange', icon: 'spark', text: 'NGGAK ADA TERLAMBAT' },
+];
+
+// Dialogue Bubbles (Mandatory for ALL character dialogue!)
+const BUBBLE_SCHEDULE = [
+  { s: SEGS.s03b.start, e: SEGS.s03b.end + 0.05, who: 'SALSA', char: salsa, msg: 'KAKAK KULIAH LAGI?' },
+  { s: SEGS.s03c.start, e: SEGS.s03c.end + 0.15, who: 'ARMAN', char: arman, msg: 'BESOK YA...' },
+  { s: SEGS.s04c.start, e: SEGS.s04c.end + 0.15, who: 'ARMAN', char: arman, msg: 'KAKAK NGGAK MINAT KULIAH LAGI, BU' },
+  { s: SEGS.s05a.start, e: SEGS.s05a.end + 0.10, who: 'SALSA', char: salsa, msg: 'JANGAN BERHENTI!!' },
+  { s: SEGS.s05c.start, e: SEGS.s05c.end + 0.15, who: 'ARMAN', char: arman, msg: 'KAKAK NGGAK APA-APA...' },
+  { s: SEGS.s07a.start + 0.45, e: SEGS.s07a.end + 0.05, who: 'MC', char: mc, msg: 'SALSA, LULUSAN TERBAIK' },
+  { s: SEGS.s07b.start + 0.35, e: SEGS.s07b.end - 0.50, who: 'SALSA', char: salsa, msg: 'SAYA BERHUTANG PADA KAKAK SAYA' },
+  { s: SEGS.s08a.start + 2.05, e: SEGS.s08b.start + 0.20, who: 'SALSA', char: salsa, msg: 'INI TOGA KAKAK' },
+];
+
+// ============================================================================
+// SCENE DIRECTOR: SEEK(t) — EXACT SYNC TO TIMELINE_DATA.JSON
+// ============================================================================
+const openingEl = document.getElementById('opening-cap');
+const topicEl = document.getElementById('topic-label');
+const topicIconEl = document.getElementById('topic-icon');
+const topicTextEl = document.getElementById('topic-text');
+const bubbleEl = document.getElementById('bubble');
+const bubbleWhoEl = document.getElementById('bubble-who');
+const bubbleMsgEl = document.getElementById('bubble-msg');
+const capEl = document.getElementById('caption');
+const redCircleEl = document.getElementById('red-circle-2d');
+const redCirclePath = document.getElementById('red-circle-path');
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const smooth = (u) => u * u * (3 - 2 * u);
+
+function setActiveLoc(loc) {
+  aulaGroup.visible = (loc === 'aula');
+  diningGroup.visible = (loc === 'dining');
+  porchGroup.visible = (loc === 'porch');
+  warehouseGroup.visible = (loc === 'warehouse');
+  campusGroup.visible = (loc === 'campus');
+}
+
+function attachChars(group, list) {
+  for (const ch of [arman, salsa, ibu, ayah, mc]) {
+    if (list.includes(ch)) {
+      if (ch.root.parent !== group) group.add(ch.root);
+      ch.root.visible = true;
+    } else {
+      ch.root.visible = false;
+    }
+  }
+}
+
+function resetRig(ch) {
+  ch.root.rotation.set(0, 0, 0);
+  ch.root.scale.set(1, 1, 1);
+  ch.headPivot.rotation.set(0, 0, 0);
+  ch.armL.rotation.set(0, 0, 0.10);
+  ch.armR.rotation.set(0, 0, -0.10);
+  if (ch.bouquetGroup) ch.bouquetGroup.visible = false;
+}
+
+function setPalette(bgHex, fogNear, fogFar, ambCol, ambInt, keyCol, keyInt, keyPos, exp = 1.04) {
+  scene.background.set(bgHex);
+  scene.fog.color.set(bgHex);
+  scene.fog.near = fogNear;
+  scene.fog.far = fogFar;
+  ambLight.color.set(ambCol);
+  ambLight.intensity = ambInt;
+  keyLight.color.set(keyCol);
+  keyLight.intensity = keyInt;
+  keyLight.position.set(keyPos[0], keyPos[1], keyPos[2]);
+  renderer.toneMappingExposure = exp;
+}
+
+function renderAt(t) {
+  // Default resets
+  [arman, salsa, ibu, ayah, mc].forEach(resetRig);
+  podium.position.x = -2.0;
+  spotLight.intensity = 0;
+  localPoint.intensity = 0;
+  beamMat.opacity = 0;
+  headBeamMat.opacity = 0;
+  redCircleEl.style.opacity = '0';
+  uktBillGroup.visible = false;
+  billMarker.visible = false;
+  phkGroup.visible = false;
+  tearGroup.visible = false;
+  carriedSack.visible = false;
+  nasiBungkus.visible = false;
+  phoneGroup.visible = false;
+  phoneMarker.visible = false;
+
+  // Determine active shot (1..11)
+  let shotNum = 11;
+  for (let i = 1; i <= 11; i++) {
+    if (t < S[String(i)].end) { shotNum = i; break; }
+  }
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+
+  // Subtle ambient audience breathing
+  audienceMembers.forEach(g => {
+    g.position.y = g.userData.baseY + Math.sin(t * 2.1 + g.userData.phase) * 0.012;
+    g.rotation.y = 0;
+  });
+
+  // ==========================================================================
+  // SHOT 1 | HOOK | AULA WISUDA (Neutral-bright, low contrast, Arman dimmer)
+  // W establishing -> W slow dolly-in to Arman -> M pan to Salsa on stage
+  // ==========================================================================
+  if (shotNum === 1) {
+    setActiveLoc('aula');
+    attachChars(aulaGroup, [arman, salsa, mc]);
+    setPalette('#dbe4f0', 20, 50, '#e2e8f0', 1.05, '#f8fafc', 1.15, [4, 10, 6], 1.02);
+
+    // Arman standing alone in back-right corner without toga (slightly dimmer)
+    arman.renderBody('default');
+    arman.setFace('sad', 0, -0.35, 'default');
+    arman.root.position.set(3.2, 0, 6.2);
+    arman.root.rotation.y = -0.35;
+    arman.headPivot.rotation.z = -0.05; // slightly hunched/quiet
+
+    // Salsa receiving toga on blue-carpeted stage next to MC
+    salsa.renderBody('aula');
+    salsa.setFace('happy', 0, 0, 'aula');
+    salsa.root.position.set(0.35, 0.76, -4.6);
+    salsa.bouquetGroup.visible = true;
+    salsa.armL.rotation.z = 0.55;
+
+    mc.renderBody('default');
+    mc.setFace('happy', 0, 0.3, 'default');
+    mc.root.position.set(-1.95, 0.76, -4.55);
+    mc.armR.rotation.z = -0.55;
+
+    if (u < 0.36) {
+      // W establishing aula from behind rows of seats
+      const p = smooth(u / 0.36);
+      camera.fov = 44;
+      camera.position.set(lerp(-0.4, 0.8, p), lerp(3.3, 2.7, p), lerp(11.6, 10.4, p));
+      camTarget.set(lerp(0.0, 1.0, p), 1.9, lerp(-2.5, 1.5, p));
+    } else if (u < 0.72) {
+      // W slow dolly-in to Arman alone in back corner
+      const p = smooth((u - 0.36) / 0.36);
+      camera.fov = 40;
+      camera.position.set(lerp(1.4, 2.2, p), lerp(2.1, 1.75, p), lerp(10.6, 9.2, p));
+      camTarget.set(lerp(2.6, 3.1, p), 1.38, 6.2);
+    } else {
+      // M pan to Salsa receiving toga on stage
+      const p = smooth((u - 0.72) / 0.28);
+      camera.fov = 34;
+      camera.position.set(lerp(1.6, 0.1, p), 2.15, lerp(1.5, -0.5, p));
+      camTarget.set(lerp(0.8, -0.1, p), 1.95, -4.6);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 2 | TURN (FLASHBACK) | RUANG MAKAN (Warm 3200K soft shadows)
+  // M two-shot Arman & Salsa studying -> I UKT bill + 3D yellow marker -> M tilt Ayah coughing
+  // ==========================================================================
+  else if (shotNum === 2) {
+    setActiveLoc('dining');
+    attachChars(diningGroup, [arman, salsa, ayah]);
+    setPalette('#ebd6b7', 12, 34, '#ffddb3', 0.92, '#ffcf8f', 1.28, [3, 6, 4], 1.06);
+    diningBulbMat.color.set('#fff3c4');
+    localPoint.color.set('#ffbe6b');
+    localPoint.position.set(0, 2.95, 0);
+    localPoint.intensity = 2.6;
+
+    arman.renderBody('default');
+    arman.setFace('happy', 0, 0.4, 'default');
+    arman.root.position.set(-0.62, 0.0, -0.68);
+    arman.armR.rotation.z = -0.55;
+
+    salsa.renderBody('flashback');
+    salsa.setFace('happy', 0, -0.4, 'flashback');
+    salsa.root.position.set(0.62, 0.0, -0.68);
+    salsa.armL.rotation.z = 0.55;
+
+    ayah.renderBody('default');
+    ayah.setFace('cough', 0, -0.2, 'default');
+    ayah.root.position.set(2.55, -0.12, -0.35);
+    ayah.headPivot.rotation.z = 0.09 + Math.sin(t * 14) * 0.04;
+    // Ayah lifts left hand to cover cough (gestural, no mouth animation!)
+    ayah.armL.rotation.z = 1.95 + Math.sin(t * 12) * 0.08;
+    ayah.armR.rotation.z = -0.20;
+
+    uktBillGroup.visible = true;
+
+    const billStart = SEGS.s02b.start - 0.15;
+    const billEnd = SEGS.s02b.start + 1.55;
+
+    if (t < billStart) {
+      // M two-shot Arman & Salsa studying together warmly (both 100% framed in 9:16!)
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, billStart - sh.start)));
+      camera.fov = 42;
+      camera.position.set(lerp(-0.10, 0.05, p), 1.92, lerp(5.05, 4.75, p));
+      camTarget.set(0, 1.28, -0.45);
+      updateBillHighlight(0);
+    } else if (t < billEnd) {
+      // I insert: FULL 3D UKT Bill "UKT SEMESTER 5: Rp3.800.000" + 3D yellow marker circling!
+      const p = clamp01((t - billStart) / (billEnd - billStart));
+      camera.fov = 45;
+      camera.position.set(0.0, 3.22, 1.15);
+      camTarget.set(0.0, 0.92, 0.05);
+      const drawP = smooth(clamp01((p - 0.10) / 0.65));
+      updateBillHighlight(drawP);
+      billMarker.visible = drawP > 0.01 && p < 0.95;
+      const ang = -Math.PI * 0.85 + Math.PI * 2.08 * drawP;
+      billMarker.position.set(-0.14 + Math.cos(ang) * 0.38, 0.03, 0.08 + Math.sin(ang) * 0.10);
+    } else {
+      // M tilt to Ayah sitting hunched coughing with wooden cane
+      const p = smooth(clamp01((t - billEnd) / Math.max(0.1, sh.end - billEnd)));
+      updateBillHighlight(1);
+      camera.fov = 38;
+      camera.position.set(lerp(1.7, 2.25, p), lerp(1.62, 1.85, p), lerp(3.45, 3.15, p));
+      camTarget.set(2.55, lerp(1.28, 1.52, p), -0.35);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 3 | PROOF 1 | RUANG MAKAN PHK (Cooler, desaturated, dimmed pendant lamp)
+  // W ruang makan Ayah opens SURAT PHK -> I coin envelope + 2D red circle -> M Salsa & Arman
+  // ==========================================================================
+  else if (shotNum === 3) {
+    setActiveLoc('dining');
+    attachChars(diningGroup, [arman, salsa, ayah]);
+    setPalette('#7d8fa6', 11, 30, '#9eb3cc', 0.62, '#c8d7ea', 0.65, [2, 6, 4], 0.88);
+    diningBulbMat.color.set('#cbd5e1');
+    localPoint.color.set('#b6cbe0');
+    localPoint.position.set(0, 2.95, 0);
+    localPoint.intensity = 0.85; // dimmed pendant lamp!
+
+    phkGroup.visible = true;
+
+    ayah.renderBody('default');
+    ayah.setFace('closed_sad', 0, 0, 'default');
+    ayah.root.position.set(1.12, -0.06, -0.68);
+    ayah.headPivot.rotation.z = 0.12;
+    ayah.armL.rotation.z = 0.65;
+
+    salsa.renderBody('flashback');
+    salsa.setFace('worried', 0, -0.5, 'flashback');
+    salsa.root.position.set(0.22, 0, -0.78);
+    salsa.armL.rotation.z = 0.38;
+
+    arman.renderBody('default');
+    arman.setFace('sad', 0, 0.3, 'default');
+    arman.root.position.set(-0.98, 0, -0.78);
+    arman.headPivot.rotation.z = -0.07;
+
+    const coinStart = SEGS.s03a.start + 1.85;
+    const twoShotStart = SEGS.s03b.start - 0.18;
+
+    if (t < coinStart) {
+      // W dining room cooling down — all 3 characters + SURAT PHK framed cleanly!
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, coinStart - sh.start)));
+      camera.fov = 46;
+      camera.position.set(lerp(0.22, 0.08, p), 2.15, lerp(6.25, 5.85, p));
+      camTarget.set(0.12, 1.32, -0.55);
+    } else if (t < twoShotStart) {
+      // I insert: FULL coin envelope on table + 2D Red Circle SVG overlay!
+      const p = clamp01((t - coinStart) / Math.max(0.1, twoShotStart - coinStart));
+      camera.fov = 44;
+      camera.position.set(0.16, 2.95, 1.15);
+      camTarget.set(0.16, 0.93, 0.14);
+      redCircleEl.style.opacity = '1';
+      const drawP = smooth(clamp01(p / 0.32));
+      redCirclePath.setAttribute('stroke-dashoffset', String(1460 * (1 - drawP)));
+    } else {
+      // M two-shot: Salsa asks ("KAKAK KULIAH LAGI?"), Arman replies ("BESOK YA...")
+      arman.root.position.set(-0.56, 0, -0.78);
+      salsa.root.position.set(0.56, 0, -0.78);
+      ayah.root.visible = false;
+      const p = smooth(clamp01((t - twoShotStart) / Math.max(0.1, sh.end - twoShotStart)));
+      camera.fov = 40;
+      camera.position.set(lerp(0.08, -0.08, p), 1.72, 4.45);
+      camTarget.set(0, 1.34, -0.78);
+      if (t >= SEGS.s03c.start) {
+        arman.setFace('gentle_cry', 0, 0.25, 'default');
+        arman.armR.rotation.z = -0.42;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 4 | PROOF 2 | TERAS MALAM (Dark & quiet, 1 dim yellow bulb, long shadows)
+  // W Arman alone -> I tearing UKT bill -> M Ibu asks & Arman answers
+  // ==========================================================================
+  else if (shotNum === 4) {
+    setActiveLoc('porch');
+    attachChars(porchGroup, [arman, ibu]);
+    setPalette('#080d16', 8, 28, '#28364e', 0.42, '#7c96bd', 0.28, [-5, 7, 6], 0.96);
+    localPoint.color.set('#f5b942');
+    localPoint.position.set(0.2, 3.25, -0.9);
+    localPoint.intensity = 4.2; // single dim yellow porch bulb casting long shadows!
+
+    arman.renderBody('default');
+    arman.setFace('sad', 0, 0, 'default');
+    arman.root.position.set(0.35, -0.18, -1.25);
+    arman.headPivot.rotation.z = -0.09;
+
+    ibu.renderBody('default');
+    ibu.setFace('worried', 0, 0.4, 'default');
+    ibu.root.position.set(-1.35, 0.0, -2.55);
+
+    const tearStart = SEGS.s04a.start + 0.65;
+    const ibuStart = SEGS.s04c.start - 0.35;
+
+    if (t < tearStart) {
+      // W Arman sitting small & alone on dark porch bench next to motorbike
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, tearStart - sh.start)));
+      camera.fov = 45;
+      camera.position.set(lerp(1.1, 0.8, p), 1.98, lerp(5.3, 4.7, p));
+      camTarget.set(0.85, 1.05, -0.65);
+      ibu.root.visible = false;
+    } else if (t < ibuStart) {
+      // I insert: FULL tearing 3D UKT bill into two halves!
+      const p = clamp01((t - tearStart) / Math.max(0.1, ibuStart - tearStart));
+      const rip = smooth(clamp01((p - 0.14) / 0.62));
+      tearGroup.visible = true;
+      tearL.position.set(-0.23 - rip * 0.16, -rip * 0.04, 0);
+      tearL.rotation.z = rip * 0.20;
+      tearR.position.set(0.23 + rip * 0.16, rip * 0.04, 0.01);
+      tearR.rotation.z = -rip * 0.20;
+      ibu.root.visible = false;
+      camera.fov = 38;
+      camera.position.set(0.35, 1.48, 2.38);
+      camTarget.set(0.35, 1.38, -0.25);
+    } else {
+      // M Ibu appears at doorway worried, Arman shrugs ("KAKAK NGGAK MINAT KULIAH LAGI, BU")
+      const p = smooth(clamp01((t - ibuStart) / Math.max(0.1, sh.end - ibuStart)));
+      arman.root.position.set(0.56, 0.0, -1.65);
+      arman.setFace('neutral', 0, -0.45, 'default');
+      arman.armL.rotation.z = 0.62;
+      arman.armR.rotation.z = -0.62; // flat shrug
+      ibu.root.position.set(-0.62, 0.0, -1.85);
+      ibu.armR.rotation.z = -0.45;
+      camera.fov = 42;
+      camera.position.set(lerp(0.05, -0.04, p), 1.65, 3.65);
+      camTarget.set(-0.04, 1.24, -1.75);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 5 | TURN KEPUTUSAN | TERAS MALAM -> JALAN GELAP
+  // M Salsa at door -> C Arman crying silently (1.15s pause!) -> W tracking motorbike away
+  // ==========================================================================
+  else if (shotNum === 5) {
+    setActiveLoc('porch');
+    attachChars(porchGroup, [arman, salsa]);
+    setPalette('#070b14', 8, 30, '#26354d', 0.42, '#708cb8', 0.26, [-5, 7, 6], 0.96);
+    localPoint.color.set('#f5b942');
+    localPoint.position.set(0.2, 3.25, -0.9);
+    localPoint.intensity = 4.0;
+
+    salsa.renderBody('flashback');
+    salsa.setFace('cry', (t - sh.start) * 0.85, 0.45, 'flashback');
+    salsa.root.position.set(-0.60, 0, -1.85);
+    salsa.armR.rotation.z = -1.25; // pleading outstretched arm!
+
+    arman.renderBody('default');
+    arman.root.position.set(0.58, 0, -1.65);
+
+    const cuStart = SEGS.s05b.end - 0.15;
+    const rideStart = SEGS.s05d.start - 0.12;
+
+    if (t < cuStart) {
+      // M two-shot Salsa pleading ("JANGAN BERHENTI!!") — both 100% framed in 9:16!
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, cuStart - sh.start)));
+      arman.setFace('happy', 0, -0.4, 'default');
+      arman.armL.rotation.z = 0.45;
+      camera.fov = 42;
+      camera.position.set(lerp(-0.08, 0.0, p), 1.62, 3.65);
+      camTarget.set(0.0, 1.26, -1.75);
+    } else if (t < rideStart) {
+      // C close-up Arman crying silently (curved gentle eyes + glistening tears, ZERO mouth anim!)
+      const p = clamp01((t - cuStart) / Math.max(0.1, rideStart - cuStart));
+      arman.setFace('gentle_cry', p * 2.2, -0.1, 'default');
+      camera.fov = 31;
+      camera.position.set(0.58, 1.72, lerp(0.55, 0.35, smooth(p)));
+      camTarget.set(0.58, 1.62, -1.65);
+    } else {
+      // W tracking Arman riding courier motorbike away into dark street!
+      const p = smooth(clamp01((t - rideStart) / Math.max(0.1, sh.end - rideStart)));
+      salsa.root.position.set(-1.15, 0, -2.35);
+      salsa.armR.rotation.z = -0.35;
+      headBeamMat.opacity = 0.24;
+      const mx = lerp(2.35, 11.5, p);
+      const mz = lerp(1.4, 5.2, p);
+      motoGroup.position.set(mx, -0.14, mz);
+      motoGroup.rotation.y = -0.38;
+      arman.setFace('sad', 0.4, 0.3, 'default');
+      arman.root.position.set(mx - 0.05, 0.24, mz - 0.06);
+      arman.root.rotation.y = -0.38;
+      arman.armR.rotation.z = -1.05;
+      camera.fov = 45;
+      camera.position.set(lerp(0.6, 5.4, p), lerp(2.1, 2.45, p), lerp(5.4, 8.8, p));
+      camTarget.set(mx, 1.05, mz);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 6 | PROOF 3 | GUDANG MALAM (Cool bluish neon, high contrast, door "TUTUP")
+  // W carrying rice sack -> M eating nasi bungkus on stairs -> I phone + 3D yellow marker
+  // ==========================================================================
+  else if (shotNum === 6) {
+    setActiveLoc('warehouse');
+    attachChars(warehouseGroup, [arman]);
+    setPalette('#0a1322', 9, 28, '#3b5984', 0.50, '#93c5fd', 1.25, [0, 7, 3], 0.95);
+    localPoint.color.set('#60a5fa');
+    localPoint.position.set(0, 4.4, -1.0);
+    localPoint.intensity = 4.5; // high-contrast cool bluish neon!
+
+    arman.renderBody('default');
+
+    const eatStart = SEGS.s06a.start + 2.85;
+    const phoneStart = SEGS.s06b.start - 0.12;
+
+    if (t < eatStart) {
+      // W Arman carrying heavy rice sack on shoulder (sack behind/beside shoulder so face stays 100% clear!)
+      const p = clamp01((t - sh.start) / Math.max(0.1, eatStart - sh.start));
+      const ax = lerp(-1.35, 0.55, p);
+      arman.setFace('cough', 0, 0.2, 'default');
+      arman.root.position.set(ax, Math.abs(Math.sin(t * 6.5)) * 0.06, -1.45);
+      arman.headPivot.rotation.z = -0.08;
+      arman.armR.rotation.z = -2.15;
+      arman.armL.rotation.z = 0.35;
+      carriedSack.visible = true;
+      carriedSack.position.set(ax + 0.58, 1.62 + Math.abs(Math.sin(t * 6.5)) * 0.06, -1.58);
+      carriedSack.rotation.z = -0.18;
+      camera.fov = 44;
+      camera.position.set(lerp(-0.3, 0.2, p), 2.15, 4.95);
+      camTarget.set(0.0, 1.55, -2.5);
+    } else if (t < phoneStart) {
+      // M Arman sitting alone on concrete stairs eating nasi bungkus (cleanly below topic label!)
+      const p = smooth(clamp01((t - eatStart) / Math.max(0.1, phoneStart - eatStart)));
+      arman.setFace('sad', 0, -0.15, 'default');
+      arman.root.position.set(2.45, 0.24, -1.25);
+      arman.headPivot.rotation.z = -0.06;
+      arman.armL.rotation.z = 0.85;
+      arman.armR.rotation.z = -0.75;
+      nasiBungkus.visible = true;
+      nasiBungkus.position.set(2.45, 1.04, -0.92);
+      camera.fov = 40;
+      camera.position.set(lerp(1.95, 2.25, p), 1.92, lerp(2.85, 2.55, p));
+      camTarget.set(2.45, 1.48, -1.15);
+    } else {
+      // I insert: FULL 3D Smartphone "PEMBAYARAN UKT: SALSA, BERHASIL" cleanly framed between HUD bars!
+      const p = clamp01((t - phoneStart) / Math.max(0.1, sh.end - phoneStart));
+      arman.root.visible = false;
+      phoneGroup.visible = true;
+      phoneGroup.position.set(0, 1.56, 0.6);
+      const drawP = smooth(clamp01((p - 0.24) / 0.52));
+      updatePhoneHighlight(drawP);
+      phoneMarker.visible = drawP > 0.01 && p < 0.96;
+      const ang = -Math.PI * 0.85 + Math.PI * 2.08 * drawP;
+      phoneMarker.position.set(Math.cos(ang) * 0.26, 0.10 - Math.sin(ang) * 0.14, 0.18);
+      camera.fov = 38;
+      camera.position.set(0, 1.62, 3.35);
+      camTarget.set(0, 1.56, 0.6);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 7 | PAYOFF 1 | AULA WISUDA (Bright warm golden glow + stage spotlight to Arman!)
+  // W MC calling Salsa -> M Salsa speech -> W whip-pan to shocked Arman under golden spotlight
+  // ==========================================================================
+  else if (shotNum === 7) {
+    setActiveLoc('aula');
+    attachChars(aulaGroup, [arman, salsa, mc]);
+    setPalette('#2a2118', 16, 46, '#ffdfb3', 0.95, '#ffe3b3', 1.45, [4, 10, 6], 1.12);
+
+    mc.renderBody('default');
+    mc.setFace('happy', 0, 0.25, 'default');
+    mc.root.position.set(-1.95, 0.76, -4.55);
+    mc.armR.rotation.z = -0.85;
+
+    salsa.renderBody('aula');
+    salsa.setFace('happy_cry', (t - sh.start) * 0.6, 0, 'aula');
+    salsa.root.position.set(0.25, 0.76, -4.45);
+    salsa.bouquetGroup.visible = true;
+    salsa.armL.rotation.z = 0.72;
+    salsa.armR.rotation.z = -0.85;
+
+    arman.renderBody('default');
+    arman.setFace('shock', 0, -0.1, 'default');
+    arman.root.position.set(2.9, 0, 6.2);
+    arman.root.rotation.y = -0.35;
+    arman.armL.rotation.z = 0.35;
+    arman.armR.rotation.z = -0.35;
+
+    // Golden stage spotlight aimed straight at Arman!
+    spotLight.color.set('#ffd98a');
+    spotLight.position.set(2.9, 8.2, 5.8);
+    spotLight.target.position.set(2.9, 0.8, 6.2);
+    spotLight.intensity = 6.5;
+    spotBeam.position.set(2.9, 4.6, 6.2);
+    beamMat.opacity = 0.16;
+
+    const speechStart = SEGS.s07b.start - 0.10;
+    const whipStart = SEGS.s07b.end - 0.65;
+
+    if (t < speechStart) {
+      // W MC calls "SALSA, LULUSAN TERBAIK"
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, speechStart - sh.start)));
+      camera.fov = 42;
+      camera.position.set(lerp(-1.2, -0.6, p), 2.35, lerp(2.8, 2.0, p));
+      camTarget.set(-0.6, 1.95, -4.5);
+    } else if (t < whipStart) {
+      // M Salsa at mic opening speech ("SAYA BERHUTANG PADA KAKAK SAYA") with clear headroom for bubble!
+      const p = smooth(clamp01((t - speechStart) / Math.max(0.1, whipStart - speechStart)));
+      camera.fov = 38;
+      camera.position.set(0.25, 2.08, lerp(-0.35, -0.65, p));
+      camTarget.set(0.25, 1.95, -4.45);
+    } else {
+      // W rapid whip-pan to shocked Arman in back corner under warm golden spotlight!
+      const p = smooth(clamp01((t - whipStart) / Math.max(0.1, sh.end - whipStart)));
+      camera.fov = 40;
+      camera.position.set(lerp(0.6, 1.45, p), lerp(2.1, 1.95, p), lerp(1.5, 9.85, p));
+      camTarget.set(lerp(1.5, 2.9, p), lerp(1.8, 1.45, p), lerp(-1.0, 6.2, p));
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 8 | PAYOFF 2 | AULA WISUDA (Warm golden spotlight on Arman & Salsa!)
+  // W tracking Arman down center aisle -> M low-angle Salsa drapes toga on Arman -> C Arman happy crying
+  // ==========================================================================
+  else if (shotNum === 8) {
+    setActiveLoc('aula');
+    attachChars(aulaGroup, [arman, salsa, mc]);
+    setPalette('#2f2419', 16, 46, '#ffe0b5', 1.0, '#ffe4b5', 1.50, [3, 10, 6], 1.14);
+
+    mc.renderBody('default');
+    mc.setFace('happy', 0, 0, 'default');
+    mc.root.position.set(-2.1, 0.76, -4.55);
+
+    const drapeStart = SEGS.s08a.start + 1.85;
+    const cuStart = SEGS.s08b.start + 0.15;
+
+    // All audience heads turn inward toward center aisle!
+    audienceMembers.forEach(g => {
+      g.rotation.y = g.userData.side > 0 ? -0.58 : 0.58;
+    });
+
+    if (t < drapeStart) {
+      // W tracking Arman walking slowly down center aisle
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, drapeStart - sh.start)));
+      const az = lerp(4.8, 1.2, p);
+      arman.renderBody('default');
+      arman.setFace('sad', 0.4, 0, 'default');
+      arman.root.position.set(0, Math.abs(Math.sin(t * 5.2)) * 0.05, az);
+      salsa.renderBody('aula');
+      salsa.setFace('happy_cry', 0.7, 0, 'aula');
+      salsa.root.position.set(0.0, 0, -0.55);
+      salsa.bouquetGroup.visible = true;
+      spotLight.position.set(0, 8.2, az);
+      spotLight.target.position.set(0, 0.9, az);
+      spotLight.intensity = 7.0;
+      spotBeam.position.set(0, 4.6, az);
+      beamMat.opacity = 0.17;
+      camera.fov = 42;
+      camera.position.set(0.35, 2.05, az + 4.2);
+      camTarget.set(0, 1.35, az - 0.6);
+    } else if (t < cuStart) {
+      // M low-angle Salsa removing her toga and draping it onto Arman! ("INI TOGA KAKAK") — BOTH 100% framed!
+      const p = smooth(clamp01((t - drapeStart) / Math.max(0.1, cuStart - drapeStart)));
+      const swapped = p > 0.42;
+      arman.renderBody(swapped ? 'toga' : 'default');
+      arman.setFace('happy_cry', p * 2.0, 0.25, swapped ? 'toga' : 'default');
+      arman.root.position.set(-0.46, 0, 0.4);
+      arman.headPivot.rotation.z = -0.04;
+
+      salsa.renderBody(swapped ? 'post_toga' : 'aula');
+      salsa.setFace('happy_cry', p * 1.8, -0.35, swapped ? 'post_toga' : 'aula');
+      salsa.root.position.set(0.50, 0, 0.4);
+      salsa.armL.rotation.z = lerp(1.55, 1.10, p); // reaching up to drape toga on Arman's shoulders!
+      salsa.bouquetGroup.visible = false;
+
+      spotLight.position.set(0, 8.2, 0.4);
+      spotLight.target.position.set(0, 0.9, 0.4);
+      spotLight.intensity = 7.5;
+      spotBeam.position.set(0, 4.6, 0.4);
+      beamMat.opacity = 0.18;
+
+      camera.fov = 42;
+      camera.position.set(0.02, 1.15, 4.45); // heroic warm low-angle fitting both Arman & Salsa!
+      camTarget.set(0.02, 1.38, 0.4);
+    } else {
+      // C close-up Arman crying with warm happy curved eyes wearing the toga!
+      const p = clamp01((t - cuStart) / Math.max(0.1, sh.end - cuStart));
+      arman.renderBody('toga');
+      arman.setFace('happy_cry', 0.4 + p * 2.2, 0, 'toga');
+      arman.root.position.set(-0.48, 0, 0.4);
+      salsa.renderBody('post_toga');
+      salsa.root.position.set(0.55, 0, 0.4);
+      spotLight.position.set(-0.48, 8.2, 0.4);
+      spotLight.target.position.set(-0.48, 1.3, 0.4);
+      spotLight.intensity = 6.5;
+      camera.fov = 31;
+      camera.position.set(-0.46, 1.72, lerp(2.65, 2.42, smooth(p)));
+      camTarget.set(-0.48, 1.62, 0.4);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 9 | PAYOFF 3 | AULA WISUDA (Warm golden glow expanding across whole hall!)
+  // M Ibu covering lower face crying & Ayah standing with cane wiping eyes -> W crane-up applause
+  // ==========================================================================
+  else if (shotNum === 9) {
+    setActiveLoc('aula');
+    attachChars(aulaGroup, [ibu, ayah, arman, salsa]);
+    setPalette('#34281b', 18, 52, '#ffe4be', 1.10, '#ffe8c2', 1.55, [4, 11, 7], 1.15);
+
+    // Ibu & Ayah standing proudly side-by-side at front-right seats (100% framed in 9:16!)
+    ibu.renderBody('default');
+    ibu.setFace('happy_cry', (t - sh.start) * 1.1, -0.2, 'default');
+    ibu.root.position.set(1.92, 0, -0.75);
+    ibu.armL.rotation.z = 2.05; // Ibu lifts hands covering lower face crying!
+    ibu.armR.rotation.z = -2.05;
+
+    ayah.renderBody('default');
+    ayah.setFace('happy_cry', (t - sh.start) * 0.9, -0.2, 'default');
+    ayah.root.position.set(2.92, 0, -0.75);
+    ayah.armR.rotation.z = -0.18; // holding wooden cane steady
+    ayah.armL.rotation.z = 2.25 + Math.sin(t * 6) * 0.08; // wiping tears from eyes!
+
+    arman.renderBody('toga');
+    arman.setFace('happy_cry', 0.8, 0, 'toga');
+    arman.root.position.set(-0.55, 0.76, -4.3);
+
+    salsa.renderBody('post_toga');
+    salsa.setFace('happy_cry', 0.6, 0, 'post_toga');
+    salsa.root.position.set(0.55, 0.76, -4.3);
+    salsa.bouquetGroup.visible = true;
+
+    // Whole audience rhythmically clapping (bouncing slightly up & down!)
+    audienceMembers.forEach(g => {
+      g.position.y = g.userData.baseY + Math.abs(Math.sin(t * 7.5 + g.userData.phase)) * 0.08;
+    });
+
+    const craneStart = sh.start + (sh.end - sh.start) * 0.48;
+    if (t < craneStart) {
+      // M Ibu & Ayah crying warmly (both 100% visible!)
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, craneStart - sh.start)));
+      camera.fov = 42;
+      camera.position.set(lerp(2.38, 2.44, p), 1.65, lerp(3.75, 3.45, p));
+      camTarget.set(2.42, 1.38, -0.75);
+    } else {
+      // W slow crane-up over entire applauding auditorium!
+      const p = smooth(clamp01((t - craneStart) / Math.max(0.1, sh.end - craneStart)));
+      camera.fov = 46;
+      camera.position.set(lerp(1.4, 0.0, p), lerp(2.6, 6.2, p), lerp(5.4, 9.6, p));
+      camTarget.set(0, lerp(1.5, 2.0, p), -2.4);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 10 | CODA | AULA WISUDA (W static warm family portrait of 4 in front of banner!)
+  // ==========================================================================
+  else if (shotNum === 10) {
+    setActiveLoc('aula');
+    attachChars(aulaGroup, [ibu, arman, salsa, ayah]);
+    setPalette('#3b2c1d', 18, 52, '#ffe8c8', 1.15, '#ffebca', 1.58, [3, 10, 8], 1.16);
+
+    // Family of 4 huddled warmly together on stage in front of "WISUDA PERIODE III, DESEMBER 2026"
+    podium.position.x = -3.1;
+    ibu.renderBody('default');
+    ibu.setFace('happy_cry', (t - sh.start) * 0.7, 0, 'default');
+    ibu.root.position.set(-1.32, 0.76, -4.6);
+    ibu.armR.rotation.z = -0.38;
+
+    arman.renderBody('toga'); // oversized toga over orange courier jacket!
+    arman.setFace('happy_cry', (t - sh.start) * 0.7, 0, 'toga');
+    arman.root.position.set(-0.44, 0.76, -4.55);
+    arman.armL.rotation.z = 0.25; arman.armR.rotation.z = -0.25;
+
+    salsa.renderBody('post_toga');
+    salsa.setFace('happy_cry', (t - sh.start) * 0.7, 0, 'post_toga');
+    salsa.root.position.set(0.44, 0.76, -4.55);
+    salsa.bouquetGroup.visible = true;
+    salsa.armL.rotation.z = 0.45;
+
+    ayah.renderBody('default');
+    ayah.setFace('happy_cry', (t - sh.start) * 0.7, 0, 'default');
+    ayah.root.position.set(1.32, 0.76, -4.6);
+    ayah.armR.rotation.z = -0.15;
+
+    // Static wide framing fitting ALL 4 FAMILY MEMBERS + full crisp banner behind them!
+    camera.fov = 45;
+    camera.position.set(0, 2.38, 4.15);
+    camTarget.set(0, 2.32, -5.2);
+  }
+
+  // ==========================================================================
+  // SHOT 11 | CTA | MEJA BELAJAR -> JALAN KAMPUS PAGI (Bright saturated morning!)
+  // M Arman at desk with laptop & books smiling -> cut to W bright morning campus road
+  // ==========================================================================
+  else {
+    setActiveLoc('campus');
+    attachChars(campusGroup, [arman]);
+    arman.renderBody('default');
+    arman.setFace('happy', 0, 0, 'default');
+
+    const cutT = sh.start + (sh.end - sh.start) * 0.48;
+    if (t < cutT) {
+      // M Arman at warm cozy study desk with laptop & books
+      deskSubGroup.visible = true;
+      roadSubGroup.visible = false;
+      setPalette('#f2dfc4', 10, 30, '#ffebd2', 1.05, '#ffe0ad', 1.35, [3, 6, 5], 1.08);
+      arman.root.position.set(-0.08, -0.05, -0.58);
+      arman.armL.rotation.z = 0.78;
+      arman.armR.rotation.z = -0.78;
+      const p = smooth(clamp01((t - sh.start) / Math.max(0.1, cutT - sh.start)));
+      camera.fov = 40;
+      camera.position.set(lerp(0.25, -0.05, p), 1.72, lerp(2.95, 2.68, p));
+      camTarget.set(0.0, 1.32, -0.2);
+    } else {
+      // Cut to W bright saturated morning campus road walking joyfully with "KAMPUS" gate gleaming!
+      deskSubGroup.visible = false;
+      roadSubGroup.visible = true;
+      setPalette('#60a5fa', 22, 65, '#e0f2fe', 1.15, '#fff8db', 1.75, [8, 14, 6], 1.18);
+      const p = smooth(clamp01((t - cutT) / Math.max(0.1, sh.end - cutT)));
+      const az = lerp(1.5, -3.5, p);
+      arman.root.position.set(0, Math.abs(Math.sin(t * 7.2)) * 0.07, az);
+      arman.root.rotation.y = 0; // clean front-side arms visible as he walks toward campus gate!
+      arman.armL.rotation.z = 0.15 + Math.sin(t * 7.2) * 0.35;
+      arman.armR.rotation.z = -0.15 - Math.sin(t * 7.2) * 0.35;
+      camera.fov = 44;
+      camera.position.set(0, 2.15, az + 5.6);
+      camTarget.set(0, 2.1, -9.5);
+    }
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+
+  // ==========================================================================
+  // HUD LAYER UPDATES (Opening cap, Topic Label, Bubbles, Fixed 1-Word Caption)
+  // ==========================================================================
+  // 1. Opening caption: "Ilustrasi cerita, Desember 2026" (0.0s - 2.0s ONLY!)
+  if (t >= 0.0 && t <= 2.0) {
+    const op = t < 1.82 ? 1.0 : clamp01((2.0 - t) / 0.18);
+    openingEl.style.opacity = String(op);
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  // 2. Topic Label Capsule (y = 10.2%, colored by category)
+  const activeTopic = TOPIC_SCHEDULE.find(x => t >= x.s && t <= x.e);
+  if (activeTopic) {
+    topicEl.className = activeTopic.cls;
+    topicIconEl.innerHTML = ICONS[activeTopic.icon];
+    topicTextEl.textContent = activeTopic.text;
+    const fadeIn = smooth(clamp01((t - activeTopic.s) / 0.16));
+    topicEl.style.opacity = String(fadeIn);
+    topicEl.style.transform = `translateX(-50%) scale(${lerp(0.92, 1.0, fadeIn)})`;
+  } else {
+    topicEl.style.opacity = '0';
+  }
+
+  // 3. Dialogue Bubbles dynamically anchored above speaking character
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub && activeBub.char.root.visible) {
+    const wp = new THREE.Vector3();
+    activeBub.char.bubbleAnchor.getWorldPosition(wp);
+    wp.project(camera);
+    let sx = (wp.x * 0.5 + 0.5) * W;
+    let sy = (-wp.y * 0.5 + 0.5) * H;
+    // Clamp cleanly inside safe HUD zone (ALWAYS below top topic label & above bottom caption!)
+    sx = Math.max(300, Math.min(W - 300, sx));
+    sy = Math.max(555, Math.min(1260, sy));
+    bubbleWhoEl.textContent = activeBub.who;
+    bubbleMsgEl.textContent = activeBub.msg;
+    const pop = smooth(clamp01((t - activeBub.s) / 0.12));
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.84, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  // 4. Fixed 1-Word Dynamic Narration Caption (FIXED top=77%, FIXED 90px!)
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c[0] && t <= c[1]) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap[2]) capEl.innerHTML = activeCap[2];
+    const pop = smooth(clamp01((t - activeCap[0]) / 0.06));
+    capEl.style.opacity = '1';
+    capEl.style.transform = `scale(${lerp(0.90, 1.0, pop)})`;
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+// Snapshots covering EVERY shot & visual highlight for mandatory QC visual inspection!
+const SNAP_TIMES = [
+  { name: '01_s1_hook_open',      t: 0.90 },
+  { name: '02_s1_arman_corner',   t: 2.80 },
+  { name: '03_s2_study_warm',     t: S['2'].start + 1.2 },
+  { name: '04_s2_bill_marker',    t: SEGS.s02b.start + 0.95 },
+  { name: '05_s2_ayah_cough',     t: S['2'].end - 0.35 },
+  { name: '06_s3_phk_cool',       t: S['3'].start + 0.9 },
+  { name: '07_s3_coins_red2d',    t: SEGS.s03a.start + 2.85 },
+  { name: '08_s3_salsa_bubble',   t: SEGS.s03b.start + 0.7 },
+  { name: '09_s4_porch_tear',     t: SEGS.s04a.start + 2.0 },
+  { name: '10_s4_ibu_arman',      t: SEGS.s04c.start + 0.9 },
+  { name: '11_s5_salsa_plead',    t: SEGS.s05a.start + 0.8 },
+  { name: '12_s5_arman_cry_cu',   t: SEGS.s05c.start + 0.6 },
+  { name: '13_s5_moto_ride',      t: SEGS.s05d.start + 1.4 },
+  { name: '14_s6_warehouse_sack', t: S['6'].start + 1.2 },
+  { name: '15_s6_nasi_bungkus',   t: SEGS.s06a.start + 3.6 },
+  { name: '16_s6_phone_marker',   t: SEGS.s06b.end - 0.7 },
+  { name: '17_s7_mc_salsa',       t: SEGS.s07b.start + 1.2 },
+  { name: '18_s7_arman_spotlight',t: S['7'].end - 0.15 },
+  { name: '19_s8_toga_transfer',  t: SEGS.s08a.end + 0.25 },
+  { name: '20_s8_arman_happy_cu', t: SEGS.s08b.end - 0.15 },
+  { name: '21_s9_ibu_ayah_cry',   t: S['9'].start + 1.4 },
+  { name: '22_s9_aula_crane',     t: S['9'].end - 0.4 },
+  { name: '23_s10_family_coda',   t: S['10'].start + 2.5 },
+  { name: '24_s11_desk_laptop',   t: S['11'].start + 1.0 },
+  { name: '25_s11_campus_morning',t: S['11'].end - 0.6 },
+];
+
+// Master GSAP Timeline (driven strictly via seek(t))
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+
+function seek(t) {
+  const clamped = Math.max(0, Math.min(DURATION, t));
+  tl.time(clamped);
+  renderAt(clamped);
+}
+seek(0);
+
+// Optional debug playback bar
+if (isDebug) {
+  const bar = document.getElementById('debug-bar');
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex';
+  scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3');
+  let playing = false;
+  btn.onclick = () => {
+    playing = !playing;
+    btn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else { aud.pause(); }
+  };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  function tick() {
+    if (playing) {
+      const v = aud.currentTime;
+      scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`;
+      if (v >= DURATION) { playing = false; btn.textContent = 'Play'; }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES };
+</script>
+</body>
+</html>
