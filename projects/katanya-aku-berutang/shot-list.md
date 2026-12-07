@@ -1,0 +1,11 @@
+# Katanya Aku yang Berutang — Full 5-Shot Plan
+
+Tempo grid: `84.5 BPM` (`1 beat = 0.710s`, `1 bar = 2.840s`).
+
+| # | Narrative | Visual & Camera Action | Transitions & Key Props | Audio / SFX Cues |
+|---|---|---|---|---|
+| **1** | `hook` | Establishing lunch table in *Warung Makan Bu Tini* → orbit right to Bu Wati standing & slamming the table while pointing at Dimas, Sari gasping (`O` mouth, hands up) → pan left past coworkers to Dimas looking down calmly then smirking subtly | Continuous 3D camera orbit + pan | Pause after *"saat jam makan siang,"*, slam SFX on *"gebrak meja!"*, firm shout *"Utangmu lima ratus ribu mana?!"*, BGM enters ~5.8s |
+| **2** | `turn` | Tilt down to Dimas's phone & debt notebook on the table → pan across Sari glaring cynically to Bu Wati folding arms smugly → pan right to Dimas calmly opening phone gallery & tapping screen → whip-pan fast back to Bu Wati panicking and lunging forward to grab the phone | Continuous 3D camera choreography + whip-pan | Cynical look beat, whoosh on whip-pan to panicked Bu Wati |
+| **3** | `proof 1` | Cross-dissolve (`~0.5s`) to Dimas's smartphone placed center-table → push-in & tilt onto crisp chat/transfer screenshot (`TRANSFER KE: BU WATI · Rp3.200.000 · "Janji bayar tgl 1 ya, Dim"`) while a 3D yellow highlighter circles the amount & date | Cross-dissolve + 3D yellow highlighter circle stroke | Ding SFX when yellow marker circles `Rp3.200.000` & date |
+| **4** | `proof 2` | Camera glides smoothly down from phone to open debt notebook (`CATATAN UTANG · UTANG BU WATI: Rp3.200.000 — SUDAH 5 BULAN, BELUM DICICIL`) while 3D yellow highlighter draws underline under `5 BULAN` & total | Continuous 3D camera glide + 3D yellow underline stroke | Ding SFX on underline + firm emphasis on *"sudah lima bulan, belum dicicil sama sekali!"* |
+| **5** | `payoff` | Cross-dissolve (`~0.5s`) back up to warung table → Pak Joko arrives smiling with nota → entire warung freezes staring at Bu Wati → Sari slides her chair away → Bu Wati breaks into cold sweat hugging her handbag → pan right to Dimas standing with gray backpack, winking & walking toward the exit door | Cross-dissolve + 3D chair slide + sweatdrops + exit pan | Nota rustle, freeze beat, finale ding on Dimas's exit wink, BGM hard cut |

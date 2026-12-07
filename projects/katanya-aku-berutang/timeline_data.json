@@ -1,0 +1,648 @@
+{
+  "duration": 70.88,
+  "shots": {
+    "1": {
+      "start": 0.0,
+      "end": 12.404
+    },
+    "2": {
+      "start": 12.404,
+      "end": 30.023
+    },
+    "3": {
+      "start": 30.023,
+      "end": 43.155
+    },
+    "4": {
+      "start": 43.155,
+      "end": 50.947
+    },
+    "5": {
+      "start": 50.947,
+      "end": 70.88
+    }
+  },
+  "segments": [
+    {
+      "id": "s1a",
+      "shot": 1,
+      "start": 0.2,
+      "end": 2.343
+    },
+    {
+      "id": "s1b",
+      "shot": 1,
+      "start": 2.763,
+      "end": 5.105
+    },
+    {
+      "id": "s1c",
+      "shot": 1,
+      "start": 5.585,
+      "end": 7.263
+    },
+    {
+      "id": "s1d",
+      "shot": 1,
+      "start": 7.623,
+      "end": 12.104
+    },
+    {
+      "id": "s2a",
+      "shot": 2,
+      "start": 12.554,
+      "end": 15.515
+    },
+    {
+      "id": "s2b",
+      "shot": 2,
+      "start": 15.815,
+      "end": 17.527
+    },
+    {
+      "id": "s2c",
+      "shot": 2,
+      "start": 17.777,
+      "end": 21.802
+    },
+    {
+      "id": "s2d",
+      "shot": 2,
+      "start": 22.182,
+      "end": 25.901
+    },
+    {
+      "id": "s2e",
+      "shot": 2,
+      "start": 26.251,
+      "end": 29.693
+    },
+    {
+      "id": "s3a",
+      "shot": 3,
+      "start": 30.173,
+      "end": 34.274
+    },
+    {
+      "id": "s3b",
+      "shot": 3,
+      "start": 34.594,
+      "end": 38.731
+    },
+    {
+      "id": "s3c",
+      "shot": 3,
+      "start": 39.011,
+      "end": 42.805
+    },
+    {
+      "id": "s4a",
+      "shot": 4,
+      "start": 43.305,
+      "end": 47.552
+    },
+    {
+      "id": "s4b",
+      "shot": 4,
+      "start": 47.832,
+      "end": 50.547
+    },
+    {
+      "id": "s5a",
+      "shot": 5,
+      "start": 51.097,
+      "end": 53.911
+    },
+    {
+      "id": "s5b",
+      "shot": 5,
+      "start": 54.231,
+      "end": 57.975
+    },
+    {
+      "id": "s5c",
+      "shot": 5,
+      "start": 58.395,
+      "end": 60.788
+    },
+    {
+      "id": "s5d",
+      "shot": 5,
+      "start": 61.108,
+      "end": 64.155
+    },
+    {
+      "id": "s5e",
+      "shot": 5,
+      "start": 64.605,
+      "end": 69.835
+    }
+  ],
+  "sfx": [
+    {
+      "t": 4.945,
+      "file": "lumpia_snap.mp3"
+    },
+    {
+      "t": 25.651,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 26.201,
+      "file": "whoosh_pop.mp3"
+    },
+    {
+      "t": 39.661,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 48.182,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 51.997,
+      "file": "pastry_split.mp3"
+    },
+    {
+      "t": 67.481,
+      "file": "finale_ding.mp3"
+    }
+  ],
+  "captions": [
+    [
+      0.24,
+      0.65,
+      "Di <span class=\"hl-orange\">warung</span>"
+    ],
+    [
+      0.665,
+      1.25,
+      "kantor saat"
+    ],
+    [
+      1.265,
+      1.662,
+      "jam makan"
+    ],
+    [
+      1.677,
+      2.303,
+      "siang"
+    ],
+    [
+      2.802,
+      3.196,
+      "<span class=\"hl-orange\">Bu Wati</span>"
+    ],
+    [
+      3.211,
+      4.025,
+      "tiba-tiba berdiri"
+    ],
+    [
+      4.04,
+      4.446,
+      "dan gebrak"
+    ],
+    [
+      4.461,
+      5.065,
+      "meja!"
+    ],
+    [
+      5.625,
+      6.235,
+      "<span class=\"hl-orange\">Utangmu lima</span>"
+    ],
+    [
+      6.25,
+      6.672,
+      "<span class=\"hl-orange\">ratus ribu</span>"
+    ],
+    [
+      6.687,
+      7.223,
+      "<span class=\"hl-red\">mana!!</span>"
+    ],
+    [
+      7.663,
+      8.15,
+      "<span class=\"hl-orange\">Sari</span> ikut"
+    ],
+    [
+      8.165,
+      8.603,
+      "menutup mulut"
+    ],
+    [
+      8.618,
+      9.719,
+      "terkejut tapi"
+    ],
+    [
+      9.734,
+      10.16,
+      "<span class=\"hl-blue\">Dimas</span> cuma"
+    ],
+    [
+      10.175,
+      10.773,
+      "menunduk diam"
+    ],
+    [
+      10.788,
+      11.422,
+      "lalu <span class=\"hl-blue\">tersenyum</span>"
+    ],
+    [
+      11.437,
+      12.064,
+      "tipis"
+    ],
+    [
+      12.594,
+      13.106,
+      "<span class=\"hl-blue\">Dimas</span> cuma"
+    ],
+    [
+      13.121,
+      13.706,
+      "melirik <span class=\"hl-blue\">HP</span>"
+    ],
+    [
+      13.721,
+      14.074,
+      "dan buku"
+    ],
+    [
+      14.089,
+      14.748,
+      "catatan kecil"
+    ],
+    [
+      14.763,
+      15.475,
+      "di meja"
+    ],
+    [
+      15.855,
+      16.526,
+      "<span class=\"hl-orange\">Sari</span> langsung"
+    ],
+    [
+      16.541,
+      17.487,
+      "melirik <span class=\"hl-orange\">sinis</span>"
+    ],
+    [
+      17.816,
+      18.378,
+      "sementara <span class=\"hl-orange\">Bu</span>"
+    ],
+    [
+      18.393,
+      18.895,
+      "<span class=\"hl-orange\">Wati</span> melipat"
+    ],
+    [
+      18.91,
+      19.34,
+      "tangan dengan"
+    ],
+    [
+      19.355,
+      20.433,
+      "angkuh Jangan"
+    ],
+    [
+      20.448,
+      20.746,
+      "sok <span class=\"hl-red\">lupa</span>"
+    ],
+    [
+      20.761,
+      21.07,
+      "<span class=\"hl-red\">utang</span> di"
+    ],
+    [
+      21.085,
+      21.762,
+      "depan tim!"
+    ],
+    [
+      22.234,
+      22.751,
+      "<span class=\"hl-blue\">Dimas</span> tetap"
+    ],
+    [
+      22.766,
+      23.816,
+      "<span class=\"hl-blue\">santai</span> ia"
+    ],
+    [
+      23.831,
+      24.41,
+      "membuka galeri"
+    ],
+    [
+      24.425,
+      24.905,
+      "HP lalu"
+    ],
+    [
+      24.92,
+      25.861,
+      "mengetuk layar"
+    ],
+    [
+      26.289,
+      26.784,
+      "Seketika Bu"
+    ],
+    [
+      26.799,
+      27.512,
+      "Wati <span class=\"hl-red\">panik</span>"
+    ],
+    [
+      27.655,
+      28.265,
+      "tangannya langsung"
+    ],
+    [
+      28.28,
+      28.717,
+      "terulur mau"
+    ],
+    [
+      28.732,
+      29.122,
+      "<span class=\"hl-red\">merebut</span> HP"
+    ],
+    [
+      29.137,
+      29.653,
+      "itu!"
+    ],
+    [
+      30.213,
+      32.231,
+      "<span class=\"hl-blue\">Terlambat Dimas</span>"
+    ],
+    [
+      32.246,
+      32.709,
+      "sudah menaruh"
+    ],
+    [
+      32.724,
+      33.298,
+      "layar HP"
+    ],
+    [
+      33.313,
+      33.604,
+      "di tengah"
+    ],
+    [
+      33.619,
+      34.234,
+      "meja"
+    ],
+    [
+      34.645,
+      35.279,
+      "Tangkapan layar"
+    ],
+    [
+      35.294,
+      35.917,
+      "bukti transfer"
+    ],
+    [
+      35.932,
+      36.101,
+      "ke <span class=\"hl-orange\">Bu</span>"
+    ],
+    [
+      36.116,
+      37.154,
+      "<span class=\"hl-orange\">Wati tiga</span>"
+    ],
+    [
+      37.169,
+      37.583,
+      "<span class=\"hl-orange\">juta dua</span>"
+    ],
+    [
+      37.598,
+      38.025,
+      "<span class=\"hl-orange\">ratus ribu</span>"
+    ],
+    [
+      38.04,
+      38.691,
+      "rupiah"
+    ],
+    [
+      39.051,
+      39.605,
+      "lengkap dengan"
+    ],
+    [
+      39.62,
+      40.756,
+      "pesan <span class=\"hl-blue\">Janji</span>"
+    ],
+    [
+      40.771,
+      41.301,
+      "<span class=\"hl-blue\">bayar tanggal</span>"
+    ],
+    [
+      41.316,
+      42.047,
+      "<span class=\"hl-blue\">satu</span> ya"
+    ],
+    [
+      42.157,
+      42.765,
+      "Dim"
+    ],
+    [
+      43.356,
+      43.917,
+      "Di sampingnya"
+    ],
+    [
+      43.932,
+      44.444,
+      "terbuka buku"
+    ],
+    [
+      44.459,
+      45.682,
+      "catatan <span class=\"hl-orange\">Utang</span>"
+    ],
+    [
+      45.697,
+      45.976,
+      "<span class=\"hl-orange\">Bu Wati</span>"
+    ],
+    [
+      45.991,
+      46.539,
+      "tiga juta"
+    ],
+    [
+      46.554,
+      46.944,
+      "dua ratus"
+    ],
+    [
+      46.959,
+      47.512,
+      "ribu"
+    ],
+    [
+      47.871,
+      48.332,
+      "sudah <span class=\"hl-red\">lima</span>"
+    ],
+    [
+      48.347,
+      49.285,
+      "<span class=\"hl-red\">bulan belum</span>"
+    ],
+    [
+      49.3,
+      49.856,
+      "<span class=\"hl-red\">dicicil</span> sama"
+    ],
+    [
+      49.871,
+      50.507,
+      "sekali!"
+    ],
+    [
+      51.136,
+      51.587,
+      "Saat itu"
+    ],
+    [
+      51.602,
+      51.967,
+      "juga <span class=\"hl-blue\">Pak</span>"
+    ],
+    [
+      51.982,
+      52.555,
+      "<span class=\"hl-blue\">Joko</span> datang"
+    ],
+    [
+      52.57,
+      53.045,
+      "membawa nota"
+    ],
+    [
+      53.06,
+      53.871,
+      "makan siang"
+    ],
+    [
+      54.271,
+      54.838,
+      "Semua orang"
+    ],
+    [
+      54.853,
+      55.493,
+      "serentak menoleh"
+    ],
+    [
+      55.508,
+      55.654,
+      "ke <span class=\"hl-orange\">Bu</span>"
+    ],
+    [
+      55.669,
+      56.719,
+      "<span class=\"hl-orange\">Wati</span> satu"
+    ],
+    [
+      56.734,
+      57.263,
+      "warung langsung"
+    ],
+    [
+      57.278,
+      57.935,
+      "<span class=\"hl-blue\">membeku</span>"
+    ],
+    [
+      58.435,
+      59.158,
+      "<span class=\"hl-orange\">Sari</span> pelan-pelan"
+    ],
+    [
+      59.173,
+      59.995,
+      "menggeser kursinya"
+    ],
+    [
+      60.01,
+      60.748,
+      "<span class=\"hl-orange\">menjauh</span>"
+    ],
+    [
+      61.147,
+      61.561,
+      "<span class=\"hl-orange\">Bu Wati</span>"
+    ],
+    [
+      61.576,
+      62.595,
+      "berkeringat <span class=\"hl-blue\">dingin</span>"
+    ],
+    [
+      62.765,
+      63.412,
+      "memeluk tasnya"
+    ],
+    [
+      63.427,
+      64.115,
+      "erat-erat"
+    ],
+    [
+      64.657,
+      65.292,
+      "<span class=\"hl-blue\">Dimas</span> bangkit"
+    ],
+    [
+      65.307,
+      66.545,
+      "menyandang ranselnya"
+    ],
+    [
+      66.707,
+      67.82,
+      "berkedip <span class=\"hl-blue\">santai</span>"
+    ],
+    [
+      67.982,
+      68.542,
+      "lalu melangkah"
+    ],
+    [
+      68.557,
+      68.917,
+      "<span class=\"hl-blue\">tenang</span> ke"
+    ],
+    [
+      68.932,
+      70.045,
+      "pintu keluar"
+    ]
+  ]
+}

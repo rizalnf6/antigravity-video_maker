@@ -1,0 +1,436 @@
+{
+  "by": "Antigravity",
+  "shots": [
+    {
+      "id": "shot_001",
+      "time": "0.00-12.73",
+      "label_probs": {
+        "cg_3d": 0.90,
+        "anim_2d": 0.10
+      },
+      "image_source": "graphic",
+      "evidence": [
+        "3D CGI restaurant interior (Resto Seafood Laut Jaya) with consistent perspective parallax across continuous camera orbit/pan, terracotta tiled floor, ceiling fans, string lights, and warm pendant lamps",
+        "Flat 2D stickman cartoon characters with crisp dark outlines, round heads, and stick limbs placed inside the 3D scene; zero AI morphing or boiling",
+        "All in-world wall signage ('RESTO SEAFOOD LAUT JAYA', 'KEPITING JUMBO · UDANG BAKAR · IKAN SEGAR', 'DAFTAR MENU FAVORIT') remains sharp and geometrically stable throughout the move"
+      ],
+      "description": "Continuous 3D camera opening wide across the seafood restaurant table (Resto Seafood Laut Jaya), orbiting right to Rizal standing with a Rp50,000 note on the table while a hijabi coworker gasps, then panning left across coworkers to Pak Bagas in dark blue batik smirking and glaring.",
+      "overlay_text": [
+        "Saat",
+        "tagihan",
+        "kantor",
+        "Rp2,4 juta",
+        "Rizal cuma",
+        "menaruh",
+        "di meja",
+        "mengambil",
+        "tasnya",
+        "Bagas",
+        "paling",
+        "vokal",
+        "langsung",
+        "keras",
+        "Zal",
+        "bagi rata",
+        "Rp300 ribu!"
+      ],
+      "narrative": {
+        "role": "hook",
+        "point": "Open with a relatable office-bill conflict where one quiet employee pays only his exact share against a loud senior coworker demanding an equal split."
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "3D stylized CGI restaurant interior, warm amber lighting from yellow pendant lamps and fairy string lights, teal walls with yellow seafood menu sign, long wooden dining table with steaming plates and orange drinks, flat 2D-styled cartoon stickman office workers sitting around the table, crisp geometric materials, clean shadows, vertical 9:16 framing.",
+        "video_prompt": "Continuous 3D camera pan and push-in along a warm seafood restaurant dining table: starts on wide group view, pans right to a calm stickman character standing with a shoulder bag while a hijabi coworker reacts with wide eyes, then pans left to a smirking batik-clad coworker glaring across steaming dishes.",
+        "video_prompt_en": "Continuous 3D camera pan and push-in along a warm seafood restaurant dining table: starts on wide group view, pans right to a calm stickman character standing with a shoulder bag while a hijabi coworker reacts with wide eyes, then pans left to a smirking batik-clad coworker glaring across steaming dishes.",
+        "motion_prompt": "Smooth 3D camera orbit right to the standing employee and back left to the batik-clad coworker; simple 2D facial expression swaps (neutral to shocked O-mouth, calm smile to furrowed glare) and rising stylized steam.",
+        "motion_prompt_en": "Smooth 3D camera orbit right to the standing employee and back left to the batik-clad coworker; simple 2D facial expression swaps (neutral to shocked O-mouth, calm smile to furrowed glare) and rising stylized steam."
+      },
+      "performance": {
+        "who": "A (Rizal), B (Pak Bagas), C (Coworkers)",
+        "emotion": "annoyed",
+        "intensity": "mid",
+        "face": "Rizal stays flat and calm; hijabi coworker widens eyes into O-mouth; Pak Bagas shifts from sly smirk to narrowed furrowed brows",
+        "body": "Rizal stands beside chair; coworkers sit upright around the table",
+        "arc": [
+          {"t": 0.0, "state": "All coworkers sit calmly at the table"},
+          {"t": 4.0, "state": "Rizal stands by his chair; hijabi coworker gasps"},
+          {"t": 10.0, "state": "Pak Bagas narrows eyes and glares across the table"}
+        ],
+        "voice": "Off-screen Indonesian male narrator delivering fast, conversational story narration and character dialogue",
+        "key": true,
+        "move": "",
+        "movers": 0,
+        "full_body": false,
+        "backdrop": "clean",
+        "en": "Rizal stays neutral while a hijabi coworker widens her eyes and Pak Bagas shifts from smirk to furrowed glare"
+      }
+    },
+    {
+      "id": "shot_002",
+      "time": "12.73-32.20",
+      "label_probs": {
+        "cg_3d": 0.90,
+        "anim_2d": 0.10
+      },
+      "image_source": "graphic",
+      "evidence": [
+        "Continuous 3D camera movement inside the same Blender-style restaurant set (tilts down to 3D table surface with mini calculator and red Rp100,000 banknotes, then pans across seated characters, then whip-pans to waiter and Pak Bagas)",
+        "Clean 2D stickman facial swaps (angry brows, sideways glares, waving arm, waiter wide grin, Pak Bagas wide shocked eyes and wavy mouth) with stable outlines",
+        "Zero AI frame warping during rapid camera pans"
+      ],
+      "description": "3D camera tilts down to Mela's calculator and Rp100,000 notes on the wooden table, pans across disapproving coworkers glaring at Rizal, follows Rizal calmly waving over the smiling green-apron waiter, then whips back to a panicked Pak Bagas raising his hand to stop them.",
+      "overlay_text": [
+        "jabatan kok",
+        "pelit sama",
+        "sendiri?",
+        "Mela ikut",
+        "kalkulatornya",
+        "Nggak enak",
+        "sama yang",
+        "Zal",
+        "Satu meja",
+        "langsung",
+        "melirik",
+        "sinis",
+        "Rizal",
+        "tetap",
+        "santai",
+        "melambaikan",
+        "tangan ke",
+        "Mas",
+        "rincian per",
+        "menu",
+        "Bagas",
+        "mendadak",
+        "menghalangi",
+        "Nggak usah",
+        "bayar aja"
+      ],
+      "narrative": {
+        "role": "turn",
+        "point": "Escalate social peer pressure from the whole table, then flip tension when the protagonist calmly asks for an itemized bill and the antagonist panics."
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "Close 3D stylized CGI shot of a warm wooden restaurant table with a small black calculator, red Rp100,000 banknotes, white plate, and yellow glass, with a bespectacled hijabi stickman character seated behind, crisp 3D shadows and flat 2D character aesthetic.",
+        "video_prompt": "3D camera tilts down to calculator and cash on table, pans left across glaring stickman coworkers, pans right to calm Rizal waving to a cheerful green-apron waiter, then whip-pans left to a panicked batik-clad coworker waving his hand.",
+        "video_prompt_en": "3D camera tilts down to calculator and cash on table, pans left across glaring stickman coworkers, pans right to calm Rizal waving to a cheerful green-apron waiter, then whip-pans left to a panicked batik-clad coworker waving his hand.",
+        "motion_prompt": "Tilt down to calculator and cash, rapid lateral 3D camera pans between glaring coworkers, waving Rizal with waiter, and panicking Pak Bagas.",
+        "motion_prompt_en": "Tilt down to calculator and cash, rapid lateral 3D camera pans between glaring coworkers, waving Rizal with waiter, and panicking Pak Bagas."
+      },
+      "performance": {
+        "who": "A (Rizal), B (Pak Bagas), D (Mela), E (Waiter)",
+        "emotion": "nervous",
+        "intensity": "high",
+        "face": "Mela frowns behind glasses; coworkers squint cynically; Rizal keeps calm smile; waiter beams widely; Pak Bagas widens eyes with wavy nervous mouth",
+        "body": "Rizal waves arm toward waiter; Pak Bagas raises arm to block at the end",
+        "arc": [
+          {"t": 0.0, "state": "Pak Bagas glares sternly"},
+          {"t": 5.0, "state": "Mela and coworkers frown and glare sideways"},
+          {"t": 11.5, "state": "Rizal smiles calmly and waves to the waiter"},
+          {"t": 16.5, "state": "Pak Bagas sweats and panics, waving to stop"}
+        ],
+        "voice": "Indonesian male narrator voices Mela, Rizal, and Pak Bagas with rising urgency",
+        "key": true,
+        "move": "",
+        "movers": 0,
+        "full_body": false,
+        "backdrop": "clean",
+        "en": "Coworkers glare cynically while Rizal calmly waves to the smiling waiter, causing Pak Bagas to panic with wide eyes and raised hand"
+      }
+    },
+    {
+      "id": "shot_003",
+      "time": "32.20-45.03",
+      "label_probs": {
+        "cg_3d": 0.92,
+        "anim_2d": 0.08
+      },
+      "image_source": "graphic",
+      "evidence": [
+        "Cross-dissolve transition (~0.5s) from panicked Pak Bagas into the 3D table shot as the waiter places a tall, crisply printed paper receipt",
+        "Every line of small Indonesian receipt text ('BARIS TERATAS — PESANAN RIZAL:', '1x Nasi Goreng Polos 38.000', '1x Es Teh Tawar 12.000', 'SUBTOTAL RIZAL (PAS) Rp50.000') is 100% sharp and legible",
+        "3D yellow highlighter/marker moves smoothly across the paper to circle Rizal's Rp50,000 subtotal"
+      ],
+      "description": "Cross-dissolve into the restaurant table as the waiter lays down a long itemized paper receipt; the 3D camera pushes in and tilts over the top section while a 3D yellow marker circles Rizal's exact Rp50,000 order (nasi goreng and iced tea).",
+      "overlay_text": [
+        "Terlambat",
+        "Pelayan",
+        "keburu",
+        "menaruh",
+        "Struk",
+        "panjang di",
+        "tengah",
+        "meja",
+        "teratas",
+        "pesanan",
+        "Rizal cuma",
+        "nasi goreng",
+        "dan es",
+        "Rp50 ribu",
+        "karena ia",
+        "alergi",
+        "seafood"
+      ],
+      "narrative": {
+        "role": "proof",
+        "point": "Present concrete visual proof on the itemized bill showing the protagonist's exact minimal order."
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "3D stylized CGI high-angle close-up on a wooden restaurant table with a long crisp white printed paper receipt and a yellow marker resting on top, yellow beverage glass beside it, warm lighting, sharp legible receipt typography, clean 3D rendering.",
+        "video_prompt": "Cross-dissolve to restaurant table where a long itemized receipt lies on wood; 3D camera pushes in to top-down close-up of the top section while a 3D yellow highlighter circles the top subtotal box.",
+        "video_prompt_en": "Cross-dissolve to restaurant table where a long itemized receipt lies on wood; 3D camera pushes in to top-down close-up of the top section while a 3D yellow highlighter circles the top subtotal box.",
+        "motion_prompt": "Cross-dissolve then smooth 3D push-in onto the top of the receipt as the 3D yellow marker animates a highlight circle around Rizal's subtotal.",
+        "motion_prompt_en": "Cross-dissolve then smooth 3D push-in onto the top of the receipt as the 3D yellow marker animates a highlight circle around Rizal's subtotal."
+      },
+      "performance": {
+        "who": "D (Mela), C (Coworkers)",
+        "emotion": "curious",
+        "intensity": "low",
+        "face": "Mela and pink-hijab coworker look down attentively at the receipt",
+        "body": "Coworkers lean slightly forward before camera tilts down to the paper",
+        "arc": [],
+        "voice": "Indonesian male narrator explains Rizal's order and seafood allergy",
+        "key": false,
+        "move": "",
+        "movers": 0,
+        "full_body": false,
+        "backdrop": "clean",
+        "en": "Coworkers look down at the long receipt placed on the table before the camera focuses on the top rows"
+      }
+    },
+    {
+      "id": "shot_004",
+      "time": "45.03-52.77",
+      "label_probs": {
+        "cg_3d": 0.95,
+        "anim_2d": 0.05
+      },
+      "image_source": "graphic",
+      "evidence": [
+        "Direct continuation on the same 3D paper receipt mesh with zero distortion: red header 'PESANAN TAMBAHAN — BUNGKUS!', 'ATAS NAMA: PAK BAGAS (TAKE-AWAY)', '3x KEPITING JUMBO [BUNGKUS] 1.350.000', '2x UDANG BAKAR MADU 350.000', 'TOTAL PAK BAGAS Rp1.700.000'",
+        "3D yellow marker glides and draws yellow highlight strokes over the takeaway items and Rp1,700,000 total with consistent 3D shadow on the paper"
+      ],
+      "description": "3D close-up pans down along the printed receipt to reveal the red take-away section under Pak Bagas's name (3 jumbo crabs and 2 honey-grilled prawns totaling Rp1,700,000) as the yellow highlighter underlines the entries.",
+      "overlay_text": [
+        "Tapi di",
+        "bawahnya",
+        "berderet",
+        "3 paket",
+        "kepiting",
+        "jumbo dan",
+        "2 udang",
+        "bakar",
+        "bertuliskan",
+        "BUNGKUS",
+        "Rp1,7 juta",
+        "sendiri!"
+      ],
+      "narrative": {
+        "role": "proof",
+        "point": "Reveal the hidden catch on the receipt: most of the total comes from private takeaway orders under the loudest coworker's name."
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "3D CGI high-angle close-up of a detailed white restaurant receipt on a wooden table highlighting red printed text 'PESANAN TAMBAHAN — BUNGKUS!', with a yellow 3D highlighter pen drawing across the numbers, clean warm studio-style 3D lighting.",
+        "video_prompt": "3D camera glides slightly downward and pushes closer onto the lower half of the paper receipt as the 3D yellow highlighter marker sweeps across the red takeaway section and Rp1.700.000 total.",
+        "video_prompt_en": "3D camera glides slightly downward and pushes closer onto the lower half of the paper receipt as the 3D yellow highlighter marker sweeps across the red takeaway section and Rp1.700.000 total.",
+        "motion_prompt": "Slow 3D camera drift down the receipt while the 3D yellow marker glides across the takeaway items and total line.",
+        "motion_prompt_en": "Slow 3D camera drift down the receipt while the 3D yellow marker glides across the takeaway items and total line."
+      },
+      "performance": null
+    },
+    {
+      "id": "shot_005",
+      "time": "52.77-71.37",
+      "label_probs": {
+        "cg_3d": 0.90,
+        "anim_2d": 0.10
+      },
+      "image_source": "graphic",
+      "evidence": [
+        "Cross-dissolve (~0.5s) from receipt back to the 3D table where the waiter places 3 glossy 3D white takeaway bags labeled 'PAK BAGAS'",
+        "Camera pans smoothly across frozen shocked coworkers, Mela pulling back cash, cold-sweating Pak Bagas, and finally pans right to Rizal standing by the red cooler and double doors smiling with his briefcase",
+        "All 3D props (bags, chairs, cooler, double doors) and 2D stickman outlines remain geometrically crisp"
+      ],
+      "description": "Cross-dissolve back to the table as coworkers stare in shock while the cheerful waiter sets 3 large white 'PAK BAGAS' takeaway bags beside Bagas; Mela quietly pulls back her Rp300,000, Bagas breaks into a cold sweat, and the camera pans right to Rizal slinging his briefcase by the exit doors with a smug wink and punchline.",
+      "overlay_text": [
+        "Saat",
+        "itu",
+        "juga",
+        "pelayan",
+        "polos",
+        "menaruh",
+        "3 kantong",
+        "besar di",
+        "samping",
+        "Bagas",
+        "Ini",
+        "pesanan",
+        "bungkusnya",
+        "Pak Bagas",
+        "Satu meja",
+        "langsung",
+        "membeku",
+        "Mela",
+        "pelan-pelan",
+        "menarik",
+        "balik uang",
+        "Rp300 ribunya",
+        "Bagas",
+        "keringat",
+        "dingin",
+        "Rizal cuma",
+        "menyandang",
+        "tasnya",
+        "Kalau mau",
+        "bagi rata",
+        "kepitingnya",
+        "juga bagi",
+        "8"
+      ],
+      "narrative": {
+        "role": "payoff",
+        "point": "Deliver poetic justice with physical takeaway bags arriving on cue, reversing the room's sympathy and ending on a sharp punchline."
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "3D stylized CGI restaurant scene with three white takeaway bags labeled 'PAK BAGAS' on a wooden table in front of a frozen wide-eyed stickman coworker in dark blue batik, while a grinning green-apron waiter stands behind, warm pendant lights, crisp 3D depth.",
+        "video_prompt": "Cross-dissolve from receipt to shocked stickman coworkers at the table as three white takeaway bags appear beside Pak Bagas; camera pans to Mela pulling back cash, back to sweating Pak Bagas, then pans right to Rizal happily winking by the exit doors with his briefcase.",
+        "video_prompt_en": "Cross-dissolve from receipt to shocked stickman coworkers at the table as three white takeaway bags appear beside Pak Bagas; camera pans to Mela pulling back cash, back to sweating Pak Bagas, then pans right to Rizal happily winking by the exit doors with his briefcase.",
+        "motion_prompt": "Cross-dissolve, then continuous 3D camera pans between the takeaway bags, Mela pulling cash, sweating Pak Bagas, and Rizal winking with briefcase at the exit.",
+        "motion_prompt_en": "Cross-dissolve, then continuous 3D camera pans between the takeaway bags, Mela pulling cash, sweating Pak Bagas, and Rizal winking with briefcase at the exit."
+      },
+      "performance": {
+        "who": "B (Pak Bagas), D (Mela), E (Waiter), A (Rizal)",
+        "emotion": "shocked",
+        "intensity": "high",
+        "face": "Coworkers freeze with wide round eyes and open O-mouths; waiter grins happily; Pak Bagas freezes with wide eyes and wavy mouth; Rizal ends with arched happy eyes, wide smile, and wink",
+        "body": "Mela quietly slides cash back; Rizal slings briefcase over shoulder by exit doors",
+        "arc": [
+          {"t": 0.0, "state": "Coworkers gasp as takeaway bags are placed"},
+          {"t": 9.0, "state": "Mela narrows eyes and pulls money back"},
+          {"t": 12.5, "state": "Pak Bagas freezes in cold sweat beside the 3 bags"},
+          {"t": 15.5, "state": "Rizal stands by the exit smiling and winking"}
+        ],
+        "voice": "Indonesian male narrator voices the innocent waiter and Rizal's calm, witty closing punchline",
+        "key": true,
+        "move": "",
+        "movers": 0,
+        "full_body": false,
+        "backdrop": "clean",
+        "en": "Coworkers freeze with wide eyes as takeaway bags arrive, Mela pulls her money back, Pak Bagas sweats nervously, and Rizal winks with a smile by the exit"
+      }
+    }
+  ],
+  "aspects": {
+    "camera": {
+      "setups": "Single 3D CGI restaurant set navigated via smooth virtual camera pans, orbits, push-ins, and two cross-dissolves (at 32.2s and 52.8s)",
+      "gear_guess": "Virtual 3D camera (Blender / Unity / Unreal Engine)"
+    },
+    "lighting": {
+      "lighting_overall": "Warm indoor restaurant lighting driven by hanging yellow pendant lamps, fairy string lights, and soft ambient fill"
+    },
+    "grade": {
+      "grade_overall": "Warm, vibrant, saturated comic-drama palette (warm terracotta wood/tiles vs teal restaurant walls)"
+    },
+    "editing": {
+      "editing": "Long continuous camera choreography (only 5 detected segments / 2 main cross-dissolves in 71.4s) synced to fast dynamic 1–2 word center subtitles and pop/ding SFX",
+      "inserts": "None (all receipts, calculator, cash, and bags are 3D props inside the scene)"
+    },
+    "format": {
+      "format": "9:16 vertical narrative stickman/2.5D comedy-drama Short (YouTube Shorts style)"
+    }
+  },
+  "story": {
+    "summary": "A 71-second Indonesian 2.5D/3D stickman drama Short where a quiet employee refuses to split a Rp2.4M team dinner bill evenly, gets shamed by coworkers, and proves via an itemized receipt and takeaway bags that the loudest colleague secretly ordered Rp1.7M of crab and prawns to take home.",
+    "hook": "0–3.5s immediately drops a relatable social/financial conflict ('tagihan kantor Rp2,4 juta, Rizal cuma taruh Rp50 ribu') while orbiting into the tense restaurant table.",
+    "highlights": [
+      "0–12.7s: Establishes an unfair social-pressure trap (one quiet ally vs an outspoken senior colleague demanding 'bagi rata Rp300 ribu').",
+      "32.2–52.8s: Uses a crystal-clear 3D receipt prop with an animated yellow highlighter pen so viewers read the exact proof ('SUBTOTAL RIZAL Rp50.000' vs 'PAK BAGAS TAKE-AWAY Rp1.700.000') directly in-world.",
+      "52.8–71.4s: Delivers comedic payoff via 3 physical 'PAK BAGAS' takeaway bags dropped on the table by the innocent waiter, followed by a crisp closing one-liner ('Kalau mau bagi rata, kepitingnya juga bagi 8')."
+    ]
+  },
+  "cast": {
+    "style": "Hybrid 3D CGI environment + 2D flat-shaded stickman/pill-body cartoon characters (thick dark outlines, expressive swap faces, thin stick limbs) in a warm terracotta-and-teal stylized restaurant with soft ambient shadows and slight background depth-of-field.",
+    "characters": [
+      {
+        "id": "A",
+        "name": "Rizal",
+        "kind": "cartoon",
+        "look": "2D stickman-style male office worker with black side-parted hair, dark blue shirt with diagonal sling strap, black briefcase, thin stick arms/legs",
+        "role": "Protagonist (calm, rational, allergic to seafood)",
+        "voice": "Male Indonesian narrator / dialogue",
+        "shots": [1, 2, 5]
+      },
+      {
+        "id": "B",
+        "name": "Pak Bagas",
+        "kind": "cartoon",
+        "look": "2D stickman-style male colleague with black peci/cap and dark blue shirt with yellow diamond batik motifs",
+        "role": "Antagonist (loud senior coworker who secretly ordered Rp1.7M takeaway seafood)",
+        "voice": "Male Indonesian narrator / dialogue",
+        "shots": [1, 2, 5]
+      },
+      {
+        "id": "C",
+        "name": "Rekan Satu Meja",
+        "kind": "cartoon",
+        "look": "Stickman coworkers including curly-haired man in blue hoodie, mustached man in green shirt, and woman in pink/maroon hijab",
+        "role": "Supporting group reacting with shock and peer pressure",
+        "voice": "None / reactions",
+        "shots": [1, 2, 3, 5]
+      },
+      {
+        "id": "D",
+        "name": "Mela",
+        "kind": "cartoon",
+        "look": "Female stickman coworker with round glasses, dark brown hijab/hair clip, and beige blazer",
+        "role": "Supporting coworker holding the calculator who pressures Rizal then quietly retracts her cash",
+        "voice": "Male Indonesian narrator voicing her line",
+        "shots": [1, 2, 3, 5]
+      },
+      {
+        "id": "E",
+        "name": "Pelayan (Mas)",
+        "kind": "cartoon",
+        "look": "Smiling male waiter stickman wearing green cap and green apron over white shirt",
+        "role": "Catalyst who innocently delivers the itemized receipt and 3 takeaway bags",
+        "voice": "Male Indonesian narrator voicing his cheerful line",
+        "shots": [2, 5]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "S1",
+        "where": "Resto Seafood Laut Jaya (Meja 08)",
+        "when": "Evening / indoor",
+        "look": "3D stylized seafood restaurant with teal walls, yellow seafood menu signage, lifebuoy ring, aquarium, terracotta floor tiles, wooden ceiling fans, fairy string lights, long wooden dining table, red cooler and double kitchen doors",
+        "shots": [1, 2, 3, 4, 5]
+      }
+    ],
+    "props": [
+      {"name": "Printed Long Receipt (Struk Meja 08)", "note": "Detailed itemized bill showing Rizal's Rp50,000 and Pak Bagas's Rp1,700,000 take-away", "shots": [3, 4, 5]},
+      {"name": "Yellow 3D Highlighter Marker", "note": "Circles Rizal's subtotal and underlines Bagas's takeaway items", "shots": [3, 4]},
+      {"name": "3 White Takeaway Bags ('PAK BAGAS')", "note": "Placed next to Pak Bagas as visual punchline", "shots": [5]},
+      {"name": "Calculator & Banknotes (Rp100k / Rp50k)", "note": "On wooden table", "shots": [1, 2, 5]}
+    ]
+  },
+  "packaging": {
+    "stickers": [],
+    "text": [],
+    "missed": []
+  }
+}

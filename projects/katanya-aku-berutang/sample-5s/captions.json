@@ -1,0 +1,40 @@
+{
+  "duration": 6.0,
+  "captions": [
+    [
+      0.12,
+      0.624,
+      "Di warung"
+    ],
+    [
+      0.631,
+      1.347,
+      "kantor,"
+    ],
+    [
+      1.54,
+      2.137,
+      "<span class=\"hl-orange\">Bu Wati</span>"
+    ],
+    [
+      2.167,
+      3.35,
+      "gebrak meja!"
+    ],
+    [
+      3.5,
+      4.18,
+      "<span class=\"hl-orange\">Utangmu</span>"
+    ],
+    [
+      4.18,
+      5.38,
+      "<span class=\"hl-orange\">500 ribu</span>"
+    ],
+    [
+      5.46,
+      5.94,
+      "<span class=\"hl-red\">MANA!!</span>"
+    ]
+  ]
+}

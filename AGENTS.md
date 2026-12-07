@@ -39,7 +39,16 @@ When the user provides a reference video or asks to build a new video project:
 
 ## Environment Paths
 
-- Python venv: `.venv\Scripts\python.exe` (has `rea-video`, `videomd`, `rapidocr`, `onnxruntime`, `opencv-python-headless`, `pillow`, `scipy`, `playwright`, `yt-dlp`).
-- Media binaries in `.venv\Scripts\`: `ffmpeg.exe`, `ffprobe.exe`, `yt-dlp.exe` (prepend `e:\agentic_video\.venv\Scripts` to `PATH` before running `watch`, `rea-video`, `still-to-film`, or `bang-motion` export scripts).
+- Python venv: `.venv\Scripts\python.exe` (has `rea-video`, `videomd`, `rapidocr`, `onnxruntime`, `opencv-python-headless`, `pillow`, `scipy`, `playwright`, `yt-dlp`, `elevenlabs`, `python-dotenv`).
+- Media binaries in `.venv\Scripts\`: `ffmpeg.exe`, `ffprobe.exe`, `yt-dlp.exe` (prepend `h:\printing_video\.venv\Scripts` to `PATH` before running `watch`, `rea-video`, `still-to-film`, or `bang-motion` export scripts).
 - `rea-video` CLI: `.venv\Scripts\rea-video.exe` (editable install from `packages\rea-video`).
-- Node dependencies: `node_modules/` (`puppeteer` with cached Chrome, `three`).
+- Node dependencies: `node_modules/` (`puppeteer` with cached Chrome, `three`, `gsap`, `@elevenlabs/elevenlabs-js`, `dotenv`).
+
+## ElevenLabs Voice & TTS Defaults
+
+- **Default Voice ID for all future videos**: `ktuV36QFA8RfcsGzO0Ss` (use this `voice_id` for all generated voiceovers/narration unless the user explicitly specifies another voice).
+- **Default Model**: `eleven_v4`.
+- **API Key & Env Loading**: `ELEVENLABS_API_KEY` is stored in `.env` (gitignored; never open, print, or commit `.env`).
+- **Shared Helpers**:
+  - Python: [lib/elevenlabs_tts.py](lib/elevenlabs_tts.py) (`DEFAULT_VOICE_ID = "ktuV36QFA8RfcsGzO0Ss"`, loads `.env` via `python-dotenv`).
+  - Node.js: [lib/elevenlabs.js](lib/elevenlabs.js) (`DEFAULT_VOICE_ID = "ktuV36QFA8RfcsGzO0Ss"`, loads `.env` via `dotenv`).

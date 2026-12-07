@@ -1,0 +1,234 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: label_1,Sans,72,&H00F9FAF7,&H0000FFFF,&H0002020A,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_2,Sans,64,&H00F8F9F6,&H0000FFFF,&H0003030F,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: label_3,Sans,68,&H00F6F8F9,&H0000FFFF,&H0005050F,&H00000000,0,0,0,0,100,100,0,-3,1,2,0,5,0,0,0,1
+Style: label_4,Sans,68,&H00FCFBFA,&H0000FFFF,&H00040209,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_5,Sans,94,&H00FAFAFA,&H0000FFFF,&H00050204,&H00000000,0,0,0,0,100,100,0,-1,1,3,0,5,0,0,0,1
+Style: label_6,Sans,83,&H00F6F8F9,&H0000FFFF,&H00101219,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_7,Sans,69,&H00FDFCFB,&H0000FFFF,&H00050302,&H00000000,0,0,0,0,100,100,0,2,1,2,0,5,0,0,0,1
+Style: label_8,Sans,86,&H00F5F9FB,&H0000FFFF,&H00896852,&H00896852,0,0,0,0,100,100,0,-1,3,8,0,5,0,0,0,1
+Style: label_9,Sans,64,&H00FAFAFA,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,2,1,2,0,5,0,0,0,1
+Style: label_10,Sans,74,&H00FCFCFC,&H0000FFFF,&H00090F1A,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_11,Sans,65,&H00020202,&H0000FFFF,&H00FCFCFC,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_12,Sans,83,&H00F9F9F9,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,1,1,3,0,5,0,0,0,1
+Style: label_13,Sans,15,&H00547B70,&H0000FFFF,&H00ADD4C8,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_14,Sans,64,&H00FAFAFA,&H0000FFFF,&H000A0D13,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_15,Sans,68,&H00030303,&H0000FFFF,&H00F9F9F9,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_16,Sans,65,&H00F3F7F9,&H0000FFFF,&H00151016,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_17,Sans,65,&H00F2F9F9,&H0000FFFF,&H0005060D,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_18,Sans,64,&H00FBF9F8,&H0000FFFF,&H00040306,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_19,Sans,73,&H00F5F8F6,&H0000FFFF,&H00161A28,&H00161A28,0,0,0,0,100,100,0,1,3,8,0,5,0,0,0,1
+Style: label_20,Sans,65,&H00F9F9F9,&H0000FFFF,&H00151D30,&H00151D30,0,0,0,0,100,100,0,-1,3,8,0,5,0,0,0,1
+Style: label_21,Sans,76,&H00FAFBF8,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,-1,1,3,0,5,0,0,0,1
+Style: label_22,Sans,72,&H00F4F8FA,&H0000FFFF,&H000B080A,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: subtitle_23,Sans,43,&H00D8EEF0,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_24,Sans,67,&H00F5F8F6,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_25,Sans,58,&H00FDFCFB,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_26,Sans,66,&H00F7F7F7,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_27,Sans,77,&H00F7F7F7,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,-2,1,3,0,5,0,0,0,1
+Style: label_28,Sans,62,&H00FCFBFA,&H0000FFFF,&H00050302,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_29,Sans,58,&H00FCFBFA,&H0000FFFF,&H00040200,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_30,Sans,72,&H00FAFAFA,&H0000FFFF,&H0001317E,&H0001317E,0,0,0,0,100,100,0,1,3,8,0,5,0,0,0,1
+Style: label_31,Sans,66,&H00FAFAFA,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: label_32,Sans,82,&H00F9FAF7,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_33,Sans,69,&H00FCFBFA,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_34,Sans,79,&H00F3F7F9,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,1,1,3,0,5,0,0,0,1
+Style: label_35,Sans,68,&H00F2F8FB,&H0000FFFF,&H00060606,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_36,Sans,15,&H00EFF7F9,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_37,Sans,69,&H00F3FAFA,&H0000FFFF,&H00040404,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_38,Sans,15,&H00A2AEC2,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_39,Sans,12,&H00C3D8CE,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_40,Sans,70,&H00F3FAFA,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_41,Sans,18,&H00E8F5FC,&H0000FFFF,&H006277D1,&H00000000,-1,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_42,Sans,12,&H00F5FEFC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_43,Sans,37,&H00E6F3FC,&H0000FFFF,&H005365C1,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_44,Sans,63,&H00F5FEFC,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_45,Sans,22,&H00ECF7F6,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_46,Sans,18,&H00CDDBDA,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_47,Sans,22,&H00ECF7F6,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_48,Sans,62,&H00F8FCFB,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: label_49,Sans,25,&H00EAF5F4,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_50,Sans,73,&H00F7FBFA,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_51,Sans,22,&H00ECF7F6,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_52,Sans,72,&H00030303,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-2,1,0,0,5,0,0,0,1
+Style: label_53,Sans,16,&H00EDF5F8,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_54,Sans,81,&H00F7FBFA,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-2,1,3,0,5,0,0,0,1
+Style: label_55,Sans,78,&H00F7FBFA,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_56,Sans,19,&H00D5DCDC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-3,1,0,0,5,0,0,0,1
+Style: label_57,Sans,24,&H00D4DEE0,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-2,1,0,0,5,0,0,0,1
+Style: label_58,Sans,76,&H00EFF7F9,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_59,Sans,24,&H00F6F8F0,&H0000FFFF,&H005D614E,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_60,Sans,67,&H00F3FAFA,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_61,Sans,24,&H00F1F3EB,&H0000FFFF,&H00787A62,&H00000000,0,0,0,0,100,100,0,-4,1,1,0,5,0,0,0,1
+Style: label_62,Sans,29,&H0058646C,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-1,1,0,0,5,0,0,0,1
+Style: label_63,Sans,64,&H00F2F8FB,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_64,Sans,83,&H00F2F8FB,&H0000FFFF,&H00040404,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_65,Sans,14,&H00F8FFFC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_66,Sans,21,&H00CDF2FB,&H0000FFFF,&H001FC8F1,&H00000000,-1,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_67,Sans,17,&H00FAFEFE,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: label_68,Sans,18,&H0096E0F5,&H0000FFFF,&H0002B7E2,&H0002B7E2,-1,0,0,0,100,100,0,-0,3,8,0,5,0,0,0,1
+Style: label_69,Sans,69,&H00EFF7F9,&H0000FFFF,&H00030303,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_70,Sans,22,&H00E3F6FC,&H0000FFFF,&H00475FD0,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_71,Sans,62,&H00EEF6F9,&H0000FFFF,&H00020202,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_72,Sans,20,&H00EBF8FC,&H0000FFFF,&H006178CD,&H00000000,-1,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_73,Sans,24,&H00BFF3FB,&H0000FFFF,&H0026CAF3,&H00000000,0,0,0,0,100,100,0,1,1,1,0,5,0,0,0,1
+Style: label_74,Sans,73,&H00F1F7FA,&H0000FFFF,&H00050302,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_75,Sans,21,&H00B5EBFA,&H0000FFFF,&H0000BADD,&H0000BADD,-1,0,0,0,100,100,0,0,3,8,0,5,0,0,0,1
+Style: label_76,Sans,25,&H00EEFAFA,&H0000FFFF,&H00758DEA,&H00000000,0,0,0,0,100,100,0,1,1,1,0,5,0,0,0,1
+Style: label_77,Sans,68,&H00F3FAFA,&H0000FFFF,&H006A6940,&H006A6940,0,0,0,0,100,100,0,-0,3,8,0,5,0,0,0,1
+Style: label_78,Sans,22,&H00F4F4EB,&H0000FFFF,&H006B6E5A,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_79,Sans,13,&H00F7FEFB,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_80,Sans,18,&H0046C4CF,&H0000FFFF,&H00B5F4FB,&H00000000,-1,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_81,Sans,13,&H00B7C0C2,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_82,Sans,28,&H0039CAD5,&H0000FFFF,&H0098ECF5,&H00000000,0,0,0,0,100,100,0,1,1,1,0,5,0,0,0,1
+Style: label_83,Sans,27,&H00EDF8FB,&H0000FFFF,&H004D6DFF,&H004D6DFF,0,0,0,0,100,100,0,2,3,8,0,5,0,0,0,1
+Style: label_84,Sans,30,&H0038BEC9,&H0000FFFF,&H00D0F0F6,&H00000000,0,0,0,0,100,100,0,1,1,1,0,5,0,0,0,1
+Style: label_85,Sans,71,&H00080602,&H0000FFFF,&H006A693D,&H006A693D,0,0,0,0,100,100,0,-0,3,8,0,5,0,0,0,1
+Style: label_86,Sans,62,&H00F2F9F9,&H0000FFFF,&H00050400,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_87,Sans,30,&H0025676F,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,4,1,0,0,5,0,0,0,1
+Style: label_88,Sans,26,&H0082909C,&H0000FFFF,&H002A3876,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_89,Sans,74,&H00F8FBFD,&H0000FFFF,&H00C4DEF8,&H00C4DEF8,0,0,0,0,100,100,0,-1,3,8,0,5,0,0,0,1
+Style: label_90,Sans,88,&H006A88C3,&H0000FFFF,&H00040306,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_91,Sans,72,&H00FAFAFA,&H0000FFFF,&H0002020A,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_92,Sans,79,&H00F2F6F8,&H0000FFFF,&H00060606,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_93,Sans,16,&H00CBE1EC,&H0000FFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,-0,1,0,0,5,0,0,0,1
+Style: label_94,Sans,71,&H0007090F,&H0000FFFF,&H00F4F8FA,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_95,Sans,74,&H00060606,&H0000FFFF,&H00F8FBF9,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_96,Sans,72,&H00E4EFF4,&H0000FFFF,&H000B0A0D,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_97,Sans,63,&H00F7FBFA,&H0000FFFF,&H00050302,&H00000000,0,0,0,0,100,100,0,-0,1,3,0,5,0,0,0,1
+Style: label_98,Sans,15,&H00BBD9FA,&H0000FFFF,&H000D1FA0,&H00000000,-1,0,0,0,100,100,0,1,1,1,0,5,0,0,0,1
+Style: label_99,Sans,70,&H00F3F7F9,&H0000FFFF,&H00050302,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_100,Sans,74,&H00F0F6F7,&H0000FFFF,&H0051301B,&H0051301B,0,0,0,0,100,100,0,-2,3,8,0,5,0,0,0,1
+Style: label_101,Sans,15,&H00C0DFF5,&H0000FFFF,&H000C1BB8,&H00000000,-1,0,0,0,100,100,0,2,1,1,0,5,0,0,0,1
+Style: label_102,Sans,22,&H00D0E4EE,&H0000FFFF,&H000E1920,&H00000000,0,0,0,0,100,100,0,2,1,2,0,5,0,0,0,1
+Style: label_103,Sans,84,&H00F0F6F9,&H0000FFFF,&H00040209,&H00000000,0,0,0,0,100,100,0,-1,1,3,0,5,0,0,0,1
+Style: label_104,Sans,66,&H00E5F3F7,&H0000FFFF,&H00040306,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: label_105,Sans,76,&H00F4F8FA,&H0000FFFF,&H00030206,&H00000000,0,0,0,0,100,100,0,1,1,2,0,5,0,0,0,1
+Style: label_106,Sans,75,&H00E4F4F9,&H0000FFFF,&H00040209,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_107,Sans,68,&H00F1F5F7,&H0000FFFF,&H003E5D1B,&H003E5D1B,0,0,0,0,100,100,0,-0,3,8,0,5,0,0,0,1
+Style: label_108,Sans,73,&H00EEF6F7,&H0000FFFF,&H00543422,&H00543422,0,0,0,0,100,100,0,-2,3,8,0,5,0,0,0,1
+Style: label_109,Sans,74,&H00F9F9F9,&H0000FFFF,&H00090912,&H00000000,0,0,0,0,100,100,0,-1,1,3,0,5,0,0,0,1
+Style: label_110,Sans,59,&H00F9F9F9,&H0000FFFF,&H005F8FEC,&H005F8FEC,0,0,0,0,100,100,0,-1,3,8,0,5,0,0,0,1
+Style: label_111,Sans,70,&H00F3F5F6,&H0000FFFF,&H005E8FEA,&H005E8FEA,0,0,0,0,100,100,0,-1,3,8,0,5,0,0,0,1
+Style: label_112,Sans,61,&H00FBF9F8,&H0000FFFF,&H00121317,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.30,label_1,,0,0,0,,{\pos(368,831)\fad(200,200)}Saat
+Dialogue: 1,0:00:00.40,0:00:00.60,label_2,,0,0,0,,{\pos(366,836)}tagihand
+Dialogue: 1,0:00:01.00,0:00:01.20,label_3,,0,0,0,,{\pos(365,835)}kantord
+Dialogue: 1,0:00:01.50,0:00:03.40,label_4,,0,0,0,,{\pos(359,835)\fad(200,200)}Rp2,4 juta
+Dialogue: 1,0:00:03.80,0:00:05.10,label_5,,0,0,0,,{\pos(357,834)\fad(200,200)}menaruh
+Dialogue: 1,0:00:05.40,0:00:05.90,label_6,,0,0,0,,{\pos(358,833)}dimeja
+Dialogue: 1,0:00:06.50,0:00:06.80,label_7,,0,0,0,,{\pos(359,834)} mengambil
+Dialogue: 1,0:00:07.50,0:00:08.20,label_8,,0,0,0,,{\pos(359,836)}Bagas
+Dialogue: 1,0:00:08.90,0:00:09.40,label_9,,0,0,0,,{\pos(357,831)\fad(200,200)} vokal
+Dialogue: 1,0:00:09.40,0:00:09.80,label_10,,0,0,0,,{\pos(358,837)}langsung
+Dialogue: 1,0:00:09.80,0:00:10.20,label_11,,0,0,0,,{\pos(360,831)}keras
+Dialogue: 1,0:00:11.00,0:00:11.40,label_12,,0,0,0,,{\pos(360,828)}Zal
+Dialogue: 1,0:00:11.40,0:00:11.70,label_13,,0,0,0,,{\pos(11,498)\fad(200,200)}WAR
+Dialogue: 1,0:00:11.80,0:00:12.20,label_14,,0,0,0,,{\pos(360,833)} bagirata
+Dialogue: 1,0:00:13.50,0:00:14.80,label_15,,0,0,0,,{\pos(355,829)} jabatankok
+Dialogue: 1,0:00:14.90,0:00:15.10,label_16,,0,0,0,,{\pos(357,837)} pelitsama
+Dialogue: 1,0:00:15.40,0:00:15.70,label_17,,0,0,0,,{\pos(356,830)\fad(200,200)}sendiri?
+Dialogue: 1,0:00:17.00,0:00:18.10,label_18,,0,0,0,,{\pos(360,835)} kalkulatornya
+Dialogue: 1,0:00:18.50,0:00:19.20,label_19,,0,0,0,,{\pos(360,834)\fad(200,200)} Nggakenak
+Dialogue: 1,0:00:19.30,0:00:19.80,label_20,,0,0,0,,{\pos(357,839)} sama yang
+Dialogue: 1,0:00:19.90,0:00:20.30,label_21,,0,0,0,,{\pos(359,829)\fad(200,200)}Zal
+Dialogue: 1,0:00:20.90,0:00:21.30,label_22,,0,0,0,,{\pos(360,836)}langsung
+Dialogue: 0,0:00:21.00,0:00:21.30,subtitle_23,,0,0,0,,{\pos(364,188)}JAYA
+Dialogue: 1,0:00:22.00,0:00:22.30,label_24,,0,0,0,,{\pos(361,831)}sinis
+Dialogue: 1,0:00:24.20,0:00:24.80,label_25,,0,0,0,,{\pos(361,831)} melambaikan,
+Dialogue: 1,0:00:24.80,0:00:25.20,label_26,,0,0,0,,{\pos(359,837)}tangan ke
+Dialogue: 1,0:00:25.40,0:00:26.60,label_27,,0,0,0,,{\pos(359,830)\fad(200,200)}Mas
+Dialogue: 1,0:00:26.90,0:00:27.10,label_28,,0,0,0,,{\pos(362,835)\fad(200,200)}rincian per
+Dialogue: 1,0:00:27.10,0:00:27.60,label_29,,0,0,0,,{\pos(360,836)}menu
+Dialogue: 1,0:00:29.90,0:00:30.20,label_30,,0,0,0,,{\pos(359,833)}Nggak usah
+Dialogue: 1,0:00:30.40,0:00:31.60,label_31,,0,0,0,,{\pos(358,834)\fad(200,200)}bayar aja
+Dialogue: 1,0:00:31.90,0:00:32.10,label_32,,0,0,0,,{\pos(359,828)}"nInp
+Dialogue: 1,0:00:32.50,0:00:32.80,label_33,,0,0,0,,{\pos(361,830)}Terlambat
+Dialogue: 1,0:00:34.30,0:00:34.60,label_34,,0,0,0,,{\pos(359,831)}menaruh
+Dialogue: 1,0:00:35.40,0:00:35.70,label_35,,0,0,0,,{\pos(358,835)}panjangdie
+Dialogue: 1,0:00:35.50,0:00:36.60,label_36,,0,0,0,,{\pos(339,594)}RESTO SEAFOOD LAUT JAYA
+Dialogue: 1,0:00:35.70,0:00:36.20,label_37,,0,0,0,,{\pos(361,836)}tengah.
+Dialogue: 1,0:00:35.70,0:00:36.20,label_38,,0,0,0,,{\pos(218,827)}ATASNA
+Dialogue: 1,0:00:36.00,0:00:36.60,label_39,,0,0,0,,{\pos(262,617)}RARIS TERATAS
+Dialogue: 1,0:00:36.20,0:00:36.70,label_40,,0,0,0,,{\pos(358,835)}'meja
+Dialogue: 1,0:00:36.40,0:00:36.60,label_41,,0,0,0,,{\pos(233,812)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}ESANAN
+Dialogue: 1,0:00:36.50,0:00:36.90,label_42,,0,0,0,,{\pos(330,682)}PESANAN GHIKANLAIN IMAKAN DITEMPAT)
+Dialogue: 1,0:00:37.00,0:00:44.60,label_43,,0,0,0,,{\pos(344,974)\fad(200,200)}PESANAN TAMBAHAN-BUNGKUS!
+Dialogue: 1,0:00:37.00,0:00:38.10,label_44,,0,0,0,,{\pos(308,834)}teratas
+Dialogue: 1,0:00:37.50,0:00:38.00,label_45,,0,0,0,,{\pos(261,605)}1x Nasi Goreng Polos
+Dialogue: 1,0:00:38.00,0:00:38.30,label_46,,0,0,0,,{\pos(261,631)\fad(200,200)}1x Nasi Goreng Polos\N1x Es Teh Tawar
+Dialogue: 1,0:00:38.30,0:00:39.00,label_47,,0,0,0,,{\pos(261,605)}1x Nasi Goreng Polos
+Dialogue: 1,0:00:38.50,0:00:38.80,label_48,,0,0,0,,{\pos(359,838)}pesanan
+Dialogue: 1,0:00:39.00,0:00:39.20,label_49,,0,0,0,,{\pos(286,639)}1x Nasi Goreng Polos\N1x Es Teh Tawar\NSUBTOTAL RIZAL (PAS)
+Dialogue: 1,0:00:39.00,0:00:39.40,label_50,,0,0,0,,{\pos(362,831)}Rizalcuma
+Dialogue: 1,0:00:39.20,0:00:39.60,label_51,,0,0,0,,{\pos(261,605)\fad(200,200)}1x Nasi Goreng Polos
+Dialogue: 1,0:00:39.50,0:00:39.90,label_52,,0,0,0,,{\pos(359,837)}nasigoreng
+Dialogue: 1,0:00:40.00,0:00:40.20,label_53,,0,0,0,,{\pos(490,505)}WAWAN
+Dialogue: 1,0:00:40.00,0:00:40.30,label_54,,0,0,0,,{\pos(360,831)}danes
+Dialogue: 1,0:00:41.00,0:00:41.60,label_55,,0,0,0,,{\pos(361,833)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,260,\fscx100\fscy100)}Rp5Oribu
+Dialogue: 1,0:00:41.50,0:00:42.10,label_56,,0,0,0,,{\pos(313,871)}Manis
+Dialogue: 1,0:00:42.00,0:00:44.60,label_57,,0,0,0,,{\pos(341,685)\fad(200,200)}RESTO SEAFOOD LAUT JAYA
+Dialogue: 1,0:00:42.00,0:00:42.60,label_58,,0,0,0,,{\pos(359,824)}karenaia
+Dialogue: 1,0:00:42.50,0:00:43.20,label_59,,0,0,0,,{\pos(188,1266)}GRAND TOTAL MEJA 08
+Dialogue: 1,0:00:43.00,0:00:43.40,label_60,,0,0,0,,{\pos(359,834)\fad(200,200)}alergi
+Dialogue: 1,0:00:44.30,0:00:44.70,label_61,,0,0,0,,{\pos(77,1265)}GRAND
+Dialogue: 1,0:00:45.40,0:00:47.10,label_62,,0,0,0,,{\pos(309,766)\fad(200,200)}2x UDANG BAKAR MADU
+Dialogue: 1,0:00:45.50,0:00:45.70,label_63,,0,0,0,,{\pos(361,830)}berderet
+Dialogue: 1,0:00:46.00,0:00:46.70,label_64,,0,0,0,,{\pos(361,833)\fad(200,200)}3paket
+Dialogue: 1,0:00:46.40,0:00:46.60,label_65,,0,0,0,,{\pos(255,458)\fad(200,200)}7Gurame Bakar
+Dialogue: 1,0:00:46.50,0:00:47.60,label_66,,0,0,0,,{\pos(359,598)\fad(200,200)}PESANAN TAMBAHANBUNGKUSI
+Dialogue: 1,0:00:47.00,0:00:49.10,label_67,,0,0,0,,{\pos(277,475)\fad(200,200)}2 Guramc Bakar\N2Cum1 Goreng Tepung\N2x Cah Kangkung Nas1\N6 fs )cruk / Teh Manis\NSubtotal 6 Rekan
+Dialogue: 1,0:00:47.60,0:00:48.10,label_68,,0,0,0,,{\pos(488,586)}BUNGKUSI
+Dialogue: 1,0:00:47.80,0:00:48.20,label_69,,0,0,0,,{\pos(403,835)}2udang....
+Dialogue: 1,0:00:48.00,0:00:49.10,label_70,,0,0,0,,{\pos(289,654)\fad(200,200)}3x KEPITING JUMBO
+Dialogue: 1,0:00:48.30,0:00:48.70,label_71,,0,0,0,,{\pos(418,829)\fad(200,200)}.bakar....
+Dialogue: 1,0:00:48.50,0:00:50.10,label_72,,0,0,0,,{\pos(231,658)}[BUNGKUS]
+Dialogue: 1,0:00:48.70,0:00:49.20,label_73,,0,0,0,,{\pos(357,561)}PESANAN TAMBAHAN-BUNGKUSI
+Dialogue: 1,0:00:49.00,0:00:49.20,label_74,,0,0,0,,{\pos(364,830)}bertuliskan
+Dialogue: 1,0:00:49.50,0:00:50.10,label_75,,0,0,0,,{\pos(445,486)}BUNGKUSI
+Dialogue: 1,0:00:49.50,0:00:52.10,label_76,,0,0,0,,{\pos(190,587)\fad(200,200)}[SUNGKUS]
+Dialogue: 1,0:00:49.50,0:00:50.10,label_77,,0,0,0,,{\pos(361,829)\fad(200,200)}BUNGKUS
+Dialogue: 1,0:00:49.50,0:00:51.60,label_78,,0,0,0,,{\pos(147,836)\fad(200,200)}GRAND
+Dialogue: 1,0:00:49.90,0:00:50.10,label_79,,0,0,0,,{\pos(351,329)}PEAANAN GRERAN LAIN (MARAN DCTEMPAD)!\NBakar
+Dialogue: 1,0:00:50.00,0:00:50.20,label_80,,0,0,0,,{\pos(310,614)}2x UDANG BAKAR MADL
+Dialogue: 1,0:00:50.50,0:00:51.60,label_81,,0,0,0,,{\pos(262,232)}Dakar
+Dialogue: 1,0:00:50.50,0:00:52.10,label_82,,0,0,0,,{\pos(251,481)}3x KEPITING JUMBO
+Dialogue: 1,0:00:50.50,0:00:52.60,label_83,,0,0,0,,{\pos(181,509)}[BUNGKUS]
+Dialogue: 1,0:00:50.50,0:00:52.10,label_84,,0,0,0,,{\pos(281,560)}2x UDANG BAKAR MADU
+Dialogue: 1,0:00:50.50,0:00:51.60,label_85,,0,0,0,,{\pos(356,833)\fad(200,200)}Rp1;7juta
+Dialogue: 1,0:00:51.90,0:00:52.30,label_86,,0,0,0,,{\pos(358,830)\fad(200,200)}Sendiri!
+Dialogue: 1,0:00:52.30,0:00:52.70,label_87,,0,0,0,,{\pos(207,563)\fad(200,200)}ANG
+Dialogue: 1,0:00:52.30,0:00:52.70,label_88,,0,0,0,,{\pos(219,593)\fad(200,200)}KUS]
+Dialogue: 1,0:00:52.50,0:00:53.10,label_89,,0,0,0,,{\pos(365,600)}00
+Dialogue: 1,0:00:52.50,0:00:53.60,label_90,,0,0,0,,{\pos(361,835)\fad(200,200)}AL
+Dialogue: 1,0:00:54.40,0:00:54.80,label_91,,0,0,0,,{\pos(349,838)\fad(200,200)}-pelayan
+Dialogue: 1,0:00:55.40,0:00:55.60,label_92,,0,0,0,,{\pos(358,831)}menaruh
+Dialogue: 1,0:00:56.00,0:00:56.60,label_93,,0,0,0,,{\pos(536,751)}AS
+Dialogue: 1,0:00:56.00,0:00:56.40,label_94,,0,0,0,,{\pos(357,837)}3kantongd
+Dialogue: 1,0:00:56.40,0:00:56.70,label_95,,0,0,0,,{\pos(361,830)}besardi
+Dialogue: 1,0:00:56.90,0:00:57.40,label_96,,0,0,0,,{\pos(359,837)}samping.
+Dialogue: 1,0:00:57.90,0:00:58.20,label_97,,0,0,0,,{\pos(368,839)}pesanan
+Dialogue: 1,0:00:58.00,0:00:58.60,label_98,,0,0,0,,{\pos(399,968)\fad(200,200)}ESANAN BU
+Dialogue: 1,0:00:58.30,0:00:58.80,label_99,,0,0,0,,{\pos(361,836)}bungkusnyas
+Dialogue: 1,0:00:58.90,0:00:59.50,label_100,,0,0,0,,{\pos(359,833)}Pak Bagas
+Dialogue: 1,0:00:59.00,0:00:59.30,label_101,,0,0,0,,{\pos(412,977)\fad(200,200)}PESANAN SU
+Dialogue: 1,0:00:59.00,0:00:59.20,label_102,,0,0,0,,{\pos(415,999)\fad(200,200)}PAK BA
+Dialogue: 1,0:01:01.00,0:01:01.20,label_103,,0,0,0,,{\pos(359,829)}Mela
+Dialogue: 1,0:01:01.50,0:01:01.90,label_104,,0,0,0,,{\pos(359,837)} pelan-pelan
+Dialogue: 1,0:01:01.90,0:01:02.10,label_105,,0,0,0,,{\pos(360,832)\fad(200,200)}menarik
+Dialogue: 1,0:01:02.50,0:01:04.10,label_106,,0,0,0,,{\pos(358,841)}Rp300 ribunya
+Dialogue: 1,0:01:04.80,0:01:05.10,label_107,,0,0,0,,{\pos(363,833)}keringat
+Dialogue: 1,0:01:05.40,0:01:05.60,label_108,,0,0,0,,{\pos(356,834)}dingin
+Dialogue: 1,0:01:07.80,0:01:08.10,label_109,,0,0,0,,{\pos(360,829)}Kalau mau
+Dialogue: 1,0:01:08.50,0:01:09.50,label_110,,0,0,0,,{\pos(359,835)} bagi rata
+Dialogue: 1,0:01:09.50,0:01:09.90,label_111,,0,0,0,,{\pos(360,836)\fad(200,200)}kepitingnya
+Dialogue: 1,0:01:10.00,0:01:10.50,label_112,,0,0,0,,{\pos(354,836)} juga bagi

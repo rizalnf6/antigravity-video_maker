@@ -1,0 +1,642 @@
+{
+  "duration": 73.54,
+  "shots": {
+    "1": {
+      "start": 0.0,
+      "end": 13.263
+    },
+    "2": {
+      "start": 13.263,
+      "end": 28.314
+    },
+    "3": {
+      "start": 28.314,
+      "end": 41.468
+    },
+    "4": {
+      "start": 41.468,
+      "end": 52.794
+    },
+    "5": {
+      "start": 52.794,
+      "end": 73.54
+    }
+  },
+  "segments": [
+    {
+      "id": "s1a",
+      "shot": 1,
+      "start": 0.25,
+      "end": 2.643
+    },
+    {
+      "id": "s1b",
+      "shot": 1,
+      "start": 2.993,
+      "end": 5.467
+    },
+    {
+      "id": "s1c",
+      "shot": 1,
+      "start": 5.887,
+      "end": 9.413
+    },
+    {
+      "id": "s1d",
+      "shot": 1,
+      "start": 9.793,
+      "end": 12.993
+    },
+    {
+      "id": "s2a",
+      "shot": 2,
+      "start": 13.413,
+      "end": 16.402
+    },
+    {
+      "id": "s2b",
+      "shot": 2,
+      "start": 16.722,
+      "end": 19.61
+    },
+    {
+      "id": "s2c",
+      "shot": 2,
+      "start": 19.93,
+      "end": 23.35
+    },
+    {
+      "id": "s2d",
+      "shot": 2,
+      "start": 23.7,
+      "end": 27.984
+    },
+    {
+      "id": "s3a",
+      "shot": 3,
+      "start": 28.464,
+      "end": 31.842
+    },
+    {
+      "id": "s3b",
+      "shot": 3,
+      "start": 32.162,
+      "end": 35.92
+    },
+    {
+      "id": "s3c",
+      "shot": 3,
+      "start": 36.22,
+      "end": 41.118
+    },
+    {
+      "id": "s4a",
+      "shot": 4,
+      "start": 41.618,
+      "end": 45.968
+    },
+    {
+      "id": "s4b",
+      "shot": 4,
+      "start": 46.248,
+      "end": 50.278
+    },
+    {
+      "id": "s4c",
+      "shot": 4,
+      "start": 50.618,
+      "end": 52.464
+    },
+    {
+      "id": "s5a",
+      "shot": 5,
+      "start": 52.944,
+      "end": 57.782
+    },
+    {
+      "id": "s5b",
+      "shot": 5,
+      "start": 58.132,
+      "end": 61.443
+    },
+    {
+      "id": "s5c",
+      "shot": 5,
+      "start": 61.863,
+      "end": 65.093
+    },
+    {
+      "id": "s5d",
+      "shot": 5,
+      "start": 65.443,
+      "end": 67.547
+    },
+    {
+      "id": "s5e",
+      "shot": 5,
+      "start": 67.997,
+      "end": 72.539
+    }
+  ],
+  "sfx": [
+    {
+      "t": 5.267,
+      "file": "lumpia_snap.mp3"
+    },
+    {
+      "t": 14.613,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 37.57,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 49.628,
+      "file": "pop_chime.mp3"
+    },
+    {
+      "t": 53.094,
+      "file": "finale_ding.mp3"
+    },
+    {
+      "t": 58.032,
+      "file": "whoosh_pop.mp3"
+    },
+    {
+      "t": 60.943,
+      "file": "bakery_tray.mp3"
+    },
+    {
+      "t": 70.722,
+      "file": "pop_chime.mp3"
+    }
+  ],
+  "captions": [
+    [
+      0.29,
+      0.85,
+      "Sore itu"
+    ],
+    [
+      0.865,
+      1.213,
+      "di lobi"
+    ],
+    [
+      1.228,
+      1.787,
+      "Griya Asri"
+    ],
+    [
+      1.802,
+      2.603,
+      "<span class=\"hl-blue\">Tower B</span>"
+    ],
+    [
+      3.032,
+      3.545,
+      "<span class=\"hl-orange\">Pak Hendra</span>"
+    ],
+    [
+      3.56,
+      4.243,
+      "langsung membanting"
+    ],
+    [
+      4.258,
+      4.723,
+      "kunci mobil"
+    ],
+    [
+      4.738,
+      5.427,
+      "ke meja!"
+    ],
+    [
+      5.927,
+      6.537,
+      "Paket <span class=\"hl-orange\">empat</span>"
+    ],
+    [
+      6.552,
+      7.044,
+      "<span class=\"hl-orange\">koma delapan</span>"
+    ],
+    [
+      7.059,
+      8.61,
+      "<span class=\"hl-orange\">juta</span> Kamu"
+    ],
+    [
+      8.625,
+      9.373,
+      "<span class=\"hl-red\">kemanain?!</span>"
+    ],
+    [
+      9.833,
+      10.313,
+      "<span class=\"hl-blue\">Raka</span> cuma"
+    ],
+    [
+      10.328,
+      11.402,
+      "<span class=\"hl-blue\">diam</span> menahan"
+    ],
+    [
+      11.417,
+      11.86,
+      "tuduhan di"
+    ],
+    [
+      11.875,
+      12.38,
+      "depan banyak"
+    ],
+    [
+      12.395,
+      12.953,
+      "orang"
+    ],
+    [
+      13.453,
+      14.518,
+      "Tanpa membantah"
+    ],
+    [
+      14.666,
+      15.282,
+      "<span class=\"hl-blue\">Raka</span> pelan-pelan"
+    ],
+    [
+      15.297,
+      16.362,
+      "mengangkat HP-nya"
+    ],
+    [
+      16.762,
+      17.249,
+      "<span class=\"hl-blue\">Pak Slamet</span>"
+    ],
+    [
+      17.264,
+      17.751,
+      "si satpam"
+    ],
+    [
+      17.766,
+      18.229,
+      "mulai <span class=\"hl-orange\">ragu</span>"
+    ],
+    [
+      18.244,
+      18.965,
+      "melihat ketenangan"
+    ],
+    [
+      18.98,
+      19.57,
+      "Raka"
+    ],
+    [
+      19.969,
+      20.695,
+      "Sementara warga"
+    ],
+    [
+      20.71,
+      21.61,
+      "lobi berbisik"
+    ],
+    [
+      21.765,
+      22.321,
+      "bahkan ada"
+    ],
+    [
+      22.336,
+      22.661,
+      "yang mulai"
+    ],
+    [
+      22.676,
+      23.31,
+      "<span class=\"hl-red\">merekam</span>"
+    ],
+    [
+      23.739,
+      24.276,
+      "Raka menaruh"
+    ],
+    [
+      24.291,
+      24.741,
+      "HP tepat"
+    ],
+    [
+      24.756,
+      25.06,
+      "di atas"
+    ],
+    [
+      25.075,
+      25.849,
+      "<span class=\"hl-orange\">buku tamu</span>"
+    ],
+    [
+      26.043,
+      26.457,
+      "Pak Hendra"
+    ],
+    [
+      26.472,
+      27.315,
+      "langsung mencondongkan"
+    ],
+    [
+      27.33,
+      27.944,
+      "badan"
+    ],
+    [
+      28.504,
+      28.906,
+      "Di layar"
+    ],
+    [
+      28.921,
+      29.878,
+      "aplikasi kurir"
+    ],
+    [
+      30.073,
+      30.646,
+      "Raka membuka"
+    ],
+    [
+      30.661,
+      31.185,
+      "<span class=\"hl-blue\">Bukti Serah</span>"
+    ],
+    [
+      31.2,
+      31.802,
+      "<span class=\"hl-blue\">Terima</span>"
+    ],
+    [
+      32.202,
+      32.873,
+      "Terlihat foto"
+    ],
+    [
+      32.888,
+      33.327,
+      "seorang <span class=\"hl-orange\">anak</span>"
+    ],
+    [
+      33.342,
+      34.001,
+      "<span class=\"hl-orange\">kecil</span> berpiyama"
+    ],
+    [
+      34.016,
+      34.589,
+      "kuning memeluk"
+    ],
+    [
+      34.604,
+      35.3,
+      "paket berpita"
+    ],
+    [
+      35.315,
+      35.88,
+      "<span class=\"hl-blue\">biru</span>"
+    ],
+    [
+      36.272,
+      37.291,
+      "Tercatat jelas"
+    ],
+    [
+      37.436,
+      38.095,
+      "diterima <span class=\"hl-orange\">Kayla</span>"
+    ],
+    [
+      38.11,
+      38.561,
+      "pukul <span class=\"hl-blue\">empat</span>"
+    ],
+    [
+      38.576,
+      38.94,
+      "<span class=\"hl-blue\">belas nol</span>"
+    ],
+    [
+      38.955,
+      39.431,
+      "<span class=\"hl-blue\">tujuh</span> di"
+    ],
+    [
+      39.446,
+      39.872,
+      "unit B"
+    ],
+    [
+      39.887,
+      40.276,
+      "dua <span class=\"hl-blue\">belas</span>"
+    ],
+    [
+      40.291,
+      41.078,
+      "<span class=\"hl-blue\">07!</span>"
+    ],
+    [
+      41.657,
+      42.113,
+      "Di sebelah"
+    ],
+    [
+      42.128,
+      43.264,
+      "foto muncul"
+    ],
+    [
+      43.279,
+      43.771,
+      "pesan lama"
+    ],
+    [
+      43.786,
+      44.093,
+      "dari <span class=\"hl-blue\">Bu</span>"
+    ],
+    [
+      44.108,
+      45.231,
+      "<span class=\"hl-blue\">Rina</span> istrinya"
+    ],
+    [
+      45.246,
+      45.928,
+      "sendiri"
+    ],
+    [
+      46.288,
+      47.248,
+      "Mas titip"
+    ],
+    [
+      47.263,
+      47.673,
+      "ke Kayla"
+    ],
+    [
+      47.688,
+      48.598,
+      "ya jangan"
+    ],
+    [
+      48.613,
+      49.236,
+      "bilang Papa"
+    ],
+    [
+      49.251,
+      50.238,
+      "<span class=\"hl-orange\">kejutan ultah</span>"
+    ],
+    [
+      50.658,
+      51.154,
+      "Wajah Pak"
+    ],
+    [
+      51.169,
+      51.773,
+      "Hendra seketika"
+    ],
+    [
+      51.788,
+      52.424,
+      "<span class=\"hl-red\">pucat!</span>"
+    ],
+    [
+      52.983,
+      53.454,
+      "Tepat saat"
+    ],
+    [
+      53.469,
+      53.903,
+      "itu <span class=\"hl-blue\">pintu</span>"
+    ],
+    [
+      53.918,
+      54.795,
+      "<span class=\"hl-blue\">lift</span> terbuka"
+    ],
+    [
+      55.506,
+      56.11,
+      "<span class=\"hl-orange\">Kayla</span> turun"
+    ],
+    [
+      56.125,
+      56.693,
+      "sambil memeluk"
+    ],
+    [
+      56.708,
+      57.178,
+      "kotak paket"
+    ],
+    [
+      57.193,
+      57.742,
+      "itu!"
+    ],
+    [
+      58.172,
+      58.627,
+      "Pak Hendra"
+    ],
+    [
+      58.642,
+      59.704,
+      "<span class=\"hl-red\">membeku</span> kunci"
+    ],
+    [
+      59.719,
+      60.447,
+      "mobilnya <span class=\"hl-red\">jatuh</span>"
+    ],
+    [
+      60.462,
+      60.768,
+      "ke lantai"
+    ],
+    [
+      60.783,
+      61.403,
+      "marmer!"
+    ],
+    [
+      61.903,
+      62.426,
+      "Satu lobi"
+    ],
+    [
+      62.441,
+      63.426,
+      "menoleh Pak"
+    ],
+    [
+      63.441,
+      64.126,
+      "Slamet menunduk"
+    ],
+    [
+      64.141,
+      65.053,
+      "menahan <span class=\"hl-blue\">senyum</span>"
+    ],
+    [
+      65.483,
+      66.656,
+      "Papa <span class=\"hl-orange\">selamat</span>"
+    ],
+    [
+      66.671,
+      67.507,
+      "<span class=\"hl-orange\">ulang tahun!</span>"
+    ],
+    [
+      68.037,
+      68.684,
+      "<span class=\"hl-blue\">Raka</span> memakai"
+    ],
+    [
+      68.699,
+      69.984,
+      "helmnya mengangguk"
+    ],
+    [
+      69.999,
+      71.034,
+      "sopan lalu"
+    ],
+    [
+      71.049,
+      71.672,
+      "melangkah keluar"
+    ],
+    [
+      71.687,
+      72.749,
+      "dengan <span class=\"hl-blue\">tenang</span>"
+    ]
+  ]
+}

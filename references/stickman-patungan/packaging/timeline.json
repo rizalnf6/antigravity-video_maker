@@ -1,0 +1,6832 @@
+{
+  "text": [
+    {
+      "id": "text_003",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 0.0,
+      "t1": 0.3,
+      "text": "Saat",
+      "lines": [
+        "Saat"
+      ],
+      "bbox": [
+        0.3931,
+        0.6195,
+        0.2347,
+        0.0594
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7faf9",
+        "stroke_name": "black",
+        "stroke": "#0a0202",
+        "stroke_ratio": 0.041,
+        "weight": 0.151
+      },
+      "style_zh": "white text, black outline, line height 5.9% (about 76px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_004",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 0.4,
+      "t1": 0.6,
+      "text": "tagihand",
+      "lines": [
+        "tagihand"
+      ],
+      "bbox": [
+        0.3208,
+        0.6164,
+        0.375,
+        0.0734
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f9f8",
+        "stroke_name": "black",
+        "stroke": "#0f0303",
+        "stroke_ratio": 0.032,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.119
+      },
+      "style_zh": "white text, black outline, keywords highlighted in orange, line height 7.3% (about 94px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_005",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 1.0,
+      "t1": 1.2,
+      "text": "kantord",
+      "lines": [
+        "kantord"
+      ],
+      "bbox": [
+        0.3333,
+        0.6141,
+        0.3472,
+        0.0758
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f8f6",
+        "stroke_name": "black",
+        "stroke": "#0f0505",
+        "stroke_ratio": 0.033,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.118
+      },
+      "style_zh": "white text, black outline, keywords highlighted in orange, line height 7.6% (about 97px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_006",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 1.5,
+      "t1": 1.6,
+      "text": "SERAR",
+      "lines": [
+        "SERAR"
+      ],
+      "bbox": [
+        0.1222,
+        0.1547,
+        0.1181,
+        0.0258
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#eedc76",
+        "weight": 0.116
+      },
+      "style_zh": "yellow text, line height 2.6% (about 33px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_007",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 1.5,
+      "t1": 3.4,
+      "text": "Rp2,4 juta",
+      "lines": [
+        "Rp2,4 juta"
+      ],
+      "bbox": [
+        0.25,
+        0.6094,
+        0.4973,
+        0.0859
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbfc",
+        "stroke_name": "black",
+        "stroke": "#090204",
+        "stroke_ratio": 0.03,
+        "weight": 0.108
+      },
+      "style_zh": "white text, black outline, line height 8.2% (about 105px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_008",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 3.5,
+      "t1": 3.6,
+      "text": "Rizal cuma",
+      "lines": [
+        "Rizal cuma"
+      ],
+      "bbox": [
+        0.25,
+        0.6125,
+        0.4944,
+        0.0703
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f8f8",
+        "stroke_name": "black",
+        "stroke": "#040205",
+        "stroke_ratio": 0.034,
+        "weight": 0.127
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 90px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_009",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 3.8,
+      "t1": 5.1,
+      "text": "menaruh",
+      "lines": [
+        "menaruh"
+      ],
+      "bbox": [
+        0.2569,
+        0.6094,
+        0.4778,
+        0.0844
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#040205",
+        "stroke_ratio": 0.03,
+        "weight": 0.108
+      },
+      "style_zh": "white text, black outline, line height 8.3% (about 106px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_010",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 5.4,
+      "t1": 5.9,
+      "text": "dimeja",
+      "lines": [
+        "dimeja"
+      ],
+      "bbox": [
+        0.3153,
+        0.6086,
+        0.3639,
+        0.0844
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f8f6",
+        "stroke_name": "black",
+        "stroke": "#191210",
+        "stroke_ratio": 0.028,
+        "weight": 0.101
+      },
+      "style_zh": "white text, black outline, line height 8.4% (about 108px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_015",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 6.5,
+      "t1": 6.8,
+      "text": " mengambil",
+      "lines": [
+        " mengambil"
+      ],
+      "bbox": [
+        0.25,
+        0.6133,
+        0.4986,
+        0.0758
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfcfd",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.028,
+        "weight": 0.108
+      },
+      "style_zh": "white text, black outline, line height 7.6% (about 97px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_016",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 7.0,
+      "t1": 7.1,
+      "text": "tasnya",
+      "lines": [
+        "tasnya"
+      ],
+      "bbox": [
+        0.3236,
+        0.6172,
+        0.3486,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f5f0e7",
+        "stroke_name": "black",
+        "stroke": "#040102",
+        "stroke_ratio": 0.03,
+        "weight": 0.116
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 99px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_020",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 7.5,
+      "t1": 8.2,
+      "text": "Bagas",
+      "lines": [
+        "Bagas"
+      ],
+      "bbox": [
+        0.3431,
+        0.6133,
+        0.3111,
+        0.0789
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf9f5",
+        "stroke_name": "black",
+        "stroke": "#161215",
+        "stroke_ratio": 0.027,
+        "box": true,
+        "box_name": "blue",
+        "box_color": "#526889",
+        "weight": 0.109
+      },
+      "style_zh": "white text, black outline, blue box, line height 7.8% (about 100px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_027",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 8.5,
+      "t1": 8.6,
+      "text": " paling",
+      "lines": [
+        " paling"
+      ],
+      "bbox": [
+        0.3403,
+        0.6117,
+        0.3139,
+        0.0852
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#060707",
+        "stroke_name": "white",
+        "stroke": "#fafcfc",
+        "stroke_ratio": 0.019,
+        "weight": 0.053
+      },
+      "style_zh": "black text, white outline, line height 8.5% (about 109px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_028",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 8.9,
+      "t1": 9.4,
+      "text": " vokal",
+      "lines": [
+        " vokal"
+      ],
+      "bbox": [
+        0.3569,
+        0.6141,
+        0.2778,
+        0.0695
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.031,
+        "weight": 0.123
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 89px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_032",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 9.4,
+      "t1": 9.8,
+      "text": "langsung",
+      "lines": [
+        "langsung"
+      ],
+      "bbox": [
+        0.2806,
+        0.6148,
+        0.4333,
+        0.0789
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfcfc",
+        "stroke_name": "black",
+        "stroke": "#1a0f09",
+        "stroke_ratio": 0.026,
+        "weight": 0.103
+      },
+      "style_zh": "white text, black outline, line height 7.9% (about 101px)",
+      "anim_in": null,
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_036",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 9.8,
+      "t1": 10.2,
+      "text": "keras",
+      "lines": [
+        "keras"
+      ],
+      "bbox": [
+        0.3819,
+        0.6219,
+        0.2361,
+        0.0539
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#020202",
+        "stroke_name": "white",
+        "stroke": "#fcfcfc",
+        "stroke_ratio": 0.029,
+        "weight": 0.083
+      },
+      "style_zh": "black text, white outline, line height 5.4% (about 69px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_041",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 11.0,
+      "t1": 11.4,
+      "text": "Zal",
+      "lines": [
+        "Zal"
+      ],
+      "bbox": [
+        0.4097,
+        0.6117,
+        0.1819,
+        0.0703
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.03,
+        "weight": 0.127
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 90px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_047",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 11.4,
+      "t1": 11.7,
+      "text": "WAR",
+      "lines": [
+        "WAR"
+      ],
+      "bbox": [
+        0.0,
+        0.382,
+        0.0319,
+        0.0141
+      ],
+      "style": {
+        "fill_name": "grey",
+        "fill": "#707b54",
+        "stroke_name": "green",
+        "stroke": "#c8d4ad",
+        "stroke_ratio": 0.059,
+        "multicolor": true,
+        "highlight_name": "white"
+      },
+      "style_zh": "grey text, green outline, keywords highlighted in white, line height 1.4% (about 18px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_052",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 11.8,
+      "t1": 12.2,
+      "text": " bagirata",
+      "lines": [
+        " bagirata"
+      ],
+      "bbox": [
+        0.2917,
+        0.6125,
+        0.4167,
+        0.0766
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#130d0a",
+        "stroke_ratio": 0.028,
+        "weight": 0.112
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 98px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_055",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 13.5,
+      "t1": 14.8,
+      "text": " jabatankok",
+      "lines": [
+        " jabatankok"
+      ],
+      "bbox": [
+        0.2222,
+        0.6055,
+        0.5417,
+        0.0844
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#030303",
+        "stroke_name": "black",
+        "stroke": "#f9f9f9",
+        "stroke_ratio": 0.025,
+        "weight": 0.101
+      },
+      "style_zh": "white text, black outline, line height 7.2% (about 92px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_060",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 14.9,
+      "t1": 15.1,
+      "text": " pelitsama",
+      "lines": [
+        " pelitsama"
+      ],
+      "bbox": [
+        0.2583,
+        0.6172,
+        0.475,
+        0.0727
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7f3",
+        "stroke_name": "black",
+        "stroke": "#161015",
+        "stroke_ratio": 0.028,
+        "weight": 0.118
+      },
+      "style_zh": "white text, black outline, line height 7.3% (about 93px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_061",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 15.4,
+      "t1": 15.7,
+      "text": "sendiri?",
+      "lines": [
+        "sendiri?"
+      ],
+      "bbox": [
+        0.3042,
+        0.6156,
+        0.3806,
+        0.0656
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f2",
+        "stroke_name": "black",
+        "stroke": "#0d0605",
+        "stroke_ratio": 0.036,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 84px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_064",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 16.5,
+      "t1": 16.6,
+      "text": "Mela ikutd",
+      "lines": [
+        "Mela ikutd"
+      ],
+      "bbox": [
+        0.2806,
+        0.6133,
+        0.4417,
+        0.0672
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7f3",
+        "stroke_name": "black",
+        "stroke": "#0d0605",
+        "stroke_ratio": 0.037,
+        "weight": 0.133
+      },
+      "style_zh": "white text, black outline, line height 6.7% (about 86px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_065",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 17.0,
+      "t1": 18.1,
+      "text": " kalkulatornya",
+      "lines": [
+        " kalkulatornya"
+      ],
+      "bbox": [
+        0.175,
+        0.6062,
+        0.65,
+        0.093
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f9fb",
+        "stroke_name": "black",
+        "stroke": "#060304",
+        "stroke_ratio": 0.027,
+        "weight": 0.099
+      },
+      "style_zh": "white text, black outline, line height 9.1% (about 116px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_068",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 18.5,
+      "t1": 19.2,
+      "text": " Nggakenak",
+      "lines": [
+        " Nggakenak"
+      ],
+      "bbox": [
+        0.2333,
+        0.6109,
+        0.5333,
+        0.0812
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f8f5",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.026,
+        "box": true,
+        "box_name": "black",
+        "box_color": "#281a16",
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.103
+      },
+      "style_zh": "white text, black outline, black box, keywords highlighted in orange, line height 8.0% (about 103px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_070",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 19.3,
+      "t1": 19.8,
+      "text": " sama yang",
+      "lines": [
+        " sama yang"
+      ],
+      "bbox": [
+        0.2597,
+        0.625,
+        0.4722,
+        0.0602
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.038,
+        "box": true,
+        "box_name": "black",
+        "box_color": "#301d15",
+        "weight": 0.142
+      },
+      "style_zh": "white text, black outline, black box, line height 6.0% (about 77px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_071",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 19.9,
+      "t1": 20.3,
+      "text": "Zal",
+      "lines": [
+        "Zal"
+      ],
+      "bbox": [
+        0.4111,
+        0.6164,
+        0.175,
+        0.0625
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8fbfa",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.039,
+        "weight": 0.143
+      },
+      "style_zh": "white text, black outline, line height 6.2% (about 80px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_074",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 20.5,
+      "t1": 20.6,
+      "text": " Satu meja",
+      "lines": [
+        " Satu meja"
+      ],
+      "bbox": [
+        0.2653,
+        0.6117,
+        0.4694,
+        0.0805
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f8f3",
+        "stroke_name": "black",
+        "stroke": "#0f0907",
+        "stroke_ratio": 0.028,
+        "weight": 0.106
+      },
+      "style_zh": "white text, black outline, line height 8.1% (about 103px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_076",
+      "kind": "subtitle",
+      "kind_zh": "subtitle",
+      "t0": 21.0,
+      "t1": 21.3,
+      "text": "JAYA",
+      "lines": [
+        "JAYA"
+      ],
+      "bbox": [
+        0.4319,
+        0.1289,
+        0.1486,
+        0.0352
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f0eed8",
+        "weight": 0.17
+      },
+      "style_zh": "white text, line height 3.5% (about 45px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_079",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 20.9,
+      "t1": 21.3,
+      "text": "langsung",
+      "lines": [
+        "langsung"
+      ],
+      "bbox": [
+        0.2903,
+        0.6148,
+        0.4181,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf8f4",
+        "stroke_name": "black",
+        "stroke": "#0a080b",
+        "stroke_ratio": 0.027,
+        "weight": 0.096
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 99px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_081",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 21.5,
+      "t1": 21.6,
+      "text": "melirik",
+      "lines": [
+        "melirik"
+      ],
+      "bbox": [
+        0.3278,
+        0.6172,
+        0.3417,
+        0.0656
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f9f4",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.034,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.133
+      },
+      "style_zh": "white text, black outline, keywords highlighted in orange, line height 6.6% (about 84px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_082",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 22.0,
+      "t1": 22.3,
+      "text": "sinis",
+      "lines": [
+        "sinis"
+      ],
+      "bbox": [
+        0.3792,
+        0.6164,
+        0.2431,
+        0.0656
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f8f5",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.035,
+        "weight": 0.136
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 84px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_084",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 23.0,
+      "t1": 23.1,
+      "text": "YA",
+      "lines": [
+        "YA"
+      ],
+      "bbox": [
+        0.0,
+        0.1719,
+        0.0708,
+        0.0352
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#eae7cf",
+        "weight": 0.164
+      },
+      "style_zh": "white text, line height 3.5% (about 45px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_085",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 23.0,
+      "t1": 23.1,
+      "text": "GAR",
+      "lines": [
+        "GAR"
+      ],
+      "bbox": [
+        0.0,
+        0.2289,
+        0.0667,
+        0.0219
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#f0e081",
+        "stroke_name": "yellow",
+        "stroke": "#5c5828",
+        "stroke_ratio": 0.027,
+        "weight": 0.136
+      },
+      "style_zh": "yellow text, yellow outline, line height 2.2% (about 28px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_086",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 23.0,
+      "t1": 23.1,
+      "text": "Rizal",
+      "lines": [
+        "Rizal"
+      ],
+      "bbox": [
+        0.3722,
+        0.6109,
+        0.25,
+        0.0695
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfcfd",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.026,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.123
+      },
+      "style_zh": "white text, black outline, keywords highlighted in orange, line height 7.0% (about 89px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_087",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 23.5,
+      "t1": 23.6,
+      "text": "tetap",
+      "lines": [
+        "tetap"
+      ],
+      "bbox": [
+        0.3583,
+        0.6164,
+        0.2764,
+        0.0781
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#100606",
+        "stroke_ratio": 0.032,
+        "weight": 0.112
+      },
+      "style_zh": "white text, black outline, line height 7.8% (about 100px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_089",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 24.0,
+      "t1": 24.1,
+      "text": "santai",
+      "lines": [
+        "santai"
+      ],
+      "bbox": [
+        0.3486,
+        0.6172,
+        0.3056,
+        0.0688
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f8fa",
+        "stroke_name": "black",
+        "stroke": "#080203",
+        "stroke_ratio": 0.034,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 6.9% (about 88px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_090",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 24.2,
+      "t1": 24.8,
+      "text": " melambaikan,",
+      "lines": [
+        " melambaikan,"
+      ],
+      "bbox": [
+        0.2278,
+        0.6195,
+        0.5458,
+        0.0602
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfcfd",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.035,
+        "weight": 0.124
+      },
+      "style_zh": "white text, black outline, line height 6.0% (about 77px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_091",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 24.8,
+      "t1": 25.2,
+      "text": "tangan ke",
+      "lines": [
+        "tangan ke"
+      ],
+      "bbox": [
+        0.2847,
+        0.6172,
+        0.4292,
+        0.0727
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f7f7",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.032,
+        "multicolor": true,
+        "highlight_name": "brown",
+        "weight": 0.112
+      },
+      "style_zh": "white text, black outline, keywords highlighted in brown, line height 7.3% (about 93px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_092",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 25.4,
+      "t1": 26.6,
+      "text": "Mas",
+      "lines": [
+        "Mas"
+      ],
+      "bbox": [
+        0.375,
+        0.6133,
+        0.2472,
+        0.0695
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f7f7",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.032,
+        "weight": 0.138
+      },
+      "style_zh": "white text, black outline, line height 6.3% (about 81px)",
+      "anim_in": {
+        "kind": "slide",
+        "kind_zh": "slide in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_093",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 26.9,
+      "t1": 27.1,
+      "text": "rincian per",
+      "lines": [
+        "rincian per"
+      ],
+      "bbox": [
+        0.2556,
+        0.6133,
+        0.4931,
+        0.0781
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbfc",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.029,
+        "weight": 0.104
+      },
+      "style_zh": "white text, black outline, line height 7.8% (about 100px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_094",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 27.1,
+      "t1": 27.6,
+      "text": "menu",
+      "lines": [
+        "menu"
+      ],
+      "bbox": [
+        0.3708,
+        0.6289,
+        0.2583,
+        0.0477
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbfc",
+        "stroke_name": "black",
+        "stroke": "#000204",
+        "stroke_ratio": 0.048,
+        "weight": 0.18
+      },
+      "style_zh": "white text, black outline, line height 4.8% (about 61px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_095",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 28.0,
+      "t1": 28.1,
+      "text": "Bagas",
+      "lines": [
+        "Bagas"
+      ],
+      "bbox": [
+        0.3417,
+        0.6125,
+        0.3181,
+        0.0828
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#1b0f0a",
+        "stroke_ratio": 0.024,
+        "weight": 0.103
+      },
+      "style_zh": "white text, black outline, line height 8.3% (about 106px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_096",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 28.5,
+      "t1": 28.6,
+      "text": " mendadak",
+      "lines": [
+        " mendadak"
+      ],
+      "bbox": [
+        0.2556,
+        0.6133,
+        0.4833,
+        0.0703
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.031,
+        "weight": 0.122
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 90px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_099",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 29.0,
+      "t1": 29.1,
+      "text": "JAFTAR MENU FAVORIT",
+      "lines": [
+        "JAFTAR MENU FAVORIT"
+      ],
+      "bbox": [
+        0.0319,
+        0.293,
+        0.2153,
+        0.0273
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#ceb453",
+        "weight": 0.055
+      },
+      "style_zh": "yellow text, line height 2.7% (about 35px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_104",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 29.0,
+      "t1": 29.1,
+      "text": " menghalangi",
+      "lines": [
+        " menghalangi"
+      ],
+      "bbox": [
+        0.2097,
+        0.6117,
+        0.5833,
+        0.0805
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f8f8",
+        "stroke_name": "black",
+        "stroke": "#130d0a",
+        "stroke_ratio": 0.025,
+        "weight": 0.106
+      },
+      "style_zh": "white text, black outline, line height 8.1% (about 103px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_107",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 29.9,
+      "t1": 30.2,
+      "text": "Nggak usah",
+      "lines": [
+        "Nggak usah"
+      ],
+      "bbox": [
+        0.2389,
+        0.6109,
+        0.5208,
+        0.0797
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.028,
+        "box": true,
+        "box_name": "brown",
+        "box_color": "#7e3101",
+        "weight": 0.112
+      },
+      "style_zh": "white text, black outline, brown box, line height 8.0% (about 102px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_109",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 30.4,
+      "t1": 31.6,
+      "text": "bayar aja",
+      "lines": [
+        "bayar aja"
+      ],
+      "bbox": [
+        0.2806,
+        0.6102,
+        0.4333,
+        0.082
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.029,
+        "weight": 0.101
+      },
+      "style_zh": "white text, black outline, line height 7.9% (about 101px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_112",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 31.9,
+      "t1": 32.1,
+      "text": "\"nInp",
+      "lines": [
+        "\"nInp"
+      ],
+      "bbox": [
+        0.35,
+        0.6133,
+        0.2986,
+        0.0672
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7faf9",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.033,
+        "weight": 0.133
+      },
+      "style_zh": "white text, black outline, line height 6.7% (about 86px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_113",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 32.5,
+      "t1": 32.8,
+      "text": "Terlambat",
+      "lines": [
+        "Terlambat"
+      ],
+      "bbox": [
+        0.2736,
+        0.6172,
+        0.4542,
+        0.0625
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbfc",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.038,
+        "weight": 0.143
+      },
+      "style_zh": "white text, black outline, line height 6.2% (about 80px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_115",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 33.5,
+      "t1": 33.6,
+      "text": "JAYA",
+      "lines": [
+        "JAYA"
+      ],
+      "bbox": [
+        0.3028,
+        0.0695,
+        0.1708,
+        0.0453
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#e6e4ce",
+        "stroke_name": "grey",
+        "stroke": "#444c3f",
+        "stroke_ratio": 0.022,
+        "weight": 0.132
+      },
+      "style_zh": "white text, grey outline, line height 4.5% (about 58px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_117",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 33.5,
+      "t1": 33.6,
+      "text": "Pelayan",
+      "lines": [
+        "Pelayan"
+      ],
+      "bbox": [
+        0.3056,
+        0.6125,
+        0.3917,
+        0.0805
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#060203",
+        "stroke_name": "white",
+        "stroke": "#fcfcfc",
+        "stroke_ratio": 0.019,
+        "multicolor": true,
+        "highlight_name": "brown",
+        "weight": 0.056
+      },
+      "style_zh": "black text, white outline, keywords highlighted in brown, line height 8.1% (about 103px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_119",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 34.0,
+      "t1": 34.1,
+      "text": "keburu",
+      "lines": [
+        "keburu"
+      ],
+      "bbox": [
+        0.3278,
+        0.6133,
+        0.3417,
+        0.0734
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f7f5",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.032,
+        "multicolor": true,
+        "highlight_name": "brown",
+        "weight": 0.119
+      },
+      "style_zh": "white text, black outline, keywords highlighted in brown, line height 7.3% (about 94px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_121",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 34.3,
+      "t1": 34.6,
+      "text": "menaruh",
+      "lines": [
+        "menaruh"
+      ],
+      "bbox": [
+        0.2917,
+        0.6172,
+        0.4139,
+        0.0648
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7f3",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.035,
+        "weight": 0.125
+      },
+      "style_zh": "white text, black outline, line height 6.5% (about 83px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_122",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.0,
+      "t1": 35.1,
+      "text": "Struk",
+      "lines": [
+        "Struk"
+      ],
+      "bbox": [
+        0.3611,
+        0.6156,
+        0.2764,
+        0.0695
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf7f1",
+        "stroke_name": "black",
+        "stroke": "#06070a",
+        "stroke_ratio": 0.026,
+        "weight": 0.117
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 89px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_123",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.5,
+      "t1": 36.6,
+      "text": "RESTO SEAFOOD LAUT JAYA",
+      "lines": [
+        "RESTO SEAFOOD LAUT JAYA"
+      ],
+      "bbox": [
+        0.2833,
+        0.4391,
+        0.3764,
+        0.05
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7ef",
+        "multicolor": true,
+        "highlight_name": "grey",
+        "weight": 0.119
+      },
+      "style_zh": "white text, keywords highlighted in grey, line height 1.2% (about 16px)",
+      "anim_in": {
+        "kind": "reveal",
+        "kind_zh": "type-on"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_124",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.5,
+      "t1": 35.6,
+      "text": "SAVAA",
+      "lines": [
+        "SAVAA"
+      ],
+      "bbox": [
+        0.5792,
+        0.4789,
+        0.0681,
+        0.0125
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fdfcf4",
+        "weight": 0.119
+      },
+      "style_zh": "white text, line height 1.2% (about 16px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_125",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.4,
+      "t1": 35.7,
+      "text": "panjangdie",
+      "lines": [
+        "panjangdie"
+      ],
+      "bbox": [
+        0.25,
+        0.6109,
+        0.4944,
+        0.0836
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8f2",
+        "stroke_name": "black",
+        "stroke": "#060606",
+        "stroke_ratio": 0.018,
+        "multicolor": true,
+        "highlight_name": "red",
+        "weight": 0.097
+      },
+      "style_zh": "white text, black outline, keywords highlighted in red, line height 8.4% (about 107px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_127",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.5,
+      "t1": 35.6,
+      "text": "GRAND TOTAL MEJA OS",
+      "lines": [
+        "GRAND TOTAL MEJA OS"
+      ],
+      "bbox": [
+        0.2097,
+        0.7812,
+        0.2486,
+        0.0195
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#eff7f5",
+        "stroke_name": "grey",
+        "stroke": "#617c79",
+        "stroke_ratio": 0.058,
+        "weight": 0.153
+      },
+      "style_zh": "white text, grey outline, line height 1.9% (about 25px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_128",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 36.0,
+      "t1": 36.6,
+      "text": "RARIS TERATAS",
+      "lines": [
+        "RARIS TERATAS"
+      ],
+      "bbox": [
+        0.2806,
+        0.4727,
+        0.1653,
+        0.0179
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#ced8c3",
+        "multicolor": true,
+        "highlight_name": "green",
+        "weight": 0.153
+      },
+      "style_zh": "white text, keywords highlighted in green, line height 1.0% (about 13px)",
+      "anim_in": {
+        "kind": "slide",
+        "kind_zh": "slide in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_137",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.7,
+      "t1": 36.2,
+      "text": "tengah.",
+      "lines": [
+        "tengah."
+      ],
+      "bbox": [
+        0.3264,
+        0.6125,
+        0.35,
+        0.082
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafaf3",
+        "stroke_name": "black",
+        "stroke": "#040404",
+        "stroke_ratio": 0.015,
+        "weight": 0.091
+      },
+      "style_zh": "white text, black outline, line height 8.2% (about 105px)",
+      "anim_in": null,
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_138",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 35.7,
+      "t1": 36.2,
+      "text": "ATASNA",
+      "lines": [
+        "ATASNA"
+      ],
+      "bbox": [
+        0.2583,
+        0.6398,
+        0.0903,
+        0.0125
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#c2aea2",
+        "weight": 0.119
+      },
+      "style_zh": "orange text, line height 1.2% (about 16px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_143",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 36.0,
+      "t1": 36.1,
+      "text": "GRAND TOTAL MEJA OS",
+      "lines": [
+        "GRAND TOTAL MEJA OS"
+      ],
+      "bbox": [
+        0.2194,
+        0.8172,
+        0.2736,
+        0.0117
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f3fbf9",
+        "stroke_name": "grey",
+        "stroke": "#4f6463",
+        "stroke_ratio": 0.034,
+        "weight": 0.183
+      },
+      "style_zh": "white text, grey outline, line height 1.2% (about 15px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_147",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 36.5,
+      "t1": 36.9,
+      "text": "PESANAN GHIKANLAIN IMAKAN DITEMPAT)",
+      "lines": [
+        "PESANAN GHIKANLAIN IMAKAN DITEMPAT)"
+      ],
+      "bbox": [
+        0.2694,
+        0.5281,
+        0.3792,
+        0.0102
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfef5",
+        "weight": 0.147
+      },
+      "style_zh": "white text, line height 1.0% (about 13px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_153",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 36.2,
+      "t1": 36.7,
+      "text": "'meja",
+      "lines": [
+        "'meja"
+      ],
+      "bbox": [
+        0.3708,
+        0.6156,
+        0.2542,
+        0.0742
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafaf3",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.019,
+        "weight": 0.101
+      },
+      "style_zh": "white text, black outline, line height 7.4% (about 95px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_154",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 36.4,
+      "t1": 36.6,
+      "text": "ESANAN",
+      "lines": [
+        "ESANAN"
+      ],
+      "bbox": [
+        0.2639,
+        0.6266,
+        0.1194,
+        0.0148
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcf5e8",
+        "stroke_name": "orange",
+        "stroke": "#d17762",
+        "stroke_ratio": 0.042,
+        "weight": 0.245
+      },
+      "style_zh": "white text, orange outline, bold, line height 1.5% (about 19px)",
+      "anim_in": {
+        "kind": "pop",
+        "kind_zh": "scale pop"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_172",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 37.0,
+      "t1": 44.6,
+      "text": "PESANAN TAMBAHAN-BUNGKUS!",
+      "lines": [
+        "PESANAN TAMBAHAN-BUNGKUS!"
+      ],
+      "bbox": [
+        0.1319,
+        0.7148,
+        0.6917,
+        0.0915
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcf3e6",
+        "stroke_name": "red",
+        "stroke": "#c16553",
+        "stroke_ratio": 0.015,
+        "weight": 0.147
+      },
+      "style_zh": "white text, red outline, line height 3.0% (about 39px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_170",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 37.0,
+      "t1": 38.1,
+      "text": "teratas",
+      "lines": [
+        "teratas"
+      ],
+      "bbox": [
+        0.1903,
+        0.6258,
+        0.4763,
+        0.0516
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfef5",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.038,
+        "weight": 0.141
+      },
+      "style_zh": "white text, black outline, line height 5.2% (about 66px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_183",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 37.5,
+      "t1": 39.6,
+      "text": "1x Nasi Goreng Polos",
+      "lines": [
+        "1x Nasi Goreng Polos"
+      ],
+      "bbox": [
+        0.2028,
+        0.4562,
+        0.3181,
+        0.0329
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f7ec",
+        "weight": 0.091
+      },
+      "style_zh": "white text, line height 1.9% (about 24px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_190",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 38.0,
+      "t1": 38.3,
+      "text": "1x Nasi Goreng Polos/1x Es Teh Tawar",
+      "lines": [
+        "1x Nasi Goreng Polos",
+        "1x Es Teh Tawar"
+      ],
+      "bbox": [
+        0.2083,
+        0.4742,
+        0.3084,
+        0.0375
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#dadbcd",
+        "multicolor": true,
+        "highlight_name": "grey",
+        "weight": 0.098
+      },
+      "style_zh": "white text, keywords highlighted in grey, line height 1.5% (about 19px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_195",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 38.5,
+      "t1": 38.8,
+      "text": "pesanan",
+      "lines": [
+        "pesanan"
+      ],
+      "bbox": [
+        0.3097,
+        0.6289,
+        0.3792,
+        0.0508
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfcf8",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.033,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 5.1% (about 65px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_197",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 39.0,
+      "t1": 39.1,
+      "text": "MEJA",
+      "lines": [
+        "MEJA"
+      ],
+      "bbox": [
+        0.3014,
+        0.3906,
+        0.0583,
+        0.0133
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcf4e5",
+        "stroke_name": "yellow",
+        "stroke": "#9a917e",
+        "stroke_ratio": 0.047,
+        "weight": 0.161
+      },
+      "style_zh": "white text, yellow outline, line height 1.3% (about 17px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_199",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 39.0,
+      "t1": 39.2,
+      "text": "1x Nasi Goreng Polos/1x Es Teh Tawar/SUBTOTAL RIZAL (PAS)",
+      "lines": [
+        "1x Nasi Goreng Polos",
+        "1x Es Teh Tawar",
+        "SUBTOTAL RIZAL (PAS)"
+      ],
+      "bbox": [
+        0.1972,
+        0.4633,
+        0.4,
+        0.0726
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f4f5ea",
+        "multicolor": true,
+        "highlight_name": "green",
+        "weight": 0.086
+      },
+      "style_zh": "white text, keywords highlighted in green, line height 2.0% (about 26px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_201",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 39.0,
+      "t1": 39.4,
+      "text": "Rizalcuma",
+      "lines": [
+        "Rizalcuma"
+      ],
+      "bbox": [
+        0.2625,
+        0.6164,
+        0.4806,
+        0.0664
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbf7",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.029,
+        "weight": 0.119
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 85px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_210",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 39.5,
+      "t1": 39.9,
+      "text": "nasigoreng",
+      "lines": [
+        "nasigoreng"
+      ],
+      "bbox": [
+        0.2361,
+        0.6164,
+        0.525,
+        0.075
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#030303",
+        "weight": 0.06
+      },
+      "style_zh": "black text, line height 7.5% (about 96px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_212",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 40.0,
+      "t1": 40.2,
+      "text": "WAWAN",
+      "lines": [
+        "WAWAN"
+      ],
+      "bbox": [
+        0.6472,
+        0.3875,
+        0.0681,
+        0.0133
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f5ed",
+        "multicolor": true,
+        "highlight_name": "grey"
+      },
+      "style_zh": "white text, keywords highlighted in grey, line height 1.3% (about 17px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_214",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 40.0,
+      "t1": 40.3,
+      "text": "danes",
+      "lines": [
+        "danes"
+      ],
+      "bbox": [
+        0.3444,
+        0.6164,
+        0.3111,
+        0.0664
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbf7",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.032,
+        "weight": 0.119
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 85px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_220",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.0,
+      "t1": 41.6,
+      "text": "Rp5Oribu",
+      "lines": [
+        "Rp5Oribu"
+      ],
+      "bbox": [
+        0.2736,
+        0.6156,
+        0.4556,
+        0.0711
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbf7",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.035,
+        "weight": 0.129
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 89px)",
+      "anim_in": {
+        "kind": "pop",
+        "kind_zh": "scale pop"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_221",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.5,
+      "t1": 41.6,
+      "text": "RESTO SEAFOOD LAUT JAYA",
+      "lines": [
+        "RESTO SEAFOOD LAUT JAYA"
+      ],
+      "bbox": [
+        0.2264,
+        0.4008,
+        0.5472,
+        0.0312
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#d6dad3",
+        "weight": 0.095
+      },
+      "style_zh": "white text, line height 3.1% (about 40px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_223",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.5,
+      "t1": 41.6,
+      "text": "BARIS TERATAS",
+      "lines": [
+        "BARIS TERATAS"
+      ],
+      "bbox": [
+        0.2181,
+        0.4648,
+        0.2375,
+        0.0211
+      ],
+      "style": {
+        "fill_name": "green",
+        "fill": "#7baf79",
+        "weight": 0.071
+      },
+      "style_zh": "green text, line height 2.1% (about 27px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_224",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.5,
+      "t1": 41.6,
+      "text": "PESANAN RIZALI",
+      "lines": [
+        "PESANAN RIZALI"
+      ],
+      "bbox": [
+        0.4875,
+        0.4703,
+        0.2542,
+        0.0234
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#e9fddf",
+        "weight": 0.127
+      },
+      "style_zh": "white text, line height 2.3% (about 30px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_225",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.5,
+      "t1": 41.6,
+      "text": "1x Nasi Goreng Polos/1x Es Teh Tawar",
+      "lines": [
+        "1x Nasi Goreng Polos",
+        "1x Es Teh Tawar"
+      ],
+      "bbox": [
+        0.2069,
+        0.4867,
+        0.3028,
+        0.0406
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#e7e4a7",
+        "weight": 0.096
+      },
+      "style_zh": "yellow text, line height 2.2% (about 29px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_232",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 41.5,
+      "t1": 42.1,
+      "text": "Manis",
+      "lines": [
+        "Manis"
+      ],
+      "bbox": [
+        0.3653,
+        0.6703,
+        0.1375,
+        0.0211
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#dcdcd5",
+        "multicolor": true,
+        "highlight_name": "grey",
+        "weight": 0.091
+      },
+      "style_zh": "white text, keywords highlighted in grey, line height 1.6% (about 20px)",
+      "anim_in": {
+        "kind": "slide",
+        "kind_zh": "slide in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_235",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 42.0,
+      "t1": 44.6,
+      "text": "RESTO SEAFOOD LAUT JAYA",
+      "lines": [
+        "RESTO SEAFOOD LAUT JAYA"
+      ],
+      "bbox": [
+        0.2694,
+        0.5164,
+        0.4084,
+        0.0375
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#e0ded4",
+        "weight": 0.103
+      },
+      "style_zh": "white text, line height 2.1% (about 28px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_239",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 42.0,
+      "t1": 42.6,
+      "text": "karenaia",
+      "lines": [
+        "karenaia"
+      ],
+      "bbox": [
+        0.2764,
+        0.6008,
+        0.4431,
+        0.0852
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7ef",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.029,
+        "weight": 0.102
+      },
+      "style_zh": "white text, black outline, line height 8.0% (about 102px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_240",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 42.0,
+      "t1": 42.1,
+      "text": "Jeruk",
+      "lines": [
+        "Jeruk"
+      ],
+      "bbox": [
+        0.2792,
+        0.6766,
+        0.0639,
+        0.0102
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfcf8"
+      },
+      "style_zh": "white text, line height 1.0% (about 13px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_251",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 42.5,
+      "t1": 43.2,
+      "text": "GRAND TOTAL MEJA 08",
+      "lines": [
+        "GRAND TOTAL MEJA 08"
+      ],
+      "bbox": [
+        0.0903,
+        0.9789,
+        0.3417,
+        0.0203
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f0f8f6",
+        "stroke_name": "grey",
+        "stroke": "#4e615d",
+        "stroke_ratio": 0.02,
+        "weight": 0.15
+      },
+      "style_zh": "white text, grey outline, line height 2.0% (about 25px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_253",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 43.0,
+      "t1": 43.4,
+      "text": "alergi",
+      "lines": [
+        "alergi"
+      ],
+      "bbox": [
+        0.3514,
+        0.6102,
+        0.2944,
+        0.082
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafaf3",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.026,
+        "weight": 0.099
+      },
+      "style_zh": "white text, black outline, line height 8.2% (about 105px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_256",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 43.5,
+      "t1": 43.6,
+      "text": " seafood",
+      "lines": [
+        " seafood"
+      ],
+      "bbox": [
+        0.2139,
+        0.5984,
+        0.4833,
+        0.0938
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfaf2",
+        "stroke_name": "black",
+        "stroke": "#080908",
+        "stroke_ratio": 0.017,
+        "weight": 0.084
+      },
+      "style_zh": "white text, black outline, line height 9.4% (about 120px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_264",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 44.3,
+      "t1": 44.7,
+      "text": "GRAND",
+      "lines": [
+        "GRAND"
+      ],
+      "bbox": [
+        0.0514,
+        0.9789,
+        0.1111,
+        0.0195
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#ebf3f1",
+        "stroke_name": "grey",
+        "stroke": "#627a78",
+        "stroke_ratio": 0.04,
+        "weight": 0.153
+      },
+      "style_zh": "white text, grey outline, line height 1.9% (about 25px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_268",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 45.0,
+      "t1": 45.1,
+      "text": "bawahnya",
+      "lines": [
+        "bawahnya"
+      ],
+      "bbox": [
+        0.275,
+        0.6109,
+        0.4514,
+        0.0781
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbf7",
+        "stroke_name": "black",
+        "stroke": "#040404",
+        "stroke_ratio": 0.019,
+        "weight": 0.076
+      },
+      "style_zh": "white text, black outline, line height 7.8% (about 100px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_286",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 45.4,
+      "t1": 47.1,
+      "text": "2x UDANG BAKAR MADU",
+      "lines": [
+        "2x UDANG BAKAR MADU"
+      ],
+      "bbox": [
+        0.2208,
+        0.5766,
+        0.4167,
+        0.0437
+      ],
+      "style": {
+        "fill_name": "grey",
+        "fill": "#6c6458",
+        "weight": 0.064
+      },
+      "style_zh": "grey text, line height 2.4% (about 30px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_288",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 45.5,
+      "t1": 45.7,
+      "text": "berderet",
+      "lines": [
+        "berderet"
+      ],
+      "bbox": [
+        0.3139,
+        0.6172,
+        0.3736,
+        0.0617
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8f2",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.029,
+        "weight": 0.121
+      },
+      "style_zh": "white text, black outline, line height 6.2% (about 79px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_294",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 46.0,
+      "t1": 46.7,
+      "text": "3paket",
+      "lines": [
+        "3paket"
+      ],
+      "bbox": [
+        0.3208,
+        0.6125,
+        0.3611,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8f2",
+        "stroke_name": "black",
+        "stroke": "#040404",
+        "stroke_ratio": 0.028,
+        "weight": 0.11
+      },
+      "style_zh": "white text, black outline, line height 7.3% (about 93px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_298",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 46.4,
+      "t1": 46.6,
+      "text": "7Gurame Bakar",
+      "lines": [
+        "7Gurame Bakar"
+      ],
+      "bbox": [
+        0.2653,
+        0.3516,
+        0.1778,
+        0.0117
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfff8",
+        "weight": 0.127
+      },
+      "style_zh": "white text, line height 1.2% (about 15px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_302",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 46.5,
+      "t1": 47.6,
+      "text": "PESANAN TAMBAHANBUNGKUSI",
+      "lines": [
+        "PESANAN TAMBAHANBUNGKUSI"
+      ],
+      "bbox": [
+        0.2347,
+        0.4477,
+        0.5292,
+        0.039
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#fbf2cd",
+        "stroke_name": "yellow",
+        "stroke": "#f1c81f",
+        "stroke_ratio": 0.063,
+        "weight": 0.211
+      },
+      "style_zh": "yellow text, yellow outline, bold, line height 1.7% (about 22px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_305",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 47.0,
+      "t1": 49.1,
+      "text": "2 Guramc Bakar/2Cum1 Goreng Tepung/2x Cah Kangkung Nas1/6 fs )cruk / Teh Manis/Subtotal 6 Rekan",
+      "lines": [
+        "2 Guramc Bakar",
+        "2Cum1 Goreng Tepung",
+        "2x Cah Kangkung Nas1",
+        "6 fs )cruk / Teh Manis",
+        "Subtotal 6 Rekan"
+      ],
+      "bbox": [
+        0.2389,
+        0.318,
+        0.2917,
+        0.1062
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fefefa",
+        "weight": 0.112
+      },
+      "style_zh": "white text, line height 1.4% (about 18px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_306",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 47.0,
+      "t1": 48.1,
+      "text": "BUNGKUSI",
+      "lines": [
+        "BUNGKUSI"
+      ],
+      "bbox": [
+        0.5917,
+        0.4406,
+        0.1722,
+        0.0344
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#f5e096",
+        "stroke_name": "yellow",
+        "stroke": "#dcc25b",
+        "stroke_ratio": 0.034,
+        "box": true,
+        "box_name": "yellow",
+        "box_color": "#e2b702",
+        "weight": 0.238
+      },
+      "style_zh": "yellow text, yellow outline, yellow box, bold, line height 1.5% (about 19px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_308",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 47.0,
+      "t1": 47.1,
+      "text": "kepiting",
+      "lines": [
+        "kepiting"
+      ],
+      "bbox": [
+        0.3042,
+        0.6133,
+        0.3889,
+        0.0758
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8f2",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.027,
+        "weight": 0.113
+      },
+      "style_zh": "white text, black outline, line height 7.6% (about 97px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_327",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 47.8,
+      "t1": 48.2,
+      "text": "2udang....",
+      "lines": [
+        "2udang...."
+      ],
+      "bbox": [
+        0.3083,
+        0.6125,
+        0.5042,
+        0.0797
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7ef",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.024,
+        "weight": 0.11
+      },
+      "style_zh": "white text, black outline, line height 8.0% (about 102px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_325",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 48.0,
+      "t1": 49.1,
+      "text": "3x KEPITING JUMBO",
+      "lines": [
+        "3x KEPITING JUMBO"
+      ],
+      "bbox": [
+        0.2306,
+        0.4781,
+        0.3417,
+        0.0649
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#fcf6e3",
+        "stroke_name": "yellow",
+        "stroke": "#d05f47",
+        "stroke_ratio": 0.04,
+        "weight": 0.147
+      },
+      "style_zh": "yellow text, yellow outline, line height 1.8% (about 24px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_333",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 48.5,
+      "t1": 48.6,
+      "text": "PESANAN TAMBAHAN-BUNGKUSI/ATAS NAMA:PAK BAGAS (TAKE-AWAY)",
+      "lines": [
+        "PESANAN TAMBAHAN-BUNGKUSI",
+        "ATAS NAMA:PAK BAGAS (TAKE-AWAY)"
+      ],
+      "bbox": [
+        0.2306,
+        0.4352,
+        0.5306,
+        0.0555
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcf5da",
+        "stroke_name": "yellow",
+        "stroke": "#e9bc50",
+        "stroke_ratio": 0.026,
+        "weight": 0.11
+      },
+      "style_zh": "white text, yellow outline, line height 2.0% (about 25px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_334",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 48.5,
+      "t1": 50.1,
+      "text": "[BUNGKUS]",
+      "lines": [
+        "[BUNGKUS]"
+      ],
+      "bbox": [
+        0.2361,
+        0.4875,
+        0.1695,
+        0.0532
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcf8eb",
+        "stroke_name": "orange",
+        "stroke": "#cd7861",
+        "stroke_ratio": 0.027,
+        "weight": 0.201
+      },
+      "style_zh": "white text, orange outline, bold, line height 1.6% (about 21px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "slide_out",
+        "kind_zh": "slide out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_335",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 48.3,
+      "t1": 48.7,
+      "text": ".bakar....",
+      "lines": [
+        ".bakar...."
+      ],
+      "bbox": [
+        0.3556,
+        0.6148,
+        0.45,
+        0.0664
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f6ee",
+        "stroke_name": "black",
+        "stroke": "#020202",
+        "stroke_ratio": 0.026,
+        "weight": 0.119
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 85px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "pop_out",
+        "kind_zh": "shrink out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_338",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 48.7,
+      "t1": 49.2,
+      "text": "PESANAN TAMBAHAN-BUNGKUSI",
+      "lines": [
+        "PESANAN TAMBAHAN-BUNGKUSI"
+      ],
+      "bbox": [
+        0.2347,
+        0.4289,
+        0.5236,
+        0.0195
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#fbf3bf",
+        "stroke_name": "yellow",
+        "stroke": "#f3ca26",
+        "stroke_ratio": 0.059,
+        "weight": 0.186
+      },
+      "style_zh": "yellow text, yellow outline, line height 1.9% (about 25px)",
+      "anim_in": {
+        "kind": "reveal",
+        "kind_zh": "type-on"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_344",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.0,
+      "t1": 49.2,
+      "text": "bertuliskan",
+      "lines": [
+        "bertuliskan"
+      ],
+      "bbox": [
+        0.2125,
+        0.618,
+        0.5861,
+        0.0609
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf7f1",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.036,
+        "weight": 0.14
+      },
+      "style_zh": "white text, black outline, line height 6.1% (about 78px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_349",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 49.6,
+      "text": "KAKAN",
+      "lines": [
+        "KAKAN"
+      ],
+      "bbox": [
+        0.5931,
+        0.1781,
+        0.0569,
+        0.0078
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#edeade"
+      },
+      "style_zh": "white text, line height 0.8% (about 10px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_351",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 49.6,
+      "text": "Gurame Bakar/ Cumi Goreng Tepung/ Cah Kangkung  Nasi/fIsJeruk /Tch Man/Sobtotal 6 Rekan",
+      "lines": [
+        "Gurame Bakar",
+        " Cumi Goreng Tepung",
+        " Cah Kangkung  Nasi",
+        "fIsJeruk /Tch Man",
+        "Sobtotal 6 Rekan"
+      ],
+      "bbox": [
+        0.2528,
+        0.2805,
+        0.2639,
+        0.0734
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfffa",
+        "weight": 0.171
+      },
+      "style_zh": "white text, line height 1.2% (about 15px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_352",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 50.1,
+      "text": "BUNGKUSI",
+      "lines": [
+        "BUNGKUSI"
+      ],
+      "bbox": [
+        0.4722,
+        0.3617,
+        0.2917,
+        0.0367
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#faebb5",
+        "box": true,
+        "box_name": "yellow",
+        "box_color": "#ddba00",
+        "weight": 0.23
+      },
+      "style_zh": "yellow text, yellow box, bold, line height 1.8% (about 22px)",
+      "anim_in": null,
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_357",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 52.1,
+      "text": "[SUNGKUS]",
+      "lines": [
+        "[SUNGKUS]"
+      ],
+      "bbox": [
+        0.1222,
+        0.4375,
+        0.2847,
+        0.0422
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafaee",
+        "stroke_name": "orange",
+        "stroke": "#ea8d75",
+        "stroke_ratio": 0.022,
+        "weight": 0.174
+      },
+      "style_zh": "white text, orange outline, line height 2.0% (about 26px)",
+      "anim_in": {
+        "kind": "slide",
+        "kind_zh": "slide in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_359",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 50.1,
+      "text": "BUNGKUS",
+      "lines": [
+        "BUNGKUS"
+      ],
+      "bbox": [
+        0.2806,
+        0.6195,
+        0.4417,
+        0.057
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafaf3",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.044,
+        "box": true,
+        "box_name": "cyan",
+        "box_color": "#40696a",
+        "weight": 0.131
+      },
+      "style_zh": "white text, black outline, cyan box, line height 5.6% (about 72px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_360",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.5,
+      "t1": 51.6,
+      "text": "GRAND",
+      "lines": [
+        "GRAND"
+      ],
+      "bbox": [
+        0.1167,
+        0.6344,
+        0.1749,
+        0.0367
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#ebf4f4",
+        "stroke_name": "grey",
+        "stroke": "#5a6e6b",
+        "stroke_ratio": 0.017,
+        "weight": 0.166
+      },
+      "style_zh": "white text, grey outline, line height 1.8% (about 23px)",
+      "anim_in": {
+        "kind": "reveal",
+        "kind_zh": "type-on"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_369",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 49.9,
+      "t1": 50.1,
+      "text": "PEAANAN GRERAN LAIN (MARAN DCTEMPAD)!/Bakar",
+      "lines": [
+        "PEAANAN GRERAN LAIN (MARAN DCTEMPAD)!",
+        "Bakar"
+      ],
+      "bbox": [
+        0.2569,
+        0.2445,
+        0.4611,
+        0.0251
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbfef7",
+        "weight": 0.127
+      },
+      "style_zh": "white text, line height 1.1% (about 13px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_374",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.0,
+      "t1": 50.1,
+      "text": "BANAN",
+      "lines": [
+        "BANAN"
+      ],
+      "bbox": [
+        0.4417,
+        0.3625,
+        0.1611,
+        0.0156
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#f9e8ad",
+        "box": true,
+        "box_name": "yellow",
+        "box_color": "#deb700",
+        "weight": 0.232
+      },
+      "style_zh": "yellow text, yellow box, bold, line height 1.6% (about 20px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_375",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.0,
+      "t1": 50.2,
+      "text": "2x UDANG BAKAR MADL",
+      "lines": [
+        "2x UDANG BAKAR MADL"
+      ],
+      "bbox": [
+        0.2222,
+        0.4719,
+        0.4181,
+        0.0148
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#cfc446",
+        "stroke_name": "yellow",
+        "stroke": "#fbf4b5",
+        "stroke_ratio": 0.066,
+        "weight": 0.201
+      },
+      "style_zh": "yellow text, yellow outline, bold, line height 1.5% (about 19px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_384",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 51.6,
+      "text": "Dakar",
+      "lines": [
+        "Dakar"
+      ],
+      "bbox": [
+        0.3083,
+        0.1625,
+        0.1111,
+        0.0382
+      ],
+      "style": {
+        "fill_name": "grey",
+        "fill": "#c2c0b7",
+        "weight": 0.147
+      },
+      "style_zh": "grey text, line height 1.1% (about 14px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": true,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_388",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 50.6,
+      "text": "BUNGKUSI",
+      "lines": [
+        "BUNGKUSI"
+      ],
+      "bbox": [
+        0.6083,
+        0.3078,
+        0.2028,
+        0.018
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#f8f1ca",
+        "stroke_name": "yellow",
+        "stroke": "#e8c972",
+        "stroke_ratio": 0.036,
+        "weight": 0.202
+      },
+      "style_zh": "yellow text, yellow outline, bold, line height 1.8% (about 23px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_389",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 52.1,
+      "text": "3x KEPITING JUMBO",
+      "lines": [
+        "3x KEPITING JUMBO"
+      ],
+      "bbox": [
+        0.1153,
+        0.3555,
+        0.468,
+        0.0405
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#d5ca39",
+        "stroke_name": "yellow",
+        "stroke": "#f5ec98",
+        "stroke_ratio": 0.044,
+        "weight": 0.147
+      },
+      "style_zh": "yellow text, yellow outline, line height 2.3% (about 29px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_391",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 52.6,
+      "text": "[BUNGKUS]",
+      "lines": [
+        "[BUNGKUS]"
+      ],
+      "bbox": [
+        0.1208,
+        0.3812,
+        0.2612,
+        0.0336
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8ed",
+        "box": true,
+        "box_name": "red",
+        "box_color": "#ff6d4d",
+        "weight": 0.186
+      },
+      "style_zh": "white text, red box, line height 2.2% (about 28px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": true,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_392",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 52.1,
+      "text": "2x UDANG BAKAR MADU",
+      "lines": [
+        "2x UDANG BAKAR MADU"
+      ],
+      "bbox": [
+        0.1097,
+        0.4195,
+        0.5625,
+        0.0367
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#c9be38",
+        "stroke_name": "white",
+        "stroke": "#f6f0d0",
+        "stroke_ratio": 0.042,
+        "weight": 0.144
+      },
+      "style_zh": "yellow text, white outline, line height 2.5% (about 31px)",
+      "anim_in": {
+        "kind": "reveal",
+        "kind_zh": "type-on"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_393",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 50.5,
+      "t1": 51.6,
+      "text": "Rp1;7juta",
+      "lines": [
+        "Rp1;7juta"
+      ],
+      "bbox": [
+        0.2625,
+        0.6148,
+        0.4639,
+        0.0727
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#020608",
+        "box": true,
+        "box_name": "cyan",
+        "box_color": "#3d696a",
+        "multicolor": true,
+        "highlight_name": "yellow",
+        "weight": 0.063
+      },
+      "style_zh": "black text, cyan box, keywords highlighted in yellow, line height 7.1% (about 91px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_402",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 52.0,
+      "t1": 52.1,
+      "text": "RASIR",
+      "lines": [
+        "RASIR"
+      ],
+      "bbox": [
+        0.4694,
+        0.0,
+        0.0681,
+        0.0102
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#e4e3db",
+        "weight": 0.294
+      },
+      "style_zh": "white text, bold, line height 1.0% (about 13px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_411",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 51.9,
+      "t1": 52.3,
+      "text": "Sendiri!",
+      "lines": [
+        "Sendiri!"
+      ],
+      "bbox": [
+        0.3167,
+        0.6148,
+        0.3611,
+        0.068
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f2",
+        "stroke_name": "black",
+        "stroke": "#000405",
+        "stroke_ratio": 0.031,
+        "weight": 0.126
+      },
+      "style_zh": "white text, black outline, line height 6.8% (about 87px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_422",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 52.3,
+      "t1": 52.7,
+      "text": "ANG",
+      "lines": [
+        "ANG"
+      ],
+      "bbox": [
+        0.2306,
+        0.4273,
+        0.1139,
+        0.025
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#6f6725",
+        "weight": 0.179
+      },
+      "style_zh": "yellow text, line height 2.5% (about 32px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_423",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 52.5,
+      "t1": 53.1,
+      "text": "00",
+      "lines": [
+        "00"
+      ],
+      "bbox": [
+        0.4194,
+        0.4359,
+        0.175,
+        0.0656
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fdfbf8",
+        "stroke_name": "grey",
+        "stroke": "#92887d",
+        "stroke_ratio": 0.03,
+        "box": true,
+        "box_name": "orange",
+        "box_color": "#f8dec4",
+        "weight": 0.123
+      },
+      "style_zh": "white text, grey outline, orange box, line height 6.0% (about 77px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_424",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 52.3,
+      "t1": 52.7,
+      "text": "KUS]",
+      "lines": [
+        "KUS]"
+      ],
+      "bbox": [
+        0.2542,
+        0.4531,
+        0.1,
+        0.0211
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#9c9082",
+        "stroke_name": "brown",
+        "stroke": "#76382a",
+        "stroke_ratio": 0.034,
+        "weight": 0.172
+      },
+      "style_zh": "orange text, brown outline, line height 2.1% (about 27px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_425",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 52.5,
+      "t1": 53.6,
+      "text": "AL",
+      "lines": [
+        "AL"
+      ],
+      "bbox": [
+        0.2542,
+        0.6117,
+        0.4931,
+        0.0812
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#c3886a",
+        "stroke_name": "black",
+        "stroke": "#060304",
+        "stroke_ratio": 0.021,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.112
+      },
+      "style_zh": "orange text, black outline, keywords highlighted in orange, line height 7.3% (about 93px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": true,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_429",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 54.0,
+      "t1": 54.1,
+      "text": "itu",
+      "lines": [
+        "itu"
+      ],
+      "bbox": [
+        0.4125,
+        0.6156,
+        0.1736,
+        0.0664
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafcfa",
+        "stroke_name": "black",
+        "stroke": "#080203",
+        "stroke_ratio": 0.035,
+        "weight": 0.122
+      },
+      "style_zh": "white text, black outline, line height 6.6% (about 85px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_430",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 54.4,
+      "t1": 54.8,
+      "text": "-pelayan",
+      "lines": [
+        "-pelayan"
+      ],
+      "bbox": [
+        0.2764,
+        0.6164,
+        0.4167,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafafa",
+        "stroke_name": "black",
+        "stroke": "#0a0202",
+        "stroke_ratio": 0.024,
+        "weight": 0.096
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 99px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_433",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 55.0,
+      "t1": 55.1,
+      "text": "polos",
+      "lines": [
+        "polos"
+      ],
+      "bbox": [
+        0.3611,
+        0.6117,
+        0.2778,
+        0.0828
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f4ea",
+        "stroke_name": "black",
+        "stroke": "#060707",
+        "stroke_ratio": 0.026,
+        "weight": 0.103
+      },
+      "style_zh": "white text, black outline, line height 8.3% (about 106px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_435",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 55.4,
+      "t1": 55.6,
+      "text": "menaruh",
+      "lines": [
+        "menaruh"
+      ],
+      "bbox": [
+        0.2903,
+        0.6172,
+        0.4139,
+        0.0648
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f6f2",
+        "stroke_name": "black",
+        "stroke": "#060606",
+        "stroke_ratio": 0.032,
+        "weight": 0.122
+      },
+      "style_zh": "white text, black outline, line height 6.5% (about 83px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_436",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.0,
+      "t1": 56.1,
+      "text": "GKUS",
+      "lines": [
+        "GKUS"
+      ],
+      "bbox": [
+        0.7069,
+        0.5508,
+        0.0569,
+        0.0133
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#fae3c4",
+        "weight": 0.161
+      },
+      "style_zh": "orange text, line height 1.3% (about 17px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_437",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.0,
+      "t1": 56.1,
+      "text": "PESANANS",
+      "lines": [
+        "PESANANS"
+      ],
+      "bbox": [
+        0.2694,
+        0.5672,
+        0.0917,
+        0.0156
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#fae7cb",
+        "weight": 0.137
+      },
+      "style_zh": "orange text, line height 1.6% (about 20px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_438",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.0,
+      "t1": 56.6,
+      "text": "AS",
+      "lines": [
+        "AS"
+      ],
+      "bbox": [
+        0.7056,
+        0.5688,
+        0.0764,
+        0.0351
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#ece1cb",
+        "multicolor": true,
+        "highlight_name": "black",
+        "weight": 0.115
+      },
+      "style_zh": "white text, keywords highlighted in black, line height 1.3% (about 17px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_441",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.0,
+      "t1": 56.4,
+      "text": "3kantongd",
+      "lines": [
+        "3kantongd"
+      ],
+      "bbox": [
+        0.2625,
+        0.6133,
+        0.4653,
+        0.0805
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#0f0907",
+        "stroke_name": "white",
+        "stroke": "#faf8f4",
+        "stroke_ratio": 0.019,
+        "weight": 0.056
+      },
+      "style_zh": "black text, white outline, line height 8.1% (about 103px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_442",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.5,
+      "t1": 56.6,
+      "text": "00",
+      "lines": [
+        "00"
+      ],
+      "bbox": [
+        0.0514,
+        0.1008,
+        0.3056,
+        0.1141
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fcfcfc",
+        "stroke_name": "brown",
+        "stroke": "#412e22",
+        "stroke_ratio": 0.017,
+        "box": true,
+        "box_name": "orange",
+        "box_color": "#dcaf81",
+        "weight": 0.144
+      },
+      "style_zh": "white text, brown outline, orange box, line height 11.4% (about 146px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_443",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.5,
+      "t1": 56.6,
+      "text": "SKUS",
+      "lines": [
+        "SKUS"
+      ],
+      "bbox": [
+        0.7472,
+        0.5711,
+        0.0528,
+        0.0164
+      ],
+      "style": {
+        "fill_name": "red",
+        "fill": "#cc2214",
+        "stroke_name": "orange",
+        "stroke": "#d16046",
+        "stroke_ratio": 0.053,
+        "weight": 0.182
+      },
+      "style_zh": "red text, orange outline, line height 1.6% (about 21px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_444",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.5,
+      "t1": 56.6,
+      "text": "PESANAN E",
+      "lines": [
+        "PESANAN E"
+      ],
+      "bbox": [
+        0.3208,
+        0.5961,
+        0.0958,
+        0.0133
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#fce2c8",
+        "box": true,
+        "box_name": "red",
+        "box_color": "#d03515",
+        "weight": 0.161
+      },
+      "style_zh": "orange text, red box, line height 1.3% (about 17px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_446",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.4,
+      "t1": 56.7,
+      "text": "besardi",
+      "lines": [
+        "besardi"
+      ],
+      "bbox": [
+        0.3125,
+        0.6141,
+        0.3778,
+        0.0688
+      ],
+      "style": {
+        "fill_name": "black",
+        "fill": "#060606",
+        "stroke_name": "white",
+        "stroke": "#f9fbf8",
+        "stroke_ratio": 0.021,
+        "weight": 0.065
+      },
+      "style_zh": "black text, white outline, line height 6.9% (about 88px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_447",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.5,
+      "t1": 56.6,
+      "text": "NGKUS",
+      "lines": [
+        "NGKUS"
+      ],
+      "bbox": [
+        0.6653,
+        0.6297,
+        0.0653,
+        0.018
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#eeceb0",
+        "stroke_name": "red",
+        "stroke": "#cd2017",
+        "stroke_ratio": 0.064,
+        "weight": 0.083
+      },
+      "style_zh": "orange text, red outline, line height 1.8% (about 23px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_448",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.5,
+      "t1": 56.6,
+      "text": "GAS",
+      "lines": [
+        "GAS"
+      ],
+      "bbox": [
+        0.6708,
+        0.6484,
+        0.0472,
+        0.018
+      ],
+      "style": {
+        "fill_name": "grey",
+        "fill": "#95877a",
+        "multicolor": true,
+        "highlight_name": "grey",
+        "weight": 0.083
+      },
+      "style_zh": "grey text, keywords highlighted in grey, line height 1.8% (about 23px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_449",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 56.9,
+      "t1": 57.4,
+      "text": "samping.",
+      "lines": [
+        "samping."
+      ],
+      "bbox": [
+        0.2903,
+        0.6109,
+        0.4167,
+        0.0867
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f4efe4",
+        "stroke_name": "black",
+        "stroke": "#0d0a0b",
+        "stroke_ratio": 0.019,
+        "multicolor": true,
+        "highlight_name": "red",
+        "weight": 0.099
+      },
+      "style_zh": "white text, black outline, keywords highlighted in red, line height 8.7% (about 111px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_450",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.0,
+      "t1": 57.1,
+      "text": "PESANAN SL",
+      "lines": [
+        "PESANAN SL"
+      ],
+      "bbox": [
+        0.3528,
+        0.6125,
+        0.1153,
+        0.0164
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#f8e8cb",
+        "stroke_name": "red",
+        "stroke": "#b62411",
+        "stroke_ratio": 0.049,
+        "weight": 0.13
+      },
+      "style_zh": "orange text, red outline, line height 1.6% (about 21px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_451",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.0,
+      "t1": 57.1,
+      "text": "IBUNGKUS",
+      "lines": [
+        "IBUNGKUS"
+      ],
+      "bbox": [
+        0.6764,
+        0.6422,
+        0.0986,
+        0.025
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#ca6040",
+        "stroke_name": "red",
+        "stroke": "#c91a11",
+        "stroke_ratio": 0.058,
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.06
+      },
+      "style_zh": "orange text, red outline, keywords highlighted in orange, line height 2.5% (about 32px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_452",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.0,
+      "t1": 57.1,
+      "text": "BAGAS",
+      "lines": [
+        "BAGAS"
+      ],
+      "bbox": [
+        0.6681,
+        0.6609,
+        0.0944,
+        0.0258
+      ],
+      "style": {
+        "fill_name": "brown",
+        "fill": "#483425",
+        "weight": 0.058
+      },
+      "style_zh": "brown text, line height 2.6% (about 33px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_453",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.5,
+      "t1": 57.6,
+      "text": "JAYA",
+      "lines": [
+        "JAYA"
+      ],
+      "bbox": [
+        0.4389,
+        0.0,
+        0.1847,
+        0.0336
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#ebe5ce",
+        "weight": 0.222
+      },
+      "style_zh": "white text, bold, line height 3.4% (about 43px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_455",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.5,
+      "t1": 57.6,
+      "text": "Bagasd",
+      "lines": [
+        "Bagasd"
+      ],
+      "bbox": [
+        0.3458,
+        0.6109,
+        0.3111,
+        0.0828
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f5ed",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.026,
+        "weight": 0.106
+      },
+      "style_zh": "white text, black outline, line height 8.3% (about 106px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_459",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 57.9,
+      "t1": 58.2,
+      "text": "pesanan",
+      "lines": [
+        "pesanan"
+      ],
+      "bbox": [
+        0.3139,
+        0.6297,
+        0.3958,
+        0.0516
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fafbf7",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.041,
+        "weight": 0.153
+      },
+      "style_zh": "white text, black outline, line height 5.2% (about 66px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_460",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 58.0,
+      "t1": 58.6,
+      "text": "ESANAN BU",
+      "lines": [
+        "ESANAN BU"
+      ],
+      "bbox": [
+        0.5,
+        0.7469,
+        0.1084,
+        0.018
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#fad9bb",
+        "stroke_name": "red",
+        "stroke": "#a01f0d",
+        "stroke_ratio": 0.036,
+        "multicolor": true,
+        "highlight_name": "red",
+        "weight": 0.204
+      },
+      "style_zh": "orange text, red outline, keywords highlighted in red, bold, line height 1.2% (about 16px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_462",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 58.3,
+      "t1": 58.8,
+      "text": "bungkusnyas",
+      "lines": [
+        "bungkusnyas"
+      ],
+      "bbox": [
+        0.2236,
+        0.6141,
+        0.5569,
+        0.0781
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f7f3",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.027,
+        "weight": 0.112
+      },
+      "style_zh": "white text, black outline, line height 7.8% (about 100px)",
+      "anim_in": null,
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_463",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 58.9,
+      "t1": 59.5,
+      "text": "Pak Bagas",
+      "lines": [
+        "Pak Bagas"
+      ],
+      "bbox": [
+        0.2569,
+        0.6125,
+        0.4833,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f6f0",
+        "stroke_name": "black",
+        "stroke": "#030303",
+        "stroke_ratio": 0.025,
+        "box": true,
+        "box_name": "blue",
+        "box_color": "#1b3051",
+        "weight": 0.113
+      },
+      "style_zh": "white text, black outline, blue box, line height 7.7% (about 99px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_464",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 59.0,
+      "t1": 59.3,
+      "text": "PESANAN SU",
+      "lines": [
+        "PESANAN SU"
+      ],
+      "bbox": [
+        0.5194,
+        0.7555,
+        0.1056,
+        0.0148
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#f5dfc0",
+        "stroke_name": "red",
+        "stroke": "#b81b0c",
+        "stroke_ratio": 0.053,
+        "weight": 0.201
+      },
+      "style_zh": "orange text, red outline, bold, line height 1.5% (about 19px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_465",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 59.0,
+      "t1": 59.2,
+      "text": "PAK BA",
+      "lines": [
+        "PAK BA"
+      ],
+      "bbox": [
+        0.525,
+        0.7711,
+        0.1014,
+        0.018
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#eee4d0",
+        "stroke_name": "black",
+        "stroke": "#20190e",
+        "stroke_ratio": 0.084,
+        "multicolor": true,
+        "highlight_name": "red",
+        "weight": 0.083
+      },
+      "style_zh": "white text, black outline, keywords highlighted in red, line height 1.8% (about 23px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_466",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 59.5,
+      "t1": 59.6,
+      "text": "Satumeja",
+      "lines": [
+        "Satumeja"
+      ],
+      "bbox": [
+        0.2736,
+        0.6141,
+        0.4542,
+        0.0742
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#fbf8f2",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.026,
+        "box": true,
+        "box_name": "blue",
+        "box_color": "#4f6689",
+        "multicolor": true,
+        "highlight_name": "orange",
+        "weight": 0.115
+      },
+      "style_zh": "white text, black outline, blue box, keywords highlighted in orange, line height 7.4% (about 95px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_469",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 60.0,
+      "t1": 60.1,
+      "text": "SEGAR",
+      "lines": [
+        "SEGAR"
+      ],
+      "bbox": [
+        0.4125,
+        0.207,
+        0.1042,
+        0.0234
+      ],
+      "style": {
+        "fill_name": "yellow",
+        "fill": "#f7e67a",
+        "stroke_name": "yellow",
+        "stroke": "#50440f",
+        "stroke_ratio": 0.019,
+        "weight": 0.127
+      },
+      "style_zh": "yellow text, yellow outline, line height 2.3% (about 30px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_471",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 60.0,
+      "t1": 60.1,
+      "text": "langsung",
+      "lines": [
+        "langsung"
+      ],
+      "bbox": [
+        0.2833,
+        0.6141,
+        0.4264,
+        0.0766
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf7eb",
+        "stroke_name": "black",
+        "stroke": "#090204",
+        "stroke_ratio": 0.03,
+        "weight": 0.114
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 98px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_474",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 60.5,
+      "t1": 60.6,
+      "text": "membeku",
+      "lines": [
+        "membeku"
+      ],
+      "bbox": [
+        0.2792,
+        0.6172,
+        0.4403,
+        0.0625
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf7eb",
+        "stroke_name": "black",
+        "stroke": "#040404",
+        "stroke_ratio": 0.032,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 6.2% (about 80px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_475",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 61.0,
+      "t1": 61.2,
+      "text": "Mela",
+      "lines": [
+        "Mela"
+      ],
+      "bbox": [
+        0.3694,
+        0.6133,
+        0.2597,
+        0.0688
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f6f0",
+        "stroke_name": "black",
+        "stroke": "#090204",
+        "stroke_ratio": 0.034,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 6.9% (about 88px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_476",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 61.5,
+      "t1": 61.9,
+      "text": " pelan-pelan",
+      "lines": [
+        " pelan-pelan"
+      ],
+      "bbox": [
+        0.2125,
+        0.6109,
+        0.5736,
+        0.0859
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f3e5",
+        "stroke_name": "black",
+        "stroke": "#060304",
+        "stroke_ratio": 0.023,
+        "weight": 0.1
+      },
+      "style_zh": "white text, black outline, line height 8.6% (about 110px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_477",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 61.9,
+      "t1": 62.1,
+      "text": "menarik",
+      "lines": [
+        "menarik"
+      ],
+      "bbox": [
+        0.3069,
+        0.6164,
+        0.3861,
+        0.0672
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#faf8f4",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.031,
+        "weight": 0.13
+      },
+      "style_zh": "white text, black outline, line height 6.7% (about 86px)",
+      "anim_in": {
+        "kind": "fade",
+        "kind_zh": "fade in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_479",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 62.5,
+      "t1": 64.1,
+      "text": "Rp300 ribunya",
+      "lines": [
+        "Rp300 ribunya"
+      ],
+      "bbox": [
+        0.1444,
+        0.6039,
+        0.7069,
+        0.1055
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f4e4",
+        "stroke_name": "black",
+        "stroke": "#090204",
+        "stroke_ratio": 0.025,
+        "weight": 0.095
+      },
+      "style_zh": "white text, black outline, line height 9.5% (about 121px)",
+      "anim_in": null,
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_483",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 64.5,
+      "t1": 64.6,
+      "text": "Bagas",
+      "lines": [
+        "Bagas"
+      ],
+      "bbox": [
+        0.3431,
+        0.6078,
+        0.3153,
+        0.0859
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f6ea",
+        "stroke_name": "black",
+        "stroke": "#0d0a0a",
+        "stroke_ratio": 0.025,
+        "weight": 0.102
+      },
+      "style_zh": "white text, black outline, line height 8.6% (about 110px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_485",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 64.8,
+      "t1": 65.1,
+      "text": "keringat",
+      "lines": [
+        "keringat"
+      ],
+      "bbox": [
+        0.3069,
+        0.6164,
+        0.3944,
+        0.068
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f5f1",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.033,
+        "box": true,
+        "box_name": "green",
+        "box_color": "#1b5d3e",
+        "weight": 0.132
+      },
+      "style_zh": "white text, black outline, green box, line height 6.8% (about 87px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_486",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 65.0,
+      "t1": 65.1,
+      "text": "MA BAGAN",
+      "lines": [
+        "MA BAGAN"
+      ],
+      "bbox": [
+        0.6625,
+        0.8852,
+        0.1681,
+        0.0234
+      ],
+      "style": {
+        "fill_name": "orange",
+        "fill": "#dcc6b0",
+        "weight": 0.091
+      },
+      "style_zh": "orange text, line height 2.3% (about 30px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_487",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 65.4,
+      "t1": 65.6,
+      "text": "dingin",
+      "lines": [
+        "dingin"
+      ],
+      "bbox": [
+        0.3347,
+        0.6133,
+        0.3208,
+        0.0766
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f6ee",
+        "stroke_name": "black",
+        "stroke": "#150f0c",
+        "stroke_ratio": 0.03,
+        "box": true,
+        "box_name": "blue",
+        "box_color": "#223454",
+        "weight": 0.117
+      },
+      "style_zh": "white text, black outline, blue box, line height 7.7% (about 98px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_488",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 66.5,
+      "t1": 66.6,
+      "text": " Rizal cuma",
+      "lines": [
+        " Rizal cuma"
+      ],
+      "bbox": [
+        0.2556,
+        0.6133,
+        0.4889,
+        0.0688
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7efe7",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.034,
+        "weight": 0.127
+      },
+      "style_zh": "white text, black outline, line height 6.9% (about 88px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_489",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 67.0,
+      "t1": 67.1,
+      "text": " menyandang",
+      "lines": [
+        " menyandang"
+      ],
+      "bbox": [
+        0.2014,
+        0.6148,
+        0.5889,
+        0.0773
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#160a08",
+        "stroke_ratio": 0.029,
+        "weight": 0.102
+      },
+      "style_zh": "white text, black outline, line height 7.7% (about 99px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_490",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 67.5,
+      "t1": 67.6,
+      "text": "tasnya",
+      "lines": [
+        "tasnya"
+      ],
+      "bbox": [
+        0.3319,
+        0.6195,
+        0.3333,
+        0.0695
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f7f8fa",
+        "stroke_name": "black",
+        "stroke": "#060203",
+        "stroke_ratio": 0.035,
+        "weight": 0.129
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 89px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_491",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 67.8,
+      "t1": 68.1,
+      "text": "Kalau mau",
+      "lines": [
+        "Kalau mau"
+      ],
+      "bbox": [
+        0.2583,
+        0.6125,
+        0.4833,
+        0.0703
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#120909",
+        "stroke_ratio": 0.034,
+        "weight": 0.127
+      },
+      "style_zh": "white text, black outline, line height 7.0% (about 90px)",
+      "anim_in": {
+        "kind": "slide",
+        "kind_zh": "slide in"
+      },
+      "anim_out": {
+        "kind": "cut_out",
+        "kind_zh": "hard out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_492",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 68.5,
+      "t1": 69.5,
+      "text": " bagi rata",
+      "lines": [
+        " bagi rata"
+      ],
+      "bbox": [
+        0.2833,
+        0.6109,
+        0.4319,
+        0.0828
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f9f9f9",
+        "stroke_name": "black",
+        "stroke": "#000204",
+        "stroke_ratio": 0.028,
+        "box": true,
+        "box_name": "orange",
+        "box_color": "#ec8f5f",
+        "weight": 0.107
+      },
+      "style_zh": "white text, black outline, orange box, line height 8.2% (about 105px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_493",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 69.5,
+      "t1": 69.9,
+      "text": "kepitingnya",
+      "lines": [
+        "kepitingnya"
+      ],
+      "bbox": [
+        0.2208,
+        0.6109,
+        0.5583,
+        0.0852
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f6f5f3",
+        "stroke_name": "black",
+        "stroke": "#020305",
+        "stroke_ratio": 0.027,
+        "box": true,
+        "box_name": "orange",
+        "box_color": "#ea8f5e",
+        "weight": 0.105
+      },
+      "style_zh": "white text, black outline, orange box, line height 8.5% (about 109px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": {
+        "kind": "fade_out",
+        "kind_zh": "fade out"
+      },
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    },
+    {
+      "id": "text_494",
+      "kind": "label",
+      "kind_zh": "text label",
+      "t0": 70.0,
+      "t1": 70.5,
+      "text": " juga bagi",
+      "lines": [
+        " juga bagi"
+      ],
+      "bbox": [
+        0.2708,
+        0.6109,
+        0.4431,
+        0.0852
+      ],
+      "style": {
+        "fill_name": "white",
+        "fill": "#f8f9fb",
+        "stroke_name": "black",
+        "stroke": "#171312",
+        "stroke_ratio": 0.028,
+        "weight": 0.103
+      },
+      "style_zh": "white text, black outline, line height 8.5% (about 109px)",
+      "anim_in": {
+        "kind": "cut",
+        "kind_zh": "hard in"
+      },
+      "anim_out": null,
+      "mid_motion": null,
+      "follows": null,
+      "part_of_picture": false,
+      "anchor": null,
+      "persistent": null
+    }
+  ],
+  "stickers": [],
+  "sfx": [
+    {
+      "t": 1.65,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"SERAR\" appears",
+        "dt": -0.15,
+        "ref": "text_006"
+      }
+    },
+    {
+      "t": 3.19,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 4.11,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 6.18,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 10.88,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"Zal\" appears",
+        "dt": 0.12,
+        "ref": "text_041"
+      }
+    },
+    {
+      "t": 18.58,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \" Nggakenak\" appears",
+        "dt": -0.08,
+        "ref": "text_068"
+      }
+    },
+    {
+      "t": 20.44,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \" Satu meja\" appears",
+        "dt": 0.06,
+        "ref": "text_074"
+      }
+    },
+    {
+      "t": 21.55,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"melirik\" appears",
+        "dt": -0.05,
+        "ref": "text_081"
+      }
+    },
+    {
+      "t": 22.81,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"YA\" appears",
+        "dt": 0.19,
+        "ref": "text_084"
+      }
+    },
+    {
+      "t": 24.15,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \" melambaikan,\" appears",
+        "dt": 0.05,
+        "ref": "text_090"
+      }
+    },
+    {
+      "t": 26.1,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 28.27,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 28.65,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \" mendadak\" appears",
+        "dt": -0.15,
+        "ref": "text_096"
+      }
+    },
+    {
+      "t": 32.41,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"Terlambat\" appears",
+        "dt": 0.09,
+        "ref": "text_113"
+      }
+    },
+    {
+      "t": 33.24,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 34.83,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"Struk\" appears",
+        "dt": 0.17,
+        "ref": "text_122"
+      }
+    },
+    {
+      "t": 37.0,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"PESANAN TAMBAHAN\" appears",
+        "dt": 0.0,
+        "ref": "text_172"
+      }
+    },
+    {
+      "t": 38.5,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"pesanan\" appears",
+        "dt": 0.0,
+        "ref": "text_195"
+      }
+    },
+    {
+      "t": 40.3,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 42.98,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"alergi\" appears",
+        "dt": 0.02,
+        "ref": "text_253"
+      }
+    },
+    {
+      "t": 44.6,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 46.32,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"7Gurame Bakar\" appears",
+        "dt": 0.08,
+        "ref": "text_298"
+      }
+    },
+    {
+      "t": 54.24,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"-pelayan\" appears",
+        "dt": 0.16,
+        "ref": "text_430"
+      }
+    },
+    {
+      "t": 59.72,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 62.06,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \"menarik\" appears",
+        "dt": -0.16,
+        "ref": "text_477"
+      }
+    },
+    {
+      "t": 66.9,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": {
+        "type": "label_in",
+        "what": "text label \" menyandang\" appears",
+        "dt": 0.1,
+        "ref": "text_489"
+      }
+    },
+    {
+      "t": 68.05,
+      "type": "pop",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    },
+    {
+      "t": 70.82,
+      "type": "ding",
+      "description": null,
+      "source": "effects_stem",
+      "confidence": "medium",
+      "on": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Satu",
+    "start": 0.1,
+    "end": 0.425
+  },
+  {
+    "text": "lobi",
+    "start": 0.425,
+    "end": 0.6375
+  },
+  {
+    "text": "menoleh",
+    "start": 0.6375,
+    "end": 1.2375
+  },
+  {
+    "text": "Pak",
+    "start": 1.4875,
+    "end": 1.6375
+  },
+  {
+    "text": "Slamet",
+    "start": 1.6375,
+    "end": 1.975
+  },
+  {
+    "text": "menunduk",
+    "start": 1.975,
+    "end": 2.3375
+  },
+  {
+    "text": "menahan",
+    "start": 2.3375,
+    "end": 2.6375
+  },
+  {
+    "text": "senyum",
+    "start": 2.6375,
+    "end": 3.15
+  }
+]

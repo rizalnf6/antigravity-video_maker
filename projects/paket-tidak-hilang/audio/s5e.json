@@ -1,0 +1,52 @@
+[
+  {
+    "text": "Raka",
+    "start": 0.1,
+    "end": 0.4
+  },
+  {
+    "text": "memakai",
+    "start": 0.4,
+    "end": 0.7625
+  },
+  {
+    "text": "helmnya",
+    "start": 0.7625,
+    "end": 1.3875
+  },
+  {
+    "text": "mengangguk",
+    "start": 1.6625,
+    "end": 2.0625
+  },
+  {
+    "text": "sopan",
+    "start": 2.0625,
+    "end": 2.6
+  },
+  {
+    "text": "lalu",
+    "start": 2.875,
+    "end": 3.1125
+  },
+  {
+    "text": "melangkah",
+    "start": 3.1125,
+    "end": 3.45
+  },
+  {
+    "text": "keluar",
+    "start": 3.45,
+    "end": 3.75
+  },
+  {
+    "text": "dengan",
+    "start": 3.75,
+    "end": 4.0
+  },
+  {
+    "text": "tenang",
+    "start": 4.0,
+    "end": 4.4625
+  }
+]

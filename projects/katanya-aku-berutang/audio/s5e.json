@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Dimas",
+    "start": 0.1125,
+    "end": 0.425
+  },
+  {
+    "text": "bangkit",
+    "start": 0.425,
+    "end": 0.7625
+  },
+  {
+    "text": "menyandang",
+    "start": 0.7625,
+    "end": 1.1375
+  },
+  {
+    "text": "ranselnya",
+    "start": 1.1375,
+    "end": 1.9
+  },
+  {
+    "text": "berkedip",
+    "start": 2.1625,
+    "end": 2.55
+  },
+  {
+    "text": "santai",
+    "start": 2.55,
+    "end": 3.175
+  },
+  {
+    "text": "lalu",
+    "start": 3.4375,
+    "end": 3.675
+  },
+  {
+    "text": "melangkah",
+    "start": 3.675,
+    "end": 4.0125
+  },
+  {
+    "text": "tenang",
+    "start": 4.0125,
+    "end": 4.3125
+  },
+  {
+    "text": "ke",
+    "start": 4.3125,
+    "end": 4.3875
+  },
+  {
+    "text": "pintu",
+    "start": 4.3875,
+    "end": 4.6375
+  },
+  {
+    "text": "keluar",
+    "start": 4.6375,
+    "end": 5.15
+  }
+]
