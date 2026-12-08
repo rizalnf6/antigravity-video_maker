@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model &amp; Property Sheet — Satu Gorengan Terakhir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; font-family: 'Montserrat', 'Arial Black', sans-serif; padding: 24px; width: 1680px; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #475569; margin-bottom: 18px; }
+  .section { background: #fff; border: 3px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+  .section h2 { font-size: 16px; margin-bottom: 10px; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .card { border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px; text-align: center; background: #f8fafc; }
+  .card canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+  .label { font-size: 11px; font-weight: 800; margin-top: 5px; color: #334155; }
+  #props-gl { width: 100%; height: 320px; border-radius: 12px; background: #e2e8f0; display: block; }
+</style>
+</head>
+<body>
+  <h1>MODEL SHEET &amp; LEMBAR PROPERTI TERKUNCI — "SATU GORENGAN TERAKHIR"</h1>
+  <p class="sub">Gaya: Ruang 3D L1 Ruang Makan Malam Hujan (2700K) + 5 Karakter 2D Outline #1A1A1A (6-8 px) Warna Dominan Terbaca | Tanpa Animasi Mulut | Tangan 5 Jari (G15)</p>
+
+  <div id="chars-root"></div>
+
+  <div class="section">
+    <h2>LEMBAR PROPERTI 3D TERKUNCI (Dirender dari assets_rig.js)</h2>
+    <canvas id="props-gl" width="1600" height="320"></canvas>
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:8px; font-size:12px; font-weight:800; text-align:center;">
+      <div>Piring Seng Bergaris Biru + Bakwan Kol Wortel Utuh</div>
+      <div>Sendok Perak 3D</div>
+      <div>4 Potongan Bakwan Sama Besar (90 deg rata)</div>
+      <div>Baskom "BAKWAN NEK MIN" Penuh Bakwan</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawAyahBody, drawIbuBody, drawKakakBody, drawArkaBody, drawNenekBody,
+  drawFiveFingerHand, makeBakwanPlate3D, makeSpoon3D, makeBakwanBasin3D
+} from './assets_rig.js';
+
+const CHARS = [
+  { id: 'ayah',  title: 'AYAH (Pak Hasan, 45) — Dominan Biru Dongker (#1F3C88 Kaus + Perut Buncit + Sarung Kotak Merah + Handuk Bahu)', drawBody: drawAyahBody, skin: '#B9794B' },
+  { id: 'ibu',   title: 'IBU (Bu Sari, 42) — Dominan Ungu Muda (#B89BD6 Daster + Rambut Gelung)', drawBody: drawIbuBody, skin: '#C98F5C' },
+  { id: 'kakak', title: 'KAKAK (Dimas, 17) — Dominan Hijau (#2E8B57 Kaus Bola + Training Abu + Headset Leher)', drawBody: drawKakakBody, skin: '#C98F5C' },
+  { id: 'arka',  title: 'BUNGSU (Arka, 6) — Dominan Kuning Lemon (#F2E04A + Jambul + Pipi Bulat)', drawBody: drawArkaBody, skin: '#C98F5C' },
+  { id: 'nenek', title: 'NENEK (Nek Min, 72) — Dominan Putih-Cokelat (Kerudung Putih + Kebaya #8B5E3C + Kacamata Bulat) — Mulai S6', drawBody: drawNenekBody, skin: '#C99062' },
+];
+
+const EXPRS = [
+  ['netral', 'Netral'],
+  ['senyum_tipis', 'Senyum Tipis'],
+  ['kaget', 'Melongo / Kaget'],
+  ['sedih', 'Menahan Lapar'],
+  ['menangis', 'Terharu'],
+  ['lega', 'Tertawa / Lega'],
+];
+
+function renderFullCharSheet(c, view) {
+  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 340;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 280, 340);
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  c.drawBody(bCv.getContext('2d'), 512, 768, { view });
+  ctx.drawImage(bCv, 20, 96, 240, 238);
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), c.id, { expr: 'netral', view });
+  ctx.drawImage(hCv, 70, 6, 140, 140);
+  drawFiveFingerHand(ctx, 242, 294, c.skin, 0.42, 1, true);
+  return cv;
+}
+
+const root = document.getElementById('chars-root');
+for (const c of CHARS) {
+  const sec = document.createElement('div');
+  sec.className = 'section';
+  sec.innerHTML = `<h2>${c.title}</h2>`;
+  const rowV = document.createElement('div'); rowV.className = 'grid-4';
+  for (const [v, lbl] of [['front', 'Tampak Depan'], ['three_quarter', 'Tampak 3/4'], ['side', 'Tampak Samping'], ['front', 'Kostum Baku L1']]) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(renderFullCharSheet(c, v));
+    card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowV.appendChild(card);
+  }
+  sec.appendChild(rowV);
+
+  const rowE = document.createElement('div'); rowE.className = 'grid-6'; rowE.style.marginTop = '8px';
+  for (const [ex, lbl] of EXPRS) {
+    const card = document.createElement('div'); card.className = 'card';
+    const cv = document.createElement('canvas'); cv.width = 220; cv.height = 220;
+    const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+    drawCharacterHead(hCv.getContext('2d'), c.id, { expr: ex, tears: ex === 'menangis' ? 0.85 : 0, view: 'front' });
+    const cctx = cv.getContext('2d'); cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, 220, 220);
+    cctx.drawImage(hCv, 0, 0, 220, 220);
+    card.appendChild(cv); card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowE.appendChild(card);
+  }
+  sec.appendChild(rowE);
+  root.appendChild(sec);
+}
+
+const pCanvas = document.getElementById('props-gl');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 320, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#eef2f7');
+const cam = new THREE.PerspectiveCamera(32, 1600 / 320, 0.1, 50);
+cam.position.set(0, 1.85, 5.2); cam.lookAt(0, 0.25, 0);
+scene.add(new THREE.AmbientLight('#ffffff', 0.95));
+const dl = new THREE.DirectionalLight('#fff7ed', 1.4); dl.position.set(4, 7, 5); scene.add(dl);
+
+const p1 = makeBakwanPlate3D(); p1.group.position.set(-2.1, 0.20, 0); p1.group.scale.setScalar(1.3);
+const sp = makeSpoon3D(); sp.position.set(-0.7, 0.35, 0); sp.scale.setScalar(1.8); sp.rotation.y = 0.4;
+const p2 = makeBakwanPlate3D(); p2.setSplit(1.0); p2.group.position.set(0.6, 0.20, 0); p2.group.scale.setScalar(1.3);
+const bs = makeBakwanBasin3D(); bs.position.set(2.1, 0.15, 0); bs.scale.setScalar(1.25);
+
+scene.add(p1.group, sp, p2.group, bs);
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

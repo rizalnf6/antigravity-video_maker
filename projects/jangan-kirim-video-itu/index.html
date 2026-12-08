@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Jangan Kirim Video Itu — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 40px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 42px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="82.90" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeSpeechPaper3D, makePhoneBezel3D, makeCanvasTex, roundRect,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#efe2cf');
+scene.fog = new THREE.Fog('#efe2cf', 14, 34);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.35, 0);
+
+const ambLight = new THREE.AmbientLight('#fff7ed', 0.92);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffdfb8', 1.48);
+keyLight.position.set(4.5, 7.5, 5.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#93c5fd', 0.62);
+rimLight.position.set(-5, 6, 4);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#ffe0a6', 2.2, 16, 1.4);
+localPoint.position.set(0, 3.0, -0.5);
+localPoint.castShadow = true;
+scene.add(localPoint);
+
+// 4 Canonical Characters (Salma = 85% height of Rio!)
+const rio   = createCharacter('rio');
+const salma = createCharacter('salma');
+const ayah  = createCharacter('ayah');
+const ibu   = createCharacter('ibu');
+const allChars = [rio, salma, ayah, ibu];
+allChars.forEach((ch) => {
+  ch.height = ch.h;
+  ch.bubbleAnchor = new THREE.Object3D();
+  ch.bubbleAnchor.position.set(0, ch.h * 1.14, 0.10);
+  ch.root.add(ch.bubbleAnchor);
+  scene.add(ch.root);
+});
+
+// ============================================================================
+// L1: RUANG TAMU SORE (3500K / 3200K day 2)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+
+const floorL1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#d6c5ae', roughness: 0.85 }));
+floorL1.rotation.x = -Math.PI / 2; floorL1.receiveShadow = true;
+const backWallL1 = new THREE.Mesh(new THREE.BoxGeometry(14, 5.6, 0.25), new THREE.MeshStandardMaterial({ color: '#F2E5D2', roughness: 0.90 }));
+backWallL1.position.set(0, 2.8, -2.95); backWallL1.receiveShadow = true;
+
+// Carpet with woven pattern ("karpet motif")
+const { tex: carpetTex } = makeCanvasTex(512, 512, (c, w, h) => {
+  c.fillStyle = '#B45309'; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#FDE68A'; c.lineWidth = 14; c.strokeRect(24, 24, w - 48, h - 48);
+  c.fillStyle = '#92400E'; roundRect(c, 58, 58, w - 116, h - 116, 20); c.fill();
+  c.strokeStyle = '#FCD34D'; c.lineWidth = 6;
+  for (let gx = 104; gx <= w - 104; gx += 76) {
+    for (let gy = 104; gy <= h - 104; gy += 76) {
+      c.beginPath(); c.arc(gx, gy, 18, 0, Math.PI * 2); c.stroke();
+    }
+  }
+});
+const carpet = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.018, 1.9), new THREE.MeshStandardMaterial({ map: carpetTex, roughness: 0.92 }));
+carpet.position.set(-0.08, 0.01, -0.75); carpet.receiveShadow = true;
+
+// Afternoon window ("jendela") center-back
+const winBg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.3), new THREE.MeshBasicMaterial({ color: '#FDE68A' }));
+winBg.position.set(-0.15, 2.15, -2.79);
+const winSill = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.08, 0.14), new THREE.MeshStandardMaterial({ color: '#78350F' }));
+winSill.position.set(-0.15, 1.48, -2.74);
+const winBarV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.32, 0.06), new THREE.MeshStandardMaterial({ color: '#78350F' }));
+winBarV.position.set(-0.15, 2.15, -2.76);
+
+// Bookshelf left ("rak buku")
+const shelfGroup = new THREE.Group();
+const shelfBody = new THREE.Mesh(new THREE.BoxGeometry(0.88, 1.85, 0.36), new THREE.MeshStandardMaterial({ color: '#7C4A26', roughness: 0.78 }));
+shelfBody.position.y = 0.925; shelfBody.castShadow = true; shelfBody.receiveShadow = true;
+shelfGroup.add(shelfBody);
+['#DC2626', '#2563EB', '#16A34A', '#D97706', '#9333EA'].forEach((col, bi) => {
+  const bk = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.28, 0.24), new THREE.MeshStandardMaterial({ color: col }));
+  bk.position.set(-0.28 + bi * 0.14, 1.42, 0.09);
+  shelfGroup.add(bk);
+});
+shelfGroup.position.set(-1.55, 0, -2.55);
+
+// Glass display cabinet right ("lemari kaca")
+const cabGroup = new THREE.Group();
+const cabFrame = new THREE.Mesh(new THREE.BoxGeometry(0.90, 1.92, 0.38), new THREE.MeshStandardMaterial({ color: '#6B3E1F', roughness: 0.72 }));
+cabFrame.position.y = 0.96; cabFrame.castShadow = true; cabFrame.receiveShadow = true;
+const cabGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 1.45), new THREE.MeshStandardMaterial({ color: '#BAE6FD', transparent: true, opacity: 0.45, roughness: 0.15 }));
+cabGlass.position.set(0, 1.05, 0.20);
+cabGroup.add(cabFrame, cabGlass);
+cabGroup.position.set(1.55, 0, -2.55);
+
+// Brown Sofa ("sofa cokelat") at right-center-back so Rio peeks behind it in S1 and sits in S8!
+const sofaGroup = new THREE.Group();
+const sofaMat = new THREE.MeshStandardMaterial({ color: '#7C4A2D', roughness: 0.80 });
+const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.36, 0.68), sofaMat); sofaBase.position.y = 0.22; sofaBase.castShadow = true; sofaBase.receiveShadow = true;
+const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.56, 0.18), sofaMat); sofaBack.position.set(0, 0.66, -0.25); sofaBack.castShadow = true;
+const sofaArmL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.44, 0.68), sofaMat); sofaArmL.position.set(-0.74, 0.42, 0);
+const sofaArmR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.44, 0.68), sofaMat); sofaArmR.position.set(0.74, 0.42, 0);
+sofaGroup.add(sofaBase, sofaBack, sofaArmL, sofaArmR);
+sofaGroup.position.set(0.72, 0, -1.32);
+
+// Coffee Table ("meja kopi") in front of sofa for HP telungkup in S8-S10
+const coffeeTbl = new THREE.Group();
+const ctTop = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.06, 0.48), new THREE.MeshStandardMaterial({ color: '#5C3419', roughness: 0.65 }));
+ctTop.position.y = 0.42; ctTop.castShadow = true; ctTop.receiveShadow = true;
+[[-0.35, -0.18], [0.35, -0.18], [-0.35, 0.18], [0.35, 0.18]].forEach(([lx, lz]) => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.40, 0.05), new THREE.MeshStandardMaterial({ color: '#3E2210' }));
+  leg.position.set(lx, 0.20, lz); coffeeTbl.add(leg);
+});
+coffeeTbl.add(ctTop);
+coffeeTbl.position.set(0.55, 0, -0.58);
+
+L1.add(floorL1, backWallL1, carpet, winBg, winSill, winBarV, shelfGroup, cabGroup, sofaGroup, coffeeTbl);
+
+// ============================================================================
+// L1B: KITCHEN DOORWAY & COUNTER (S3 W warm laugh + S9 entrance)
+// ============================================================================
+const L1Kitchen = new THREE.Group();
+scene.add(L1Kitchen);
+const kitFloor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.78 }));
+kitFloor.rotation.x = -Math.PI / 2; kitFloor.receiveShadow = true;
+const kitWall = new THREE.Mesh(new THREE.BoxGeometry(12, 5.2, 0.25), new THREE.MeshStandardMaterial({ color: '#FEF3C7', roughness: 0.88 }));
+kitWall.position.set(0, 2.6, -2.6);
+const kitCounter = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.85, 0.65), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.75 }));
+kitCounter.position.set(0, 0.425, -2.15); kitCounter.castShadow = true;
+const kitCab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.72, 0.36), new THREE.MeshStandardMaterial({ color: '#92400E', roughness: 0.78 }));
+kitCab.position.set(0.1, 2.35, -2.35);
+L1Kitchen.add(kitFloor, kitWall, kitCounter, kitCab);
+
+// ============================================================================
+// L2: KAMAR SALMA & DOORWAY CORRIDOR (dinding pink pudar, seprai bintang, meja belajar, laci, lampu 3000K)
+// ============================================================================
+const L2Salma = new THREE.Group();
+scene.add(L2Salma);
+
+const floorL2 = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: '#e2d1bf', roughness: 0.82 }));
+floorL2.rotation.x = -Math.PI / 2; floorL2.receiveShadow = true;
+// Pale pink wall ("dinding pink pudar")
+const wallL2 = new THREE.Mesh(new THREE.BoxGeometry(12, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#F3D2D5', roughness: 0.90 }));
+wallL2.position.set(0, 2.7, -2.7); wallL2.receiveShadow = true;
+
+// Star-pattern bed ("kasur seprai bintang")
+const { tex: starBedTex } = makeCanvasTex(512, 512, (c, w, h) => {
+  c.fillStyle = '#4F46E5'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#FDE047';
+  for (let gx = 48; gx < w; gx += 84) {
+    for (let gy = 48; gy < h; gy += 84) {
+      c.beginPath(); c.arc(gx, gy, 14, 0, Math.PI * 2); c.fill();
+    }
+  }
+});
+const bedGroup = new THREE.Group();
+const bedMat = new THREE.MeshStandardMaterial({ map: starBedTex, roughness: 0.85 });
+const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.40, 1.15), bedMat); mattress.position.y = 0.28; mattress.castShadow = true;
+const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.34), new THREE.MeshStandardMaterial({ color: '#FFFFFF' }));
+pillow.position.set(-0.32, 0.54, -0.32);
+bedGroup.add(mattress, pillow);
+bedGroup.position.set(-1.10, 0, -1.95);
+
+// Study desk with drawer ("meja belajar + laci + lampu meja 3000K")
+const deskGroup = new THREE.Group();
+const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.06, 0.58), new THREE.MeshStandardMaterial({ color: '#854D27', roughness: 0.7 }));
+deskTop.position.y = 0.74; deskTop.castShadow = true;
+const drawerBox = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.50, 0.52), new THREE.MeshStandardMaterial({ color: '#6B3E1F', roughness: 0.72 }));
+drawerBox.position.set(0.28, 0.45, 0);
+const drawerKnob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), new THREE.MeshStandardMaterial({ color: '#FACC15' }));
+drawerKnob.position.set(0.28, 0.55, 0.28);
+const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.32, 8), new THREE.MeshStandardMaterial({ color: '#334155' }));
+lampStem.position.set(-0.32, 0.92, -0.10);
+const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.14, 16), new THREE.MeshBasicMaterial({ color: '#FDE68A' }));
+lampShade.position.set(-0.32, 1.08, -0.10);
+deskGroup.add(deskTop, drawerBox, drawerKnob, lampStem, lampShade);
+deskGroup.position.set(1.08, 0, -2.10);
+
+// Salma's Wooden Bedroom Door (rotates/slides slightly for closed vs open shots)
+const roomDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.25, 0.14), new THREE.MeshStandardMaterial({ color: '#5C3419' }));
+roomDoorFrame.position.set(0, 1.12, -2.54);
+const roomDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.94, 2.15, 0.06), new THREE.MeshStandardMaterial({ color: '#9A6338', roughness: 0.72 }));
+roomDoorLeaf.position.set(0, 1.08, -2.48);
+
+L2Salma.add(floorL2, wallL2, bedGroup, deskGroup, roomDoorFrame, roomDoorLeaf);
+
+// ============================================================================
+// L1 STAIRS: WOODEN STAIRCASE (S6 M Rio duduk di tangga)
+// ============================================================================
+const L1Stairs = new THREE.Group();
+scene.add(L1Stairs);
+const stWall = new THREE.Mesh(new THREE.BoxGeometry(12, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#EAD8C0', roughness: 0.9 }));
+stWall.position.set(0, 2.7, -2.6);
+L1Stairs.add(stWall);
+for (let si = 0; si < 5; si++) {
+  const step = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.24, 0.44), new THREE.MeshStandardMaterial({ color: si % 2 === 0 ? '#78350F' : '#854D27', roughness: 0.72 }));
+  step.position.set(0, 0.12 + si * 0.24, -0.8 - si * 0.34);
+  step.castShadow = true; step.receiveShadow = true;
+  L1Stairs.add(step);
+}
+const stFloor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: '#d6c5ae' }));
+stFloor.rotation.x = -Math.PI / 2;
+L1Stairs.add(stFloor);
+
+// ============================================================================
+// LOCKED PROPS POOL
+// ============================================================================
+const speechPaper = makeSpeechPaper3D();
+const phone = makePhoneBezel3D();
+scene.add(speechPaper, phone.group);
+
+// ============================================================================
+// HUD TOPIC PILLS & SPEECH BUBBLES (G1 Safe Zones)
+// ============================================================================
+const ICONS = {
+  warn:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="white"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.5 1 6 3.5C14.5 6 16 5 18 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z"/></svg>',
+  info:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="1" fill="white"/></svg>',
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.00,                 e: S['1'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'KAKAK MEREKAM DIAM-DIAM' },
+  { s: S['2'].start + 0.35,  e: S['2'].end - 0.1, cls: 'blue',   icon: 'info',  text: 'LOMBA PIDATO MINGGU DEPAN' },
+  { s: S['3'].start + 0.35,  e: S['3'].start + 4.10, cls: 'red', icon: 'warn',  text: 'VIDEO DIKIRIM KE GRUP' },
+  { s: S['3'].end - 3.10,    e: S['3'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'SEMUA KETAWA, SALMA TIDAK' },
+  { s: S['5'].start + 2.80,  e: S['5'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'SALMA LATIHAN SEMBUNYI-SEMBUNYI' },
+  { s: S['6'].start + 2.40,  e: S['6'].end - 0.1, cls: 'green',  icon: 'heart', text: 'KAKAK MINTA MAAF' },
+  { s: S['7'].start + 0.35,  e: S['7'].end - 0.1, cls: 'green',  icon: 'heart', text: 'MAAF YANG TULUS' },
+  { s: S['8'].start + 3.20,  e: S['8'].end - 0.1, cls: 'green',  icon: 'heart', text: 'HP TELUNGKUP, KAKAK MENDENGARKAN' },
+  { s: S['9'].start + 0.35,  e: S['9'].end - 0.1, cls: 'green',  icon: 'heart', text: 'TERTAWA BERSAMA, BUKAN MENERTAWAKAN' },
+  { s: S['10'].start + 0.25, e: S['10'].end - 0.1, cls: 'orange', icon: 'info', text: 'SEBELUM KIRIM, MINTA IZIN DULU' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: S['2'].start + 0.50, e: S['2'].start + 3.60, target: 'salma', msg: 'PEMUDA HARAPAN BANG... BANGKIT-BANGKIT!' },
+  { s: S['4'].start + 0.60, e: S['4'].start + 3.40, target: 'salma', msg: 'SALMA NGGAK MAU LATIHAN LAGI.' },
+  { s: S['7'].start + 1.10, e: S['7'].start + 4.10, target: 'rio',   msg: 'KAKAK SALAH. MAAFIN KAKAK.' },
+  { s: S['7'].start + 4.30, e: S['7'].start + 6.90, target: 'salma', msg: 'VIDEONYA UDAH DIHAPUS?' },
+  { s: S['8'].start + 1.20, e: S['8'].start + 4.20, target: 'rio',   msg: 'KAKAK PENONTON PERTAMAMU.' },
+];
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+let activeFocusChar = salma;
+let currentShotNum = 1;
+
+function resetAll() {
+  allChars.forEach((c) => {
+    c.root.visible = false;
+    c.root.rotation.set(0, 0, 0);
+    c.headPivot.rotation.set(0, 0, 0);
+    c.armL.rotation.set(0, 0, 0);
+    c.armR.rotation.set(0, 0, 0);
+    c.setBody({ view: 'front' });
+    c.setFace('netral', 0, 'front', 0);
+  });
+  L1.visible = false; L1Kitchen.visible = false; L2Salma.visible = false; L1Stairs.visible = false;
+  roomDoorLeaf.visible = true; roomDoorLeaf.position.set(0, 1.08, -2.48); roomDoorLeaf.rotation.y = 0;
+  speechPaper.visible = false; speechPaper.rotation.set(0, 0, 0); speechPaper.scale.setScalar(1.0);
+  phone.group.visible = false; phone.group.rotation.set(0, 0, 0); phone.group.scale.setScalar(1.0);
+}
+
+function setLightingPreset(mode) {
+  if (mode === 'afternoon_day1') { // 3500K warm afternoon
+    scene.background.set('#efe2cf'); scene.fog.color.set('#efe2cf');
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.92;
+    keyLight.color.set('#ffdfb8'); keyLight.intensity = 1.48;
+    keyLight.position.set(4.5, 7.5, 5.5);
+    rimLight.color.set('#93c5fd'); rimLight.intensity = 0.58;
+    localPoint.color.set('#ffe0a6'); localPoint.intensity = 2.0;
+  } else if (mode === 'afternoon_day2') { // 3200K golden late afternoon with longer shadows!
+    scene.background.set('#ead5b8'); scene.fog.color.set('#ead5b8');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.86;
+    keyLight.color.set('#ffc880'); keyLight.intensity = 1.56;
+    keyLight.position.set(7.5, 4.2, 4.0); // lower angle -> longer shadows!
+    rimLight.color.set('#fde68a'); rimLight.intensity = 0.62;
+    localPoint.color.set('#ffd28c'); localPoint.intensity = 2.1;
+  } else if (mode === 'night') { // S4 malamnya: redup sepi tapi wajah tetap terang (G4!)
+    scene.background.set('#141b2d'); scene.fog.color.set('#141b2d');
+    ambLight.color.set('#93c5fd'); ambLight.intensity = 0.48;
+    keyLight.color.set('#fed7aa'); keyLight.intensity = 0.72;
+    keyLight.position.set(3.5, 6.5, 5.5);
+    rimLight.color.set('#60a5fa'); rimLight.intensity = 0.55;
+    localPoint.color.set('#fbbf24'); localPoint.intensity = 1.15;
+  } else { // L2 bedroom 3000K warm lamp
+    scene.background.set('#f5dfdc'); scene.fog.color.set('#f5dfdc');
+    ambLight.color.set('#fff1e6'); ambLight.intensity = 0.94;
+    keyLight.color.set('#ffd8a8'); keyLight.intensity = 1.44;
+    keyLight.position.set(3.8, 6.5, 5.2);
+    rimLight.color.set('#fbcfe8'); rimLight.intensity = 0.52;
+    localPoint.color.set('#ffd28c'); localPoint.intensity = 2.3;
+  }
+}
+
+function renderSceneAt(t) {
+  resetAll();
+  let sn = 1;
+  for (let k = 1; k <= 10; k++) {
+    if (t >= S[String(k)].start && t <= S[String(k)].end + 0.001) { sn = k; break; }
+  }
+  currentShotNum = sn;
+  const sh = S[String(sn)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+  const eu = easeInOut(u);
+  const ts = t - sh.start;
+
+  // S1 | W | Salma latihan pidato di karpet; Rio mengintip di balik sofa sepertiga kanan merekam diam-diam; Dolly-in 8%
+  if (sn === 1) {
+    setLightingPreset('afternoon_day1');
+    L1.visible = true;
+    salma.root.visible = true; rio.root.visible = true; activeFocusChar = salma;
+    salma.setBody({ view: 'front' }); salma.setFace('netral', 0, 'front', 0);
+    salma.root.position.set(-0.38, 0, -0.82);
+    salma.armL.rotation.z = 0.25 - Math.sin(u * Math.PI * 3) * 0.10;
+    salma.armR.rotation.z = -0.25;
+    speechPaper.visible = true;
+    speechPaper.position.set(-0.62, 0.92, -0.66);
+    speechPaper.rotation.set(-0.18, 0.12, 0);
+
+    // Rio sneaking behind sofa right-third!
+    rio.setBody({ view: 'three_quarter' }); rio.setFace('senyum_tipis', 0, 'three_quarter', -0.4);
+    rio.root.position.set(0.92, -0.18, -1.62);
+    rio.armL.rotation.z = -1.45;
+    phone.setScreen('record'); phone.group.visible = true;
+    phone.group.position.set(0.62, 1.24, -1.45);
+    phone.group.rotation.y = -0.25;
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.50, lerp(5.45, 5.01, eu)); // Dolly-in 8%
+    camTarget.set(0.0, 1.20, -1.0);
+  }
+  // S2 | M | Salma tersandung kata lalu lanjut serius; Rio menahan tawa bahu bergetar
+  else if (sn === 2) {
+    setLightingPreset('afternoon_day1');
+    L1.visible = true;
+    salma.root.visible = true; rio.root.visible = true; activeFocusChar = salma;
+    salma.setBody({ view: 'three_quarter' });
+    salma.setFace(ts < 3.6 ? 'kaget' : 'netral', 0, 'three_quarter', 0);
+    salma.root.position.set(-0.36, 0, -0.92);
+    salma.armL.rotation.z = 0.28; salma.armR.rotation.z = -0.22;
+    speechPaper.visible = true; speechPaper.position.set(-0.56, 0.92, -0.75);
+
+    rio.setBody({ view: 'three_quarter' }); rio.setFace('senyum_tipis', 0, 'three_quarter', -0.35);
+    // Bahu bergetar menahan tawa!
+    rio.root.position.set(0.46, Math.sin(ts * 22) * 0.015, -1.25);
+    rio.armL.rotation.z = -1.35;
+    phone.setScreen('record'); phone.group.visible = true;
+    phone.group.position.set(0.22, 1.28, -1.08);
+    phone.group.rotation.y = -0.30;
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.38, lerp(3.38, 3.16, eu));
+    camTarget.set(0.0, 1.22, -1.02);
+  }
+  // S3 | I -> W -> M | Insert chat grup (tahan >=3.0s) -> Ayah/Ibu tertawa hangat (G14) -> Salma di pintu
+  else if (sn === 3) {
+    if (ts < 4.3) { // Insert HP berbezel "GRUP KELUARGA" (4.3s > 3.0s!)
+      setLightingPreset('afternoon_day1');
+      L1.visible = true;
+      activeFocusChar = null;
+      phone.setScreen('group_laugh');
+      phone.group.visible = true;
+      phone.group.scale.setScalar(3.45);
+      phone.group.position.set(0, 1.24, 0.45);
+      phone.group.rotation.set(0, 0, 0);
+      camera.fov = 40;
+      camera.position.set(0, 1.32, 2.24);
+      camTarget.set(0, 1.32, 0.45);
+    } else if (ts < 6.6) { // W: Ayah & Ibu di dapur memutar video, tawa HANGAT (G14!)
+      setLightingPreset('afternoon_day1');
+      L1Kitchen.visible = true;
+      ayah.root.visible = true; ibu.root.visible = true; activeFocusChar = ayah;
+      ayah.setBody({ view: 'three_quarter' }); ayah.setFace('lega', 0, 'three_quarter', 0.25);
+      ayah.root.position.set(-0.52, 0, -1.08);
+      ayah.armR.rotation.z = 0.42;
+
+      ibu.setBody({ view: 'three_quarter' }); ibu.setFace('lega', 0, 'three_quarter', -0.25);
+      ibu.root.position.set(0.48, 0, -1.08);
+      ibu.armL.rotation.z = -0.35;
+
+      phone.setScreen('record'); phone.group.visible = true;
+      phone.group.position.set(-0.08, 1.16, -0.82); phone.group.rotation.y = -0.2;
+
+      camera.fov = 44;
+      camera.position.set(0.0, 1.54, lerp(6.25, 5.95, clamp01((ts - 4.3) / 2.3)));
+      camTarget.set(0.0, 1.24, -1.08);
+    } else { // M: Salma muncul di pintu memegang kertas, sedih lembut (tidak berlebihan!)
+      setLightingPreset('afternoon_day1');
+      L2Salma.visible = true; roomDoorLeaf.visible = false;
+      salma.root.visible = true; activeFocusChar = salma;
+      salma.setBody({ view: 'front' });
+      salma.setFace('sedih', 0, 'front', 0);
+      salma.root.position.set(0.0, 0, -0.95);
+      salma.headPivot.rotation.x = 0.08;
+      salma.armL.rotation.z = 0.30; salma.armR.rotation.z = -0.30;
+      speechPaper.visible = true; speechPaper.position.set(-0.18, 0.86, -0.78);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.38, lerp(3.40, 3.16, clamp01((ts - 6.6) / 3.2)));
+      camTarget.set(0.0, 1.20, -0.95);
+    }
+  }
+  // S4 | M -> W | Salma sedih di kamar menyimpan kertas -> Rio terdiam -> Hold ruang tamu kosong 2.0s!
+  else if (sn === 4) {
+    if (ts < 4.1) { // M: Kamar Salma L2, Salma memeluk kertas & menyimpan di laci
+      setLightingPreset('night');
+      L2Salma.visible = true; roomDoorLeaf.visible = false;
+      salma.root.visible = true; activeFocusChar = salma;
+      salma.setBody({ view: 'front' }); salma.setFace('sedih', 0, 'front', 0);
+      const stepP = easeInOut(clamp01(ts / 4.1));
+      salma.root.position.set(lerp(-0.10, 0.55, stepP), 0, lerp(-0.92, -1.35, stepP));
+      salma.headPivot.rotation.x = 0.14;
+      salma.armL.rotation.z = 0.36; salma.armR.rotation.z = -0.36;
+      speechPaper.visible = true;
+      speechPaper.position.set(salma.root.position.x, 0.88, salma.root.position.z + 0.16);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.38, 3.35);
+      camTarget.set(0.05, 1.20, -1.10);
+    } else { // W: Ruang tamu malam sepi -> Rio terdiam lalu pergi -> hold W kosong 2.0s (7.1-9.1s)!
+      setLightingPreset('night');
+      L1.visible = true;
+      const rioFade = ts < 7.0;
+      if (rioFade) {
+        rio.root.visible = true; activeFocusChar = rio;
+        rio.setBody({ view: 'front' }); rio.setFace('sedih', 0, 'front', 0);
+        const exitP = easeInOut(clamp01((ts - 5.6) / 1.4));
+        rio.root.position.set(lerp(-0.15, -1.85, exitP), 0, -1.05);
+      } else {
+        activeFocusChar = null; // 2.1s quiet empty living room hold!
+      }
+      camera.fov = 44;
+      camera.position.set(0.0, 1.56, 5.75);
+      camTarget.set(0.0, 1.20, -1.05);
+    }
+  }
+  // S5 | W -> M | Hari berikutnya (3200K bayangan panjang), ruang tamu kosong -> Rio tempel telinga di pintu Salma
+  else if (sn === 5) {
+    setLightingPreset('afternoon_day2');
+    if (ts < 3.1) { // W: ruang tamu kosong, bayangan sore panjang
+      L1.visible = true;
+      rio.root.visible = true; activeFocusChar = rio;
+      const walkP = easeInOut(clamp01((ts - 1.1) / 2.0));
+      rio.setBody({ view: 'side' }); rio.setFace('sedih', 0, 'side', 0);
+      rio.root.position.set(lerp(-1.6, 0.35, walkP), 0, -1.10);
+      camera.fov = 44;
+      camera.position.set(0.0, 1.56, 5.75);
+      camTarget.set(0.0, 1.22, -1.10);
+    } else { // M: Rio menempelkan telinga ke pintu Kamar Salma (pintu tertutup, dinding pink L2!)
+      L2Salma.visible = true; roomDoorLeaf.visible = true;
+      roomDoorLeaf.position.set(0, 1.08, -2.48);
+      rio.root.visible = true; activeFocusChar = rio;
+      rio.setBody({ view: 'three_quarter' }); rio.setFace('sedih', 0, 'three_quarter', 0.35);
+      rio.root.position.set(-0.48, 0, -1.30);
+      rio.headPivot.rotation.z = -0.14; // tilting ear toward closed door
+      rio.armR.rotation.z = 0.48;
+      camera.fov = 42;
+      camera.position.set(0.0, 1.48, lerp(3.45, 3.22, clamp01((ts - 3.1) / 6.0)));
+      camTarget.set(-0.15, 1.28, -1.45);
+    }
+  }
+  // S6 | M -> I1 -> I2 | Rio duduk di tangga -> Insert "HAPUS VIDEO?" -> Insert grup + spidol kuning 46.0-47.2s!
+  else if (sn === 6) {
+    setLightingPreset('afternoon_day2');
+    if (ts < 2.2) { // M: Rio duduk di tangga
+      L1Stairs.visible = true;
+      rio.root.visible = true; activeFocusChar = rio;
+      rio.setBody({ view: 'front' }); rio.setFace('sedih', 0, 'front', 0);
+      rio.root.position.set(0.0, 0.25, -0.95);
+      rio.headPivot.rotation.x = 0.10;
+      rio.armL.rotation.z = -0.58; rio.armR.rotation.z = 0.58;
+      phone.setScreen('delete_confirm', { deletedDone: false }); phone.group.visible = true;
+      phone.group.position.set(0.0, 1.12, -0.74);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.56, 3.40);
+      camTarget.set(0.0, 1.28, -0.95);
+    } else if (ts < 4.4) { // I1: Insert HP berbezel "HAPUS VIDEO?" -> "VIDEO TERHAPUS"
+      L1Stairs.visible = true;
+      activeFocusChar = null;
+      const done = ts >= 3.4;
+      phone.setScreen('delete_confirm', { deletedDone: done });
+      phone.group.visible = true; phone.group.scale.setScalar(3.45);
+      phone.group.position.set(0, 1.24, 0.45);
+      camera.fov = 40;
+      camera.position.set(0, 1.32, 2.24);
+      camTarget.set(0, 1.32, 0.45);
+    } else { // I2: Insert "GRUP KELUARGA" + spidol kuning 46.0-47.2s + balasan Ibu/Ayah!
+      L1Stairs.visible = true;
+      activeFocusChar = null;
+      const hlP = clamp01((t - 46.0) / 1.2);
+      const showReplies = t >= 47.6;
+      phone.setScreen('group_apology', { highlightP: hlP, showReplies });
+      phone.group.visible = true; phone.group.scale.setScalar(3.45);
+      phone.group.position.set(0, 1.24, 0.45);
+      camera.fov = 40;
+      camera.position.set(0, 1.32, 2.24);
+      camTarget.set(0, 1.32, 0.45);
+    }
+  }
+  // S7 | M | Rio mengetuk pintu L2 Salma, minta maaf & tunjukkan layar "VIDEO TERHAPUS", Salma angguk pelan
+  else if (sn === 7) {
+    setLightingPreset('kamar_3000k');
+    L2Salma.visible = true;
+    const doorOpen = ts > 1.0;
+    roomDoorLeaf.visible = !doorOpen;
+    rio.root.visible = true; salma.root.visible = true; activeFocusChar = rio;
+
+    rio.setBody({ view: 'three_quarter' }); rio.setFace(ts > 6.5 ? 'senyum_tipis' : 'sedih', 0, 'three_quarter', 0.4);
+    rio.root.position.set(-0.48, 0, -1.05);
+    rio.armR.rotation.z = ts < 1.0 ? 0.65 + Math.sin(ts * 18) * 0.14 : 0.42;
+    if (ts >= 5.6) {
+      phone.setScreen('deleted_notice'); phone.group.visible = true;
+      phone.group.position.set(-0.18, 1.16, -0.78); phone.group.rotation.y = 0.25;
+    }
+
+    salma.setBody({ view: 'three_quarter' });
+    salma.setFace(ts > 7.2 ? 'senyum_tipis' : 'sedih', 0, 'three_quarter', -0.4);
+    salma.root.position.set(0.46, 0, -1.05);
+    if (ts > 7.2) salma.headPivot.rotation.x = Math.sin((ts - 7.2) * 5.0) * 0.08;
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.48, lerp(3.45, 3.25, eu));
+    camTarget.set(0.0, 1.24, -1.05);
+  }
+  // S8 | W -> M | Sore berikutnya 3200K + BGM ke G major! Salma ragu, Rio taruh HP TELUNGKUP di meja kopi, duduk mendengarkan
+  else if (sn === 8) {
+    setLightingPreset('afternoon_day2');
+    L1.visible = true;
+    salma.root.visible = true; rio.root.visible = true; activeFocusChar = salma;
+
+    salma.setBody({ view: 'three_quarter' });
+    salma.setFace(ts > 4.5 ? 'senyum_tipis' : 'netral', 0, 'three_quarter', 0.25);
+    salma.root.position.set(-0.46, 0, -0.95);
+    salma.armL.rotation.z = 0.25 + Math.sin(u * Math.PI * 3) * 0.08;
+    salma.armR.rotation.z = -0.22;
+    speechPaper.visible = true; speechPaper.position.set(-0.62, 0.90, -0.78);
+
+    rio.setBody({ view: 'three_quarter' }); rio.setFace('senyum_tipis', 0, 'three_quarter', -0.4);
+    rio.root.position.set(0.62, -0.14, -1.28);
+    if (ts > 4.5) rio.headPivot.rotation.x = Math.sin(ts * 4.0) * 0.06; // encouraging nod!
+
+    // HP TELUNGKUP (back texture facing UP, screen completely hidden!) on coffee table
+    phone.group.visible = true; phone.group.scale.setScalar(1.35);
+    phone.group.position.set(0.45, 0.46, -0.58);
+    phone.group.rotation.set(-Math.PI / 2, Math.PI, 0.25);
+
+    if (ts < 4.2) { // W
+      camera.fov = 44;
+      camera.position.set(0.0, 1.56, 5.45);
+      camTarget.set(0.0, 1.20, -0.95);
+    } else { // M: Salma speaking + Rio sitting + facedown HP foreground
+      camera.fov = 42;
+      camera.position.set(0.0, 1.38, lerp(3.45, 3.22, clamp01((ts - 4.2) / 5.1)));
+      camTarget.set(0.0, 1.15, -0.92);
+    }
+  }
+  // S9 | M | Salma selesai pidato lega; Rio, Ayah, Ibu muncul di dapur tepuk tangan hangat (G14!)
+  else if (sn === 9) {
+    setLightingPreset('afternoon_day2');
+    L1.visible = true;
+    salma.root.visible = true; rio.root.visible = true; ayah.root.visible = true; ibu.root.visible = true;
+    activeFocusChar = salma;
+
+    salma.setBody({ view: 'front' }); salma.setFace('lega', 0, 'front', 0);
+    salma.root.position.set(-0.62, 0, -0.95);
+    speechPaper.visible = true; speechPaper.position.set(-0.78, 0.88, -0.78);
+
+    const clap = Math.sin(ts * 12) * 0.16;
+    [rio, ayah, ibu].forEach((c) => {
+      c.setBody({ view: 'front' }); c.setFace('lega', 0, 'front', -0.2);
+      // Inward gentle clap toward chest (+armL, -armR)
+      c.armL.rotation.z = 0.42 + clap;
+      c.armR.rotation.z = -0.42 - clap;
+    });
+    rio.root.position.set(-0.04, 0, -1.18);
+    ayah.root.position.set(0.52, 0, -1.38);
+    ibu.root.position.set(1.04, 0, -1.38);
+
+    // HP still facedown on coffee table
+    phone.group.visible = true; phone.group.scale.setScalar(1.3);
+    phone.group.position.set(0.45, 0.46, -0.58);
+    phone.group.rotation.set(-Math.PI / 2, Math.PI, 0.25);
+
+    camera.fov = 42;
+    camera.position.set(0.22, 1.44, lerp(3.62, 3.45, eu));
+    camTarget.set(0.18, 1.22, -1.10);
+  }
+  // S10 | W | CTA: Ruang tamu hangat 3200K, hold >= 1.0s di akhir
+  else {
+    setLightingPreset('afternoon_day2');
+    L1.visible = true;
+    salma.root.visible = true; rio.root.visible = true; ayah.root.visible = true; ibu.root.visible = true;
+    activeFocusChar = salma;
+
+    [salma, rio, ayah, ibu].forEach((c) => {
+      c.setBody({ view: 'front' }); c.setFace('senyum_tipis', 0, 'front', 0);
+    });
+    salma.root.position.set(-0.82, 0, -0.98);
+    rio.root.position.set(-0.22, 0, -1.18);
+    ayah.root.position.set(0.44, 0, -1.28);
+    ibu.root.position.set(1.04, 0, -1.22);
+
+    phone.group.visible = true; phone.group.scale.setScalar(1.3);
+    phone.group.position.set(0.45, 0.46, -0.58);
+    phone.group.rotation.set(-Math.PI / 2, Math.PI, 0.25);
+
+    const moveP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, (DURATION - 1.2) - sh.start)));
+    camera.fov = 44;
+    camera.position.set(0.0, lerp(1.56, 1.72, moveP), 5.65);
+    camTarget.set(0.10, lerp(1.20, 1.28, moveP), -1.10);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+let lastTopicSig = '';
+function renderAt(t) {
+  renderSceneAt(t);
+
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 730;
+    const wp = new THREE.Vector3();
+    const tgt = { rio, salma, ayah, ibu }[activeBub.target];
+    if (tgt && tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t <= c.selesai) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap.html) capEl.innerHTML = activeCap.html;
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [new THREE.Vector3(center.x - halfW, center.y - halfH, center.z), new THREE.Vector3(center.x + halfW, center.y + halfH, center.z)];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  return { x: Math.round(Math.min(sp[0][0], sp[1][0])), y: Math.round(Math.min(sp[0][1], sp[1][1])), w: Math.round(Math.abs(sp[1][0] - sp[0][0])), h: Math.round(Math.abs(sp[1][1] - sp[0][1])) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum, faceBox, charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_record',     t: 1.00 },
+  { name: '02_s1_label_red',       t: 3.10 },
+  { name: '03_s2_stumble_bubble',  t: S['2'].start + 1.80 },
+  { name: '04_s3_insert_group',    t: S['3'].start + 2.20 },
+  { name: '05_s3_parents_kitchen', t: S['3'].start + 5.20 },
+  { name: '06_s3_salma_doorway',   t: S['3'].start + 8.00 },
+  { name: '07_s4_kamar_drawer',    t: S['4'].start + 2.10 },
+  { name: '08_s4_empty_hold',      t: S['4'].end - 1.00 },
+  { name: '09_s5_listen_door',     t: S['5'].start + 5.50 },
+  { name: '10_s6_stairs_hapus',    t: S['6'].start + 3.00 },
+  { name: '11_s6_highlight_group', t: 47.00 },
+  { name: '12_s7_knock_deleted',   t: S['7'].start + 5.80 },
+  { name: '13_s8_hp_telungkup',    t: S['8'].start + 5.80 },
+  { name: '14_s9_applause',        t: S['9'].start + 3.40 },
+  { name: '15_s10_warm_cta',       t: S['10'].start + 3.20 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+function seek(t) { const c = Math.max(0, Math.min(DURATION, t)); tl.time(c); renderAt(c); }
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar'); const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout'); const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex'; scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3'); let playing = false;
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else aud.pause(); };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  (function tick() { if (playing) { const v = aud.currentTime; scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; if (v >= DURATION) { playing = false; btn.textContent = 'Play'; } } requestAnimationFrame(tick); })();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Kamar Yang Katanya Kosong — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 40px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 44px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="80.5" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeRedSuitcase3D, makeSewingMachine3D, makeMannequin3D,
+  makeMemoryBox3D, makeCabinetDrawer3D, makeFabricRolls3D, makeYellowMarker3D,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#232b3b');
+scene.fog = new THREE.Fog('#232b3b', 12, 34);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.35, 0);
+
+const ambLight = new THREE.AmbientLight('#fef3c7', 0.84);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffedd5', 1.35);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#93c5fd', 0.72);
+rimLight.position.set(-5, 6, 4);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#fff3d1', 2.4, 15, 1.4);
+localPoint.castShadow = true;
+scene.add(localPoint);
+
+// Canonical Characters
+const nisa = createCharacter('nisa');
+const ibu  = createCharacter('ibu');
+scene.add(nisa.root, ibu.root);
+
+// ============================================================================
+// L2: KAMAR NISA -> RUANG JAHIT (#BBD1E8 pastel blue + pale poster mark + sewing + mannequin + cabinet + fabric + mattress)
+// ============================================================================
+const L2 = new THREE.Group();
+scene.add(L2);
+
+const floorL2 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#c4b89b', roughness: 0.85 }));
+floorL2.rotation.x = -Math.PI / 2; floorL2.receiveShadow = true;
+
+const backWallL2 = new THREE.Mesh(new THREE.BoxGeometry(12, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#BBD1E8', roughness: 0.90 }));
+backWallL2.position.set(0, 2.7, -2.8); backWallL2.receiveShadow = true;
+
+// TITIK RAWAN S1: Persegi Pucat Bekas Poster (pale rectangle left where poster used to hang + faint tape corners!)
+const posterMark = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.95, 1.25),
+  new THREE.MeshBasicMaterial({ color: '#DCE8F5' })
+);
+posterMark.position.set(-0.05, 1.85, -2.65);
+const posterBorder = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.01, 1.31),
+  new THREE.MeshBasicMaterial({ color: '#A5C1DF' })
+);
+posterBorder.position.set(-0.05, 1.85, -2.66);
+
+// Neon 3500K bar on upper wall + small night lamp for S8
+const neonBar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: '#FFF7ED' }));
+neonBar.position.set(0, 2.95, -2.62);
+const bedsideLampShade = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.20, 14, 1, true), new THREE.MeshBasicMaterial({ color: '#FDE68A', side: THREE.DoubleSide }));
+bedsideLampShade.position.set(-1.35, 1.05, -1.65); bedsideLampShade.visible = false;
+
+// Wooden door at left edge ("ambang pintu")
+const doorL2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.35, 1.2), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.8 }));
+doorL2.position.set(-2.35, 1.18, -1.45);
+
+// Wooden sewing table ("meja kayu")
+const sewTable = new THREE.Group();
+const stTop = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.09, 0.80), new THREE.MeshStandardMaterial({ color: '#854D27', roughness: 0.72 }));
+stTop.position.y = 0.74; stTop.castShadow = true; stTop.receiveShadow = true;
+sewTable.add(stTop);
+for (const [lx, lz] of [[-0.62, -0.32], [0.62, -0.32], [-0.62, 0.32], [0.62, 0.32]]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.72, 0.09), new THREE.MeshStandardMaterial({ color: '#5c3419' }));
+  leg.position.set(lx, 0.36, lz); sewTable.add(leg);
+}
+sewTable.position.set(0.55, 0, -1.15);
+
+const sewingMachine = makeSewingMachine3D();
+sewingMachine.group.position.set(0.55, 0.79, -1.10);
+
+const mannequin = makeMannequin3D();
+mannequin.group.position.set(0.0, 0, -0.75);
+
+const fabricRolls = makeFabricRolls3D();
+fabricRolls.position.set(-1.42, 0, -2.35);
+
+const cabinet = makeCabinetDrawer3D();
+cabinet.group.position.set(1.38, 0, -2.15);
+
+// Folded mattress ("kasur lipat bersandar di sudut" vs flat for S8!)
+const foldedMattress = new THREE.Mesh(
+  new THREE.BoxGeometry(0.88, 1.15, 0.24),
+  new THREE.MeshStandardMaterial({ color: '#FDE68A', roughness: 0.88 })
+);
+foldedMattress.position.set(-1.75, 0.60, -1.85); foldedMattress.rotation.z = 0.14;
+const flatMattress = new THREE.Mesh(
+  new THREE.BoxGeometry(1.75, 0.18, 0.92),
+  new THREE.MeshStandardMaterial({ color: '#FEF3C7', roughness: 0.88 })
+);
+flatMattress.position.set(-0.35, 0.09, -0.85); flatMattress.visible = false;
+const sleepBlanket = new THREE.Mesh(
+  new THREE.BoxGeometry(1.15, 0.12, 0.88),
+  new THREE.MeshStandardMaterial({ color: '#FCA5A5', roughness: 0.90 })
+);
+sleepBlanket.position.set(-0.15, 0.22, -0.85); sleepBlanket.visible = false;
+
+L2.add(floorL2, backWallL2, posterBorder, posterMark, neonBar, bedsideLampShade, doorL2, sewTable, sewingMachine.group, mannequin.group, fabricRolls, cabinet.group, foldedMattress, flatMattress, sleepBlanket);
+
+// ============================================================================
+// L1: TERAS & RUANG TAMU MALAM (S4: pintu kayu, rak sepatu, sofa lusuh, jendela ke L2, lampu 2700K + rim bulan 6500K)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+L1.visible = false;
+
+const floorL1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#57534E', roughness: 0.85 }));
+floorL1.rotation.x = -Math.PI / 2; floorL1.receiveShadow = true;
+const wallL1 = new THREE.Mesh(new THREE.BoxGeometry(12, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#78716C', roughness: 0.9 }));
+wallL1.position.set(0, 2.7, -2.8);
+
+const frontDoorL1 = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.25, 0.12), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.78 }));
+frontDoorL1.position.set(-1.45, 1.12, -2.62);
+const shoeRack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.52, 0.34), new THREE.MeshStandardMaterial({ color: '#925D36', roughness: 0.8 }));
+shoeRack.position.set(-1.35, 0.26, -2.10);
+const sofaLusuh = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.62, 0.76), new THREE.MeshStandardMaterial({ color: '#64748B', roughness: 0.9 }));
+sofaLusuh.position.set(-0.45, 0.31, -1.35);
+
+// Window into L2 showing Ibu with cardboard box inside warm room!
+const winL1 = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.18), new THREE.MeshBasicMaterial({ color: '#BBD1E8' }));
+winL1.position.set(0.85, 1.75, -2.62);
+const winSill = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.08, 0.16), new THREE.MeshStandardMaterial({ color: '#5C3D24' }));
+winSill.position.set(0.85, 1.16, -2.56);
+
+L1.add(floorL1, wallL1, frontDoorL1, shoeRack, sofaLusuh, winL1, winSill);
+
+// ============================================================================
+// PROPS POOL
+// ============================================================================
+const suitcase = makeRedSuitcase3D();
+const memoryBox = makeMemoryBox3D();
+const clothStack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.28), new THREE.MeshStandardMaterial({ color: '#F472B6', roughness: 0.75 }));
+const yellowMarker = makeYellowMarker3D();
+
+// Pajamas & blanket held by Nisa in S7
+const foldPajama = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.26), new THREE.MeshStandardMaterial({ color: '#93C5FD', roughness: 0.85 }));
+const threadSpool = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 12), new THREE.MeshStandardMaterial({ color: '#EF4444' }));
+
+scene.add(suitcase, memoryBox.group, clothStack, yellowMarker, foldPajama, threadSpool);
+
+// ============================================================================
+// TOPIC PILLS (G1: Zona Atas A y 240-440)
+// ============================================================================
+const ICONS = {
+  warn:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="white"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.5 1 6 3.5C14.5 6 16 5 18 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z"/></svg>',
+  home:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 10l9-7 9 7v11H3z"/></svg>',
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.05,                 e: S['1'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'KAMARNYA JADI RUANG JAHIT' },
+  { s: S['2'].start + 0.35,  e: S['2'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'NISA TERSINGGUNG' },
+  { s: S['3'].start + 0.35,  e: S['3'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'CEKCOK DI ANTARA MANEKIN' },
+  { s: S['5'].start + 0.35,  e: S['5'].end - 0.1, cls: 'blue',   icon: 'heart', text: 'BAJU BUAT NISA, SETENGAH JADI' },
+  { s: S['6'].start + 0.35,  e: S['6'].end - 0.1, cls: 'green',  icon: 'heart', text: 'BUKAN MENGGANTI, TAPI MENGISI' },
+  { s: S['7'].start + 0.50,  e: S['7'].end - 0.1, cls: 'green',  icon: 'heart', text: 'SATU LACI KHUSUS NISA' },
+  { s: S['9'].start + 0.35,  e: S['9'].end - 0.1, cls: 'orange', icon: 'home',  text: 'RUANG BISA DIBAGI' },
+  { s: S['10'].start + 0.35, e: DURATION,         cls: 'orange', icon: 'home',  text: 'TEMPATMU DI RUMAH TIDAK HILANG' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: 2.35,                 e: S['1'].end - 0.25,  target: 'nisa', msg: 'KAMAR NISA KE MANA, BU?' },
+  { s: S['2'].start + 0.70,  e: S['2'].start + 4.4, target: 'ibu',  msg: 'KAMU KAN JARANG PULANG.' },
+  { s: S['3'].start + 0.50,  e: S['3'].start + 3.6, target: 'nisa', msg: 'NISA CUMA MAU PULANG!' },
+  { s: S['3'].start + 3.80,  e: S['3'].start + 6.9, target: 'ibu',  msg: 'IBU JUGA BUTUH RUANG!' },
+  { s: S['5'].start + 0.60,  e: S['5'].start + 3.8, target: 'nisa', msg: 'IBU JAHIT BUAT NISA?' },
+  { s: S['6'].start + 0.50,  e: S['6'].start + 3.9, target: 'ibu',  msg: 'KAMAR INI SEPI TANPA KAMU.' },
+  { s: S['6'].start + 4.10,  e: S['6'].end - 0.3,   target: 'nisa', msg: 'NISA JUGA KANGEN, BU.' },
+];
+
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOut = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+let activeFocusChar = nisa;
+let currentShotNum = 1;
+
+function resetFrameState() {
+  nisa.root.visible = false; ibu.root.visible = false;
+  nisa.root.rotation.set(0,0,0); ibu.root.rotation.set(0,0,0);
+  nisa.root.scale.setScalar(1); ibu.root.scale.setScalar(1);
+  nisa.armL.rotation.set(0,0,0); nisa.armR.rotation.set(0,0,0); nisa.headPivot.rotation.set(0,0,0);
+  ibu.armL.rotation.set(0,0,0);  ibu.armR.rotation.set(0,0,0);  ibu.headPivot.rotation.set(0,0,0);
+  suitcase.visible = false; suitcase.position.set(-1.15, 0, -0.75);
+  memoryBox.group.visible = false; memoryBox.group.scale.setScalar(1); memoryBox.updateBoxCircle(0);
+  clothStack.visible = false; yellowMarker.visible = false; foldPajama.visible = false; threadSpool.visible = false;
+
+  sewingMachine.cover.visible = false;
+  mannequin.group.visible = true; mannequin.group.position.set(-0.05, 0, -0.65); mannequin.group.scale.setScalar(0.88); mannequin.updateTagCircle(0);
+  cabinet.group.position.set(1.38, 0, -2.15); cabinet.group.scale.setScalar(1);
+  cabinet.bottomDrawer.position.z = 0.28; cabinet.updateDrawerCircle(0);
+  foldedMattress.visible = true; flatMattress.visible = false; sleepBlanket.visible = false;
+  bedsideLampShade.visible = false; neonBar.material.color.set('#FFF7ED');
+}
+
+function getShot(t) {
+  for (let i = 1; i <= 10; i++) {
+    const sh = S[String(i)];
+    if (t >= sh.start && t < sh.end) return i;
+  }
+  return 10;
+}
+
+function renderSceneAt(t) {
+  resetFrameState();
+  const shotNum = getShot(t);
+  currentShotNum = shotNum;
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / (sh.end - sh.start));
+  const eu = easeInOut(u);
+
+  const isL1 = (shotNum === 4 && t < S['4'].start + 4.2);
+  L1.visible = isL1; L2.visible = !isL1;
+
+  if (isL1) {
+    // Porch night 2700K dim + cool 6500K moon rim light (Nisa's face stays >= 45% G4!)
+    scene.background.set('#141c2b'); scene.fog.color.set('#141c2b');
+    ambLight.color.set('#cbd5e1'); ambLight.intensity = 0.80;
+    keyLight.color.set('#fde68a'); keyLight.intensity = 1.28;
+    rimLight.color.set('#93c5fd'); rimLight.intensity = 1.15; // 6500K moon rim!
+    localPoint.color.set('#fed7aa'); localPoint.position.set(-0.4, 2.2, 0.2); localPoint.intensity = 2.6;
+  } else if (shotNum === 8) {
+    // Cozy warm night lamp S8 (higher warm saturation + Ibu's face cleanly >= 45% G4!)
+    scene.background.set('#2c2117'); scene.fog.color.set('#2c2117');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.96;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.54;
+    rimLight.color.set('#fbbf24'); rimLight.intensity = 0.72;
+    localPoint.color.set('#ffd996'); localPoint.position.set(0.2, 2.0, 0.5); localPoint.intensity = 3.1;
+    neonBar.material.color.set('#64748B'); // main neon switched off!
+    bedsideLampShade.visible = true;
+  } else {
+    // L2 3500K warm sewing studio light
+    scene.background.set('#232b3b'); scene.fog.color.set('#232b3b');
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.90;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.42;
+    rimLight.color.set('#dbeafe'); rimLight.intensity = 0.55;
+    localPoint.color.set('#fff3d1'); localPoint.position.set(0.0, 2.6, 0.5); localPoint.intensity = 2.4;
+  }
+
+  // S1 | W | Nisa di ambang pintu + koper merah; persegi pucat bekas poster terlihat jelas, mesin jahit, manekin, kain. Dolly-in 8%.
+  if (shotNum === 1) {
+    nisa.root.visible = true; activeFocusChar = nisa;
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: true });
+    nisa.setFace('kaget', 0, 'three_quarter', 0.4);
+    nisa.root.position.set(-0.82, 0, -0.95);
+    nisa.armR.rotation.z = 0.35 + Math.sin(u * Math.PI * 2) * 0.08;
+
+    suitcase.visible = true; suitcase.position.set(-1.18, 0, -0.65);
+    mannequin.group.position.set(0.68, 0, -0.45); // right side so poster mark (-0.05) stays 100% clear!
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.62, lerp(6.75, 6.22, eu));
+    camTarget.set(0.0, 1.38, -1.2);
+  }
+  // S2 | M | Ibu muncul memegang kain; Nisa menunjuk mesin jahit, menggeleng tersinggung (G14 Ibu NOT villain!)
+  else if (shotNum === 2) {
+    nisa.root.visible = true; ibu.root.visible = true; activeFocusChar = nisa;
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: true });
+    nisa.setFace('sedih', 0, 'three_quarter', 0.4);
+    nisa.root.position.set(-0.55, 0, -0.95);
+    nisa.armR.rotation.z = 0.82; // pointing toward sewing machine
+    nisa.headPivot.rotation.z = u > 0.5 ? Math.sin(t * 9) * 0.08 : 0; // shaking head!
+
+    ibu.setBody({ view: 'three_quarter' });
+    ibu.setFace('kaget', 0, 'three_quarter', -0.4); // awkward worried brows (never evil G14!)
+    ibu.root.position.set(0.58, 0, -1.58); // standing behind sewing table!
+    ibu.armL.rotation.z = -0.35;
+    clothStack.visible = true; clothStack.position.set(0.18, 0.84, -0.95);
+    mannequin.group.position.set(1.35, 0, -1.45);
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.56, lerp(3.75, 3.52, eu));
+    camTarget.set(0.0, 1.32, -1.0);
+  }
+  // S3 | W -> M | Manekin tanpa wajah di tengah (rendah, 0% oklusi wajah G3); Ibu tutup mesin jahit keras, Nisa tarik koper ke teras
+  else if (shotNum === 3) {
+    nisa.root.visible = true; ibu.root.visible = true; activeFocusChar = nisa;
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: true });
+    nisa.setFace('sedih', 0, 'three_quarter', 0.3);
+    ibu.setBody({ view: 'three_quarter' });
+    ibu.setFace('sedih', 0, 'three_quarter', -0.3);
+
+    mannequin.group.position.set(0.0, 0, -0.35);
+    mannequin.group.scale.setScalar(0.66); // chest-level between them, 0% head/face overlap!
+
+    const slam = u > 0.52;
+    sewingMachine.cover.visible = slam;
+    ibu.root.position.set(0.72, 0, -1.05);
+    ibu.armL.rotation.z = slam ? -0.95 : -0.55;
+
+    const pullP = clamp01((u - 0.62) / 0.38);
+    nisa.root.position.set(lerp(-0.72, -1.48, pullP), 0, -0.95);
+    nisa.armL.rotation.z = slam ? -0.45 : 0.25;
+    suitcase.visible = true; suitcase.position.set(lerp(-1.12, -1.85, pullP), 0, -0.70);
+
+    camera.fov = 44;
+    if (u < 0.45) {
+      camera.position.set(0.0, 1.62, lerp(6.35, 6.05, u / 0.45));
+    } else {
+      camera.position.set(0.0, 1.56, lerp(3.85, 3.60, (u - 0.45) / 0.55));
+    }
+    camTarget.set(0.0, 1.32, -0.95);
+  }
+  // S4 | M -> I | Teras malam: Nisa di sofa mengusap mata, mengintip jendela (Ibu angkat kardus). Insert: "BARANG NISA - JANGAN DIBUANG"
+  else if (shotNum === 4) {
+    const ts = t - sh.start;
+    if (ts < 4.2) {
+      // M (45-70%): Nisa on porch sofa at night + Ibu waist-up inside glowing window!
+      nisa.root.visible = true; activeFocusChar = nisa;
+      nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false });
+      nisa.setFace('menangis', 0.65, 'three_quarter', 0.3);
+      nisa.root.position.set(-0.55, 0.04, -0.62);
+      nisa.armR.rotation.z = ts < 2.2 ? -1.25 : 0.25; // wipe eye gently below eyes!
+
+      ibu.root.visible = true;
+      ibu.setBody({ view: 'front' });
+      ibu.setFace('menangis', 0.5, 'front', 0);
+      ibu.root.position.set(0.85, 0.98, -2.55);
+      ibu.root.scale.setScalar(0.68);
+      memoryBox.group.visible = true; memoryBox.group.position.set(0.85, 1.44, -2.42); memoryBox.group.scale.setScalar(0.46);
+
+      camera.fov = 42;
+      camera.position.set(-0.12, 1.56, lerp(4.28, 4.05, ts / 4.2));
+      camTarget.set(0.0, 1.36, -0.85);
+    } else {
+      // I (4.2-9.2s = 5.0s >= 2.67s!): Brown box "BARANG NISA - JANGAN DIBUANG" + trophy + bunny + diary!
+      activeFocusChar = null;
+      const iP = clamp01((ts - 4.2) / 5.0);
+      memoryBox.group.visible = true;
+      memoryBox.group.position.set(0.0, 1.05, 1.45);
+      memoryBox.group.scale.setScalar(1.42);
+      memoryBox.bunny.position.y = 0.38 + Math.sin(t * 4) * 0.03; // Ibu's gentle tidying motion
+      const mp = clamp01((ts - 5.5) / 1.2); // 27.5-28.7s!
+      memoryBox.updateBoxCircle(mp);
+      yellowMarker.visible = ts >= 5.4 && ts <= 6.85;
+      if (yellowMarker.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        yellowMarker.position.set(Math.cos(ang) * 0.34, 1.18 + Math.sin(ang) * 0.06, 1.82);
+        yellowMarker.rotation.set(-0.35, 0, -2.55);
+      }
+      camera.fov = 40;
+      camera.position.set(0.0, 1.42, lerp(4.10, 3.88, iP));
+      camTarget.set(0.0, 1.22, 1.45);
+    }
+  }
+  // S5 | W -> I | Nisa masuk kamar, manekin baju setengah jadi kertas "UNTUK NISA - TAHUN BARU", spidol lingkari "NISA"
+  else if (shotNum === 5) {
+    const ts = t - sh.start;
+    if (ts < 3.9) {
+      // W (18-35%)
+      nisa.root.visible = true; activeFocusChar = nisa;
+      nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false });
+      nisa.setFace('kaget', 0, 'three_quarter', 0.4);
+      nisa.root.position.set(-0.72, 0, -1.05);
+      nisa.armR.rotation.z = 0.65;
+      mannequin.group.position.set(0.25, 0, -0.55);
+      mannequin.group.scale.setScalar(0.92);
+
+      camera.fov = 44;
+      camera.position.set(0.0, 1.62, lerp(6.45, 6.10, ts / 3.9));
+      camTarget.set(0.0, 1.32, -0.8);
+    } else {
+      // I (5.4s >= 2.67s!): Flat smooth card "UNTUK NISA - TAHUN BARU" on faceless mannequin!
+      activeFocusChar = null;
+      const iP = clamp01((ts - 3.9) / 5.4);
+      mannequin.group.position.set(0.0, 0.15, 1.45);
+      mannequin.group.scale.setScalar(1.75);
+      const mp = clamp01((ts - 4.3) / 1.2); // 35.5-36.7s!
+      mannequin.updateTagCircle(mp);
+      yellowMarker.visible = ts >= 4.2 && ts <= 5.65;
+      if (yellowMarker.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        yellowMarker.position.set(0.14 + Math.cos(ang) * 0.12, 2.08 + Math.sin(ang) * 0.05, 1.88);
+        yellowMarker.rotation.set(-0.35, 0, -2.55);
+      }
+      camera.fov = 40;
+      camera.position.set(0.0, 2.08, lerp(3.48, 3.30, iP));
+      camTarget.set(0.0, 2.06, 1.45);
+    }
+  }
+  // S6 | M | Nisa duduk di samping Ibu, memegang tangan Ibu yang memegang jarum (5 jari terlihat!)
+  else if (shotNum === 6) {
+    nisa.root.visible = true; ibu.root.visible = true; activeFocusChar = nisa;
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false });
+    nisa.setFace('menangis', 0.45, 'three_quarter', 0.4);
+    nisa.root.position.set(-0.52, 0.0, -1.05);
+    nisa.armR.rotation.z = 0.85;
+
+    ibu.setBody({ view: 'three_quarter' });
+    ibu.setFace('sedih', 0.35, 'three_quarter', -0.4);
+    ibu.root.position.set(0.55, 0.02, -1.62);
+    ibu.armL.rotation.z = -0.85; // hands meet gently near table!
+    mannequin.group.position.set(1.45, 0, -1.65);
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.56, lerp(3.80, 3.52, eu));
+    camTarget.set(0.0, 1.30, -1.05);
+  }
+  // S7 | W -> M | C major! Ibu tarik laci "LACI NISA" (spidol kuning melingkari), Nisa isi piyama & selimut
+  else if (shotNum === 7) {
+    const ts = t - sh.start;
+    nisa.root.visible = true; ibu.root.visible = true;
+    const pullP = clamp01(ts / 2.2);
+    cabinet.group.position.set(0.38, ts >= 5.0 ? 0.34 : 0.24, -0.95); // clearly above captions & right of Nisa!
+    cabinet.bottomDrawer.position.z = lerp(0.28, 0.78, pullP);
+    const mp = clamp01((ts - 2.0) / 1.2); // 50.5-51.7s!
+    cabinet.updateDrawerCircle(mp);
+    yellowMarker.visible = ts >= 1.95 && ts <= 3.35;
+    if (yellowMarker.visible) {
+      const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+      yellowMarker.position.set(0.38 + Math.cos(ang) * 0.30, 0.56 + Math.sin(ang) * 0.08, -0.12);
+      yellowMarker.rotation.set(-0.35, 0, -2.55);
+    }
+
+    mannequin.group.position.set(1.55, 0, -1.75);
+
+    if (ts < 5.0) {
+      // W (18-35%)
+      activeFocusChar = ibu;
+      ibu.setBody({ view: 'three_quarter' }); ibu.setFace('senyum_tipis', 0, 'three_quarter', -0.2);
+      ibu.root.position.set(1.22, 0, -1.15); ibu.armL.rotation.z = -0.65;
+      nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false }); nisa.setFace('lega', 0, 'three_quarter', 0.2);
+      nisa.root.position.set(-0.68, 0, -0.95);
+      foldPajama.visible = true; foldPajama.position.set(-0.45, 0.92, -0.75);
+
+      camera.fov = 44;
+      camera.position.set(0.0, 1.58, lerp(6.25, 5.95, ts / 5.0));
+      camTarget.set(0.0, 1.18, -0.95);
+    } else {
+      // M (45-70%): Nisa fills bottom drawer with folded pajamas cleanly above captions!
+      activeFocusChar = nisa;
+      nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false }); nisa.setFace('lega', 0, 'three_quarter', 0.2);
+      nisa.root.position.set(-0.62, 0.0, -0.95); nisa.armR.rotation.z = 0.72;
+      ibu.setBody({ view: 'three_quarter' }); ibu.setFace('lega', 0, 'three_quarter', -0.2);
+      ibu.root.position.set(1.05, 0, -1.35);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.56, lerp(4.05, 3.80, (ts - 5.0) / 5.0));
+      camTarget.set(0.0, 1.18, -0.95);
+    }
+  }
+  // S8 | W | Malam, Nisa tidur di kasur lipat di sela mesin jahit & manekin; Ibu menyelimuti hangat
+  else if (shotNum === 8) {
+    foldedMattress.visible = false; flatMattress.visible = true; sleepBlanket.visible = true;
+    nisa.root.visible = true; ibu.root.visible = true; activeFocusChar = ibu;
+    nisa.setBody({ view: 'front', jacket: false, backpack: false });
+    nisa.setFace('lega', 0, 'front', 0);
+    nisa.root.position.set(-1.05, 0.34, -0.78);
+    nisa.root.rotation.z = -Math.PI / 2;
+
+    ibu.setBody({ view: 'three_quarter' });
+    ibu.setFace('senyum_tipis', 0, 'three_quarter', -0.3);
+    ibu.root.position.set(0.55, 0, -0.82);
+    ibu.armL.rotation.z = -0.65 - Math.sin(u * Math.PI) * 0.25;
+    mannequin.group.position.set(1.35, 0, -1.35);
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.68, lerp(6.45, 6.15, eu));
+    camTarget.set(-0.05, 1.08, -0.85);
+  }
+  // S9 | W | Pagi. Ibu menjahit, Nisa membantu memasukkan benang ke jarum, tertawa kecil
+  else if (shotNum === 9) {
+    nisa.root.visible = true; ibu.root.visible = true; activeFocusChar = ibu;
+    ibu.setBody({ view: 'three_quarter' }); ibu.setFace('lega', 0, 'three_quarter', -0.2);
+    ibu.root.position.set(0.55, 0.04, -1.62); ibu.armL.rotation.z = -0.65 + Math.sin(t * 7) * 0.12;
+    ibu.headPivot.rotation.z = Math.sin(t * 6) * 0.04;
+
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false });
+    nisa.setFace('lega', 0, 'three_quarter', 0.2);
+    nisa.root.position.set(-0.55, 0, -1.05); nisa.armR.rotation.z = 0.85;
+    threadSpool.visible = true; threadSpool.position.set(-0.18, 1.05, -0.95);
+    mannequin.group.position.set(1.45, 0, -1.45);
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.62, lerp(6.75, 6.40, eu));
+    camTarget.set(0.0, 1.32, -1.15);
+  }
+  // S10 | W | Nisa menutup laci pelan, tersenyum; hold 1.0s di akhir!
+  else {
+    const holdStart = DURATION - 1.0;
+    const moveP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, holdStart - sh.start)));
+    cabinet.group.position.set(0.42, 0.20, -0.95);
+    cabinet.bottomDrawer.position.z = lerp(0.70, 0.28, moveP);
+    mannequin.group.position.set(1.48, 0, -1.65);
+
+    nisa.root.visible = true; activeFocusChar = nisa;
+    nisa.setBody({ view: 'three_quarter', jacket: true, backpack: false });
+    nisa.setFace('lega', 0, 'three_quarter', 0.2);
+    nisa.root.position.set(-0.62, 0, -1.05);
+    nisa.armR.rotation.z = lerp(0.75, 0.25, moveP);
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.56, lerp(6.35, 6.05, moveP));
+    camTarget.set(0.0, 1.25, -1.0);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+let lastTopicSig = '';
+function renderAt(t) {
+  renderSceneAt(t);
+
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 740;
+    const wp = new THREE.Vector3();
+    const tgt = { nisa, ibu }[activeBub.target];
+    if (tgt && tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t <= c.selesai) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap.html) capEl.innerHTML = activeCap.html;
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [new THREE.Vector3(center.x - halfW, center.y - halfH, center.z), new THREE.Vector3(center.x + halfW, center.y + halfH, center.z)];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  return { x: Math.round(Math.min(sp[0][0], sp[1][0])), y: Math.round(Math.min(sp[0][1], sp[1][1])), w: Math.round(Math.abs(sp[1][0] - sp[0][0])), h: Math.round(Math.abs(sp[1][1] - sp[0][1])) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum, faceBox, charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_door',        t: 1.00 },
+  { name: '02_s1_poster_mark',      t: 3.10 },
+  { name: '03_s2_ibu_fabric',       t: S['2'].start + 2.80 },
+  { name: '04_s3_mannequin_conflict', t: S['3'].start + 2.40 },
+  { name: '05_s4_porch_night',      t: S['4'].start + 1.80 },
+  { name: '06_s4_box_dibuang',      t: S['4'].start + 6.75 },
+  { name: '07_s5_reenter_w',        t: S['5'].start + 2.10 },
+  { name: '08_s5_tag_nisa',         t: S['5'].start + 5.60 },
+  { name: '09_s6_hold_hands',       t: S['6'].start + 2.50 },
+  { name: '10_s7_drawer_w',         t: S['7'].start + 3.20 },
+  { name: '11_s7_laci_nisa_m',      t: S['7'].start + 7.20 },
+  { name: '12_s8_sleep_warm',       t: S['8'].start + 4.50 },
+  { name: '13_s9_coda_sew',         t: S['9'].start + 3.50 },
+  { name: '14_s10_cta_close',       t: S['10'].start + 3.20 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+function seek(t) { const c = Math.max(0, Math.min(DURATION, t)); tl.time(c); renderAt(c); }
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar'); const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout'); const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex'; scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3'); let playing = false;
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else aud.pause(); };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  (function tick() { if (playing) { const v = aud.currentTime; scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; if (v >= DURATION) { playing = false; btn.textContent = 'Play'; } } requestAnimationFrame(tick); })();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

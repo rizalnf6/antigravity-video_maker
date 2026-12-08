@@ -1,0 +1,691 @@
+[
+  {
+    "name": "01_s1_hook_l2",
+    "t": 1,
+    "probe": {
+      "shot": 1,
+      "faceBox": {
+        "x": 346,
+        "y": 808,
+        "w": 85,
+        "h": 85
+      },
+      "charBox": {
+        "yTop": 777,
+        "yBot": 1336,
+        "heightPct": 29.1
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": {
+        "x": 175,
+        "y": 288,
+        "w": 730,
+        "h": 85,
+        "bottom": 373,
+        "right": 905
+      },
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 447,
+        "y": 1454,
+        "w": 186,
+        "h": 92,
+        "bottom": 1546,
+        "right": 633
+      }
+    }
+  },
+  {
+    "name": "02_s1_ceiling_bubble",
+    "t": 3.1,
+    "probe": {
+      "shot": 1,
+      "faceBox": {
+        "x": 339,
+        "y": 802,
+        "w": 88,
+        "h": 88
+      },
+      "charBox": {
+        "yTop": 771,
+        "yBot": 1350,
+        "heightPct": 30.2
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 142,
+          "y": 244,
+          "w": 797,
+          "h": 73,
+          "bottom": 317,
+          "right": 938
+        }
+      ],
+      "bubble": {
+        "x": 68,
+        "y": 575,
+        "w": 648,
+        "h": 133,
+        "bottom": 707,
+        "right": 716
+      },
+      "caption": {
+        "x": 401,
+        "y": 1454,
+        "w": 279,
+        "h": 92,
+        "bottom": 1546,
+        "right": 679
+      }
+    }
+  },
+  {
+    "name": "03_s2_rani_laugh",
+    "t": 7.2,
+    "probe": {
+      "shot": 2,
+      "faceBox": {
+        "x": 256,
+        "y": 716,
+        "w": 142,
+        "h": 142
+      },
+      "charBox": {
+        "yTop": 665,
+        "yBot": 1592,
+        "heightPct": 48.3
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": {
+        "x": 68,
+        "y": 452,
+        "w": 648,
+        "h": 133,
+        "bottom": 585,
+        "right": 716
+      },
+      "caption": {
+        "x": 358,
+        "y": 1454,
+        "w": 364,
+        "h": 92,
+        "bottom": 1546,
+        "right": 722
+      }
+    }
+  },
+  {
+    "name": "04_s3_bapak_photo",
+    "t": 16.8,
+    "probe": {
+      "shot": 3,
+      "faceBox": {
+        "x": 229,
+        "y": 701,
+        "w": 161,
+        "h": 162
+      },
+      "charBox": {
+        "yTop": 640,
+        "yBot": 1718,
+        "heightPct": 56.2
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 322,
+          "y": 244,
+          "w": 436,
+          "h": 73,
+          "bottom": 317,
+          "right": 758
+        }
+      ],
+      "bubble": {
+        "x": 129,
+        "y": 502,
+        "w": 526,
+        "h": 83,
+        "bottom": 585,
+        "right": 655
+      },
+      "caption": {
+        "x": 323,
+        "y": 1454,
+        "w": 434,
+        "h": 92,
+        "bottom": 1546,
+        "right": 757
+      }
+    }
+  },
+  {
+    "name": "05_s4_try_teapot",
+    "t": 21.560000000000002,
+    "probe": {
+      "shot": 4,
+      "faceBox": {
+        "x": 273,
+        "y": 793,
+        "w": 91,
+        "h": 92
+      },
+      "charBox": {
+        "yTop": 757,
+        "yBot": 1373,
+        "heightPct": 32.1
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 288,
+          "y": 244,
+          "w": 505,
+          "h": 73,
+          "bottom": 317,
+          "right": 792
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 407,
+        "y": 1454,
+        "w": 265,
+        "h": 92,
+        "bottom": 1546,
+        "right": 673
+      }
+    }
+  },
+  {
+    "name": "06_s4_tin_floor",
+    "t": 23.810000000000002,
+    "probe": {
+      "shot": 4,
+      "faceBox": {
+        "x": 273,
+        "y": 793,
+        "w": 91,
+        "h": 92
+      },
+      "charBox": {
+        "yTop": 757,
+        "yBot": 1373,
+        "heightPct": 32.1
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 288,
+          "y": 244,
+          "w": 505,
+          "h": 73,
+          "bottom": 317,
+          "right": 792
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 308,
+        "y": 1454,
+        "w": 463,
+        "h": 92,
+        "bottom": 1546,
+        "right": 772
+      }
+    }
+  },
+  {
+    "name": "07_s4_insert_cara",
+    "t": 27.26,
+    "probe": {
+      "shot": 4,
+      "faceBox": null,
+      "charBox": null,
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 288,
+          "y": 244,
+          "w": 505,
+          "h": 73,
+          "bottom": 317,
+          "right": 792
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 281,
+        "y": 1454,
+        "w": 519,
+        "h": 92,
+        "bottom": 1546,
+        "right": 799
+      }
+    }
+  },
+  {
+    "name": "08_s4_tin_ready",
+    "t": 29.61,
+    "probe": {
+      "shot": 4,
+      "faceBox": {
+        "x": 147,
+        "y": 666,
+        "w": 154,
+        "h": 156
+      },
+      "charBox": {
+        "yTop": 607,
+        "yBot": 1638,
+        "heightPct": 53.7
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 156,
+          "y": 244,
+          "w": 767,
+          "h": 73,
+          "bottom": 317,
+          "right": 924
+        }
+      ],
+      "bubble": null,
+      "caption": null
+    }
+  },
+  {
+    "name": "09_s5_tea_peek",
+    "t": 35.81,
+    "probe": {
+      "shot": 5,
+      "faceBox": {
+        "x": 147,
+        "y": 658,
+        "w": 156,
+        "h": 158
+      },
+      "charBox": {
+        "yTop": 598,
+        "yBot": 1644,
+        "heightPct": 54.5
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 135,
+          "y": 244,
+          "w": 810,
+          "h": 73,
+          "bottom": 317,
+          "right": 945
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 352,
+        "y": 1454,
+        "w": 375,
+        "h": 92,
+        "bottom": 1546,
+        "right": 728
+      }
+    }
+  },
+  {
+    "name": "10_s6_call_0001",
+    "t": 43.010000000000005,
+    "probe": {
+      "shot": 6,
+      "faceBox": {
+        "x": 329,
+        "y": 802,
+        "w": 88,
+        "h": 88
+      },
+      "charBox": {
+        "yTop": 770,
+        "yBot": 1350,
+        "heightPct": 30.2
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 436,
+        "y": 1454,
+        "w": 209,
+        "h": 92,
+        "bottom": 1546,
+        "right": 644
+      }
+    }
+  },
+  {
+    "name": "11_s7_bapak_whole_m",
+    "t": 49.21,
+    "probe": {
+      "shot": 7,
+      "faceBox": {
+        "x": 222,
+        "y": 700,
+        "w": 145,
+        "h": 146
+      },
+      "charBox": {
+        "yTop": 648,
+        "yBot": 1599,
+        "heightPct": 49.5
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 178,
+          "y": 244,
+          "w": 724,
+          "h": 73,
+          "bottom": 317,
+          "right": 902
+        }
+      ],
+      "bubble": {
+        "x": 398,
+        "y": 576,
+        "w": 580,
+        "h": 83,
+        "bottom": 660,
+        "right": 978
+      },
+      "caption": {
+        "x": 420,
+        "y": 1454,
+        "w": 239,
+        "h": 92,
+        "bottom": 1546,
+        "right": 660
+      }
+    }
+  },
+  {
+    "name": "12_s7_bapak_whole_w",
+    "t": 54.010000000000005,
+    "probe": {
+      "shot": 7,
+      "faceBox": {
+        "x": 342,
+        "y": 798,
+        "w": 90,
+        "h": 91
+      },
+      "charBox": {
+        "yTop": 765,
+        "yBot": 1362,
+        "heightPct": 31.1
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 178,
+          "y": 244,
+          "w": 724,
+          "h": 73,
+          "bottom": 317,
+          "right": 902
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 283,
+        "y": 1454,
+        "w": 514,
+        "h": 92,
+        "bottom": 1546,
+        "right": 797
+      }
+    }
+  },
+  {
+    "name": "13_s8_drink_together",
+    "t": 59.81,
+    "probe": {
+      "shot": 8,
+      "faceBox": {
+        "x": 231,
+        "y": 698,
+        "w": 146,
+        "h": 147
+      },
+      "charBox": {
+        "yTop": 646,
+        "yBot": 1604,
+        "heightPct": 49.9
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 168,
+          "y": 244,
+          "w": 744,
+          "h": 73,
+          "bottom": 317,
+          "right": 912
+        }
+      ],
+      "bubble": {
+        "x": 384,
+        "y": 571,
+        "w": 608,
+        "h": 83,
+        "bottom": 655,
+        "right": 992
+      },
+      "caption": {
+        "x": 321,
+        "y": 1454,
+        "w": 438,
+        "h": 92,
+        "bottom": 1546,
+        "right": 759
+      }
+    }
+  },
+  {
+    "name": "14_s9_coda_note_wall",
+    "t": 69.11,
+    "probe": {
+      "shot": 9,
+      "faceBox": {
+        "x": 323,
+        "y": 845,
+        "w": 88,
+        "h": 88
+      },
+      "charBox": {
+        "yTop": 810,
+        "yBot": 1403,
+        "heightPct": 30.9
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 135,
+          "y": 244,
+          "w": 810,
+          "h": 73,
+          "bottom": 317,
+          "right": 945
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 413,
+        "y": 1454,
+        "w": 254,
+        "h": 92,
+        "bottom": 1546,
+        "right": 667
+      }
+    }
+  },
+  {
+    "name": "15_s10_cta_call",
+    "t": 75.81,
+    "probe": {
+      "shot": 10,
+      "faceBox": {
+        "x": 318,
+        "y": 799,
+        "w": 90,
+        "h": 90
+      },
+      "charBox": {
+        "yTop": 766,
+        "yBot": 1358,
+        "heightPct": 30.8
+      },
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "bottom": 218,
+        "right": 1016
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 201,
+          "y": 244,
+          "w": 679,
+          "h": 73,
+          "bottom": 317,
+          "right": 879
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 257,
+        "y": 1454,
+        "w": 566,
+        "h": 92,
+        "bottom": 1546,
+        "right": 823
+      }
+    }
+  }
+]

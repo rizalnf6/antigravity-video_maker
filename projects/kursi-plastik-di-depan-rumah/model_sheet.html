@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model &amp; Property Sheet — Kursi Plastik di Depan Rumah</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; font-family: 'Montserrat', 'Arial Black', sans-serif; padding: 24px; width: 1680px; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #475569; margin-bottom: 18px; }
+  .section { background: #fff; border: 3px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+  .section h2 { font-size: 16px; margin-bottom: 10px; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .card { border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px; text-align: center; background: #f8fafc; }
+  .card canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+  .label { font-size: 11px; font-weight: 800; margin-top: 5px; color: #334155; }
+  #props-gl { width: 100%; height: 340px; border-radius: 12px; background: #e2e8f0; display: block; }
+</style>
+</head>
+<body>
+  <h1>MODEL SHEET &amp; LEMBAR PROPERTI TERKUNCI — "KURSI PLASTIK DI DEPAN RUMAH"</h1>
+  <p class="sub">Gaya: Teras Rumah Sore 3000K + Jalan Latar + 2 Karakter 2D Outline #1A1A1A (6-8 px) | Tanpa Animasi Mulut | Tangan 5 Jari (G15)</p>
+
+  <div id="chars-root"></div>
+
+  <div class="section">
+    <h2>LEMBAR PROPERTI 3D TERKUNCI (Dirender dari assets_rig.js)</h2>
+    <canvas id="props-gl" width="1600" height="340"></canvas>
+    <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; margin-top:8px; font-size:12px; font-weight:800; text-align:center;">
+      <div>2 Kursi Plastik Merah Identik (#D93025)</div>
+      <div>Jam Dinding Analog (14:40)</div>
+      <div>Kertas "JADWAL PULANG ALDI / 14.45"</div>
+      <div>Tongkat Bambu Kakek</div>
+      <div>Gelas Teh &amp; Toples Kerupuk</div>
+      <div>Ransel Oranye Aldi (#F28C28)</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawKakekBody, drawAldiBody, drawFiveFingerHand,
+  makeRedPlasticChair3D, makeAnalogClock3D, makeScheduleNote3D,
+  makeBambooCane3D, makeTeaGlass3D, makeCrackersJar3D, makeOrangeBackpack3D
+} from './assets_rig.js';
+
+const CHARS = [
+  { id: 'kakek', title: 'KAKEK (Kakek Sastro, 72) — Dominan Putih-Hijau Tua (Peci Hitam Kusam, Kumis & Alis Putih, Kaus Putih, Sarung #3A5F4B, Sandal Jepit)', drawBody: drawKakekBody, skin: '#B9794B', hRatio: 1.0 },
+  { id: 'aldi',  title: 'ALDI (11) — Dominan Merah-Putih (Seragam SD Merah-Putih, Topi Merah, Ransel Oranye #F28C28, Rambut Cepak)', drawBody: drawAldiBody, skin: '#C99062', hRatio: 0.81 },
+];
+
+const EXPRS = [
+  ['netral', 'Netral / Tenang'],
+  ['senyum_tipis', 'Senyum Hangat'],
+  ['kaget', 'Terkejut / Haru'],
+  ['sedih', 'Terharu'],
+  ['menangis', 'Berkaca-kaca'],
+  ['lega', 'Tertawa / Lega'],
+];
+
+function renderFullCharSheet(c, view) {
+  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 340;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 280, 340);
+  const scaleY = c.hRatio;
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  c.drawBody(bCv.getContext('2d'), 512, 768, { view });
+  const bh = Math.round(238 * scaleY);
+  const by = 334 - bh;
+  ctx.drawImage(bCv, 20, by, 240, bh);
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), c.id, { expr: 'netral', view });
+  const hs = Math.round(138 * (0.9 + 0.1 * scaleY));
+  ctx.drawImage(hCv, (280 - hs) / 2, by - Math.round(90 * scaleY), hs, hs);
+  drawFiveFingerHand(ctx, 242, 294, c.skin, 0.42, 1, true);
+  return cv;
+}
+
+const root = document.getElementById('chars-root');
+for (const c of CHARS) {
+  const sec = document.createElement('div');
+  sec.className = 'section';
+  sec.innerHTML = `<h2>${c.title}</h2>`;
+  const rowV = document.createElement('div'); rowV.className = 'grid-4';
+  for (const [v, lbl] of [['front', 'Tampak Depan'], ['three_quarter', 'Tampak 3/4'], ['side', 'Tampak Samping'], ['front', 'Kostum Baku L1/L2']]) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(renderFullCharSheet(c, v));
+    card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowV.appendChild(card);
+  }
+  sec.appendChild(rowV);
+
+  const rowE = document.createElement('div'); rowE.className = 'grid-6'; rowE.style.marginTop = '8px';
+  for (const [ex, lbl] of EXPRS) {
+    const card = document.createElement('div'); card.className = 'card';
+    const cv = document.createElement('canvas'); cv.width = 220; cv.height = 220;
+    const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+    drawCharacterHead(hCv.getContext('2d'), c.id, { expr: ex, tears: ex === 'menangis' ? 0.55 : 0, view: 'front' });
+    const cctx = cv.getContext('2d'); cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, 220, 220);
+    cctx.drawImage(hCv, 0, 0, 220, 220);
+    card.appendChild(cv); card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowE.appendChild(card);
+  }
+  sec.appendChild(rowE);
+  root.appendChild(sec);
+}
+
+const pCanvas = document.getElementById('props-gl');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 340, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#eef2f7');
+const cam = new THREE.PerspectiveCamera(28, 1600 / 340, 0.1, 50);
+cam.position.set(0, 0.60, 5.8); cam.lookAt(0, 0.25, 0);
+scene.add(new THREE.AmbientLight('#ffffff', 1.0));
+const dl = new THREE.DirectionalLight('#fff7ed', 1.3); dl.position.set(4, 7, 5); scene.add(dl);
+
+const ch1 = makeRedPlasticChair3D(); ch1.position.set(-2.55, 0, 0); ch1.rotation.y = 0.25;
+const ch2 = makeRedPlasticChair3D(); ch2.position.set(-2.00, 0, 0); ch2.rotation.y = -0.25;
+const clk = makeAnalogClock3D(); clk.setTime(14, 40); clk.group.position.set(-1.15, 0.35, 0); clk.group.scale.setScalar(1.3);
+const note = makeScheduleNote3D(); note.setHighlightCircle(1.0); note.group.position.set(-0.20, 0.35, 0); note.group.scale.setScalar(1.55);
+const cane = makeBambooCane3D(); cane.position.set(0.68, 0, 0); cane.rotation.z = 0.2;
+const tea = makeTeaGlass3D(); tea.position.set(1.32, 0.12, 0); tea.scale.setScalar(1.8);
+const jar = makeCrackersJar3D(); jar.position.set(1.70, 0.12, 0); jar.scale.setScalar(1.5);
+const bag = makeOrangeBackpack3D(); bag.position.set(2.45, 0.08, 0); bag.scale.setScalar(1.5);
+
+scene.add(ch1, ch2, clk.group, note.group, cane, tea, jar, bag);
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

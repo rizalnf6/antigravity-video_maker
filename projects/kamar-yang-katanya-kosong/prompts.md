@@ -1,0 +1,22 @@
+# 10 Prompt Visual Shot — "Kamar Yang Katanya Kosong"
+
+**Gaya Baku Semua Shot:** Ruang 3D bergaya Blender/Unity pencahayaan & bayangan nyata (`L1 Teras & Ruang Tamu` 2700K, rim biru bulan 6500K di malam S4; `L2 Kamar Nisa -> Ruang Jahit` dinding biru pastel `#BBD1E8`, neon hangat 3500K, lampu kecil hangat di S8), diisi karakter 2D outline tebal `#1A1A1A` (6-8 px) warna flat, tangan 5 jari, **tanpa animasi mulut**.
+
+**Karakter Baku (Verbatim dari Modul & [model_sheet.md](file:///e:/agentic_video/projects/kamar-yang-katanya-kosong/model_sheet.md)):**
+- **NISA (24):** rambut hitam sebahu dikuncir, kulit `#C99062`, jaket jeans biru `#4A6FA5`, kaus putih bergambar bulan, jins, koper merah `#C0392B`, ransel abu. Dominan biru denim.
+- **IBU (Bu Lastri, 52):** hijab marun `#7A2E3A`, daster batik cokelat `#8B5E3C`, kacamata tipis, pita ukur kuning di leher, bantalan jarum di pergelangan. Dominan marun.
+
+**Negative Prompt Global:** `realistic skin texture, photorealistic face, open-mouth talking animation, mannequin with facial features, text folded or clipped by clothing creases, villainous/angry eyebrows on Ibu (G14), fingers != 5`.
+
+---
+
+1. **S1 (0:00–5.0s | W | hook):** `L2` Kamar Nisa jadi Ruang Jahit (`#BBD1E8`, persegi pucat bekas poster terlihat jelas di dinding belakang!). Nisa berdiri di ambang pintu membawa koper merah `#C0392B` & ransel abu (`W` 18-35%); terlihat mesin jahit hitam-emas, manekin putih tanpa wajah, gulungan kain, kasur lipat bersandar. Dolly-in 8%. Opening cap `0-2 dtk`, lalu label merah `"KAMARNYA JADI RUANG JAHIT"`, bubble `"KAMAR NISA KE MANA, BU?"`.
+2. **S2 (5.0–13.0s | M | turn):** `L2`. Ibu muncul di belakang Nisa sambil memegang kain warna lembut (`kacamata tipis`, `pita ukur kuning`, ekspresi lelah-canggung G14 — bukan jahat). Nisa menunjuk mesin jahit, menggeleng tersinggung. Bubble Ibu `"KAMU KAN JARANG PULANG."`, label merah `"NISA TERSINGGUNG"`.
+3. **S3 (13.0–22.0s | W -> M | turn):** `L2`. Manekin putih tanpa wajah berdiri di sisi/tengah tanpa menghalangi wajah Nisa & Ibu (`G3 = 0%`). Bubble Nisa `"NISA CUMA MAU PULANG!"`, bubble Ibu `"IBU JUGA BUTUH RUANG!"`. Ibu menutup tutup mesin jahit dengan keras (`cover` menutup), Nisa menarik koper ke teras. Label merah `"CEKCOK DI ANTARA MANEKIN"`.
+4. **S4 (22.0–31.0s | M -> I | proof 1):** `L1` teras malam (lampu 2700K redup + rim biru bulan 6500K; wajah Nisa tetap terang >= 35%). `M` (`22.0-26.2s`): Nisa duduk di sofa/teras mengusap mata lalu mengintip lewat jendela melihat Ibu menyeka mata dan mengangkat kardus cokelat dari lemari. `I` (`26.2-31.0s`): kardus cokelat `"BARANG NISA - JANGAN DIBUANG"` utuh `>= 35%` lebar frame, isi terbuka (piala kecil, boneka kelinci, buku harian bergembok); spidol kuning melingkari `"JANGAN DIBUANG"` (`27.5-28.7s`).
+5. **S5 (31.0–40.0s | W -> I | proof 2):** `L2`. `W` (`31.0-35.0s`): Nisa masuk kembali melihat manekin putih tanpa wajah dengan baju setengah jadi. `I` (`35.0-40.0s`): kertas datar mulus tak tertekuk `"UNTUK NISA - TAHUN BARU"` pada manekin utuh `>= 35%` lebar frame; spidol kuning melingkari `"NISA"` (`35.5-36.7s`, tahan >= 3,0 dtk). Bubble Nisa `"IBU JAHIT BUAT NISA?"`, label biru `"BAJU BUAT NISA, SETENGAH JADI"`.
+6. **S6 (40.0–48.0s | M | payoff 1):** `L2`. Nisa duduk di samping Ibu di meja jahit, memegang tangan Ibu yang memegang jarum (5 jari terlihat). Bubble Ibu `"KAMAR INI SEPI TANPA KAMU."`, bubble Nisa `"NISA JUGA KANGEN, BU."`, label hijau `"BUKAN MENGGANTI, TAPI MENGISI"`.
+7. **S7 (48.0–58.0s | W -> M | payoff 2):** `L2`, BGM beralih ke **C major**. Ibu menarik laci paling bawah lemari kayu yang kosong dengan label datar `"LACI NISA"`, spidol kuning melingkari `"LACI NISA"` (`50.5-51.7s`), lalu Nisa mengisi laci dengan piyama dan selimut terlipat. Label hijau `"SATU LACI KHUSUS NISA"`.
+8. **S8 (58.0–68.0s | W | payoff 3):** `L2` malam. Kasur lipat tergelar hangat di antara mesin jahit dan manekin; Nisa berbaring nyaman, Ibu menyelimuti lembut lalu mematikan neon terang dan menyalakan lampu meja kecil 2700K hangat dengan saturasi hangat (`G4 >= 35%`).
+9. **S9 (68.0–75.0s | W | coda):** `L2` pagi terang hangat. Ibu menjahit di mesin hitam-emas, Nisa duduk dekat membantu memasukkan benang ke jarum, keduanya tersenyum lega (`senyum_tipis`). Label oranye `"RUANG BISA DIBAGI"`.
+10. **S10 (75.0–80.0s | W | CTA):** `L2`. Nisa menutup laci bawah `"LACI NISA"` pelan lalu tersenyum tenang, diakhiri hold `1,0 dtk`. Label oranye `"TEMPATMU DI RUMAH TIDAK HILANG"`.

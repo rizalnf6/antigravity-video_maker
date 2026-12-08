@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Kursi Plastik di Depan Rumah — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 40px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 42px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="81.40" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeRedPlasticChair3D, makeAnalogClock3D, makeScheduleNote3D,
+  makeBambooCane3D, makeTeaGlass3D, makeCrackersJar3D, makeOrangeBackpack3D,
+  makeShoppingBag3D, makeCanvasTex,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f6e2be');
+scene.fog = new THREE.Fog('#f6e2be', 16, 42);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.35, 0);
+
+const ambLight = new THREE.AmbientLight('#fff3d6', 0.90);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffd08a', 1.52);
+keyLight.position.set(6.5, 4.4, 4.8); // low 3000K golden afternoon sun -> soft long shadows!
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#fde68a', 0.62);
+rimLight.position.set(-5, 6, 4);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#ffd28c', 1.8, 16, 1.4);
+localPoint.position.set(-0.6, 2.7, -1.0);
+scene.add(localPoint);
+
+// 2 Canonical Characters
+const kakek = createCharacter('kakek');
+const aldi  = createCharacter('aldi');
+[kakek, aldi].forEach((ch) => {
+  ch.height = ch.h;
+  ch.bubbleAnchor = new THREE.Object3D();
+  ch.bubbleAnchor.position.set(0, ch.h * 1.14, 0.10);
+  ch.root.add(ch.bubbleAnchor);
+  scene.add(ch.root);
+});
+
+// ============================================================================
+// L1 TERAS RUMAH KAKEK + RUMAH ALDI (RIGHT THIRD) + L2 JALAN ASPAL
+// ============================================================================
+const WORLD = new THREE.Group();
+scene.add(WORLD);
+
+// Sky & distant warm afternoon horizon
+const skyWall = new THREE.Mesh(new THREE.PlaneGeometry(36, 14), new THREE.MeshBasicMaterial({ color: '#fde8c4' }));
+skyWall.position.set(0, 5.5, -10);
+
+// L2 Asphalt Street in front ("aspal, ujung jalan di latar")
+const roadMat = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.90 });
+const roadMain = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), roadMat);
+roadMain.rotation.x = -Math.PI / 2; roadMain.position.set(0, 0.0, 2.2); roadMain.receiveShadow = true;
+const curbMesh = new THREE.Mesh(new THREE.BoxGeometry(12, 0.07, 0.16), new THREE.MeshStandardMaterial({ color: '#94A3B8', roughness: 0.85 }));
+curbMesh.position.set(0, 0.035, -0.18); curbMesh.receiveShadow = true;
+
+// Side road perspective strip receding on the far right/left-back
+const sideLane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 16), roadMat);
+sideLane.rotation.x = -Math.PI / 2; sideLane.position.set(3.2, 0.005, -4.5); sideLane.receiveShadow = true;
+
+// L1 Kakek's Terrace ("ubin krem, dinding oker pudar, pagar besi hijau, pot tanaman")
+const { tex: tileTex } = makeCanvasTex(512, 512, (c, w, h) => {
+  c.fillStyle = '#EFE3C8'; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#C7B89B'; c.lineWidth = 5;
+  for (let i = 0; i <= w; i += 64) {
+    c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke();
+    c.beginPath(); c.moveTo(0, i); c.lineTo(w, i); c.stroke();
+  }
+});
+const terraceSlab = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.08, 2.3), new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.80 }));
+terraceSlab.position.set(-0.55, 0.04, -1.45); terraceSlab.receiveShadow = true;
+
+// Faded ochre house wall ("dinding oker pudar")
+const wallKakek = new THREE.Mesh(new THREE.BoxGeometry(3.6, 3.6, 0.24), new THREE.MeshStandardMaterial({ color: '#DFC391', roughness: 0.90 }));
+wallKakek.position.set(-0.55, 1.80, -2.55); wallKakek.receiveShadow = true; wallKakek.castShadow = true;
+const roofKakek = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.25, 1.6), new THREE.MeshStandardMaterial({ color: '#7C2D12', roughness: 0.78 }));
+roofKakek.position.set(-0.55, 3.35, -1.95); roofKakek.castShadow = true;
+const doorKakek = new THREE.Mesh(new THREE.BoxGeometry(0.84, 2.05, 0.08), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.75 }));
+doorKakek.position.set(-1.68, 1.08, -2.42);
+
+// Divider & Aldi's Neighboring House in Right Third ("Rumah Aldi tepat di sebelah, terlihat di sepertiga kanan frame")
+const dividerWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 2.2), new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.85 }));
+dividerWall.position.set(1.18, 0.68, -1.45); dividerWall.castShadow = true;
+const wallAldi = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.5, 0.24), new THREE.MeshStandardMaterial({ color: '#F3EFE6', roughness: 0.88 }));
+wallAldi.position.set(2.45, 1.75, -2.45); wallAldi.receiveShadow = true;
+const porchAldi = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.08, 1.8), new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.8 }));
+porchAldi.position.set(2.45, 0.04, -1.45); porchAldi.receiveShadow = true;
+const roofAldi = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.28, 1.5), new THREE.MeshStandardMaterial({ color: '#B91C1C', roughness: 0.75 }));
+roofAldi.position.set(2.45, 3.30, -1.90); roofAldi.castShadow = true;
+const doorAldi = new THREE.Mesh(new THREE.BoxGeometry(0.78, 1.95, 0.08), new THREE.MeshStandardMaterial({ color: '#5C3419' }));
+doorAldi.position.set(1.95, 1.02, -2.32);
+
+// Green Iron Fence ("pagar besi hijau") along front edge of terrace with right entry gap
+const fenceGroup = new THREE.Group();
+const fenceMat = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.50 });
+const railTop = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.05, 0.05), fenceMat);
+railTop.position.set(-1.10, 0.96, -0.35);
+const railBot = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.05, 0.05), fenceMat);
+railBot.position.set(-1.10, 0.24, -0.35);
+fenceGroup.add(railTop, railBot);
+for (let fx = -2.20; fx <= 0.05; fx += 0.22) {
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.96, 8), fenceMat);
+  bar.position.set(fx, 0.50, -0.35); bar.castShadow = true;
+  fenceGroup.add(bar);
+}
+
+// Terracotta Flower Pots ("pot tanaman")
+function makePot(x, z) {
+  const g = new THREE.Group();
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.28, 12), new THREE.MeshStandardMaterial({ color: '#C2410C', roughness: 0.8 }));
+  pot.position.y = 0.14; pot.castShadow = true;
+  const bush = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.85 }));
+  bush.position.y = 0.36; bush.castShadow = true;
+  g.add(pot, bush); g.position.set(x, 0.08, z);
+  return g;
+}
+
+WORLD.add(
+  skyWall, roadMain, curbMesh, sideLane, terraceSlab, wallKakek, roofKakek, doorKakek,
+  dividerWall, wallAldi, porchAldi, roofAldi, doorAldi, fenceGroup,
+  makePot(-2.02, -0.62), makePot(0.92, -0.62)
+);
+
+// ============================================================================
+// LOCKED CANONICAL PROPS POOL
+// ============================================================================
+const chairL = makeRedPlasticChair3D();
+const chairR = makeRedPlasticChair3D();
+const roundTbl = new THREE.Group();
+const rtTop = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 24), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.65 }));
+rtTop.position.y = 0.46; rtTop.castShadow = true;
+const rtLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.10, 0.45, 12), new THREE.MeshStandardMaterial({ color: '#5C3419' }));
+rtLeg.position.y = 0.225;
+roundTbl.add(rtTop, rtLeg);
+
+const tea1 = makeTeaGlass3D();
+const tea2 = makeTeaGlass3D();
+const jar = makeCrackersJar3D();
+const clock = makeAnalogClock3D();
+const schedNote = makeScheduleNote3D();
+const cane = makeBambooCane3D();
+const backpack = makeOrangeBackpack3D();
+const shopBag = makeShoppingBag3D();
+
+clock.group.position.set(-0.92, 2.08, -2.38);
+schedNote.group.position.set(-0.18, 1.90, -2.38);
+
+scene.add(chairL, chairR, roundTbl, tea1, tea2, jar, clock.group, schedNote.group, cane, backpack, shopBag);
+
+// ============================================================================
+// HUD TOPIC PILLS & SPEECH BUBBLES (G1 Safe Zones)
+// ============================================================================
+const ICONS = {
+  warn:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="white"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.5 1 6 3.5C14.5 6 16 5 18 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z"/></svg>',
+  info:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="1" fill="white"/></svg>',
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.00,                 e: S['1'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'DUA KURSI, KAKEK SENDIRIAN' },
+  { s: S['2'].start + 0.35,  e: S['2'].end - 0.1, cls: 'blue',   icon: 'info',  text: 'SETIAP SORE, JAM YANG SAMA' },
+  { s: S['3'].start + 0.35,  e: S['3'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'TAMUNYA TAK PERNAH DATANG' },
+  { s: S['4'].start + 0.35,  e: S['4'].end - 0.1, cls: 'blue',   icon: 'info',  text: 'KAKEK MENUNGGU DI JAM TERTENTU' },
+  { s: S['5'].start + 0.35,  e: S['5'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'KAKEK HAFAL JAM PULANGNYA' },
+  { s: S['6'].start + 0.35,  e: S['6'].end - 0.1, cls: 'green',  icon: 'heart', text: 'KURSI KOSONG AKHIRNYA TERISI' },
+  { s: S['7'].start + 0.35,  e: S['7'].end - 0.1, cls: 'blue',   icon: 'info',  text: 'LIMA MENIT SEBELUM MASUK RUMAH' },
+  { s: S['8'].start + 0.35,  e: S['8'].end - 0.1, cls: 'green',  icon: 'heart', text: 'GILIRAN ALDI MENYIAPKAN KURSI' },
+  { s: S['9'].start + 0.35,  e: S['9'].end - 0.1, cls: 'orange', icon: 'heart', text: 'LIMA MENIT CUKUP MENEMANI' },
+  { s: S['10'].start + 0.25, e: S['10'].end - 0.1, cls: 'orange', icon: 'heart', text: 'DUDUKLAH, LIMA MENIT SAJA' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: S['2'].start + 0.45, e: S['2'].start + 3.60, target: 'aldi',  msg: 'ALDI BURU-BURU, KEK!' },
+  { s: S['3'].start + 0.50, e: S['3'].start + 3.90, target: 'aldi',  msg: 'KENAPA KURSINYA DUA, KEK?' },
+  { s: S['3'].start + 4.10, e: S['3'].start + 7.60, target: 'kakek', msg: 'BUAT TAMU... KALAU ADA.' },
+  { s: S['6'].start + 2.40, e: S['6'].start + 5.70, target: 'kakek', msg: 'LHO, ALDI! DUDUK, NAK.' },
+  { s: S['6'].start + 5.90, e: S['6'].end - 0.40,   target: 'aldi',  msg: 'ALDI MAU DUDUK SEBENTAR.' },
+];
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+let activeFocusChar = kakek;
+let currentShotNum = 1;
+
+function resetAll() {
+  [kakek, aldi].forEach((c) => {
+    c.root.visible = false;
+    c.root.rotation.set(0, 0, 0);
+    c.headPivot.rotation.set(0, 0, 0);
+    c.armL.rotation.set(0, 0, 0); c.armL.scale.set(1, 1, 1);
+    c.armR.rotation.set(0, 0, 0); c.armR.scale.set(1, 1, 1);
+    c.setBody({ view: 'front' });
+    c.setFace('netral', 0, 'front', 0);
+  });
+  chairL.position.set(-0.92, 0.08, -1.25); chairL.rotation.set(0, 0.14, 0);
+  chairR.position.set(0.08, 0.08, -1.25);  chairR.rotation.set(0, -0.14, 0);
+  roundTbl.position.set(-0.42, 0.08, -0.96);
+  tea1.visible = true; tea1.position.set(-0.52, 0.56, -0.96);
+  tea2.visible = false; tea2.position.set(-0.32, 0.56, -0.96);
+  jar.visible = true; jar.position.set(-0.42, 0.56, -1.08);
+  cane.visible = true; cane.position.set(-1.18, 0.08, -1.25); cane.rotation.set(0, 0, -0.15);
+  backpack.visible = false;
+  shopBag.visible = false;
+  schedNote.setHighlightCircle(0);
+  clock.setTime(14, 40);
+  clock.group.position.set(-0.92, 2.08, -2.38); clock.group.scale.setScalar(1.0);
+  schedNote.group.position.set(-0.18, 1.90, -2.38); schedNote.group.scale.setScalar(1.0);
+}
+
+function renderSceneAt(t) {
+  resetAll();
+  let sn = 1;
+  for (let k = 1; k <= 10; k++) {
+    if (t >= S[String(k)].start && t <= S[String(k)].end + 0.001) { sn = k; break; }
+  }
+  currentShotNum = sn;
+  const sh = S[String(sn)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+  const eu = easeInOut(u);
+  const ts = t - sh.start;
+
+  // Afternoon sun shadow drift gently over story progression
+  keyLight.position.set(lerp(6.8, 8.2, t / DURATION), lerp(4.6, 3.6, t / DURATION), 4.6);
+
+  // S1 | W | Hook: Aldi walks home from street end; Kakek sits in 1 red plastic chair with identical empty chair beside him; Dolly-in 8%
+  if (sn === 1) {
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'front' }); kakek.setFace('senyum_tipis', 0, 'front', 0.2);
+    kakek.root.position.set(-0.92, -0.10, -1.22); // seated on left red chair!
+    kakek.headPivot.rotation.x = 0.08;
+
+    aldi.setBody({ view: 'three_quarter' }); aldi.setFace('netral', 0, 'three_quarter', -0.2);
+    aldi.root.position.set(lerp(1.65, 0.95, eu), 0, lerp(0.10, 0.35, eu));
+    aldi.armL.rotation.z = 0.25 + Math.sin(ts * 8) * 0.14;
+
+    camera.fov = 44;
+    camera.position.set(0.35, 1.65, lerp(6.60, 6.07, eu)); // Dolly-in 8%, Aldi's house in right third!
+    camTarget.set(0.25, 1.18, -1.05);
+  }
+  // S2 | M | Aldi waves hurrying past -> Kakek smiles & pats empty chair -> Aldi disappears to neighboring house
+  else if (sn === 2) {
+    kakek.root.visible = true; aldi.root.visible = ts < 5.8; activeFocusChar = kakek;
+    kakek.setBody({ view: 'front' }); kakek.setFace('senyum_tipis', 0, 'front', 0.3);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+    // Kakek pats empty chair!
+    kakek.armR.rotation.z = ts > 3.2 ? -0.45 + Math.sin(ts * 10) * 0.16 : -0.15;
+
+    if (aldi.root.visible) {
+      aldi.setBody({ view: 'three_quarter' }); aldi.setFace('senyum_tipis', 0, 'three_quarter', -0.3);
+      aldi.root.position.set(lerp(-0.15, 1.55, clamp01(ts / 5.8)), 0, lerp(0.18, -0.95, clamp01(ts / 5.8)));
+      aldi.armL.rotation.z = 0.65 + Math.sin(ts * 14) * 0.22; // fast wave!
+    }
+
+    camera.fov = 42;
+    camera.position.set(-0.15, 1.48, lerp(3.48, 3.28, eu));
+    camTarget.set(-0.22, 1.24, -1.05);
+  }
+  // S3 | W -> M | Another day. Aldi stops at green iron fence asking about 2 chairs; Kakek warm/calm looking down street (G14!)
+  else if (sn === 3) {
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'three_quarter' }); kakek.setFace('senyum_tipis', 0, 'three_quarter', 0.45);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+
+    aldi.setBody({ view: 'three_quarter' }); aldi.setFace('netral', 0, 'three_quarter', -0.35);
+    aldi.root.position.set(0.36, 0, -0.02); // standing right outside green fence!
+
+    if (ts < 3.6) { // W
+      camera.fov = 44;
+      camera.position.set(0.10, 1.56, 6.20);
+      camTarget.set(-0.15, 1.18, -0.85);
+    } else { // M
+      camera.fov = 42;
+      camera.position.set(-0.20, 1.44, lerp(3.52, 3.30, clamp01((ts - 3.6) / 5.4)));
+      camTarget.set(-0.25, 1.22, -0.85);
+    }
+  }
+  // S4 | W -> M | Aldi peeks behind green fence; Kakek tidies 2nd chair, checks clock 14:40, smiles brightly seeing Aldi
+  else if (sn === 4) {
+    clock.setTime(14, 40);
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'three_quarter' });
+    kakek.setFace(ts > 6.0 ? 'lega' : 'senyum_tipis', 0, 'three_quarter', 0.4);
+    kakek.root.position.set(-0.85, 0, -1.22);
+    // Adjusting 2nd chair cleanly!
+    const tidyP = easeInOut(clamp01(ts / 3.2));
+    chairR.position.set(lerp(0.22, 0.08, tidyP), 0.08, lerp(-1.12, -1.25, tidyP));
+    kakek.armR.rotation.z = ts < 3.5 ? -0.45 : -0.15;
+
+    // Aldi peeks discreetly behind green fence on left
+    aldi.setBody({ view: 'three_quarter' }); aldi.setFace('netral', 0, 'three_quarter', -0.2);
+    aldi.root.position.set(-1.38, 0, -0.05);
+
+    if (ts < 3.8) { // W
+      camera.fov = 44;
+      camera.position.set(-0.25, 1.56, 6.25);
+      camTarget.set(-0.55, 1.25, -1.15);
+    } else { // M showing Kakek & readable clock 14:40 above him + Aldi peeking!
+      camera.fov = 42;
+      camera.position.set(-0.78, 1.52, lerp(3.85, 3.60, clamp01((ts - 3.8) / 5.2)));
+      camTarget.set(-0.82, 1.44, -1.35);
+    }
+  }
+  // S5 | I -> M | Schedule Note "JADWAL PULANG ALDI / SENIN - JUMAT: 14.45" held >= 4.0s + yellow circle 34.0-35.2s! -> M Aldi hand over mouth
+  else if (sn === 5) {
+    if (ts < 5.4) { // I (5.4s >= 4.0s text hold!)
+      activeFocusChar = null;
+      const circleP = clamp01((t - 34.0) / 1.2);
+      schedNote.setHighlightCircle(circleP);
+      // Zoom camera crisp onto wall schedule note with generous margins!
+      schedNote.group.scale.setScalar(1.30);
+      schedNote.group.position.set(-0.18, 1.85, -2.35);
+      camera.fov = 38;
+      camera.position.set(-0.18, 1.85, lerp(-0.86, -0.96, eu));
+      camTarget.set(-0.18, 1.85, -2.35);
+    } else { // M: Aldi touches chin/mouth area (5-finger hand, NO mouth animation!)
+      aldi.root.visible = true; activeFocusChar = aldi;
+      aldi.setBody({ view: 'front' }); aldi.setFace('kaget', 0, 'front', 0);
+      aldi.root.position.set(-0.22, 0, -0.95);
+      aldi.armR.scale.set(1, 0.56, 1); // bent-elbow foreshortening directly to chin/mouth!
+      aldi.armR.rotation.z = -2.35;
+      camera.fov = 42;
+      camera.position.set(-0.22, 1.32, lerp(2.85, 2.68, clamp01((ts - 5.4) / 3.6)));
+      camTarget.set(-0.22, 1.15, -0.95);
+    }
+  }
+  // S6 | M | Aldi sets orange backpack down on tile and sits on empty red chair; Kakek amazed -> wide warm smile
+  else if (sn === 6) {
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'three_quarter' });
+    kakek.setFace(ts < 2.8 ? 'kaget' : 'lega', 0, 'three_quarter', 0.4);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+
+    const sitP = easeInOut(clamp01(ts / 2.2));
+    aldi.setBody({ view: 'three_quarter', withBackpackStraps: ts < 1.3 });
+    aldi.setFace(ts > 2.8 ? 'senyum_tipis' : 'netral', 0, 'three_quarter', -0.4);
+    aldi.root.position.set(lerp(0.65, 0.08, sitP), lerp(0, -0.10, sitP), lerp(-0.55, -1.22, sitP));
+
+    // Orange backpack placed on floor once Aldi drops it!
+    backpack.visible = true;
+    backpack.position.set(0.45, 0.08, -0.98);
+
+    camera.fov = 42;
+    camera.position.set(-0.35, 1.48, lerp(3.50, 3.28, eu));
+    camTarget.set(-0.42, 1.24, -1.18);
+  }
+  // S7 | W | 5-minute chat habit! Aldi gestures story, Kakek laughs patting knee; Clock moves 14:50 -> 14:55!
+  else if (sn === 7) {
+    const min = lerp(50, 55, eu);
+    clock.setTime(14, min);
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'three_quarter' }); kakek.setFace('lega', 0, 'three_quarter', 0.35);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+    kakek.armL.rotation.z = 0.25 + Math.sin(ts * 9) * 0.14; // patting knee laughing!
+
+    aldi.setBody({ view: 'three_quarter', withBackpackStraps: false });
+    aldi.setFace('lega', 0, 'three_quarter', -0.4);
+    aldi.root.position.set(0.08, -0.10, -1.22);
+    aldi.armL.rotation.z = 0.45 + Math.sin(ts * 6) * 0.22;
+    aldi.armR.rotation.z = -0.35 - Math.cos(ts * 6) * 0.18;
+
+    backpack.visible = true; backpack.position.set(0.45, 0.08, -0.98);
+
+    camera.fov = 44;
+    camera.position.set(-0.25, 1.62, lerp(6.35, 6.05, eu));
+    camTarget.set(-0.35, 1.32, -1.35);
+  }
+  // S8 | M -> W | Next day Aldi sets 2 chairs parallel, wipes chair & sets 2 tea glasses; Kakek small down street holding bag + misty eyes
+  else if (sn === 8) {
+    tea2.visible = true;
+    const prepP = easeInOut(clamp01(ts / 5.5));
+    chairL.position.set(-0.92, 0.08, lerp(-1.55, -1.25, prepP));
+    chairR.position.set(0.08, 0.08, lerp(-1.55, -1.25, prepP));
+
+    aldi.root.visible = true;
+    aldi.setBody({ view: 'three_quarter', withBackpackStraps: false });
+    aldi.setFace('senyum_tipis', 0, 'three_quarter', 0.2);
+
+    if (ts < 6.0) { // M: Aldi arranging chairs & wiping chair cleanly
+      activeFocusChar = aldi;
+      aldi.root.position.set(lerp(-0.45, -0.12, prepP), 0, -1.10);
+      aldi.armR.rotation.z = -0.55 + Math.sin(ts * 10) * 0.22; // wiping dust!
+      camera.fov = 42;
+      camera.position.set(-0.28, 1.38, 3.05);
+      camTarget.set(-0.32, 1.15, -1.12);
+    } else { // W: Kakek stops down street holding shopping bag, hand on chest, gentle glistening eyes (menangis 0.45 — restrained!)
+      kakek.root.visible = true; activeFocusChar = kakek;
+      kakek.setBody({ view: 'three_quarter' });
+      kakek.setFace('menangis', 0.45, 'three_quarter', -0.2);
+      kakek.root.position.set(1.38, 0, -0.05); // completely in front of divider wall on street edge!
+      kakek.armL.rotation.z = 0.45; // touching chest gently!
+      shopBag.visible = true; shopBag.position.set(1.60, 0.25, -0.02);
+
+      aldi.root.position.set(-0.42, 0, -1.12);
+      camera.fov = 44;
+      camera.position.set(0.25, 1.62, 6.85);
+      camTarget.set(0.18, 1.18, -0.95);
+    }
+  }
+  // S9 | W | Kakek & Aldi seated side-by-side raising tea glasses together
+  else if (sn === 9) {
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'three_quarter' }); kakek.setFace('lega', 0, 'three_quarter', 0.3);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+    kakek.armR.scale.set(1, 0.85, 1);
+    kakek.armR.rotation.z = 0.65; // raising tea1 cleanly without crossing!
+
+    aldi.setBody({ view: 'three_quarter', withBackpackStraps: false });
+    aldi.setFace('lega', 0, 'three_quarter', -0.3);
+    aldi.root.position.set(0.08, -0.10, -1.22);
+    aldi.armL.scale.set(1, 0.85, 1);
+    aldi.armL.rotation.z = -0.65; // raising tea2 cleanly without crossing!
+
+    tea1.position.set(-0.46, 0.72, -0.98);
+    tea2.visible = true; tea2.position.set(-0.30, 0.70, -0.98);
+    backpack.visible = true; backpack.position.set(0.45, 0.08, -0.98);
+
+    camera.fov = 44;
+    camera.position.set(-0.20, 1.56, lerp(6.35, 6.10, eu));
+    camTarget.set(-0.35, 1.20, -1.15);
+  }
+  // S10 | W | CTA: Crane-up 6%, calm hold >= 1.0s at end!
+  else {
+    const holdStart = DURATION - 1.2;
+    const moveP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, holdStart - sh.start)));
+
+    kakek.root.visible = true; aldi.root.visible = true; activeFocusChar = kakek;
+    kakek.setBody({ view: 'front' }); kakek.setFace('lega', 0, 'front', 0);
+    kakek.root.position.set(-0.92, -0.10, -1.22);
+    aldi.setBody({ view: 'front', withBackpackStraps: false }); aldi.setFace('lega', 0, 'front', 0);
+    aldi.root.position.set(0.08, -0.10, -1.22);
+    tea2.visible = true;
+    backpack.visible = true; backpack.position.set(0.45, 0.08, -0.98);
+
+    camera.fov = 44;
+    camera.position.set(0.18, lerp(1.58, 1.98, moveP), 6.45); // Crane-up 6%!
+    camTarget.set(0.05, lerp(1.20, 1.44, moveP), -1.15);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+let lastTopicSig = '';
+function renderAt(t) {
+  renderSceneAt(t);
+
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 730;
+    const wp = new THREE.Vector3();
+    const tgt = { kakek, aldi }[activeBub.target];
+    if (tgt && tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t <= c.selesai) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap.html) capEl.innerHTML = activeCap.html;
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [new THREE.Vector3(center.x - halfW, center.y - halfH, center.z), new THREE.Vector3(center.x + halfW, center.y + halfH, center.z)];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  return { x: Math.round(Math.min(sp[0][0], sp[1][0])), y: Math.round(Math.min(sp[0][1], sp[1][1])), w: Math.round(Math.abs(sp[1][0] - sp[0][0])), h: Math.round(Math.abs(sp[1][1] - sp[0][1])) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum, faceBox, charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_terrace',    t: 1.00 },
+  { name: '02_s1_label_red',       t: 3.10 },
+  { name: '03_s2_wave_bubble',     t: S['2'].start + 1.80 },
+  { name: '04_s3_fence_ask',       t: S['3'].start + 5.20 },
+  { name: '05_s4_peek_clock1440',  t: S['4'].start + 5.60 },
+  { name: '06_s5_schedule_circle', t: 35.10 },
+  { name: '07_s5_aldi_touched',    t: S['5'].start + 6.80 },
+  { name: '08_s6_sit_backpack',    t: S['6'].start + 4.00 },
+  { name: '09_s7_chat_clock1455',  t: S['7'].start + 7.20 },
+  { name: '10_s8_aldi_prepares',   t: S['8'].start + 2.80 },
+  { name: '11_s8_kakek_street',    t: S['8'].start + 7.60 },
+  { name: '12_s9_raise_tea',       t: S['9'].start + 3.00 },
+  { name: '13_s10_crane_cta',      t: S['10'].start + 3.20 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+function seek(t) { const c = Math.max(0, Math.min(DURATION, t)); tl.time(c); renderAt(c); }
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar'); const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout'); const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex'; scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3'); let playing = false;
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else aud.pause(); };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  (function tick() { if (playing) { const v = aud.currentTime; scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; if (v >= DURATION) { playing = false; btn.textContent = 'Play'; } } requestAnimationFrame(tick); })();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

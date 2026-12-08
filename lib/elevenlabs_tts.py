@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -69,7 +70,8 @@ def _cli_tts_with_timestamps(
     if similarity_boost is not None:
         cmd.extend(["--voice-settings.similarity-boost", str(similarity_boost)])
 
-    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    cli_env = {k: v for k, v in os.environ.items() if k != "ELEVENLABS_API_KEY"}
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=cli_env, cwd=tempfile.gettempdir())
     if res.returncode != 0:
         raise RuntimeError(f"ElevenLabs CLI error: {res.stderr.strip() or res.stdout.strip()}")
 
@@ -117,12 +119,22 @@ def synthesize_to_file(
             similarity_boost=0.75 if similarity_boost is None else similarity_boost,
         )
 
-    audio = client.text_to_speech.convert(**kwargs)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("wb") as f:
-        for chunk in audio:
-            f.write(chunk)
-    return out
+    try:
+        audio = client.text_to_speech.convert(**kwargs)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("wb") as f:
+            for chunk in audio:
+                f.write(chunk)
+        return out
+    except Exception as exc:
+        if "paid_plan_required" in str(exc) or "402" in str(exc):
+            _cli_tts_with_timestamps(
+                text, out, None,
+                voice_id=voice_id, model_id=model_id, language_code=language_code,
+                stability=stability, similarity_boost=similarity_boost,
+            )
+            return out
+        raise
 
 
 def synthesize_with_timestamps(
@@ -161,7 +173,16 @@ def synthesize_with_timestamps(
             similarity_boost=0.75 if similarity_boost is None else similarity_boost,
         )
 
-    res = client.text_to_speech.convert_with_timestamps(**kwargs)
+    try:
+        res = client.text_to_speech.convert_with_timestamps(**kwargs)
+    except Exception as exc:
+        if "paid_plan_required" in str(exc) or "402" in str(exc):
+            return _cli_tts_with_timestamps(
+                text, out_audio, out_align,
+                voice_id=voice_id, model_id=model_id, language_code=language_code,
+                stability=stability, similarity_boost=similarity_boost,
+            )
+        raise
     out_audio.parent.mkdir(parents=True, exist_ok=True)
     out_audio.write_bytes(base64.b64decode(res.audio_base_64))
 

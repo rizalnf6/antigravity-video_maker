@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Satu Gorengan Terakhir — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 40px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 44px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="72.61" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeBakwanPlate3D, makeSpoon3D, makeBakwanBasin3D,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#27221d');
+scene.fog = new THREE.Fog('#27221d', 12, 34);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.35, 0);
+
+const ambLight = new THREE.AmbientLight('#fef3c7', 0.88);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffd9a0', 1.42);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#93c5fd', 0.72);
+rimLight.position.set(-5, 6, 4);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#ffd28c', 2.7, 15, 1.4);
+localPoint.castShadow = true;
+scene.add(localPoint);
+
+// 5 Canonical Characters
+const ayah  = createCharacter('ayah');
+const ibu   = createCharacter('ibu');
+const kakak = createCharacter('kakak');
+const arka  = createCharacter('arka');
+const nenek = createCharacter('nenek');
+scene.add(ayah.root, ibu.root, kakak.root, arka.root, nenek.root);
+
+// ============================================================================
+// L1: RUANG MAKAN MALAM HUJAN (round table, 4 plastic chairs, rain window, 2700K hanging lamp, beaded doorway)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#c4b89b', roughness: 0.84 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(14, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#E6D8B8', roughness: 0.90 }));
+backWall.position.set(0, 2.7, -2.8); backWall.receiveShadow = true;
+
+// Rainy Window on left-center back wall + thin rain streaks ("garis hujan tipis")!
+const winFrame = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.25), new THREE.MeshBasicMaterial({ color: '#1E293B' }));
+winFrame.position.set(-1.35, 2.15, -2.62);
+const rainDrops = [];
+for (let ri = 0; ri < 14; ri++) {
+  const rd = new THREE.Mesh(new THREE.PlaneGeometry(0.016, 0.16), new THREE.MeshBasicMaterial({ color: '#93C5FD', transparent: true, opacity: 0.72 }));
+  rd.position.set(-1.95 + (ri % 7) * 0.19, 1.65 + (ri % 3) * 0.35, -2.60);
+  L1.add(rd); rainDrops.push(rd);
+}
+
+// Kitchen Doorway on right-back + Hanging Beaded Curtain ("pintu dapur bergorden manik")
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.35, 0.14), new THREE.MeshStandardMaterial({ color: '#1E293B' }));
+doorFrame.position.set(1.35, 1.18, -2.62);
+const doorWoodTrim = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.12, 0.18), new THREE.MeshStandardMaterial({ color: '#78350F' }));
+doorWoodTrim.position.set(1.35, 2.38, -2.58);
+
+// 8 bead strands that part cleanly left & right so Nenek's face is NEVER obscured!
+const beadStrands = [];
+const beadColors = ['#F43F5E', '#FACC15', '#38BDF8', '#4ADE80'];
+for (let bi = 0; bi < 8; bi++) {
+  const bg = new THREE.Group();
+  const baseX = 0.88 + bi * 0.135;
+  bg.position.set(baseX, 2.32, -2.54);
+  for (let bj = 0; bj < 9; bj++) {
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), new THREE.MeshStandardMaterial({ color: beadColors[(bi + bj) % 4], roughness: 0.35 }));
+    bead.position.y = -0.10 - bj * 0.16;
+    bg.add(bead);
+  }
+  bg.userData.baseX = baseX;
+  bg.userData.side = bi < 4 ? -1 : 1;
+  L1.add(bg); beadStrands.push(bg);
+}
+
+// Hanging 2700K dining lamp shade
+const lampWire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 8), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
+lampWire.position.set(0, 3.25, -0.95);
+const lampCone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.22, 18, 1, true), new THREE.MeshBasicMaterial({ color: '#FDE68A', side: THREE.DoubleSide }));
+lampCone.position.set(0, 2.82, -0.95);
+
+// Round Wooden Dining Table ("meja bundar kayu")
+const tableGroup = new THREE.Group();
+const tblTop = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.09, 32), new THREE.MeshStandardMaterial({ color: '#854D27', roughness: 0.70 }));
+tblTop.position.y = 0.74; tblTop.castShadow = true; tblTop.receiveShadow = true;
+const tblPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.72, 16), new THREE.MeshStandardMaterial({ color: '#5c3419', roughness: 0.78 }));
+tblPillar.position.y = 0.36;
+const tblBase = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.58, 0.06, 20), new THREE.MeshStandardMaterial({ color: '#5c3419' }));
+tblBase.position.y = 0.03;
+tableGroup.add(tblTop, tblPillar, tblBase);
+tableGroup.position.set(0, 0, -0.95);
+
+// 4 Plastic Chairs ("empat kursi plastik")
+const chairColors = ['#2563EB', '#A855F7', '#16A34A', '#EAB308'];
+const chairCoords = [[-1.02, -0.82], [-0.42, -1.52], [0.42, -1.52], [0.98, -0.78]];
+chairCoords.forEach(([cx, cz], idx) => {
+  const ch = new THREE.Group();
+  const cmat = new THREE.MeshStandardMaterial({ color: chairColors[idx], roughness: 0.55 });
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.40), cmat); seat.position.y = 0.44;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.05), cmat); back.position.set(0, 0.66, -0.18);
+  ch.add(seat, back); ch.position.set(cx, 0, cz);
+  L1.add(ch);
+});
+
+L1.add(floor, backWall, winFrame, doorFrame, doorWoodTrim, lampWire, lampCone, tableGroup);
+
+// ============================================================================
+// PROPS POOL
+// ============================================================================
+const bakwanPlate = makeBakwanPlate3D();
+const spoon = makeSpoon3D();
+const bakwanBasin = makeBakwanBasin3D();
+
+const steamPuffs = [];
+for (let i = 0; i < 6; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.35 }));
+  scene.add(sp); steamPuffs.push(sp);
+}
+scene.add(bakwanPlate.group, spoon, bakwanBasin);
+
+// ============================================================================
+// TOPIC PILLS & SPEECH BUBBLES (G1 Safe Zones)
+// ============================================================================
+const ICONS = {
+  warn:  '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="white"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.5 1 6 3.5C14.5 6 16 5 18 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z"/></svg>',
+  smile: '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>',
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.05,                 e: S['1'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'TINGGAL SATU BAKWAN' },
+  { s: S['2'].start + 0.35,  e: S['2'].end - 0.1, cls: 'blue',   icon: 'smile', text: 'SEMUA MENGAKU KENYANG' },
+  { s: S['3'].start + 0.35,  e: S['3'].end - 0.1, cls: 'red',    icon: 'warn',  text: 'SEMUA PURA-PURA KENYANG' },
+  { s: S['4'].start + 0.35,  e: S['4'].end - 0.1, cls: 'green',  icon: 'heart', text: 'SI BUNGSU MEMBAGI EMPAT' },
+  { s: S['6'].start + 0.35,  e: S['6'].end - 0.1, cls: 'green',  icon: 'heart', text: 'NENEK KELUAR MEMBAWA SEBASKOM' },
+  { s: S['8'].start + 0.35,  e: S['8'].end - 0.1, cls: 'green',  icon: 'heart', text: 'YANG BERBAGI, PASTI KEBAGIAN' },
+  { s: S['9'].start + 0.35,  e: DURATION,         cls: 'orange', icon: 'heart', text: 'BERBAGI BUKAN SOAL BANYAK' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: S['2'].start + 0.4,  e: S['2'].start + 2.7, target: 'ayah',  msg: 'AYAH SUDAH KENYANG.' },
+  { s: S['2'].start + 2.9,  e: S['2'].start + 5.1, target: 'ibu',   msg: 'IBU LAGI DIET.' },
+  { s: S['2'].start + 5.3,  e: S['2'].end - 0.3,   target: 'kakak', msg: 'KAKAK TADI JAJAN.' },
+  { s: S['4'].start + 3.0,  e: S['4'].start + 5.6, target: 'arka',  msg: 'DIBAGI EMPAT, SEMUA KEBAGIAN!' },
+  { s: S['5'].start + 0.5,  e: S['5'].start + 4.3, target: 'ayah',  msg: 'KENYANG KOK LAPAR YA?' },
+  { s: S['5'].start + 4.5,  e: S['5'].end - 0.3,   target: 'ibu',   msg: 'DIET BESOK AJA.' },
+  { s: S['7'].start + 0.5,  e: S['7'].start + 4.5, target: 'nenek', msg: 'NENEK DENGAR PERUT KALIAN SEMUA.' },
+];
+
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOut = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+let activeFocusChar = ayah;
+let currentShotNum = 1;
+
+function resetFrameState() {
+  [ayah, ibu, kakak, arka, nenek].forEach(c => {
+    c.root.visible = false; c.root.scale.setScalar(1); c.root.rotation.set(0,0,0);
+    c.armL.rotation.set(0,0,0); c.armR.rotation.set(0,0,0); c.headPivot.rotation.set(0,0,0);
+  });
+  bakwanPlate.group.visible = true; bakwanPlate.group.position.set(0, 0.79, -0.75); bakwanPlate.group.scale.setScalar(1); bakwanPlate.setSplit(0);
+  spoon.visible = false; spoon.rotation.set(0,0,0); spoon.scale.setScalar(1);
+  bakwanBasin.visible = false; bakwanBasin.scale.setScalar(1);
+  steamPuffs.forEach(s => { s.visible = false; });
+  beadStrands.forEach(bs => { bs.position.x = bs.userData.baseX; bs.rotation.z = 0; });
+}
+
+function getShot(t) {
+  for (let i = 1; i <= 9; i++) {
+    const sh = S[String(i)];
+    if (t >= sh.start && t < sh.end) return i;
+  }
+  return 9;
+}
+
+function setFamilyFourBase(expr = 'netral') {
+  ayah.root.visible = true; ibu.root.visible = true; kakak.root.visible = true; arka.root.visible = true;
+  ayah.setBody({ view: 'three_quarter' });  ayah.setFace(expr, 0, 'three_quarter', 0.3);  ayah.root.position.set(-1.02, 0, -0.75);
+  ibu.setBody({ view: 'front' });           ibu.setFace(expr, 0, 'front', 0.1);           ibu.root.position.set(-0.36, 0, -1.42);
+  kakak.setBody({ view: 'front' });         kakak.setFace(expr, 0, 'front', -0.1);        kakak.root.position.set(0.36, 0, -1.42);
+  arka.setBody({ view: 'three_quarter' });  arka.setFace(expr, 0, 'three_quarter', -0.3); arka.root.position.set(0.98, 0, -0.68);
+}
+
+function renderSceneAt(t) {
+  resetFrameState();
+  const shotNum = getShot(t);
+  currentShotNum = shotNum;
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / (sh.end - sh.start));
+  const eu = easeInOut(u);
+
+  // Rain intensity (slows down and stops cleanly in S8!)
+  const rainOn = shotNum <= 7 || (shotNum === 8 && u < 0.6);
+  rainDrops.forEach((rd, idx) => {
+    rd.visible = rainOn;
+    if (rainOn) {
+      const spd = shotNum === 8 ? 0.5 : 2.2;
+      const cy = ((t * spd + idx * 0.37) % 1.0);
+      rd.position.y = 2.68 - cy * 1.05;
+      rd.material.opacity = shotNum === 8 ? (1 - u) * 0.65 : 0.72;
+    }
+  });
+
+  scene.background.set('#26201a'); scene.fog.color.set('#26201a');
+  ambLight.color.set('#fef3c7'); ambLight.intensity = 0.90;
+  keyLight.color.set('#ffedd5'); keyLight.intensity = 1.44;
+  rimLight.color.set('#93c5fd'); rimLight.intensity = 0.72;
+  localPoint.color.set('#ffd996'); localPoint.position.set(0, 2.5, 0.3); localPoint.intensity = 2.7;
+
+  // S1 | W | 4 family members around round table, 1 textured bakwan in center, Dolly-in 8%
+  if (shotNum === 1) {
+    setFamilyFourBase('kaget');
+    activeFocusChar = ayah;
+    camera.fov = 44;
+    camera.position.set(0.0, 1.66, lerp(6.75, 6.22, eu));
+    camTarget.set(0.0, 1.32, -0.95);
+  }
+  // S2 | M | Ayah pushes plate ("AYAH SUDAH KENYANG"), Ibu ("IBU LAGI DIET"), Kakak ("KAKAK TADI JAJAN")
+  else if (shotNum === 2) {
+    setFamilyFourBase('senyum_tipis');
+    activeFocusChar = ibu;
+    ayah.armR.rotation.z = u < 0.35 ? 0.95 : 0.35;
+    ayah.headPivot.rotation.z = u < 0.35 ? Math.sin(t * 14) * 0.05 : 0; // comic stomach-rumble vibration!
+    ibu.armR.rotation.z = (u >= 0.35 && u < 0.68) ? -0.85 : 0.25;
+    kakak.armL.rotation.z = u >= 0.68 ? 0.85 : 0.25;
+    bakwanPlate.group.position.set(lerp(-0.35, 0.15, Math.min(1, u * 2.5)), 0.79, -0.75);
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.56, lerp(3.40, 3.22, eu));
+    camTarget.set(0.0, 1.32, -1.05);
+  }
+  // S3 | W | Slow tilted top-down view: plate spins round table 3x and stops right in front of Arka!
+  else if (shotNum === 3) {
+    setFamilyFourBase('netral');
+    activeFocusChar = ayah;
+    const spinP = clamp01(u / 0.85);
+    const angle = spinP * Math.PI * 6 + Math.PI * 0.12; // 3 full spins ending near right (+X = Arka)!
+    const rad = lerp(0.42, 0.38, spinP);
+    bakwanPlate.group.position.set(Math.cos(angle) * rad, 0.79, -0.95 + Math.sin(angle) * rad * 0.6);
+
+    camera.fov = 44;
+    camera.position.set(0.0, 3.85, lerp(5.40, 5.10, eu));
+    camTarget.set(0.0, 1.05, -0.95);
+  }
+  // S4 | M -> I | Arka stares at bakwan & 3 hungry faces, takes spoon, slices into 4 EQUAL QUARTERS!
+  else if (shotNum === 4) {
+    const ts = t - sh.start;
+    if (ts < 3.9) {
+      // M (45-70%) focused on Arka (height=1.18 -> closer camera so M=48-55%!)
+      setFamilyFourBase('sedih');
+      activeFocusChar = arka;
+      arka.setFace('netral', 0, 'three_quarter', -0.4);
+      arka.armL.rotation.z = 0.78;
+      spoon.visible = true; spoon.position.set(0.62, 0.86, -0.68); spoon.rotation.y = 0.6;
+
+      camera.fov = 42;
+      camera.position.set(0.58, 1.48, lerp(2.92, 2.74, ts / 3.9));
+      camTarget.set(0.75, 1.05, -0.75);
+    } else {
+      // I (5.1s): Clean Insert showing spoon slicing bakwan into 4 EXACT EQUAL 90-deg quarters!
+      activeFocusChar = null;
+      const iP = clamp01((ts - 3.9) / 5.1);
+      bakwanPlate.group.position.set(0, 0.82, -0.85);
+      bakwanPlate.group.scale.setScalar(1.45);
+      const cutP = clamp01((ts - 4.1) / 2.2);
+      const sepP = clamp01((ts - 5.8) / 1.5);
+      bakwanPlate.setSplit(sepP);
+      spoon.visible = cutP < 0.98;
+      if (spoon.visible) {
+        const secondCut = cutP >= 0.5;
+        spoon.rotation.set(0.25, secondCut ? Math.PI / 2 : 0, 0);
+        const sProg = secondCut ? (cutP - 0.5) * 2 : cutP * 2;
+        spoon.position.set(0, 0.94 - Math.sin(sProg * Math.PI) * 0.05, -0.85);
+      }
+
+      camera.fov = 38;
+      camera.position.set(0.0, 2.28, lerp(0.55, 0.42, iP));
+      camTarget.set(0.0, 0.82, -0.85);
+    }
+  }
+  // S5 | M | Ayah, Ibu, Kakak smile shyly, each picks up 1 quarter!
+  else if (shotNum === 5) {
+    setFamilyFourBase('senyum_tipis');
+    activeFocusChar = ibu;
+    const takeP = clamp01(u * 1.4);
+    bakwanPlate.setSplit(1.0, [takeP > 0.25, takeP > 0.50, takeP > 0.75, false]);
+    ayah.armR.rotation.z = u < 0.4 ? 0.85 : 0.45;
+    ibu.armR.rotation.z = (u >= 0.3 && u < 0.7) ? -0.55 : 0.15;
+    kakak.armL.rotation.z = u >= 0.6 ? 0.55 : 0.15;
+
+    camera.fov = 42;
+    camera.position.set(0.0, 1.58, lerp(3.75, 3.50, eu));
+    camTarget.set(0.0, 1.30, -1.05);
+  }
+  // S6 | W | Quick 0.25s whip-pan toward beaded doorway -> beads part cleanly, Nenek enters holding "BAKWAN NEK MIN"!
+  else if (shotNum === 6) {
+    setFamilyFourBase('kaget');
+    nenek.root.visible = true; activeFocusChar = nenek;
+    nenek.setBody({ view: 'three_quarter' });
+    nenek.setFace('senyum_tipis', 0, 'three_quarter', -0.2);
+
+    const whipP = clamp01((t - sh.start) / 0.28); // 0.25s fast whip-pan!
+    const enterP = easeInOut(clamp01((t - (sh.start + 0.35)) / 5.5));
+    ibu.root.position.set(-0.48, 0, -1.42);
+    kakak.root.position.set(0.12, 0, -1.42);
+    arka.root.position.set(1.16, 0, -0.68);
+    nenek.root.position.set(lerp(1.35, 0.72, enterP), 0, lerp(-2.35, -1.22, enterP));
+    nenek.armL.rotation.z = 0.65; nenek.armR.rotation.z = -0.65;
+
+    // Beaded curtain sways and parts wide left/right so Nenek's face is 0% occluded!
+    const partAmt = Math.sin(clamp01((t - (sh.start + 0.3)) / 3.5) * Math.PI) * 0.48;
+    beadStrands.forEach((bs, bi) => {
+      bs.position.x = bs.userData.baseX + bs.userData.side * partAmt;
+      bs.rotation.z = bs.userData.side * partAmt * 0.45 + Math.sin(t * 6 + bi) * 0.05;
+    });
+
+    bakwanBasin.visible = true;
+    bakwanBasin.position.set(nenek.root.position.x - 0.10, 0.92, nenek.root.position.z + 0.32);
+    bakwanBasin.scale.setScalar(1.08);
+    steamPuffs.forEach((s, i) => {
+      s.visible = true;
+      const cyc = (t * 0.8 + i * 0.2) % 1;
+      s.position.set(bakwanBasin.position.x + Math.sin(t * 2 + i) * 0.06, 1.24 + cyc * 0.38, bakwanBasin.position.z);
+      s.scale.setScalar(0.55 + cyc * 0.5);
+    });
+
+    camera.fov = 44;
+    camera.position.set(lerp(0.0, 0.55, whipP), 1.64, lerp(6.65, 6.20, enterP));
+    camTarget.set(lerp(0.0, 0.45, whipP), 1.32, -1.25);
+  }
+  // S7 | M -> W | Nenek sets basin on table ("BAKWAN NEK MIN"), all go melongo -> burst laughing, pinch cheek, warm hug!
+  else if (shotNum === 7) {
+    const ts = t - sh.start;
+    const isLaugh = ts > 3.2;
+    const expr = isLaugh ? 'lega' : 'kaget';
+    setFamilyFourBase(expr);
+    nenek.root.visible = true;
+    nenek.setBody({ view: 'front' });
+    nenek.setFace(isLaugh ? 'lega' : 'senyum_tipis', 0, 'front', 0);
+    nenek.root.position.set(0.0, 0, -1.55);
+
+    // Ibu & Kakak parted cleanly beside Nenek (0% face overlap!)
+    ibu.root.position.set(isLaugh ? -1.04 : -0.56, 0, isLaugh ? -0.82 : -1.35);
+    kakak.root.position.set(0.56, 0, -1.35);
+    ayah.root.position.set(isLaugh ? -0.46 : -1.04, 0, isLaugh ? -1.48 : -0.78);
+    if (isLaugh) {
+      ayah.armR.rotation.z = 1.25; // warm side-hug shoulder arm around Nenek (zero slapstick!)
+      nenek.armR.rotation.z = -1.15; // gentle playful cheek pinch toward Arka!
+    }
+
+    bakwanPlate.group.visible = false;
+    bakwanBasin.visible = true;
+    bakwanBasin.position.set(0, 0.79, -0.68);
+    bakwanBasin.scale.setScalar(ts < 4.5 ? 1.32 : 1.08);
+    steamPuffs.forEach((s, i) => {
+      s.visible = true;
+      const cyc = (t * 0.8 + i * 0.2) % 1;
+      s.position.set(Math.sin(t * 2 + i) * 0.08, 1.12 + cyc * 0.35, -0.68);
+      s.scale.setScalar(0.55 + cyc * 0.5);
+    });
+
+    if (ts < 4.5) {
+      activeFocusChar = nenek;
+      camera.fov = 42;
+      camera.position.set(0.0, 1.54, lerp(3.15, 2.98, ts / 4.5));
+      camTarget.set(0.0, 1.22, -1.18);
+    } else {
+      activeFocusChar = ayah;
+      camera.fov = 44;
+      camera.position.set(0.0, 1.64, lerp(6.35, 6.05, (ts - 4.5) / 5.1));
+      camTarget.set(0.0, 1.32, -1.05);
+    }
+  }
+  // S8 | W | All 5 eat happily around table, basin "BAKWAN NEK MIN" centered, rain easing outside!
+  else if (shotNum === 8) {
+    setFamilyFourBase('lega');
+    nenek.root.visible = true; activeFocusChar = ayah;
+    nenek.setBody({ view: 'front' }); nenek.setFace('lega', 0, 'front', 0); nenek.root.position.set(0.0, 0, -1.55);
+    ibu.root.position.set(-0.56, 0, -1.38);
+    kakak.root.position.set(0.56, 0, -1.38);
+
+    ayah.armR.rotation.z = 0.75 + Math.sin(t * 5) * 0.2;
+    arka.armL.rotation.z = -0.75 - Math.cos(t * 5) * 0.2;
+
+    bakwanPlate.group.visible = false;
+    bakwanBasin.visible = true; bakwanBasin.position.set(0, 0.79, -0.70); bakwanBasin.scale.setScalar(1.08);
+    steamPuffs.forEach((s, i) => {
+      s.visible = true;
+      const cyc = (t * 0.7 + i * 0.2) % 1;
+      s.position.set(Math.sin(t * 2 + i) * 0.06, 1.12 + cyc * 0.35, -0.70);
+      s.scale.setScalar(0.5 + cyc * 0.4);
+    });
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.64, lerp(6.45, 6.15, eu));
+    camTarget.set(0.0, 1.32, -1.05);
+  }
+  // S9 | W | Arka sits affectionately on Nenek's lap eating bakwan! Crane-up 6%, quiet hold 1.0s at end!
+  else {
+    const holdStart = DURATION - 1.0;
+    const moveP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, holdStart - sh.start)));
+    nenek.root.visible = true; arka.root.visible = true; activeFocusChar = nenek;
+    nenek.setBody({ view: 'three_quarter' }); nenek.setFace('lega', 0, 'three_quarter', 0.2);
+    nenek.root.position.set(-0.18, 0, -0.95);
+    nenek.armR.rotation.z = 0.72; // warm arm hugging Arka around waist
+
+    arka.setBody({ view: 'three_quarter' }); arka.setFace('lega', 0, 'three_quarter', -0.2);
+    arka.root.position.set(0.28, 0.16, -0.78); // perched on lap/side cleanly, 0% face overlap!
+    arka.armL.rotation.z = -0.95 - Math.sin(moveP * Math.PI * 2) * 0.2;
+
+    bakwanPlate.group.visible = false;
+    bakwanBasin.visible = true; bakwanBasin.position.set(-0.52, 0.79, -0.65);
+
+    camera.fov = 44;
+    camera.position.set(0.0, lerp(1.56, 1.92, moveP), 6.20); // crane-up 6%!
+    camTarget.set(0.0, lerp(1.22, 1.48, moveP), -0.95);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+let lastTopicSig = '';
+function renderAt(t) {
+  renderSceneAt(t);
+
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 740;
+    const wp = new THREE.Vector3();
+    const tgt = { ayah, ibu, kakak, arka, nenek }[activeBub.target];
+    if (tgt && tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t <= c.selesai) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap.html) capEl.innerHTML = activeCap.html;
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [new THREE.Vector3(center.x - halfW, center.y - halfH, center.z), new THREE.Vector3(center.x + halfW, center.y + halfH, center.z)];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  return { x: Math.round(Math.min(sp[0][0], sp[1][0])), y: Math.round(Math.min(sp[0][1], sp[1][1])), w: Math.round(Math.abs(sp[1][0] - sp[0][0])), h: Math.round(Math.abs(sp[1][1] - sp[0][1])) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum, faceBox, charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_table',     t: 1.00 },
+  { name: '02_s1_label_red',      t: 3.10 },
+  { name: '03_s2_claim_full',     t: S['2'].start + 1.50 },
+  { name: '04_s3_topdown_spin',   t: S['3'].start + 3.20 },
+  { name: '05_s4_arka_decide_m',  t: S['4'].start + 2.20 },
+  { name: '06_s4_split_four_i',   t: S['4'].start + 6.90 },
+  { name: '07_s5_shy_take',       t: S['5'].start + 2.60 },
+  { name: '08_s6_nenek_beads',    t: S['6'].start + 4.20 },
+  { name: '09_s7_basin_m',        t: S['7'].start + 2.20 },
+  { name: '10_s7_laugh_hug_w',    t: S['7'].start + 6.80 },
+  { name: '11_s8_eat_rain_stop',  t: S['8'].start + 4.20 },
+  { name: '12_s9_arka_lap_cta',   t: S['9'].start + 3.50 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+function seek(t) { const c = Math.max(0, Math.min(DURATION, t)); tl.time(c); renderAt(c); }
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar'); const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout'); const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex'; scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3'); let playing = false;
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else aud.pause(); };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  (function tick() { if (playing) { const v = aud.currentTime; scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; if (v >= DURATION) { playing = false; btn.textContent = 'Play'; } } requestAnimationFrame(tick); })();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from dotenv import dotenv_values, load_dotenv
@@ -90,7 +91,7 @@ def check_cli_auth() -> dict | None:
         return None
 
 
-def resolve_nara_via_sdk(client: ElevenLabs) -> str:
+def resolve_nara_via_sdk(client: ElevenLabs, cli: str | None = None) -> str:
     try:
         v = client.voices.get(voice_id=NARA_VOICE_ID)
         print(f"[setup] Voice Nara ditemukan langsung: {v.name} ({v.voice_id})")
@@ -105,28 +106,37 @@ def resolve_nara_via_sdk(client: ElevenLabs) -> str:
             print(f"[setup] Voice Nara ditemukan di My Voices: {v.name} ({v.voice_id})")
             return v.voice_id
 
-    # Add shared voice (free_users_allowed = true)
+    # Add shared voice (free_users_allowed = true); fall back to OAuth CLI if .env key lacks voices_write
     print("[setup] Menambahkan Nara dari Shared Voice Library ke My Voices akun ini...")
-    added = client.voices.share(
-        public_user_id=NARA_PUBLIC_USER_ID,
-        voice_id=NARA_VOICE_ID,
-        new_name=NARA_NAME,
-        bookmarked=True,
-    )
-    print(f"[setup] Nara berhasil ditambahkan: {added.voice_id}")
-    return added.voice_id
+    try:
+        added = client.voices.share(
+            public_user_id=NARA_PUBLIC_USER_ID,
+            voice_id=NARA_VOICE_ID,
+            new_name=NARA_NAME,
+            bookmarked=True,
+        )
+        print(f"[setup] Nara berhasil ditambahkan: {added.voice_id}")
+        return added.voice_id
+    except Exception as exc:
+        if cli and ("voices_write" in str(exc) or "missing_permissions" in str(exc) or "401" in str(exc)):
+            print("[setup] Key .env tidak memiliki izin voices_write -> memakai OAuth CLI untuk menambahkan Nara...")
+            return resolve_nara_via_cli(cli)
+        raise
 
 
 def resolve_nara_via_cli(cli: str) -> str:
+    # Strip ELEVENLABS_API_KEY and run in temp dir so CLI does not auto-read project .env and uses OAuth credentials
+    cli_env = {k: v for k, v in os.environ.items() if k != "ELEVENLABS_API_KEY"}
+    tmp_cwd = tempfile.gettempdir()
     r = subprocess.run([cli, "voices", "get", "--voice-id", NARA_VOICE_ID, "--format", "json"],
-                       capture_output=True, text=True, encoding="utf-8")
+                       capture_output=True, text=True, encoding="utf-8", env=cli_env, cwd=tmp_cwd)
     if r.returncode == 0:
         data = json.loads(r.stdout)
         print(f"[setup] Voice Nara ditemukan via CLI: {data.get('name')} ({data.get('voice_id')})")
         return data.get("voice_id", NARA_VOICE_ID)
 
     rs = subprocess.run([cli, "voices", "search", "--search", "Nara", "--format", "json"],
-                        capture_output=True, text=True, encoding="utf-8")
+                        capture_output=True, text=True, encoding="utf-8", env=cli_env, cwd=tmp_cwd)
     if rs.returncode == 0:
         for v in json.loads(rs.stdout).get("voices", []):
             if "nara" in (v.get("name") or "").lower():
@@ -141,7 +151,7 @@ def resolve_nara_via_cli(cli: str) -> str:
         "--new-name", NARA_NAME,
         "--bookmarked", "true",
         "--format", "json",
-    ], capture_output=True, text=True, encoding="utf-8")
+    ], capture_output=True, text=True, encoding="utf-8", env=cli_env, cwd=tmp_cwd)
     if ra.returncode != 0:
         raise RuntimeError(f"Gagal menambahkan Nara: {ra.stderr.strip() or ra.stdout.strip()}")
     added_id = json.loads(ra.stdout).get("voice_id", NARA_VOICE_ID)
@@ -179,7 +189,7 @@ def main() -> int:
         sub = u.subscription
         rem = (sub.character_limit or 0) - (sub.character_count or 0)
         print(f"[auth] SDK (.env) OK | tier={sub.tier} | sisa kuota={rem}/{sub.character_limit} karakter")
-        voice_id = resolve_nara_via_sdk(client)
+        voice_id = resolve_nara_via_sdk(client, cli)
     else:
         assert cli and cli_user
         sub = cli_user.get("subscription", {})

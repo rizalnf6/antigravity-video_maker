@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model Sheet Terkunci — Rice Cooker Selalu Kosong</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F1F5F9; font-family: 'Montserrat', Arial, sans-serif; color: #111827; padding: 36px; width: 1680px; }
+  h1 { font-size: 36px; font-weight: 900; letter-spacing: 0.02em; margin-bottom: 6px; }
+  .sub { font-size: 16px; color: #475569; margin-bottom: 24px; }
+  .sheet { background: #FFFFFF; border: 3px solid #1A1A1A; border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+  .sheet h2 { font-size: 20px; font-weight: 900; margin-bottom: 14px; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; }
+  .row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .card { background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px; text-align: center; }
+  .card canvas { display: block; margin: 0 auto; }
+  .lbl { font-size: 12px; font-weight: 800; margin-top: 8px; color: #334155; text-transform: uppercase; }
+  #props-canvas { width: 1560px; height: 420px; border-radius: 14px; border: 2px solid #CBD5E1; display: block; }
+</style>
+</head>
+<body>
+  <h1>MODEL SHEET TERKUNCI — "RICE COOKER SELALU KOSONG"</h1>
+  <div class="sub">Gaya: Ruang 3D Lit/Shadow + Karakter 2D Flat-Outline (#1A1A1A, 6-8px) • Tanpa Animasi Mulut • Tangan 5 Jari (G15)</div>
+
+  <div class="sheet">
+    <h2>1. TITO (15 Thn) — Dominan Hijau (#2E6B4F) • Kulit #C68B59</h2>
+    <div class="row" id="tito-views"></div>
+    <div class="row" id="tito-exprs" style="margin-top: 12px;"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>2. MAYA (23 Thn, Kakak) — Dominan Merah Bata (#A8452E) • Kulit #C98F5C</h2>
+    <div class="row" id="maya-views"></div>
+    <div class="row" id="maya-exprs" style="margin-top: 12px;"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>3. AYAH (Pak Darto, 50 Thn) — Kaus Biru Dongker &amp; Sarung Kotak-Kotak</h2>
+    <div class="row" id="ayah-views"></div>
+    <div class="row" id="ayah-exprs" style="margin-top: 12px;"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>4. IBU (Bu Ning, 48 Thn) — Daster Hijau Muda Motif Bunga &amp; Rambut Digelung</h2>
+    <div class="row" id="ibu-views"></div>
+    <div class="row" id="ibu-exprs" style="margin-top: 12px;"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>5. LEMBAR PROPERTI BAKU 3D (Terkunci Antar Shot — G2 &amp; G7)</h2>
+    <canvas id="props-canvas" width="1560" height="420"></canvas>
+    <div class="row" style="justify-content: space-around; margin-top: 10px;">
+      <div class="lbl">1. Rice Cooker + WARM + Bintang</div>
+      <div class="lbl">2. Gelas Takar Biru</div>
+      <div class="lbl">3. Sticky Note 4 GELAS</div>
+      <div class="lbl">4. Kotak TITO + Sticky Note</div>
+      <div class="lbl">5. Jam Dinding &amp; Note Terima Kasih</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawTitoBody, drawMayaBody, drawAyahBody, drawIbuBody, drawFiveFingerHand,
+  makeRiceCooker3D, makeStickyNote3D, makeBlueMeasuringCup3D, makeLunchBox3D, makeWallClock3D,
+} from './assets_rig.js';
+
+function drawArmOverlay(ctx, x, y, len, col, shortSleeve, skin, side) {
+  ctx.save(); ctx.lineCap = 'round';
+  if (shortSleeve) {
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(x, y + len * 0.35); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = skin; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(x, y + len * 0.35); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 17;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 3, y + len * 0.42); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 3, y + len * 0.42); ctx.stroke();
+  } else {
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 16;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 10.5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+  }
+  drawFiveFingerHand(ctx, x + side * 8, y + len + 7, skin, 0.36, side, true);
+  ctx.restore();
+}
+
+function drawFullChar(charId, view, bodyOpts = {}) {
+  const cv = document.createElement('canvas'); cv.width = 200; cv.height = 285;
+  const ctx = cv.getContext('2d');
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  if (charId === 'tito') drawTitoBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+  else if (charId === 'maya') drawMayaBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+  else if (charId === 'ayah') drawAyahBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+  else drawIbuBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, { expr: charId === 'maya' ? 'senyum_tipis' : 'netral', view });
+
+  const bw = 182, bh = 272, bx = (200 - bw) / 2, by = 282 - bh;
+  ctx.drawImage(bCv, bx, by, bw, bh);
+  const skin = (charId === 'tito' || charId === 'ayah') ? '#C68B59' : '#C98F5C';
+  const sleeve = { tito: '#2E6B4F', maya: '#A8452E', ayah: '#1E3A5F', ibu: '#A7D7B8' }[charId];
+  const isShort = charId !== 'maya';
+  if (view !== 'side') {
+    drawArmOverlay(ctx, bx + bw * 0.24, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, -1);
+    drawArmOverlay(ctx, bx + bw * 0.76, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, 1);
+  } else {
+    drawArmOverlay(ctx, bx + bw * 0.52, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, 1);
+  }
+  ctx.drawImage(hCv, (200 - 104) / 2, by - 4, 104, 104);
+  return cv;
+}
+
+function drawExprCard(charId, expr, label) {
+  const card = document.createElement('div'); card.className = 'card';
+  const cv = document.createElement('canvas'); cv.width = 136; cv.height = 136;
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, { expr, tears: expr === 'menangis' ? 0.4 : 0, view: 'front' });
+  cv.getContext('2d').drawImage(hCv, 0, 0, 136, 136);
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = label;
+  card.append(cv, d); return card;
+}
+
+const EXPRS = [['netral','1. Netral'],['senyum_tipis','2. Senyum Tipis'],['kaget','3. Kaget'],['sedih','4. Sedih'],['menangis','5. Menangis'],['lega','6. Lega']];
+const ADD_CHAR = (id, views) => {
+  const vw = document.getElementById(`${id}-views`);
+  views.forEach(([v, lbl, opts]) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.append(drawFullChar(id, v, opts));
+    const d = document.createElement('div'); d.className = 'lbl'; d.textContent = lbl;
+    c.append(d); vw.append(c);
+  });
+  const ex = document.getElementById(`${id}-exprs`);
+  EXPRS.forEach(([e, lbl]) => ex.append(drawExprCard(id, e, lbl)));
+};
+
+ADD_CHAR('tito', [['front','Depan (Rumah)',{}],['three_quarter','3/4 (+Ransel Abu)',{backpack:true}],['side','Samping',{}]]);
+ADD_CHAR('maya', [['front','Depan (+Tas Kerja)',{bag:true}],['three_quarter','3/4 (+Celemek Masak)',{apron:true}],['side','Samping',{}]]);
+ADD_CHAR('ayah', [['front','Tampak Depan',{}],['three_quarter','Tampak 3/4',{}],['side','Tampak Samping',{}]]);
+ADD_CHAR('ibu',  [['front','Tampak Depan',{}],['three_quarter','Tampak 3/4',{}],['side','Tampak Samping',{}]]);
+
+// 3D Props
+const pCanvas = document.getElementById('props-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1560, 420, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#EEF2F6');
+const cam = new THREE.PerspectiveCamera(32, 1560 / 420, 0.1, 40);
+cam.position.set(0, 1.35, 6.8); cam.lookAt(0, 0.45, 0);
+scene.add(new THREE.AmbientLight('#ffffff', 1.15));
+const dl = new THREE.DirectionalLight('#fff8eb', 1.35); dl.position.set(3, 6, 5); scene.add(dl);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 5), new THREE.MeshStandardMaterial({ color: '#DDE3EC', roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+const rc = makeRiceCooker3D(); rc.group.scale.setScalar(1.35); rc.group.position.set(-3.6, 0, 0); rc.setRiceLevel(0.8); scene.add(rc.group);
+const cup = makeBlueMeasuringCup3D(); cup.scale.setScalar(1.8); cup.position.set(-2.2, 0, 0.2); scene.add(cup);
+const n1 = makeStickyNote3D(['4 GELAS BIAR', 'TITO KEBAGIAN'], 62).group; n1.position.set(-0.9, 0.52, 0.2); scene.add(n1);
+const lb = makeLunchBox3D().group; lb.scale.setScalar(1.25); lb.position.set(0.65, 0.05, 0.1); lb.rotation.set(0.55, 0.2, 0); scene.add(lb);
+const n2 = makeStickyNote3D(['KEBANYAKAN LAUK.', 'HABISIN YA!'], 54).group; n2.position.set(1.75, 0.52, 0.2); scene.add(n2);
+const clk = makeWallClock3D(); clk.setTime(21, 7); clk.mesh.position.set(3.05, 0.62, 0); scene.add(clk.mesh);
+const n3 = makeStickyNote3D(['TERIMA KASIH,', 'KAK'], 64).group; n3.position.set(4.1, 0.52, 0.2); scene.add(n3);
+
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

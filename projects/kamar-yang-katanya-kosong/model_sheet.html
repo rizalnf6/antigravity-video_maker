@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model &amp; Property Sheet — Kamar Yang Katanya Kosong</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; font-family: 'Montserrat', 'Arial Black', sans-serif; padding: 28px; width: 1680px; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #475569; margin-bottom: 20px; }
+  .section { background: #fff; border: 3px solid #1e293b; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+  .section h2 { font-size: 18px; margin-bottom: 12px; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .card { border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; background: #f8fafc; }
+  .card canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
+  .label { font-size: 12px; font-weight: 800; margin-top: 6px; color: #334155; }
+  #props-gl { width: 100%; height: 360px; border-radius: 12px; background: #e2e8f0; display: block; }
+</style>
+</head>
+<body>
+  <h1>MODEL SHEET &amp; LEMBAR PROPERTI TERKUNCI — "KAMAR YANG KATANYA KOSONG"</h1>
+  <p class="sub">Gaya: Ruang 3D Pencahayaan Nyata (L1 2700K / L2 Neon 3500K + Rim Bulan 6500K) + Karakter 2D Outline #1A1A1A (6-8 px) | Tanpa Animasi Mulut | Tangan 5 Jari (G15)</p>
+
+  <div id="chars-root"></div>
+
+  <div class="section">
+    <h2>LEMBAR PROPERTI 3D TERKUNCI (Dirender dari assets_rig.js)</h2>
+    <canvas id="props-gl" width="1600" height="360"></canvas>
+    <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; margin-top:8px; font-size:12px; font-weight:800; text-align:center;">
+      <div>Koper Merah (#C0392B)</div>
+      <div>Mesin Jahit Hitam-Emas</div>
+      <div>Manekin Tanpa Wajah + "UNTUK NISA - TAHUN BARU"</div>
+      <div>Kardus "BARANG NISA - JANGAN DIBUANG"</div>
+      <div>Lemari + "LACI NISA"</div>
+      <div>Gulungan Kain + Spidol</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawNisaBody, drawIbuBody, drawFiveFingerHand,
+  makeRedSuitcase3D, makeSewingMachine3D, makeMannequin3D, makeMemoryBox3D,
+  makeCabinetDrawer3D, makeFabricRolls3D, makeYellowMarker3D
+} from './assets_rig.js';
+
+const CHARS = [
+  { id: 'nisa', title: 'NISA (24) — Dominan Biru Denim (#C99062 | Jaket #4A6FA5 | Kaus Bulan | Jins | Koper #C0392B)', costLabel: 'L1/L2 (Jaket Denim + Ransel Abu / Kasual Rumah)', drawBody: drawNisaBody, opts: { jacket: true, backpack: true } },
+  { id: 'ibu',  title: 'IBU (Bu Lastri, 52) — Dominan Marun (#7A2E3A Hijab | Batik #8B5E3C | Kacamata Tipis | Pita Ukur | Bantalan Jarum)', costLabel: 'L1/L2 Harian (Daster Batik + Pita Ukur + Bantalan Jarum)', drawBody: drawIbuBody, opts: {} },
+];
+
+const EXPRS = [
+  ['netral', 'Netral'],
+  ['senyum_tipis', 'Senyum Tipis'],
+  ['kaget', 'Kaget / Canggung'],
+  ['sedih', 'Sedih / Tersinggung'],
+  ['menangis', 'Menangis / Haru'],
+  ['lega', 'Lega / Hangat'],
+];
+
+function renderFullCharSheet(c, view, isAltCostume = false) {
+  const cv = document.createElement('canvas'); cv.width = 300; cv.height = 380;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 300, 380);
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  const bodyOpts = isAltCostume && c.id === 'nisa' ? { jacket: true, backpack: false } : c.opts;
+  c.drawBody(bCv.getContext('2d'), 512, 768, { ...bodyOpts, view });
+  ctx.drawImage(bCv, 22, 108, 256, 268);
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), c.id, { expr: 'netral', view });
+  ctx.drawImage(hCv, 74, 8, 152, 152);
+  drawFiveFingerHand(ctx, 258, 326, '#C99062', 0.45, 1, true);
+  return cv;
+}
+
+const root = document.getElementById('chars-root');
+for (const c of CHARS) {
+  const sec = document.createElement('div');
+  sec.className = 'section';
+  sec.innerHTML = `<h2>${c.title}</h2>`;
+  const rowV = document.createElement('div'); rowV.className = 'grid-4';
+  for (const [v, lbl, alt] of [['front', 'Tampak Depan', false], ['three_quarter', 'Tampak 3/4', false], ['side', 'Tampak Samping', false], ['front', `Kostum: ${c.costLabel}`, true]]) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(renderFullCharSheet(c, v, alt));
+    card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowV.appendChild(card);
+  }
+  sec.appendChild(rowV);
+
+  const rowE = document.createElement('div'); rowE.className = 'grid-6'; rowE.style.marginTop = '10px';
+  for (const [ex, lbl] of EXPRS) {
+    const card = document.createElement('div'); card.className = 'card';
+    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240;
+    const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+    drawCharacterHead(hCv.getContext('2d'), c.id, { expr: ex, tears: ex === 'menangis' ? 0.85 : 0, view: 'front' });
+    const cctx = cv.getContext('2d'); cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, 240, 240);
+    cctx.drawImage(hCv, 0, 0, 240, 240);
+    card.appendChild(cv); card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowE.appendChild(card);
+  }
+  sec.appendChild(rowE);
+  root.appendChild(sec);
+}
+
+const pCanvas = document.getElementById('props-gl');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 360, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#eef2f7');
+const cam = new THREE.PerspectiveCamera(32, 1600 / 360, 0.1, 50);
+cam.position.set(0, 1.45, 7.2); cam.lookAt(0, 0.65, 0);
+scene.add(new THREE.AmbientLight('#ffffff', 0.95));
+const dl = new THREE.DirectionalLight('#fff7ed', 1.4); dl.position.set(4, 7, 5); scene.add(dl);
+
+const suit = makeRedSuitcase3D(); suit.position.set(-3.3, 0.10, 0); suit.scale.setScalar(1.0);
+const sew  = makeSewingMachine3D(); sew.group.position.set(-2.0, 0.35, 0); sew.group.scale.setScalar(1.2);
+const man  = makeMannequin3D(); man.updateTagCircle(1.0); man.group.position.set(-0.65, 0.0, 0); man.group.scale.setScalar(0.85);
+const box  = makeMemoryBox3D(); box.updateBoxCircle(1.0); box.group.position.set(0.68, 0.25, 0); box.group.scale.setScalar(1.0);
+const cab  = makeCabinetDrawer3D(); cab.updateDrawerCircle(1.0); cab.bottomDrawer.position.z = 0.55; cab.group.position.set(2.05, 0.0, 0); cab.group.scale.setScalar(0.68);
+const fab  = makeFabricRolls3D(); fab.position.set(3.3, 0.0, 0); fab.scale.setScalar(0.68);
+const mk   = makeYellowMarker3D(); mk.position.set(3.8, 0.45, 0.3); mk.scale.setScalar(1.1);
+
+scene.add(suit, sew.group, man.group, box.group, cab.group, fab, mk);
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,1453 @@
+{
+  "duration": 82.9,
+  "word_count": 134,
+  "wps": 1.9,
+  "loudness_lufs": "-14.32",
+  "true_peak_dbtp": "-1.19",
+  "shots": {
+    "1": {
+      "start": 0.0,
+      "end": 5.35
+    },
+    "2": {
+      "start": 5.35,
+      "end": 13.0
+    },
+    "3": {
+      "start": 13.0,
+      "end": 22.8
+    },
+    "4": {
+      "start": 22.8,
+      "end": 31.9
+    },
+    "5": {
+      "start": 31.9,
+      "end": 41.0
+    },
+    "6": {
+      "start": 41.0,
+      "end": 51.4
+    },
+    "7": {
+      "start": 51.4,
+      "end": 60.8
+    },
+    "8": {
+      "start": 60.8,
+      "end": 70.1
+    },
+    "9": {
+      "start": 70.1,
+      "end": 77.05
+    },
+    "10": {
+      "start": 77.05,
+      "end": 82.9
+    }
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "shot": 1,
+      "start": 0.06,
+      "end": 5.18
+    },
+    {
+      "id": "s02",
+      "shot": 2,
+      "start": 5.47,
+      "end": 12.27
+    },
+    {
+      "id": "s03",
+      "shot": 3,
+      "start": 13.12,
+      "end": 20.08
+    },
+    {
+      "id": "s04",
+      "shot": 4,
+      "start": 22.92,
+      "end": 30.52
+    },
+    {
+      "id": "s05",
+      "shot": 5,
+      "start": 32.019999999999996,
+      "end": 40.82
+    },
+    {
+      "id": "s06",
+      "shot": 6,
+      "start": 41.12,
+      "end": 48.8
+    },
+    {
+      "id": "s07",
+      "shot": 7,
+      "start": 51.519999999999996,
+      "end": 58.64
+    },
+    {
+      "id": "s08",
+      "shot": 8,
+      "start": 60.919999999999995,
+      "end": 69.72
+    },
+    {
+      "id": "s09",
+      "shot": 9,
+      "start": 70.22,
+      "end": 76.94
+    },
+    {
+      "id": "s10",
+      "shot": 10,
+      "start": 77.11,
+      "end": 81.91
+    }
+  ],
+  "captions": [
+    {
+      "idx": 1,
+      "shot": 1,
+      "tampil": 0.0,
+      "selesai": 0.58,
+      "ucap": 0.06,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 2,
+      "shot": 1,
+      "tampil": 0.58,
+      "selesai": 0.94,
+      "ucap": 0.66,
+      "kata": "latihan",
+      "html": "latihan",
+      "hl": "-"
+    },
+    {
+      "idx": 3,
+      "shot": 1,
+      "tampil": 0.94,
+      "selesai": 1.46,
+      "ucap": 1.02,
+      "kata": "pidato",
+      "html": "pidato",
+      "hl": "-"
+    },
+    {
+      "idx": 4,
+      "shot": 1,
+      "tampil": 1.46,
+      "selesai": 1.58,
+      "ucap": 1.54,
+      "kata": "di",
+      "html": "di",
+      "hl": "-"
+    },
+    {
+      "idx": 5,
+      "shot": 1,
+      "tampil": 1.58,
+      "selesai": 1.82,
+      "ucap": 1.66,
+      "kata": "ruang",
+      "html": "ruang",
+      "hl": "-"
+    },
+    {
+      "idx": 6,
+      "shot": 1,
+      "tampil": 1.82,
+      "selesai": 2.7,
+      "ucap": 1.9,
+      "kata": "tamu",
+      "html": "tamu",
+      "hl": "-"
+    },
+    {
+      "idx": 7,
+      "shot": 1,
+      "tampil": 2.7,
+      "selesai": 3.14,
+      "ucap": 2.78,
+      "kata": "Kakaknya",
+      "html": "Kakaknya",
+      "hl": "-"
+    },
+    {
+      "idx": 8,
+      "shot": 1,
+      "tampil": 3.14,
+      "selesai": 4.1,
+      "ucap": 3.22,
+      "kata": "merekam",
+      "html": "merekam",
+      "hl": "-"
+    },
+    {
+      "idx": 9,
+      "shot": 1,
+      "tampil": 4.1,
+      "selesai": 5.31,
+      "ucap": 4.18,
+      "kata": "diam-diam",
+      "html": "diam-diam",
+      "hl": "-"
+    },
+    {
+      "idx": 10,
+      "shot": 2,
+      "tampil": 5.39,
+      "selesai": 5.79,
+      "ucap": 5.47,
+      "kata": "Salah",
+      "html": "Salah",
+      "hl": "-"
+    },
+    {
+      "idx": 11,
+      "shot": 2,
+      "tampil": 5.79,
+      "selesai": 6.67,
+      "ucap": 5.87,
+      "kata": "ucap",
+      "html": "ucap",
+      "hl": "-"
+    },
+    {
+      "idx": 12,
+      "shot": 2,
+      "tampil": 6.67,
+      "selesai": 7.19,
+      "ucap": 6.75,
+      "kata": "tersandung",
+      "html": "tersandung",
+      "hl": "-"
+    },
+    {
+      "idx": 13,
+      "shot": 2,
+      "tampil": 7.19,
+      "selesai": 8.27,
+      "ucap": 7.27,
+      "kata": "kata",
+      "html": "kata",
+      "hl": "-"
+    },
+    {
+      "idx": 14,
+      "shot": 2,
+      "tampil": 8.27,
+      "selesai": 8.75,
+      "ucap": 8.35,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 15,
+      "shot": 2,
+      "tampil": 8.75,
+      "selesai": 9.11,
+      "ucap": 8.83,
+      "kata": "tetap",
+      "html": "tetap",
+      "hl": "-"
+    },
+    {
+      "idx": 16,
+      "shot": 2,
+      "tampil": 9.11,
+      "selesai": 9.79,
+      "ucap": 9.19,
+      "kata": "lanjut",
+      "html": "lanjut",
+      "hl": "-"
+    },
+    {
+      "idx": 17,
+      "shot": 2,
+      "tampil": 9.79,
+      "selesai": 10.43,
+      "ucap": 9.87,
+      "kata": "Kakaknya",
+      "html": "Kakaknya",
+      "hl": "-"
+    },
+    {
+      "idx": 18,
+      "shot": 2,
+      "tampil": 10.43,
+      "selesai": 10.95,
+      "ucap": 10.51,
+      "kata": "hampir",
+      "html": "hampir",
+      "hl": "-"
+    },
+    {
+      "idx": 19,
+      "shot": 2,
+      "tampil": 10.95,
+      "selesai": 11.43,
+      "ucap": 11.03,
+      "kata": "meledak",
+      "html": "meledak",
+      "hl": "-"
+    },
+    {
+      "idx": 20,
+      "shot": 2,
+      "tampil": 11.43,
+      "selesai": 12.65,
+      "ucap": 11.51,
+      "kata": "tertawa",
+      "html": "tertawa",
+      "hl": "-"
+    },
+    {
+      "idx": 21,
+      "shot": 3,
+      "tampil": 13.04,
+      "selesai": 13.68,
+      "ucap": 13.12,
+      "kata": "Videonya",
+      "html": "Videonya",
+      "hl": "-"
+    },
+    {
+      "idx": 22,
+      "shot": 3,
+      "tampil": 13.68,
+      "selesai": 14.2,
+      "ucap": 13.76,
+      "kata": "dikirim",
+      "html": "dikirim",
+      "hl": "-"
+    },
+    {
+      "idx": 23,
+      "shot": 3,
+      "tampil": 14.2,
+      "selesai": 14.32,
+      "ucap": 14.28,
+      "kata": "ke",
+      "html": "ke",
+      "hl": "-"
+    },
+    {
+      "idx": 24,
+      "shot": 3,
+      "tampil": 14.32,
+      "selesai": 14.56,
+      "ucap": 14.4,
+      "kata": "grup",
+      "html": "grup",
+      "hl": "-"
+    },
+    {
+      "idx": 25,
+      "shot": 3,
+      "tampil": 14.56,
+      "selesai": 15.52,
+      "ucap": 14.64,
+      "kata": "keluarga",
+      "html": "keluarga",
+      "hl": "-"
+    },
+    {
+      "idx": 26,
+      "shot": 3,
+      "tampil": 15.52,
+      "selesai": 16.16,
+      "ucap": 15.6,
+      "kata": "Semua",
+      "html": "Semua",
+      "hl": "-"
+    },
+    {
+      "idx": 27,
+      "shot": 3,
+      "tampil": 16.16,
+      "selesai": 17.28,
+      "ucap": 16.24,
+      "kata": "tertawa",
+      "html": "tertawa",
+      "hl": "-"
+    },
+    {
+      "idx": 28,
+      "shot": 3,
+      "tampil": 17.28,
+      "selesai": 17.76,
+      "ucap": 17.36,
+      "kata": "Kecuali",
+      "html": "Kecuali",
+      "hl": "-"
+    },
+    {
+      "idx": 29,
+      "shot": 3,
+      "tampil": 17.76,
+      "selesai": 18.0,
+      "ucap": 17.84,
+      "kata": "satu",
+      "html": "<span class=\"hl-orange\">satu</span>",
+      "hl": "Oranye (#FF8A1F)"
+    },
+    {
+      "idx": 30,
+      "shot": 3,
+      "tampil": 18.0,
+      "selesai": 18.72,
+      "ucap": 18.08,
+      "kata": "orang",
+      "html": "orang",
+      "hl": "-"
+    },
+    {
+      "idx": 31,
+      "shot": 3,
+      "tampil": 18.72,
+      "selesai": 18.92,
+      "ucap": 18.8,
+      "kata": "yang",
+      "html": "yang",
+      "hl": "-"
+    },
+    {
+      "idx": 32,
+      "shot": 3,
+      "tampil": 18.92,
+      "selesai": 19.32,
+      "ucap": 19.0,
+      "kata": "berdiri",
+      "html": "berdiri",
+      "hl": "-"
+    },
+    {
+      "idx": 33,
+      "shot": 3,
+      "tampil": 19.32,
+      "selesai": 19.44,
+      "ucap": 19.4,
+      "kata": "di",
+      "html": "di",
+      "hl": "-"
+    },
+    {
+      "idx": 34,
+      "shot": 3,
+      "tampil": 19.44,
+      "selesai": 20.46,
+      "ucap": 19.52,
+      "kata": "pintu",
+      "html": "pintu",
+      "hl": "-"
+    },
+    {
+      "idx": 35,
+      "shot": 4,
+      "tampil": 22.84,
+      "selesai": 23.8,
+      "ucap": 22.92,
+      "kata": "Malamnya",
+      "html": "Malamnya",
+      "hl": "-"
+    },
+    {
+      "idx": 36,
+      "shot": 4,
+      "tampil": 23.8,
+      "selesai": 24.28,
+      "ucap": 23.88,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 37,
+      "shot": 4,
+      "tampil": 24.28,
+      "selesai": 24.76,
+      "ucap": 24.36,
+      "kata": "menyimpan",
+      "html": "menyimpan",
+      "hl": "-"
+    },
+    {
+      "idx": 38,
+      "shot": 4,
+      "tampil": 24.76,
+      "selesai": 25.16,
+      "ucap": 24.84,
+      "kata": "kertas",
+      "html": "kertas",
+      "hl": "-"
+    },
+    {
+      "idx": 39,
+      "shot": 4,
+      "tampil": 25.16,
+      "selesai": 25.68,
+      "ucap": 25.24,
+      "kata": "pidatonya",
+      "html": "pidatonya",
+      "hl": "-"
+    },
+    {
+      "idx": 40,
+      "shot": 4,
+      "tampil": 25.68,
+      "selesai": 25.8,
+      "ucap": 25.76,
+      "kata": "di",
+      "html": "di",
+      "hl": "-"
+    },
+    {
+      "idx": 41,
+      "shot": 4,
+      "tampil": 25.8,
+      "selesai": 26.76,
+      "ucap": 25.88,
+      "kata": "laci",
+      "html": "laci",
+      "hl": "-"
+    },
+    {
+      "idx": 42,
+      "shot": 4,
+      "tampil": 26.76,
+      "selesai": 27.08,
+      "ucap": 26.84,
+      "kata": "Ruang",
+      "html": "Ruang",
+      "hl": "-"
+    },
+    {
+      "idx": 43,
+      "shot": 4,
+      "tampil": 27.08,
+      "selesai": 27.48,
+      "ucap": 27.16,
+      "kata": "tamu",
+      "html": "tamu",
+      "hl": "-"
+    },
+    {
+      "idx": 44,
+      "shot": 4,
+      "tampil": 27.48,
+      "selesai": 27.64,
+      "ucap": 27.56,
+      "kata": "yang",
+      "html": "yang",
+      "hl": "-"
+    },
+    {
+      "idx": 45,
+      "shot": 4,
+      "tampil": 27.64,
+      "selesai": 28.08,
+      "ucap": 27.72,
+      "kata": "biasa",
+      "html": "biasa",
+      "hl": "-"
+    },
+    {
+      "idx": 46,
+      "shot": 4,
+      "tampil": 28.08,
+      "selesai": 28.48,
+      "ucap": 28.16,
+      "kata": "ramai",
+      "html": "ramai",
+      "hl": "-"
+    },
+    {
+      "idx": 47,
+      "shot": 4,
+      "tampil": 28.48,
+      "selesai": 29.28,
+      "ucap": 28.56,
+      "kata": "latihan",
+      "html": "latihan",
+      "hl": "-"
+    },
+    {
+      "idx": 48,
+      "shot": 4,
+      "tampil": 29.28,
+      "selesai": 29.8,
+      "ucap": 29.36,
+      "kata": "tiba-tiba",
+      "html": "tiba-tiba",
+      "hl": "-"
+    },
+    {
+      "idx": 49,
+      "shot": 4,
+      "tampil": 29.8,
+      "selesai": 30.9,
+      "ucap": 29.88,
+      "kata": "sepi",
+      "html": "sepi",
+      "hl": "-"
+    },
+    {
+      "idx": 50,
+      "shot": 5,
+      "tampil": 31.94,
+      "selesai": 32.66,
+      "ucap": 32.02,
+      "kata": "Tapi",
+      "html": "Tapi",
+      "hl": "-"
+    },
+    {
+      "idx": 51,
+      "shot": 5,
+      "tampil": 32.66,
+      "selesai": 32.98,
+      "ucap": 32.74,
+      "kata": "dari",
+      "html": "dari",
+      "hl": "-"
+    },
+    {
+      "idx": 52,
+      "shot": 5,
+      "tampil": 32.98,
+      "selesai": 33.22,
+      "ucap": 33.06,
+      "kata": "balik",
+      "html": "balik",
+      "hl": "-"
+    },
+    {
+      "idx": 53,
+      "shot": 5,
+      "tampil": 33.22,
+      "selesai": 33.46,
+      "ucap": 33.3,
+      "kata": "pintu",
+      "html": "pintu",
+      "hl": "-"
+    },
+    {
+      "idx": 54,
+      "shot": 5,
+      "tampil": 33.46,
+      "selesai": 34.42,
+      "ucap": 33.54,
+      "kata": "kamarnya",
+      "html": "kamarnya",
+      "hl": "-"
+    },
+    {
+      "idx": 55,
+      "shot": 5,
+      "tampil": 34.42,
+      "selesai": 34.7,
+      "ucap": 34.5,
+      "kata": "Rio",
+      "html": "<span class=\"hl-blue\">Rio</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 56,
+      "shot": 5,
+      "tampil": 34.7,
+      "selesai": 35.14,
+      "ucap": 34.78,
+      "kata": "mendengar",
+      "html": "mendengar",
+      "hl": "-"
+    },
+    {
+      "idx": 57,
+      "shot": 5,
+      "tampil": 35.14,
+      "selesai": 35.46,
+      "ucap": 35.22,
+      "kata": "suara",
+      "html": "suara",
+      "hl": "-"
+    },
+    {
+      "idx": 58,
+      "shot": 5,
+      "tampil": 35.46,
+      "selesai": 36.58,
+      "ucap": 35.54,
+      "kata": "lirih",
+      "html": "lirih",
+      "hl": "-"
+    },
+    {
+      "idx": 59,
+      "shot": 5,
+      "tampil": 36.58,
+      "selesai": 37.1,
+      "ucap": 36.66,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 60,
+      "shot": 5,
+      "tampil": 37.1,
+      "selesai": 37.46,
+      "ucap": 37.18,
+      "kata": "tetap",
+      "html": "tetap",
+      "hl": "-"
+    },
+    {
+      "idx": 61,
+      "shot": 5,
+      "tampil": 37.46,
+      "selesai": 38.5,
+      "ucap": 37.54,
+      "kata": "berlatih",
+      "html": "berlatih",
+      "hl": "-"
+    },
+    {
+      "idx": 62,
+      "shot": 5,
+      "tampil": 38.5,
+      "selesai": 38.82,
+      "ucap": 38.58,
+      "kata": "Hanya",
+      "html": "Hanya",
+      "hl": "-"
+    },
+    {
+      "idx": 63,
+      "shot": 5,
+      "tampil": 38.82,
+      "selesai": 39.7,
+      "ucap": 38.9,
+      "kata": "saja",
+      "html": "saja",
+      "hl": "-"
+    },
+    {
+      "idx": 64,
+      "shot": 5,
+      "tampil": 39.7,
+      "selesai": 39.94,
+      "ucap": 39.78,
+      "kata": "tanpa",
+      "html": "tanpa",
+      "hl": "-"
+    },
+    {
+      "idx": 65,
+      "shot": 5,
+      "tampil": 39.94,
+      "selesai": 40.96,
+      "ucap": 40.02,
+      "kata": "penonton",
+      "html": "penonton",
+      "hl": "-"
+    },
+    {
+      "idx": 66,
+      "shot": 6,
+      "tampil": 41.04,
+      "selesai": 41.44,
+      "ucap": 41.12,
+      "kata": "Rio",
+      "html": "<span class=\"hl-blue\">Rio</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 67,
+      "shot": 6,
+      "tampil": 41.44,
+      "selesai": 42.08,
+      "ucap": 41.52,
+      "kata": "menghapus",
+      "html": "menghapus",
+      "hl": "-"
+    },
+    {
+      "idx": 68,
+      "shot": 6,
+      "tampil": 42.08,
+      "selesai": 43.12,
+      "ucap": 42.16,
+      "kata": "videonya",
+      "html": "videonya",
+      "hl": "-"
+    },
+    {
+      "idx": 69,
+      "shot": 6,
+      "tampil": 43.12,
+      "selesai": 43.52,
+      "ucap": 43.2,
+      "kata": "Lalu",
+      "html": "Lalu",
+      "hl": "-"
+    },
+    {
+      "idx": 70,
+      "shot": 6,
+      "tampil": 43.52,
+      "selesai": 43.92,
+      "ucap": 43.6,
+      "kata": "menulis",
+      "html": "menulis",
+      "hl": "-"
+    },
+    {
+      "idx": 71,
+      "shot": 6,
+      "tampil": 43.92,
+      "selesai": 44.04,
+      "ucap": 44.0,
+      "kata": "di",
+      "html": "di",
+      "hl": "-"
+    },
+    {
+      "idx": 72,
+      "shot": 6,
+      "tampil": 44.04,
+      "selesai": 44.72,
+      "ucap": 44.12,
+      "kata": "grup",
+      "html": "grup",
+      "hl": "-"
+    },
+    {
+      "idx": 73,
+      "shot": 6,
+      "tampil": 44.72,
+      "selesai": 45.2,
+      "ucap": 44.8,
+      "kata": "tolong",
+      "html": "tolong",
+      "hl": "-"
+    },
+    {
+      "idx": 74,
+      "shot": 6,
+      "tampil": 45.2,
+      "selesai": 45.56,
+      "ucap": 45.28,
+      "kata": "jangan",
+      "html": "jangan",
+      "hl": "-"
+    },
+    {
+      "idx": 75,
+      "shot": 6,
+      "tampil": 45.56,
+      "selesai": 46.56,
+      "ucap": 45.64,
+      "kata": "diteruskan",
+      "html": "diteruskan",
+      "hl": "-"
+    },
+    {
+      "idx": 76,
+      "shot": 6,
+      "tampil": 46.56,
+      "selesai": 46.8,
+      "ucap": 46.64,
+      "kata": "Ibu",
+      "html": "Ibu",
+      "hl": "-"
+    },
+    {
+      "idx": 77,
+      "shot": 6,
+      "tampil": 46.8,
+      "selesai": 47.04,
+      "ucap": 46.88,
+      "kata": "dan",
+      "html": "dan",
+      "hl": "-"
+    },
+    {
+      "idx": 78,
+      "shot": 6,
+      "tampil": 47.04,
+      "selesai": 47.44,
+      "ucap": 47.12,
+      "kata": "Ayah",
+      "html": "Ayah",
+      "hl": "-"
+    },
+    {
+      "idx": 79,
+      "shot": 6,
+      "tampil": 47.44,
+      "selesai": 47.8,
+      "ucap": 47.52,
+      "kata": "ikut",
+      "html": "ikut",
+      "hl": "-"
+    },
+    {
+      "idx": 80,
+      "shot": 6,
+      "tampil": 47.8,
+      "selesai": 48.08,
+      "ucap": 47.88,
+      "kata": "minta",
+      "html": "minta",
+      "hl": "-"
+    },
+    {
+      "idx": 81,
+      "shot": 6,
+      "tampil": 48.08,
+      "selesai": 49.18,
+      "ucap": 48.16,
+      "kata": "maaf",
+      "html": "maaf",
+      "hl": "-"
+    },
+    {
+      "idx": 82,
+      "shot": 7,
+      "tampil": 51.44,
+      "selesai": 51.84,
+      "ucap": 51.52,
+      "kata": "Rio",
+      "html": "<span class=\"hl-blue\">Rio</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 83,
+      "shot": 7,
+      "tampil": 51.84,
+      "selesai": 52.28,
+      "ucap": 51.92,
+      "kata": "mengetuk",
+      "html": "mengetuk",
+      "hl": "-"
+    },
+    {
+      "idx": 84,
+      "shot": 7,
+      "tampil": 52.28,
+      "selesai": 53.2,
+      "ucap": 52.36,
+      "kata": "pintu",
+      "html": "pintu",
+      "hl": "-"
+    },
+    {
+      "idx": 85,
+      "shot": 7,
+      "tampil": 53.2,
+      "selesai": 53.44,
+      "ucap": 53.28,
+      "kata": "Dia",
+      "html": "Dia",
+      "hl": "-"
+    },
+    {
+      "idx": 86,
+      "shot": 7,
+      "tampil": 53.44,
+      "selesai": 53.68,
+      "ucap": 53.52,
+      "kata": "tidak",
+      "html": "tidak",
+      "hl": "-"
+    },
+    {
+      "idx": 87,
+      "shot": 7,
+      "tampil": 53.68,
+      "selesai": 54.08,
+      "ucap": 53.76,
+      "kata": "membela",
+      "html": "membela",
+      "hl": "-"
+    },
+    {
+      "idx": 88,
+      "shot": 7,
+      "tampil": 54.08,
+      "selesai": 54.76,
+      "ucap": 54.16,
+      "kata": "diri",
+      "html": "diri",
+      "hl": "-"
+    },
+    {
+      "idx": 89,
+      "shot": 7,
+      "tampil": 54.76,
+      "selesai": 55.12,
+      "ucap": 54.84,
+      "kata": "hanya",
+      "html": "hanya",
+      "hl": "-"
+    },
+    {
+      "idx": 90,
+      "shot": 7,
+      "tampil": 55.12,
+      "selesai": 55.36,
+      "ucap": 55.2,
+      "kata": "minta",
+      "html": "minta",
+      "hl": "-"
+    },
+    {
+      "idx": 91,
+      "shot": 7,
+      "tampil": 55.36,
+      "selesai": 56.24,
+      "ucap": 55.44,
+      "kata": "maaf",
+      "html": "maaf",
+      "hl": "-"
+    },
+    {
+      "idx": 92,
+      "shot": 7,
+      "tampil": 56.24,
+      "selesai": 56.48,
+      "ucap": 56.32,
+      "kata": "Dan",
+      "html": "Dan",
+      "hl": "-"
+    },
+    {
+      "idx": 93,
+      "shot": 7,
+      "tampil": 56.48,
+      "selesai": 57.12,
+      "ucap": 56.56,
+      "kata": "menunjukkan",
+      "html": "menunjukkan",
+      "hl": "-"
+    },
+    {
+      "idx": 94,
+      "shot": 7,
+      "tampil": 57.12,
+      "selesai": 57.6,
+      "ucap": 57.2,
+      "kata": "videonya",
+      "html": "videonya",
+      "hl": "-"
+    },
+    {
+      "idx": 95,
+      "shot": 7,
+      "tampil": 57.6,
+      "selesai": 58.0,
+      "ucap": 57.68,
+      "kata": "sudah",
+      "html": "sudah",
+      "hl": "-"
+    },
+    {
+      "idx": 96,
+      "shot": 7,
+      "tampil": 58.0,
+      "selesai": 59.02,
+      "ucap": 58.08,
+      "kata": "hilang",
+      "html": "hilang",
+      "hl": "-"
+    },
+    {
+      "idx": 97,
+      "shot": 8,
+      "tampil": 60.84,
+      "selesai": 61.08,
+      "ucap": 60.92,
+      "kata": "Sore",
+      "html": "Sore",
+      "hl": "-"
+    },
+    {
+      "idx": 98,
+      "shot": 8,
+      "tampil": 61.08,
+      "selesai": 61.72,
+      "ucap": 61.16,
+      "kata": "itu",
+      "html": "itu",
+      "hl": "-"
+    },
+    {
+      "idx": 99,
+      "shot": 8,
+      "tampil": 61.72,
+      "selesai": 62.24,
+      "ucap": 61.8,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 100,
+      "shot": 8,
+      "tampil": 62.24,
+      "selesai": 62.44,
+      "ucap": 62.32,
+      "kata": "mau",
+      "html": "mau",
+      "hl": "-"
+    },
+    {
+      "idx": 101,
+      "shot": 8,
+      "tampil": 62.44,
+      "selesai": 62.88,
+      "ucap": 62.52,
+      "kata": "berlatih",
+      "html": "berlatih",
+      "hl": "-"
+    },
+    {
+      "idx": 102,
+      "shot": 8,
+      "tampil": 62.88,
+      "selesai": 63.72,
+      "ucap": 62.96,
+      "kata": "lagi",
+      "html": "lagi",
+      "hl": "-"
+    },
+    {
+      "idx": 103,
+      "shot": 8,
+      "tampil": 63.72,
+      "selesai": 64.12,
+      "ucap": 63.8,
+      "kata": "Rio",
+      "html": "<span class=\"hl-blue\">Rio</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 104,
+      "shot": 8,
+      "tampil": 64.12,
+      "selesai": 64.52,
+      "ucap": 64.2,
+      "kata": "menaruh",
+      "html": "menaruh",
+      "hl": "-"
+    },
+    {
+      "idx": 105,
+      "shot": 8,
+      "tampil": 64.52,
+      "selesai": 64.92,
+      "ucap": 64.6,
+      "kata": "HP",
+      "html": "HP",
+      "hl": "-"
+    },
+    {
+      "idx": 106,
+      "shot": 8,
+      "tampil": 64.92,
+      "selesai": 65.48,
+      "ucap": 65.0,
+      "kata": "telungkup",
+      "html": "telungkup",
+      "hl": "-"
+    },
+    {
+      "idx": 107,
+      "shot": 8,
+      "tampil": 65.48,
+      "selesai": 65.64,
+      "ucap": 65.56,
+      "kata": "di",
+      "html": "di",
+      "hl": "-"
+    },
+    {
+      "idx": 108,
+      "shot": 8,
+      "tampil": 65.64,
+      "selesai": 66.28,
+      "ucap": 65.72,
+      "kata": "meja",
+      "html": "meja",
+      "hl": "-"
+    },
+    {
+      "idx": 109,
+      "shot": 8,
+      "tampil": 66.28,
+      "selesai": 66.44,
+      "ucap": 66.36,
+      "kata": "dan",
+      "html": "dan",
+      "hl": "-"
+    },
+    {
+      "idx": 110,
+      "shot": 8,
+      "tampil": 66.44,
+      "selesai": 67.24,
+      "ucap": 66.52,
+      "kata": "duduk",
+      "html": "duduk",
+      "hl": "-"
+    },
+    {
+      "idx": 111,
+      "shot": 8,
+      "tampil": 67.24,
+      "selesai": 67.64,
+      "ucap": 67.32,
+      "kata": "Penonton",
+      "html": "Penonton",
+      "hl": "-"
+    },
+    {
+      "idx": 112,
+      "shot": 8,
+      "tampil": 67.64,
+      "selesai": 68.6,
+      "ucap": 67.72,
+      "kata": "pertamanya",
+      "html": "pertamanya",
+      "hl": "-"
+    },
+    {
+      "idx": 113,
+      "shot": 8,
+      "tampil": 68.6,
+      "selesai": 69.0,
+      "ucap": 68.68,
+      "kata": "tanpa",
+      "html": "tanpa",
+      "hl": "-"
+    },
+    {
+      "idx": 114,
+      "shot": 8,
+      "tampil": 69.0,
+      "selesai": 70.06,
+      "ucap": 69.08,
+      "kata": "kamera",
+      "html": "kamera",
+      "hl": "-"
+    },
+    {
+      "idx": 115,
+      "shot": 9,
+      "tampil": 70.14,
+      "selesai": 70.7,
+      "ucap": 70.22,
+      "kata": "Salma",
+      "html": "<span class=\"hl-blue\">Salma</span>",
+      "hl": "Biru (#2F6BFF)"
+    },
+    {
+      "idx": 116,
+      "shot": 9,
+      "tampil": 70.7,
+      "selesai": 71.42,
+      "ucap": 70.78,
+      "kata": "menyelesaikan",
+      "html": "menyelesaikan",
+      "hl": "-"
+    },
+    {
+      "idx": 117,
+      "shot": 9,
+      "tampil": 71.42,
+      "selesai": 72.54,
+      "ucap": 71.5,
+      "kata": "pidatonya",
+      "html": "pidatonya",
+      "hl": "-"
+    },
+    {
+      "idx": 118,
+      "shot": 9,
+      "tampil": 72.54,
+      "selesai": 72.86,
+      "ucap": 72.62,
+      "kata": "Tidak",
+      "html": "Tidak",
+      "hl": "-"
+    },
+    {
+      "idx": 119,
+      "shot": 9,
+      "tampil": 72.86,
+      "selesai": 73.98,
+      "ucap": 72.94,
+      "kata": "sempurna",
+      "html": "sempurna",
+      "hl": "-"
+    },
+    {
+      "idx": 120,
+      "shot": 9,
+      "tampil": 73.98,
+      "selesai": 74.3,
+      "ucap": 74.06,
+      "kata": "Tapi",
+      "html": "Tapi",
+      "hl": "-"
+    },
+    {
+      "idx": 121,
+      "shot": 9,
+      "tampil": 74.3,
+      "selesai": 74.62,
+      "ucap": 74.38,
+      "kata": "kali",
+      "html": "kali",
+      "hl": "-"
+    },
+    {
+      "idx": 122,
+      "shot": 9,
+      "tampil": 74.62,
+      "selesai": 75.18,
+      "ucap": 74.7,
+      "kata": "ini",
+      "html": "ini",
+      "hl": "-"
+    },
+    {
+      "idx": 123,
+      "shot": 9,
+      "tampil": 75.18,
+      "selesai": 75.74,
+      "ucap": 75.26,
+      "kata": "semua",
+      "html": "semua",
+      "hl": "-"
+    },
+    {
+      "idx": 124,
+      "shot": 9,
+      "tampil": 75.74,
+      "selesai": 76.3,
+      "ucap": 75.82,
+      "kata": "bertepuk",
+      "html": "bertepuk",
+      "hl": "-"
+    },
+    {
+      "idx": 125,
+      "shot": 9,
+      "tampil": 76.3,
+      "selesai": 77.01,
+      "ucap": 76.38,
+      "kata": "tangan",
+      "html": "tangan",
+      "hl": "-"
+    },
+    {
+      "idx": 126,
+      "shot": 10,
+      "tampil": 77.05,
+      "selesai": 77.47,
+      "ucap": 77.11,
+      "kata": "Sebelum",
+      "html": "Sebelum",
+      "hl": "-"
+    },
+    {
+      "idx": 127,
+      "shot": 10,
+      "tampil": 77.47,
+      "selesai": 77.95,
+      "ucap": 77.55,
+      "kata": "mengirim",
+      "html": "mengirim",
+      "hl": "-"
+    },
+    {
+      "idx": 128,
+      "shot": 10,
+      "tampil": 77.95,
+      "selesai": 78.51,
+      "ucap": 78.03,
+      "kata": "sesuatu",
+      "html": "sesuatu",
+      "hl": "-"
+    },
+    {
+      "idx": 129,
+      "shot": 10,
+      "tampil": 78.51,
+      "selesai": 78.75,
+      "ucap": 78.59,
+      "kata": "tentang",
+      "html": "tentang",
+      "hl": "-"
+    },
+    {
+      "idx": 130,
+      "shot": 10,
+      "tampil": 78.75,
+      "selesai": 79.79,
+      "ucap": 78.83,
+      "kata": "seseorang",
+      "html": "seseorang",
+      "hl": "-"
+    },
+    {
+      "idx": 131,
+      "shot": 10,
+      "tampil": 79.79,
+      "selesai": 80.11,
+      "ucap": 79.87,
+      "kata": "tanya",
+      "html": "tanya",
+      "hl": "-"
+    },
+    {
+      "idx": 132,
+      "shot": 10,
+      "tampil": 80.11,
+      "selesai": 81.03,
+      "ucap": 80.19,
+      "kata": "dulu",
+      "html": "dulu",
+      "hl": "-"
+    },
+    {
+      "idx": 133,
+      "shot": 10,
+      "tampil": 81.03,
+      "selesai": 81.35,
+      "ucap": 81.11,
+      "kata": "Boleh",
+      "html": "Boleh",
+      "hl": "-"
+    },
+    {
+      "idx": 134,
+      "shot": 10,
+      "tampil": 81.35,
+      "selesai": 82.29,
+      "ucap": 81.43,
+      "kata": "tidak",
+      "html": "tidak",
+      "hl": "-"
+    }
+  ]
+}

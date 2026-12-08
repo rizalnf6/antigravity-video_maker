@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Rice Cooker Selalu Kosong — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #dissolve-cv { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 6; opacity: 0; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 46px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <canvas id="dissolve-cv" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="79" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeRiceCooker3D, makeStickyNote3D, makeBlueMeasuringCup3D,
+  makeLunchBox3D, makeWallClock3D, makeYellowMarker3D,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const dissolveCv = document.getElementById('dissolve-cv');
+const dissolveCtx = dissolveCv.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#221f1c');
+scene.fog = new THREE.Fog('#221f1c', 12, 34);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.35, 0);
+
+const ambLight = new THREE.AmbientLight('#fef3c7', 0.72);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffdfad', 1.32);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#93c5fd', 0.85);
+rimLight.position.set(-5, 6, 4);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#ffd28c', 2.4, 15, 1.4);
+localPoint.castShadow = true;
+scene.add(localPoint);
+
+// 4 Canonical Characters
+const tito = createCharacter('tito');
+const maya = createCharacter('maya');
+const ayah = createCharacter('ayah');
+const ibu  = createCharacter('ibu');
+
+// L1 DAPUR (Pale Yellow #E6D9A8, wooden table, small white fridge, readable wall clock, cream-silver rice cooker)
+const L1 = new THREE.Group();
+scene.add(L1, tito.root, maya.root, ayah.root, ibu.root);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#c4b89b', roughness: 0.82 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(12, 5.4, 0.25), new THREE.MeshStandardMaterial({ color: '#E6D9A8', roughness: 0.92 }));
+backWall.position.set(0, 2.7, -2.8); backWall.receiveShadow = true;
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 5.4, 10), new THREE.MeshStandardMaterial({ color: '#d8cb99', roughness: 0.92 }));
+leftWall.position.set(-4.2, 2.7, 0);
+L1.add(floor, backWall, leftWall);
+
+// Bedroom door on left wall ("pintu kamar" for S2 & S5)
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.35, 1.25), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.8 }));
+doorFrame.position.set(-4.0, 1.18, -1.2);
+const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.25, 1.15), new THREE.MeshStandardMaterial({ color: '#925d36', roughness: 0.78 }));
+doorLeaf.position.set(-3.75, 1.14, -1.0); doorLeaf.rotation.y = -0.35;
+L1.add(doorFrame, doorLeaf);
+
+// Kitchen Window + curtain (secondary motion!)
+const winFrame = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.25), new THREE.MeshBasicMaterial({ color: '#1e293b' }));
+winFrame.position.set(-1.55, 2.35, -2.64);
+const curtain = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 1.35), new THREE.MeshStandardMaterial({ color: '#fef3c7', side: THREE.DoubleSide, roughness: 0.9 }));
+curtain.position.set(-2.0, 2.32, -2.56);
+L1.add(winFrame, curtain);
+
+// Readable White Round Wall Clock (centered on kitchen wall, unobstructed!)
+const wallClock = makeWallClock3D();
+wallClock.mesh.position.set(0.0, 2.22, -2.62);
+L1.add(wallClock.mesh);
+
+// Small White Fridge ("kulkas kecil putih") on right
+const fridge = new THREE.Group();
+const fridgeBody = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.15, 0.92), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.35 }));
+fridgeBody.position.y = 1.08; fridgeBody.castShadow = true; fridgeBody.receiveShadow = true;
+const fridgeDoor = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.32, 0.06), new THREE.MeshStandardMaterial({ color: '#F1F5F9', roughness: 0.3 }));
+fridgeDoor.position.set(0, 0.72, 0.46);
+const freezerDoor = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.72, 0.06), new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.3 }));
+freezerDoor.position.set(0, 1.76, 0.46);
+const fridgeGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 1.2), new THREE.MeshBasicMaterial({ color: '#e0f2fe', transparent: true, opacity: 0.0 }));
+fridgeGlow.position.set(0, 0.75, 0.42);
+fridge.add(fridgeBody, fridgeDoor, freezerDoor, fridgeGlow);
+fridge.position.set(2.35, 0, -1.85);
+L1.add(fridge);
+
+// Kitchen Counter + Stove (back-left) & Wooden Dining Table ("meja makan kayu", foreground)
+const counter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.88, 0.85), new THREE.MeshStandardMaterial({ color: '#9ca3af', roughness: 0.75 }));
+counter.position.set(-1.35, 0.44, -2.25); counter.castShadow = true; counter.receiveShadow = true;
+const stove = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.55), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.4 }));
+stove.position.set(-1.95, 0.92, -2.22);
+const noodlePot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.14, 16), new THREE.MeshStandardMaterial({ color: '#94A3B8', metalness: 0.6, roughness: 0.3 }));
+noodlePot.position.set(-1.95, 1.03, -2.22);
+L1.add(counter, stove, noodlePot);
+
+const tableGroup = new THREE.Group();
+const tableTop = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.10, 1.28), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.72 }));
+tableTop.position.y = 0.78; tableTop.castShadow = true; tableTop.receiveShadow = true;
+tableGroup.add(tableTop);
+for (const [lx, lz] of [[-1.02, -0.50], [1.02, -0.50], [-1.02, 0.50], [1.02, 0.50]]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.76, 0.10), new THREE.MeshStandardMaterial({ color: '#6b4423' }));
+  leg.position.set(lx, 0.38, lz); tableGroup.add(leg);
+}
+tableGroup.position.set(-0.05, 0, -0.35);
+L1.add(tableGroup);
+
+// Props on Table / Insert Rig
+const riceCooker = makeRiceCooker3D();
+riceCooker.group.position.set(0.0, 0.83, -0.35);
+L1.add(riceCooker.group);
+
+const blueCup = makeBlueMeasuringCup3D();
+const emptyPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.03, 18), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.35 }));
+const noodleBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.11, 0.11, 18), new THREE.MeshStandardMaterial({ color: '#FEF3C7', roughness: 0.4 }));
+const ladle = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.08), new THREE.MeshStandardMaterial({ color: '#F8FAFC' }));
+const lunchBox = makeLunchBox3D();
+const yellowMarker = makeYellowMarker3D();
+
+// 3 Canonical Sticky Notes (S3, S8, S10)
+const noteS3 = makeStickyNote3D(['4 GELAS BIAR', 'TITO KEBAGIAN'], 60);
+const noteS8 = makeStickyNote3D(['KEBANYAKAN LAUK.', 'HABISIN YA!'], 52);
+const noteS10 = makeStickyNote3D(['TERIMA KASIH,', 'KAK'], 64);
+
+// Steam puffs (secondary motion!)
+const steamPuffs = [];
+for (let i = 0; i < 5; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.36 }));
+  L1.add(sp); steamPuffs.push(sp);
+}
+// Lamp bulb glow
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+bulb.position.set(0, 3.35, -0.4);
+L1.add(bulb, blueCup, emptyPlate, noodleBowl, ladle, lunchBox.group, yellowMarker, noteS3.group, noteS8.group, noteS10.group);
+
+// HUD
+const ICONS = {
+  alert: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.5-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg>`,
+  star:  `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.2 6.8.9-5 4.7 1.3 6.8L12 17.3 6 20.6l1.3-6.8-5-4.7 6.8-.9z"/></svg>`,
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.02, e: Number(S['1'].end) - 0.05, cls: 'red',    icon: 'alert', text: 'RICE COOKER KOSONG LAGI' },
+  { s: Number(S['2'].start) + 0.40, e: Number(S['2'].end) - 0.05, cls: 'red', icon: 'alert', text: 'TITO MENUDUH KAKAK' },
+  { s: Number(S['3'].start) + 0.40, e: Number(S['3'].end) - 0.05, cls: 'blue', icon: 'clock', text: 'BIASANYA CUMA DUA GELAS' },
+  { s: Number(S['4'].start) + 0.40, e: Number(S['4'].end) - 0.05, cls: 'red', icon: 'alert', text: 'SEMUA ORANG IKUT MENGAMBIL' },
+  { s: Number(S['5'].start) + 0.40, e: Number(S['5'].end) - 0.05, cls: 'red', icon: 'alert', text: 'KAKAK PUN MAKAN BERDIRI' },
+  { s: Number(S['6'].start) + 0.40, e: Number(S['6'].end) - 0.05, cls: 'blue', icon: 'clock', text: 'NASI HABIS DIBAGI<br>TANPA SADAR' },
+  { s: Number(S['7'].start) + 0.40, e: Number(S['7'].end) - 0.05, cls: 'green', icon: 'heart', text: 'SATU PORSI DISISIHKAN DULU' },
+  { s: Number(S['8'].start) + 0.40, e: Number(S['8'].end) - 0.05, cls: 'green', icon: 'star', text: 'NASINYA MASIH ADA' },
+  { s: Number(S['10'].start) + 0.40, e: DURATION, cls: 'orange', icon: 'heart', text: 'TANYA DULU, JANGAN<br>LANGSUNG MARAH' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: 2.20, e: 4.70, target: 'tito', msg: 'KAKAK NGGAK PERNAH SISAIN!' },
+  { s: 5.60, e: 7.90, target: 'tito', msg: 'KAKAK MAKAN SENDIRI, KAN?!' },
+  { s: 8.20, e: 10.80, target: 'maya', msg: 'KAKAK JUGA BELUM MAKAN, TO...' },
+  { s: 40.00, e: 42.20, target: 'ayah', msg: 'AYAH LAPAR, KELEWATAN YA?' },
+  { s: 42.50, e: 44.70, target: 'ibu',  msg: 'IBU NGGAK SADAR...' },
+  { s: 45.00, e: 47.40, target: 'tito', msg: 'TITO SALAH NUDUH KAKAK.' },
+  { s: 60.20, e: 62.40, target: 'tito', msg: 'KAK, INI KEBANYAKAN!' },
+  { s: 62.70, e: 65.00, target: 'maya', msg: 'BIAR KAMU KENYANG.' },
+  { s: 67.50, e: 70.50, target: 'ayah', msg: 'PORSI TITO JANGAN DISENTUH!' },
+];
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+function setChars(chars) {
+  [tito, maya, ayah, ibu].forEach((c) => {
+    c.root.visible = chars.includes(c);
+    c.root.rotation.set(0, 0, 0);
+    c.root.scale.setScalar(1);
+    c.headPivot.rotation.set(0, 0, 0);
+    c.armL.rotation.set(0, 0, 0);
+    c.armR.rotation.set(0, 0, 0);
+  });
+}
+
+let activeFocusChar = tito;
+let currentShotNum = 1;
+
+function getShotAt(t) {
+  for (let i = 1; i <= 10; i++) {
+    const b = S[String(i)];
+    if (t >= b.start && t < b.end) return i;
+  }
+  return 10;
+}
+
+function renderSceneOnly(t, forceShot = null) {
+  const shotNum = forceShot || getShotAt(t);
+  currentShotNum = shotNum;
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+  const eu = easeInOut(u);
+
+  // Reset shot props
+  blueCup.visible = false;
+  emptyPlate.visible = false;
+  noodleBowl.visible = false;
+  ladle.visible = false;
+  lunchBox.group.visible = false;
+  yellowMarker.visible = false;
+  noteS3.group.visible = false;
+  noteS8.group.visible = false;
+  noteS10.group.visible = false;
+  fridgeDoor.rotation.y = 0; fridgeDoor.position.set(0, 0.72, 0.46);
+  fridgeGlow.material.opacity = 0;
+  riceCooker.group.position.set(0.0, 0.83, -0.35);
+  riceCooker.group.scale.setScalar(1.0);
+  riceCooker.group.rotation.set(0, 0, 0);
+  riceCooker.lidGroup.rotation.x = 0;
+  steamPuffs.forEach(s => { s.visible = false; });
+
+  // Secondary motion: curtain sway & gentle bulb shimmer
+  curtain.rotation.z = Math.sin(t * 2.4) * 0.05;
+
+  // ==========================================================================
+  // S1 | 0-5s | W | hook | Jam 21:07, rice cooker kosong (butir menempel), dolly-in 8%
+  // ==========================================================================
+  if (shotNum === 1) {
+    setChars([tito]);
+    activeFocusChar = tito;
+    scene.background.set('#1f1b16'); scene.fog.color.set('#1f1b16');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.72;
+    keyLight.color.set('#fcd34d'); keyLight.intensity = 1.25;
+    localPoint.color.set('#ffcf70'); localPoint.position.set(0, 3.0, 0.2); localPoint.intensity = 2.6;
+    wallClock.setTime(21, 7);
+    winFrame.material.color.set('#0f172a');
+
+    riceCooker.setRiceLevel(0.0); // empty pot with stuck rice grains!
+    riceCooker.lidGroup.rotation.x = u > 0.2 ? lerp(0, -1.25, Math.min(1, (u - 0.2) * 3)) : 0;
+    emptyPlate.visible = true; emptyPlate.position.set(-0.55, 0.84, -0.2);
+
+    tito.setBody({ view: 'three_quarter', backpack: true });
+    tito.setFace('sedih', 0, 'three_quarter', 0.2);
+    tito.root.position.set(lerp(-1.45, -0.68, Math.min(1, u * 2.2)), 0, -0.95);
+    tito.armR.rotation.z = u > 0.2 ? 0.95 : 0.3;
+    tito.headPivot.rotation.z = Math.sin(u * Math.PI * 3) * 0.08;
+
+    camera.fov = 44;
+    camera.position.set(0.05, 1.82, lerp(6.80, 6.25, eu));
+    camTarget.set(0.0, 1.30, -0.9);
+  }
+
+  // ==========================================================================
+  // S2 | 5-12s | M | turn | Maya pulang bawa tas, Tito pegang piring kosong
+  // ==========================================================================
+  else if (shotNum === 2) {
+    setChars([tito, maya]);
+    activeFocusChar = maya;
+    scene.background.set('#211d18'); scene.fog.color.set('#211d18');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.75;
+    keyLight.color.set('#ffd9a0'); keyLight.intensity = 1.30;
+    localPoint.intensity = 2.6;
+    wallClock.setTime(21, 10);
+    winFrame.material.color.set('#0f172a');
+
+    riceCooker.setRiceLevel(0.0);
+    emptyPlate.visible = true; emptyPlate.position.set(-0.35, 1.05, -0.6);
+
+    tito.setBody({ view: 'three_quarter', backpack: false });
+    tito.setFace('kaget', 0, 'three_quarter', 0.4);
+    tito.root.position.set(u > 0.75 ? lerp(-0.58, -1.65, (u - 0.75) / 0.25) : -0.58, 0, -0.85);
+    tito.armR.rotation.z = u < 0.55 ? 1.15 : 0.25; // pointing / holding plate
+
+    maya.setBody({ view: 'three_quarter', bag: true });
+    maya.setFace('senyum_tipis', 0, 'three_quarter', -0.4);
+    maya.root.position.set(lerp(1.45, 0.72, Math.min(1, u * 2.0)), 0, -0.85);
+    maya.headPivot.rotation.z = Math.sin(u * Math.PI * 2) * 0.06;
+
+    camera.fov = 42;
+    camera.position.set(0.05, 1.56, lerp(3.85, 3.62, eu));
+    camTarget.set(0.05, 1.28, -0.85);
+  }
+
+  // ==========================================================================
+  // S3 | 12-21s | I -> M | proof 1 | Subuh 05:00, gelas takar 4x + sticky note "4 GELAS BIAR TITO KEBAGIAN"
+  // ==========================================================================
+  else if (shotNum === 3) {
+    scene.background.set('#1e293b'); scene.fog.color.set('#1e293b');
+    ambLight.color.set('#bae6fd'); ambLight.intensity = 0.85;
+    keyLight.color.set('#fde68a'); keyLight.intensity = 1.35;
+    localPoint.color.set('#fff3c4'); localPoint.intensity = 2.8;
+    wallClock.setTime(5, 0);
+    winFrame.material.color.set('#1e3a8a'); // soft morning blue
+
+    if (t < 17.5) {
+      // 12.0-17.5s I: 4 scoops of rice + sticky note "4 GELAS BIAR TITO KEBAGIAN", marker circles "4 GELAS" at 16.0-17.2s!
+      setChars([]);
+      activeFocusChar = null;
+      const iP = clamp01((t - 12.0) / 5.5);
+      const pourCount = Math.min(4, Math.floor(iP * 4.8) + 1);
+      riceCooker.setRiceLevel(pourCount * 0.22);
+      riceCooker.group.position.set(-0.24, 0.88, 1.15);
+      riceCooker.group.scale.setScalar(1.05);
+      riceCooker.lidGroup.rotation.x = -1.15;
+
+      blueCup.visible = true;
+      const cupPhase = (t * 1.4) % 1;
+      blueCup.position.set(-0.24 + Math.sin(cupPhase * Math.PI) * 0.12, 1.38 + Math.cos(cupPhase * Math.PI) * 0.08, 1.15);
+      blueCup.rotation.z = 0.65;
+
+      // Sticky note >= 35% width, 100% intact inside frame (no right-edge clipping)!
+      noteS3.group.visible = true;
+      noteS3.group.position.set(0.06, 1.18, 1.55);
+      noteS3.group.scale.setScalar(0.88);
+      noteS3.group.rotation.set(0, -0.05, 0);
+      const mp = clamp01((t - 16.0) / 1.2);
+      noteS3.updateHighlight(mp, 250, 230, 145, 48);
+      yellowMarker.visible = t >= 15.95 && t <= 17.35;
+      if (yellowMarker.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        yellowMarker.position.set(0.06 + Math.cos(ang) * 0.16, 1.27 + Math.sin(ang) * 0.06, 1.72);
+      }
+
+      camera.fov = 40;
+      camera.position.set(0.0, 1.52, lerp(4.65, 4.35, iP));
+      camTarget.set(0.0, 1.28, 1.35);
+    } else {
+      // 17.5-21.0s M: Maya with gray apron yawns, ties hair, washes rice
+      const mP = easeInOut(clamp01((t - 17.5) / 3.5));
+      setChars([maya]);
+      activeFocusChar = maya;
+      maya.setBody({ view: 'three_quarter', apron: true });
+      maya.setFace('netral', 0, 'three_quarter', 0.2);
+      maya.root.position.set(0.0, 0, -1.25);
+      maya.armL.rotation.z = mP < 0.40 ? 2.45 : 0.62 + Math.sin(t * 8) * 0.14;
+      maya.armR.rotation.z = mP < 0.40 ? -2.45 : -0.62 + Math.cos(t * 8) * 0.14;
+      riceCooker.setRiceLevel(0.92);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.62, lerp(2.85, 2.65, mP));
+      camTarget.set(0.0, 1.28, -1.25);
+    }
+  }
+
+  // ==========================================================================
+  // S4 | 21-30s | W -> M | proof 2 | Time-lapse sore 17:30 -> 20:45, rice level decreases!
+  // ==========================================================================
+  else if (shotNum === 4) {
+    scene.background.set('#3f3529'); scene.fog.color.set('#3f3529');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.88;
+    keyLight.color.set('#fed7aa'); keyLight.intensity = 1.40;
+    localPoint.intensity = 2.4;
+    winFrame.material.color.set('#f59e0b');
+
+    // Time-lapse clock 17:30 -> 20:45
+    const totalMins = lerp(17 * 60 + 30, 20 * 60 + 45, clamp01(u / 0.72));
+    wallClock.setTime(Math.floor(totalMins / 60), totalMins % 60);
+
+    // Rice level visibly decreases across 3 scoops!
+    const riceLvl = u < 0.25 ? lerp(0.95, 0.58, u / 0.25)
+                  : (u < 0.50 ? lerp(0.58, 0.28, (u - 0.25) / 0.25)
+                  : lerp(0.28, 0.08, clamp01((u - 0.50) / 0.22)));
+    riceCooker.setRiceLevel(riceLvl);
+    riceCooker.lidGroup.rotation.x = -1.15;
+
+    steamPuffs.forEach((s, i) => {
+      s.visible = true;
+      const cyc = (t * 0.8 + i * 0.2) % 1;
+      s.position.set(Math.sin(t * 2 + i) * 0.08, 1.15 + cyc * 0.55, -0.35);
+      s.scale.setScalar(0.6 + cyc);
+    });
+
+    if (t < 27.0) {
+      // 21.0-27.0s W: Ayah (2 scoops) -> Ibu (1 scoop) -> Maya (0.5 scoop)
+      if (u < 0.25) {
+        setChars([ayah]); activeFocusChar = ayah;
+        ayah.setBody({ view: 'three_quarter' }); ayah.setFace('senyum_tipis', 0, 'three_quarter', 0.2);
+        ayah.root.position.set(-0.65, 0, -1.05); ayah.armR.rotation.z = 0.85 + Math.sin(t * 8) * 0.2;
+      } else if (u < 0.50) {
+        setChars([ibu]); activeFocusChar = ibu;
+        ibu.setBody({ view: 'three_quarter' }); ibu.setFace('senyum_tipis', 0, 'three_quarter', -0.2);
+        ibu.root.position.set(0.68, 0, -1.05); ibu.armL.rotation.z = -0.85 - Math.sin(t * 8) * 0.2;
+      } else {
+        setChars([maya]); activeFocusChar = maya;
+        maya.setBody({ view: 'three_quarter', bag: true }); maya.setFace('netral', 0, 'three_quarter', 0);
+        maya.root.position.set(-0.65, 0, -1.05); maya.armR.rotation.z = 0.72 + Math.sin(t * 6) * 0.15;
+      }
+      camera.fov = 44;
+      camera.position.set(0.0, 1.65, 6.15);
+      camTarget.set(0.0, 1.35, -0.8);
+    } else {
+      // 27.0-30.0s M: Push-in 6% to nearly empty rice cooker!
+      const mP = easeInOut(clamp01((t - 27.0) / 3.0));
+      setChars([maya]); activeFocusChar = maya;
+      maya.setBody({ view: 'three_quarter', bag: true }); maya.setFace('netral', 0, 'three_quarter', 0.2);
+      maya.root.position.set(-0.72, 0, -1.05);
+      camera.fov = 42;
+      camera.position.set(0.0, 1.98, lerp(3.05, 2.82, mP));
+      camTarget.set(-0.15, 0.98, -0.45);
+    }
+  }
+
+  // ==========================================================================
+  // S5 | 30-39s | M | proof 3 | Malam 22:40, Maya makan mi berdiri (wajah terang!), Tito mengintip
+  // ==========================================================================
+  else if (shotNum === 5) {
+    setChars([tito, maya]);
+    activeFocusChar = maya;
+    scene.background.set('#171513'); scene.fog.color.set('#171513');
+    ambLight.color.set('#fef3c7'); ambLight.intensity = 0.78;
+    keyLight.color.set('#ffdfad'); keyLight.intensity = 1.35;
+    rimLight.intensity = 1.05;
+    localPoint.color.set('#ffd996'); localPoint.position.set(0.2, 2.5, 0.4); localPoint.intensity = 2.8;
+    wallClock.setTime(22, 40);
+    winFrame.material.color.set('#0f172a');
+
+    riceCooker.setRiceLevel(0.02);
+    noodleBowl.visible = true; noodleBowl.position.set(0.48, 1.12, -0.68);
+    steamPuffs.forEach((s, i) => {
+      s.visible = true;
+      const cyc = (t * 0.9 + i * 0.2) % 1;
+      s.position.set(0.48 + Math.sin(t * 3 + i) * 0.05, 1.25 + cyc * 0.45, -0.65);
+    });
+
+    tito.setBody({ view: 'three_quarter', backpack: false });
+    tito.setFace('sedih', 0, 'three_quarter', 0.5);
+    tito.root.position.set(-1.12, -0.04 * eu, -1.45); // shoulders dropping slightly!
+
+    maya.setBody({ view: 'front', apron: true });
+    maya.setFace('sedih', 0, 'front', -0.1);
+    maya.root.position.set(0.48, 0, -0.85);
+    maya.armL.rotation.z = 0.55; // holding bowl cleanly!
+    maya.armR.rotation.z = -1.25 + Math.sin(t * 6) * 0.18; // eating noodles standing up!
+
+    camera.fov = 42;
+    camera.position.set(-0.25, 1.56, lerp(3.45, 3.25, eu));
+    camTarget.set(-0.25, 1.32, -0.95);
+  }
+
+  // ==========================================================================
+  // S6 | 39-48s | W -> M | turn | Pagi meja makan berempat
+  // ==========================================================================
+  else if (shotNum === 6) {
+    setChars([tito, maya, ayah, ibu]);
+    activeFocusChar = tito;
+    scene.background.set('#bae6fd'); scene.fog.color.set('#bae6fd');
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.92;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.45;
+    localPoint.intensity = 1.5;
+    wallClock.setTime(7, 15);
+    winFrame.material.color.set('#bae6fd');
+
+    riceCooker.setRiceLevel(0.75);
+    tito.setBody({ view: 'front', backpack: false }); tito.setFace('sedih', 0, 'front', 0);
+    tito.root.position.set(-0.85, -0.15, -0.55); tito.headPivot.rotation.z = 0.14;
+
+    ayah.setBody({ view: 'front' }); ayah.setFace('kaget', 0, 'front', 0.2);
+    ayah.root.position.set(-0.34, -0.10, -1.15); ayah.armL.rotation.z = 0.28; ayah.headPivot.rotation.z = -0.07;
+
+    ibu.setBody({ view: 'front' }); ibu.setFace('kaget', 0, 'front', -0.2);
+    ibu.root.position.set(0.34, -0.10, -1.15); ibu.armR.rotation.z = 0.65; // surprised hand gesture cleanly away from face!
+
+    maya.setBody({ view: 'front', apron: false }); maya.setFace('senyum_tipis', 0, 'front', -0.2);
+    maya.root.position.set(0.88, -0.15, -0.55);
+
+    camera.fov = 44;
+    if (t < 43.0) {
+      const wP = easeInOut(clamp01((t - 39.0) / 4.0));
+      camera.position.set(0.0, 1.68, lerp(5.75, 5.25, wP));
+    } else {
+      const mP = easeInOut(clamp01((t - 43.0) / 5.0));
+      camera.position.set(0.0, 1.60, lerp(3.85, 3.55, mP));
+    }
+    camTarget.set(0.0, 1.30, -0.8);
+  }
+
+  // ==========================================================================
+  // S7 | 48-57s | M -> I -> M | payoff 1 | Jam 17:00, kotak "TITO", tos pelan
+  // ==========================================================================
+  else if (shotNum === 7) {
+    scene.background.set('#43382c'); scene.fog.color.set('#43382c');
+    ambLight.color.set('#ffedd5'); ambLight.intensity = 0.90;
+    keyLight.color.set('#fed7aa'); keyLight.intensity = 1.42;
+    localPoint.intensity = 2.2;
+    wallClock.setTime(17, 0);
+    winFrame.material.color.set('#f59e0b');
+    riceCooker.setRiceLevel(0.85);
+
+    if (t < 50.5) {
+      setChars([tito, maya]); activeFocusChar = tito;
+      tito.setBody({ view: 'three_quarter' }); tito.setFace('senyum_tipis', 0, 'three_quarter', 0.3);
+      tito.root.position.set(-0.48, 0, -0.95);
+      maya.setBody({ view: 'three_quarter' }); maya.setFace('senyum_tipis', 0, 'three_quarter', -0.3);
+      maya.root.position.set(0.55, 0, -0.95);
+      maya.armL.rotation.z = -0.85 - Math.sin(t * 7) * 0.15;
+      lunchBox.group.visible = true; lunchBox.group.position.set(-0.05, 0.84, -0.35);
+      camera.fov = 42;
+      camera.position.set(0.0, 1.56, lerp(3.45, 3.25, (t - 48.0) / 2.5));
+      camTarget.set(0.0, 1.25, -0.85);
+    } else if (t < 53.5) {
+      setChars([]); activeFocusChar = null;
+      const iP = clamp01((t - 50.5) / 3.0);
+      lunchBox.group.visible = true;
+      lunchBox.group.position.set(0, 1.25, 1.95);
+      lunchBox.group.scale.setScalar(1.55);
+      lunchBox.group.rotation.set(1.22, 0, 0);
+      const mp = clamp01((t - 51.0) / 1.2);
+      lunchBox.updateCircle(mp);
+      yellowMarker.visible = t >= 50.95 && t <= 52.35;
+      if (yellowMarker.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        yellowMarker.position.set(Math.cos(ang) * 0.22, 1.48 + Math.sin(ang) * 0.08, 2.22);
+      }
+      camera.fov = 40;
+      camera.position.set(0, 1.45, lerp(3.95, 3.72, iP));
+      camTarget.set(0, 1.32, 1.95);
+    } else {
+      const mP = easeInOut(clamp01((t - 53.5) / 3.5));
+      setChars([tito, maya]); activeFocusChar = tito;
+      tito.setBody({ view: 'three_quarter' }); tito.setFace('lega', 0, 'three_quarter', 0.4);
+      tito.root.position.set(lerp(0.85, 0.28, mP), 0, -1.01);
+      tito.armR.rotation.z = mP > 0.45 ? 2.88 : 0.85; // palms touch straight up between them!
+      maya.setBody({ view: 'three_quarter' }); maya.setFace('lega', 0, 'three_quarter', -0.4);
+      maya.root.position.set(1.06, 0, -1.05);
+      maya.armL.rotation.z = mP > 0.45 ? -2.88 : -0.45;
+      fridgeDoor.rotation.y = mP < 0.6 ? -1.1 : lerp(-1.1, 0, (mP - 0.6) / 0.4);
+      fridgeGlow.material.opacity = mP < 0.6 ? 0.55 : 0.0;
+      camera.fov = 42;
+      camera.position.set(0.75, 1.56, lerp(3.45, 3.25, mP));
+      camTarget.set(0.75, 1.28, -1.05);
+    }
+  }
+
+  // ==========================================================================
+  // S8 | 57-66s | M | payoff 2 | Jam 21:05, kotak TITO + sticky note "KEBANYAKAN LAUK. HABISIN YA!"
+  // ==========================================================================
+  else if (shotNum === 8) {
+    setChars([tito, maya]);
+    activeFocusChar = tito;
+    scene.background.set('#26211c'); scene.fog.color.set('#26211c');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.85;
+    keyLight.color.set('#ffd9a0'); keyLight.intensity = 1.38;
+    localPoint.intensity = 2.6;
+    wallClock.setTime(21, 5);
+    winFrame.material.color.set('#0f172a');
+
+    if (u < 0.35) {
+      fridgeDoor.rotation.y = -1.05; fridgeGlow.material.opacity = 0.55;
+    }
+
+    tito.setBody({ view: 'three_quarter', backpack: true });
+    tito.setFace('lega', 0, 'three_quarter', 0.3);
+    tito.root.position.set(-0.58, u > 0.35 ? -0.14 : 0, -0.75);
+    tito.armR.rotation.z = 0.85 + Math.sin(t * 7) * 0.2;
+
+    maya.setBody({ view: 'three_quarter' });
+    maya.setFace('senyum_tipis', 0, 'three_quarter', -0.3);
+    maya.root.position.set(0.68, -0.14, -0.75);
+    maya.armL.rotation.z = -1.65; // propping chin happily!
+
+    lunchBox.group.visible = true; lunchBox.group.position.set(-0.18, 0.84, -0.35);
+    noteS8.group.visible = true;
+    noteS8.group.position.set(-0.18, 0.96, 0.22); // placed at table level (0% face occlusion!)
+    noteS8.group.scale.setScalar(0.85);
+    noteS8.group.rotation.set(-0.32, 0, 0);
+
+    camera.fov = 42;
+    camera.position.set(lerp(-0.18, 0.12, eu), 1.54, 3.25);
+    camTarget.set(0.0, 1.24, -0.65);
+  }
+
+  // ==========================================================================
+  // S9 | 66-73s | W | coda | Keluarga berempat di meja malam, menyendok bergantian
+  // ==========================================================================
+  else if (shotNum === 9) {
+    setChars([tito, maya, ayah, ibu]);
+    activeFocusChar = ayah;
+    scene.background.set('#28231d'); scene.fog.color.set('#28231d');
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.88;
+    keyLight.color.set('#ffd9a0'); keyLight.intensity = 1.40;
+    localPoint.intensity = 2.7;
+    wallClock.setTime(21, 20);
+    winFrame.material.color.set('#0f172a');
+    riceCooker.setRiceLevel(0.85);
+    riceCooker.group.position.set(0, 0.72, -0.18);
+    riceCooker.group.scale.setScalar(0.86);
+    riceCooker.lidGroup.rotation.x = -0.85;
+
+    tito.setBody({ view: 'front' }); tito.setFace('lega', 0, 'front', 0.2);
+    tito.root.position.set(-0.92, -0.14, -0.55); tito.armR.rotation.z = 0.55 + Math.sin(t * 6) * 0.15;
+
+    ayah.setBody({ view: 'front' }); ayah.setFace('lega', 0, 'front', 0);
+    ayah.root.position.set(-0.42, -0.05, -1.15); ayah.armR.rotation.z = 0.75 + Math.sin(t * 5) * 0.15;
+
+    ibu.setBody({ view: 'front' }); ibu.setFace('lega', 0, 'front', 0);
+    ibu.root.position.set(0.42, -0.05, -1.15); ibu.armL.rotation.z = -0.65;
+
+    maya.setBody({ view: 'front' }); maya.setFace('lega', 0, 'front', -0.2);
+    maya.root.position.set(0.92, -0.14, -0.55); maya.armL.rotation.z = -0.55;
+
+    camera.fov = 44;
+    camera.position.set(0.0, lerp(1.62, 1.92, eu), lerp(5.95, 6.35, eu));
+    camTarget.set(0.0, 1.28, -0.8);
+  }
+
+  // ==========================================================================
+  // S10 | 73-79s | W | CTA | Sticky note "TERIMA KASIH, KAK" di rice cooker + spidol kuning + hold 1.0s
+  // ==========================================================================
+  else {
+    setChars([tito, maya]);
+    activeFocusChar = maya;
+    scene.background.set('#bae6fd'); scene.fog.color.set('#bae6fd');
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.95;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.48;
+    localPoint.intensity = 1.5;
+    wallClock.setTime(7, 0);
+    winFrame.material.color.set('#bae6fd');
+
+    const holdStart = DURATION - 1.0;
+    const moveP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, holdStart - sh.start)));
+
+    tito.setBody({ view: 'three_quarter' }); tito.setFace('lega', 0, 'three_quarter', 0.3);
+    tito.root.position.set(-0.78, 0, -1.05);
+    tito.armR.rotation.z = moveP < 0.45 ? 1.15 : 0.45;
+
+    maya.setBody({ view: 'three_quarter' }); maya.setFace('menangis', 0.35, 'three_quarter', -0.3);
+    maya.root.position.set(0.78, 0, -1.05);
+
+    noteS10.group.visible = true;
+    noteS10.group.position.set(0.0, 1.04, 0.92);
+    noteS10.group.scale.setScalar(1.26);
+    const mp = clamp01((t - (sh.start + 1.4)) / 1.4);
+    noteS10.updateHighlight(mp, 360, 260, 330, 128);
+    yellowMarker.visible = t >= sh.start + 1.35 && t <= sh.start + 2.95;
+    if (yellowMarker.visible) {
+      const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+      yellowMarker.position.set(Math.cos(ang) * 0.42, 1.04 + Math.sin(ang) * 0.16, 1.14);
+    }
+
+    camera.fov = 44;
+    camera.position.set(0.0, 1.56, lerp(6.65, 6.15, moveP));
+    camTarget.set(0.0, 1.32, -0.6);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+let lastTopicSig = '';
+function renderAt(t) {
+  const s1End = Number(S['1'].end);
+  if (t >= s1End - 0.40 && t < s1End) {
+    const alpha = clamp01((t - (s1End - 0.40)) / 0.40);
+    renderSceneOnly(t, 1);
+    dissolveCtx.clearRect(0, 0, W, H);
+    dissolveCtx.drawImage(canvas, 0, 0);
+    renderSceneOnly(s1End + 0.02, 2);
+    dissolveCv.style.opacity = String(1 - alpha);
+  } else {
+    dissolveCv.style.opacity = '0';
+    renderSceneOnly(t, null);
+  }
+
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 740;
+    const wp = new THREE.Vector3();
+    const tgt = { tito, maya, ayah, ibu }[activeBub.target];
+    if (tgt && tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c[0] && t <= c[1]) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap[2]) capEl.innerHTML = activeCap[2];
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [new THREE.Vector3(center.x - halfW, center.y - halfH, center.z), new THREE.Vector3(center.x + halfW, center.y + halfH, center.z)];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  return { x: Math.round(Math.min(sp[0][0], sp[1][0])), y: Math.round(Math.min(sp[0][1], sp[1][1])), w: Math.round(Math.abs(sp[1][0] - sp[0][0])), h: Math.round(Math.abs(sp[1][1] - sp[0][1])) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum, faceBox, charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_open',     t: 0.90 },
+  { name: '02_s1_rc_empty',      t: 3.10 },
+  { name: '03_s1_s2_dissolve',   t: 4.80 },
+  { name: '04_s2_maya_home',     t: 9.20 },
+  { name: '05_s3_sticky_4gelas', t: 16.80 },
+  { name: '06_s3_maya_subuh',    t: 19.20 },
+  { name: '07_s4_timelapse',     t: 25.50 },
+  { name: '08_s4_rc_almost_emp', t: 28.50 },
+  { name: '09_s5_maya_noodles',  t: 34.50 },
+  { name: '10_s6_family_table',  t: 45.80 },
+  { name: '11_s7_lunchbox_tito', t: 52.00 },
+  { name: '12_s7_highfive',      t: 55.80 },
+  { name: '13_s8_sticky_lauk',   t: 61.20 },
+  { name: '14_s9_family_laugh',  t: 69.00 },
+  { name: '15_s10_terima_kasih', t: 76.20 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+function seek(t) { const c = Math.max(0, Math.min(DURATION, t)); tl.time(c); renderAt(c); }
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar'); const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout'); const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex'; scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3'); let playing = false;
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else aud.pause(); };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  (function tick() { if (playing) { const v = aud.currentTime; scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; if (v >= DURATION) { playing = false; btn.textContent = 'Play'; } } requestAnimationFrame(tick); })();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>
