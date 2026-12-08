@@ -1,0 +1,1211 @@
+{
+  "duration": 82.0,
+  "word_count": 177,
+  "wps": 2.34,
+  "s6_pause_start": 46.669,
+  "loudness_lufs": "-14.30",
+  "true_peak_dbtp": "-1.37",
+  "shots": {
+    "1": {
+      "start": 0.0,
+      "end": 5.0
+    },
+    "2": {
+      "start": 5.0,
+      "end": 13.0
+    },
+    "3": {
+      "start": 13.0,
+      "end": 22.0
+    },
+    "4": {
+      "start": 22.0,
+      "end": 31.0
+    },
+    "5": {
+      "start": 31.0,
+      "end": 40.0
+    },
+    "6": {
+      "start": 40.0,
+      "end": 49.0
+    },
+    "7": {
+      "start": 49.0,
+      "end": 57.0
+    },
+    "8": {
+      "start": 57.0,
+      "end": 65.0
+    },
+    "9": {
+      "start": 65.0,
+      "end": 72.0
+    },
+    "10": {
+      "start": 72.0,
+      "end": 78.0
+    },
+    "11": {
+      "start": 78.0,
+      "end": 82.0
+    }
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "shot": 1,
+      "start": 0.16,
+      "end": 4.78,
+      "tempo": 1.1255411255411256
+    },
+    {
+      "id": "s02",
+      "shot": 2,
+      "start": 5.16,
+      "end": 12.78,
+      "tempo": 1.0498687664041995
+    },
+    {
+      "id": "s03",
+      "shot": 3,
+      "start": 13.16,
+      "end": 21.78,
+      "tempo": 1.1879350348027844
+    },
+    {
+      "id": "s04",
+      "shot": 4,
+      "start": 22.16,
+      "end": 30.78,
+      "tempo": 1.1136890951276102
+    },
+    {
+      "id": "s05",
+      "shot": 5,
+      "start": 31.16,
+      "end": 39.78,
+      "tempo": 1.160092807424594
+    },
+    {
+      "id": "s06a",
+      "shot": 6,
+      "start": 40.16,
+      "end": 46.669,
+      "tempo": 1.2291105121293804
+    },
+    {
+      "id": "s06b",
+      "shot": 6,
+      "start": 47.869,
+      "end": 48.78,
+      "tempo": 1.2291105121293804
+    },
+    {
+      "id": "s07",
+      "shot": 7,
+      "start": 49.16,
+      "end": 56.78,
+      "tempo": 1.1863517060367452
+    },
+    {
+      "id": "s08",
+      "shot": 8,
+      "start": 57.16,
+      "end": 64.78,
+      "tempo": 1.0918635170603674
+    },
+    {
+      "id": "s09",
+      "shot": 9,
+      "start": 65.16,
+      "end": 71.78,
+      "tempo": 1.3051359516616314
+    },
+    {
+      "id": "s10a",
+      "shot": 10,
+      "start": 72.16,
+      "end": 75.001,
+      "tempo": 1.38
+    },
+    {
+      "id": "s10b",
+      "shot": 10,
+      "start": 76.051,
+      "end": 77.964,
+      "tempo": 1.38
+    },
+    {
+      "id": "s11",
+      "shot": 11,
+      "start": 78.16,
+      "end": 81.78,
+      "tempo": 1.0386740331491713
+    }
+  ],
+  "captions": [
+    [
+      0.08,
+      0.498,
+      "Tiap",
+      "Tiap"
+    ],
+    [
+      0.506,
+      1.138,
+      "pagi",
+      "pagi"
+    ],
+    [
+      1.146,
+      1.387,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      1.395,
+      1.636,
+      "minta",
+      "minta"
+    ],
+    [
+      1.644,
+      1.991,
+      "turun",
+      "turun"
+    ],
+    [
+      1.999,
+      2.382,
+      "jauh",
+      "jauh"
+    ],
+    [
+      2.39,
+      2.666,
+      "dari",
+      "dari"
+    ],
+    [
+      2.674,
+      3.484,
+      "gerbang",
+      "gerbang"
+    ],
+    [
+      3.492,
+      3.768,
+      "Malu",
+      "Malu"
+    ],
+    [
+      3.776,
+      4.159,
+      "dilihat",
+      "dilihat"
+    ],
+    [
+      4.167,
+      4.98,
+      "teman",
+      "teman"
+    ],
+    [
+      5.08,
+      5.605,
+      "Ayahnya",
+      "Ayahnya"
+    ],
+    [
+      5.613,
+      5.948,
+      "narik",
+      "narik"
+    ],
+    [
+      5.956,
+      6.672,
+      "ojek",
+      "ojek"
+    ],
+    [
+      6.68,
+      6.901,
+      "dari",
+      "dari"
+    ],
+    [
+      6.909,
+      7.129,
+      "jam",
+      "jam"
+    ],
+    [
+      7.137,
+      7.434,
+      "<span class=\"hl-orange\">setengah</span>",
+      "setengah"
+    ],
+    [
+      7.442,
+      7.663,
+      "<span class=\"hl-orange\">lima</span>",
+      "lima"
+    ],
+    [
+      7.671,
+      8.196,
+      "pagi",
+      "pagi"
+    ],
+    [
+      8.204,
+      8.653,
+      "sampai",
+      "sampai"
+    ],
+    [
+      8.661,
+      8.882,
+      "jam",
+      "jam"
+    ],
+    [
+      8.89,
+      9.187,
+      "<span class=\"hl-orange\">sepuluh</span>",
+      "sepuluh"
+    ],
+    [
+      9.195,
+      10.025,
+      "malam",
+      "malam"
+    ],
+    [
+      10.033,
+      10.482,
+      "<span class=\"hl-orange\">Tujuh</span>",
+      "Tujuh"
+    ],
+    [
+      10.49,
+      10.863,
+      "hari",
+      "hari"
+    ],
+    [
+      10.871,
+      11.701,
+      "<span class=\"hl-orange\">seminggu</span>",
+      "seminggu"
+    ],
+    [
+      11.709,
+      12.159,
+      "Tanpa",
+      "Tanpa"
+    ],
+    [
+      12.167,
+      12.98,
+      "libur",
+      "libur"
+    ],
+    [
+      13.08,
+      13.442,
+      "Saat",
+      "Saat"
+    ],
+    [
+      13.45,
+      13.611,
+      "ambil",
+      "ambil"
+    ],
+    [
+      13.619,
+      14.352,
+      "rapor",
+      "rapor"
+    ],
+    [
+      14.36,
+      14.621,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      14.629,
+      14.89,
+      "datang",
+      "datang"
+    ],
+    [
+      14.898,
+      15.294,
+      "langsung",
+      "langsung"
+    ],
+    [
+      15.302,
+      15.53,
+      "dari",
+      "dari"
+    ],
+    [
+      15.538,
+      16.102,
+      "narik",
+      "narik"
+    ],
+    [
+      16.11,
+      16.507,
+      "Bajunya",
+      "Bajunya"
+    ],
+    [
+      16.515,
+      17.214,
+      "kusut",
+      "kusut"
+    ],
+    [
+      17.222,
+      17.651,
+      "tangannya",
+      "tangannya"
+    ],
+    [
+      17.659,
+      17.887,
+      "masih",
+      "masih"
+    ],
+    [
+      17.895,
+      18.729,
+      "berminyak",
+      "berminyak"
+    ],
+    [
+      18.737,
+      19.133,
+      "Teman-teman",
+      "Teman-teman"
+    ],
+    [
+      19.141,
+      19.503,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      19.511,
+      20.412,
+      "tertawa",
+      "tertawa"
+    ],
+    [
+      20.42,
+      20.817,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      20.825,
+      21.019,
+      "cuma",
+      "cuma"
+    ],
+    [
+      21.027,
+      21.98,
+      "menunduk",
+      "menunduk"
+    ],
+    [
+      22.08,
+      22.431,
+      "Malam",
+      "Malam"
+    ],
+    [
+      22.439,
+      22.862,
+      "itu",
+      "itu"
+    ],
+    [
+      22.87,
+      23.221,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      23.229,
+      24.083,
+      "meledak",
+      "meledak"
+    ],
+    [
+      24.091,
+      24.443,
+      "Kenapa",
+      "Kenapa"
+    ],
+    [
+      24.451,
+      24.658,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      24.666,
+      24.874,
+      "tidak",
+      "tidak"
+    ],
+    [
+      24.882,
+      25.161,
+      "seperti",
+      "seperti"
+    ],
+    [
+      25.169,
+      25.376,
+      "ayah",
+      "ayah"
+    ],
+    [
+      25.384,
+      26.31,
+      "temannya",
+      "temannya"
+    ],
+    [
+      26.318,
+      26.669,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      26.677,
+      26.957,
+      "cuma",
+      "cuma"
+    ],
+    [
+      26.965,
+      27.316,
+      "menjawab",
+      "menjawab"
+    ],
+    [
+      27.324,
+      28.178,
+      "pelan",
+      "pelan"
+    ],
+    [
+      28.186,
+      28.585,
+      "maaf",
+      "maaf"
+    ],
+    [
+      28.593,
+      29.255,
+      "Nak",
+      "Nak"
+    ],
+    [
+      29.263,
+      29.758,
+      "Lalu",
+      "Lalu"
+    ],
+    [
+      29.766,
+      30.153,
+      "kembali",
+      "kembali"
+    ],
+    [
+      30.161,
+      30.98,
+      "makan",
+      "makan"
+    ],
+    [
+      31.08,
+      31.451,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      31.459,
+      31.624,
+      "baru",
+      "baru"
+    ],
+    [
+      31.632,
+      32.451,
+      "sadar",
+      "sadar"
+    ],
+    [
+      32.459,
+      32.865,
+      "sepatu",
+      "sepatu"
+    ],
+    [
+      32.873,
+      33.141,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      33.149,
+      33.348,
+      "sudah",
+      "sudah"
+    ],
+    [
+      33.356,
+      33.624,
+      "<span class=\"hl-orange\">empat</span>",
+      "empat"
+    ],
+    [
+      33.632,
+      34.072,
+      "tahun",
+      "tahun"
+    ],
+    [
+      34.08,
+      34.244,
+      "belum",
+      "belum"
+    ],
+    [
+      34.252,
+      35.072,
+      "diganti",
+      "diganti"
+    ],
+    [
+      35.08,
+      35.451,
+      "Ditambal",
+      "Ditambal"
+    ],
+    [
+      35.459,
+      36.278,
+      "lakban",
+      "lakban"
+    ],
+    [
+      36.286,
+      36.589,
+      "supaya",
+      "supaya"
+    ],
+    [
+      36.597,
+      37.003,
+      "anaknya",
+      "anaknya"
+    ],
+    [
+      37.011,
+      37.255,
+      "tetap",
+      "tetap"
+    ],
+    [
+      37.263,
+      37.416,
+      "bisa",
+      "bisa"
+    ],
+    [
+      37.424,
+      38.244,
+      "sekolah",
+      "sekolah"
+    ],
+    [
+      38.252,
+      38.761,
+      "Kakinya",
+      "Kakinya"
+    ],
+    [
+      38.769,
+      39.071,
+      "sering",
+      "sering"
+    ],
+    [
+      39.079,
+      39.98,
+      "pegal",
+      "pegal"
+    ],
+    [
+      40.08,
+      40.235,
+      "Di",
+      "Di"
+    ],
+    [
+      40.243,
+      40.463,
+      "buku",
+      "buku"
+    ],
+    [
+      40.471,
+      40.853,
+      "catatan",
+      "catatan"
+    ],
+    [
+      40.861,
+      41.569,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      41.577,
+      41.764,
+      "<span class=\"hl-orange\">dua</span>",
+      "dua"
+    ],
+    [
+      41.772,
+      41.96,
+      "<span class=\"hl-orange\">puluh</span>",
+      "puluh"
+    ],
+    [
+      41.968,
+      42.22,
+      "<span class=\"hl-orange\">ribu</span>",
+      "ribu"
+    ],
+    [
+      42.228,
+      42.871,
+      "disisihkan",
+      "disisihkan"
+    ],
+    [
+      42.879,
+      43.164,
+      "untuk",
+      "untuk"
+    ],
+    [
+      43.172,
+      43.326,
+      "uang",
+      "uang"
+    ],
+    [
+      43.334,
+      43.652,
+      "sekolah",
+      "sekolah"
+    ],
+    [
+      43.66,
+      44.433,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      44.441,
+      44.693,
+      "Satu",
+      "Satu"
+    ],
+    [
+      44.701,
+      44.954,
+      "baris",
+      "baris"
+    ],
+    [
+      44.962,
+      45.67,
+      "kecil",
+      "kecil"
+    ],
+    [
+      45.678,
+      46.06,
+      "sepatu",
+      "sepatu"
+    ],
+    [
+      46.068,
+      46.954,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      47.789,
+      48.106,
+      "nanti",
+      "nanti"
+    ],
+    [
+      48.114,
+      48.98,
+      "dulu",
+      "dulu"
+    ],
+    [
+      49.08,
+      49.409,
+      "Tengah",
+      "Tengah"
+    ],
+    [
+      49.417,
+      50.084,
+      "malam",
+      "malam"
+    ],
+    [
+      50.092,
+      50.454,
+      "hujan",
+      "hujan"
+    ],
+    [
+      50.462,
+      51.297,
+      "deras",
+      "deras"
+    ],
+    [
+      51.305,
+      51.601,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      51.609,
+      51.972,
+      "mencari",
+      "mencari"
+    ],
+    [
+      51.98,
+      52.241,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      52.249,
+      52.343,
+      "ke",
+      "ke"
+    ],
+    [
+      52.351,
+      53.253,
+      "pangkalan",
+      "pangkalan"
+    ],
+    [
+      53.261,
+      53.523,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      53.531,
+      53.995,
+      "tertidur",
+      "tertidur"
+    ],
+    [
+      54.003,
+      54.163,
+      "di",
+      "di"
+    ],
+    [
+      54.171,
+      54.332,
+      "atas",
+      "atas"
+    ],
+    [
+      54.34,
+      54.972,
+      "motor",
+      "motor"
+    ],
+    [
+      54.98,
+      55.208,
+      "nasi",
+      "nasi"
+    ],
+    [
+      55.216,
+      55.815,
+      "bungkusnya",
+      "bungkusnya"
+    ],
+    [
+      55.823,
+      56.018,
+      "belum",
+      "belum"
+    ],
+    [
+      56.026,
+      56.98,
+      "dimakan",
+      "dimakan"
+    ],
+    [
+      57.08,
+      57.438,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      57.446,
+      57.768,
+      "menaruh",
+      "menaruh"
+    ],
+    [
+      57.776,
+      58.281,
+      "jaketnya",
+      "jaketnya"
+    ],
+    [
+      58.289,
+      58.391,
+      "di",
+      "di"
+    ],
+    [
+      58.399,
+      58.684,
+      "bahu",
+      "bahu"
+    ],
+    [
+      58.692,
+      59.49,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      59.498,
+      59.71,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      59.718,
+      60.516,
+      "terbangun",
+      "terbangun"
+    ],
+    [
+      60.524,
+      61.395,
+      "kaget",
+      "kaget"
+    ],
+    [
+      61.403,
+      61.761,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      61.769,
+      62.274,
+      "memeluknya",
+      "memeluknya"
+    ],
+    [
+      62.282,
+      62.714,
+      "erat",
+      "erat"
+    ],
+    [
+      62.722,
+      62.824,
+      "dan",
+      "dan"
+    ],
+    [
+      62.832,
+      63.153,
+      "minta",
+      "minta"
+    ],
+    [
+      63.161,
+      63.593,
+      "maaf",
+      "maaf"
+    ],
+    [
+      63.601,
+      64.142,
+      "berulang",
+      "berulang"
+    ],
+    [
+      64.15,
+      64.98,
+      "kali",
+      "kali"
+    ],
+    [
+      65.08,
+      65.44,
+      "<span class=\"hl-orange\">Seminggu</span>",
+      "Seminggu"
+    ],
+    [
+      65.448,
+      66.237,
+      "kemudian",
+      "kemudian"
+    ],
+    [
+      66.245,
+      66.543,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      66.551,
+      66.788,
+      "memberi",
+      "memberi"
+    ],
+    [
+      66.796,
+      67.033,
+      "kotak",
+      "kotak"
+    ],
+    [
+      67.041,
+      67.769,
+      "sepatu",
+      "sepatu"
+    ],
+    [
+      67.777,
+      67.953,
+      "Dari",
+      "Dari"
+    ],
+    [
+      67.961,
+      68.321,
+      "tabungan",
+      "tabungan"
+    ],
+    [
+      68.329,
+      68.505,
+      "uang",
+      "uang"
+    ],
+    [
+      68.513,
+      68.903,
+      "jajannya",
+      "jajannya"
+    ],
+    [
+      68.911,
+      69.608,
+      "sendiri",
+      "sendiri"
+    ],
+    [
+      69.616,
+      70.006,
+      "Tulisannya",
+      "Tulisannya"
+    ],
+    [
+      70.014,
+      70.834,
+      "sederhana",
+      "sederhana"
+    ],
+    [
+      70.842,
+      71.263,
+      "untuk",
+      "untuk"
+    ],
+    [
+      71.271,
+      71.98,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      72.08,
+      72.304,
+      "Pagi",
+      "Pagi"
+    ],
+    [
+      72.312,
+      72.826,
+      "itu",
+      "itu"
+    ],
+    [
+      72.834,
+      73.058,
+      "<span class=\"hl-blue\">Bima</span>",
+      "Bima"
+    ],
+    [
+      73.066,
+      73.289,
+      "minta",
+      "minta"
+    ],
+    [
+      73.297,
+      73.811,
+      "diturunkan",
+      "diturunkan"
+    ],
+    [
+      73.819,
+      74.188,
+      "tepat",
+      "tepat"
+    ],
+    [
+      74.196,
+      74.275,
+      "di",
+      "di"
+    ],
+    [
+      74.283,
+      74.536,
+      "depan",
+      "depan"
+    ],
+    [
+      74.544,
+      75.279,
+      "gerbang",
+      "gerbang"
+    ],
+    [
+      75.971,
+      76.223,
+      "Dan",
+      "Dan"
+    ],
+    [
+      76.231,
+      76.368,
+      "dia",
+      "dia"
+    ],
+    [
+      76.376,
+      77.238,
+      "melambai",
+      "melambai"
+    ],
+    [
+      77.246,
+      77.98,
+      "bangga",
+      "bangga"
+    ],
+    [
+      78.08,
+      78.534,
+      "Ayah",
+      "Ayah"
+    ],
+    [
+      78.542,
+      78.919,
+      "jarang",
+      "jarang"
+    ],
+    [
+      78.927,
+      79.227,
+      "bilang",
+      "bilang"
+    ],
+    [
+      79.235,
+      80.075,
+      "lelah",
+      "lelah"
+    ],
+    [
+      80.083,
+      80.344,
+      "Bilang",
+      "Bilang"
+    ],
+    [
+      80.352,
+      80.614,
+      "terima",
+      "terima"
+    ],
+    [
+      80.622,
+      80.999,
+      "kasih",
+      "kasih"
+    ],
+    [
+      81.007,
+      81.23,
+      "hari",
+      "hari"
+    ],
+    [
+      81.238,
+      81.95,
+      "ini",
+      "ini"
+    ]
+  ]
+}

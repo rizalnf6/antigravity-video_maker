@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model Sheet Terkunci — Sepatu Ayah Masih yang Itu</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F1F5F9; font-family: 'Montserrat', Arial, sans-serif; color: #111827; padding: 36px; width: 1680px; }
+  h1 { font-size: 36px; font-weight: 900; letter-spacing: 0.02em; margin-bottom: 6px; }
+  .sub { font-size: 16px; color: #475569; margin-bottom: 24px; }
+  .sheet { background: #FFFFFF; border: 3px solid #1A1A1A; border-radius: 20px; padding: 26px; margin-bottom: 26px; }
+  .sheet h2 { font-size: 21px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; }
+  .row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .card { background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px; text-align: center; }
+  .card canvas { display: block; margin: 0 auto; }
+  .lbl { font-size: 12px; font-weight: 800; margin-top: 8px; color: #334155; text-transform: uppercase; }
+  .swatches { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F1F5F9; padding: 4px 10px; border-radius: 8px; border: 1px solid #CBD5E1; }
+  .dot { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #1A1A1A; }
+  #props-canvas { width: 1560px; height: 460px; border-radius: 14px; border: 2px solid #CBD5E1; display: block; }
+</style>
+</head>
+<body>
+  <div id="char-sheet">
+    <h1>MODEL SHEET TERKUNCI — "SEPATU AYAH MASIH YANG ITU"</h1>
+    <div class="sub">Gaya: Ruang 3D Lit/Shadow + Karakter 2D Flat-Outline (#1A1A1A, 6-8px) • Tanpa Animasi Mulut • Tangan 5 Jari (G15)</div>
+
+    <div class="sheet">
+      <h2>1. AYAH (Pak Harjo, 50 Thn) — Tinggi 100% (1,68m) • Dominan Abu-Hijau Lumut</h2>
+      <div class="row" id="ayah-views"></div>
+      <div class="row" id="ayah-exprs" style="margin-top: 14px;"></div>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#8E959C"></span>Jaket #8E959C</div>
+        <div class="sw"><span class="dot" style="background:#2563EB"></span>Tambalan Siku Kiri #2563EB</div>
+        <div class="sw"><span class="dot" style="background:#5E6B4A"></span>Helm Bogo #5E6B4A</div>
+        <div class="sw"><span class="dot" style="background:#FACC15"></span>Handuk Kuning</div>
+        <div class="sw"><span class="dot" style="background:#B9794B"></span>Kulit #B9794B</div>
+        <div class="sw"><span class="dot" style="background:#CBD5E1"></span>Sepatu Lama (Lakban Perak S1-S8)</div>
+        <div class="sw"><span class="dot" style="background:#181B22"></span>Sepatu Baru (Mengilap S9-S11)</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h2>2. BIMA (17 Thn) — Tinggi 105% Ayah (1,76m) • Dominan Biru-Putih</h2>
+      <div class="row" id="bima-views"></div>
+      <div class="row" id="bima-exprs" style="margin-top: 14px;"></div>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#F8FAFC"></span>Seragam Putih (S1,S3,S10,S11)</div>
+        <div class="sw"><span class="dot" style="background:#1F3C88"></span>Ransel Biru Tua #1F3C88</div>
+        <div class="sw"><span class="dot" style="background:#8EC5FF"></span>Kaus Rumah #8EC5FF (S4-S9)</div>
+        <div class="sw"><span class="dot" style="background:#94A3B8"></span>Jaket Abu (S7-S8)</div>
+        <div class="sw"><span class="dot" style="background:#C99062"></span>Kulit #C99062</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h2>3. RAFI (17 Thn, Hanya S3 &amp; S10) — Kurus Tinggi (1,78m) • Dominan Merah</h2>
+      <div class="row" id="rafi-views"></div>
+      <div class="row" id="rafi-exprs" style="margin-top: 14px;"></div>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#D93025"></span>Kaus Basket Merah #D93025</div>
+        <div class="sw"><span class="dot" style="background:#F8FAFC"></span>Kemeja Terbuka</div>
+        <div class="sw"><span class="dot" style="background:#B91C1C"></span>Ransel Merah</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prop-sheet" class="sheet">
+    <h2>4. LEMBAR PROPERTI BAKU 3D (Terkunci Antar Shot — G7; HP Tidak Diperlukan)</h2>
+    <canvas id="props-canvas" width="1560" height="460"></canvas>
+    <div class="row" style="justify-content: space-around; margin-top: 10px;">
+      <div class="lbl">1. Motor Bebek Krem #D9C7A0</div>
+      <div class="lbl">2. Buku Catatan Biru Kusam</div>
+      <div class="lbl">3. Kotak Sepatu + Rafia Merah</div>
+      <div class="lbl">4. Sepatu Lama vs Baru</div>
+      <div class="lbl">5. Bungkus Nasi Berminyak</div>
+      <div class="lbl">6. Papan Jadwal &amp; Payung</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawAyahBody, drawBimaBody, drawRafiBody, drawFiveFingerHand,
+  makeOldMotorbike, makeNotebook3D, makeShoeBox3D, makeShoeProp3D, makeRiceWrap3D, makeScheduleBoard3D, makePlainBlackUmbrella,
+} from './assets_rig.js';
+
+function drawArmOverlay(ctx, x, y, len, col, shortSleeve, skin, side, bluePatch = false) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  if (shortSleeve) {
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(x, y + len * 0.35); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = skin; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(x, y + len * 0.35); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 17;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 3, y + len * 0.42); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 3, y + len * 0.42); ctx.stroke();
+  } else {
+    ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 16;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 10.5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 8, y + len); ctx.stroke();
+  }
+  if (bluePatch && side === 1) {
+    ctx.fillStyle = '#2563EB'; ctx.strokeStyle = '#1A1A1A'; ctx.lineWidth = 2;
+    ctx.fillRect(x - 3, y + len * 0.45, 11, 11); ctx.strokeRect(x - 3, y + len * 0.45, 11, 11);
+  }
+  drawFiveFingerHand(ctx, x + side * 8, y + len + 7, skin, 0.36, side, true);
+  ctx.restore();
+}
+
+function drawFullChar(charId, view, bodyOpts = {}, helmet = false) {
+  const cv = document.createElement('canvas');
+  cv.width = 210; cv.height = 300;
+  const ctx = cv.getContext('2d');
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  if (charId === 'ayah') drawAyahBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+  else if (charId === 'bima') drawBimaBody(bCv.getContext('2d'), 512, 768, { view, ...bodyOpts });
+  else drawRafiBody(bCv.getContext('2d'), 512, 768, { view });
+
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, {
+    expr: charId === 'ayah' ? 'senyum_tipis' : 'netral',
+    view,
+    helmet,
+  });
+
+  const scale = charId === 'ayah' ? 0.96 : (charId === 'bima' ? 1.01 : 1.02);
+  const bw = 190 * scale, bh = 285 * scale;
+  const bx = (210 - bw) / 2, by = 296 - bh;
+  ctx.drawImage(bCv, bx, by, bw, bh);
+
+  // Draw 5-finger arms on sides for front/3-quarter
+  const skin = charId === 'ayah' ? '#B9794B' : (charId === 'bima' ? '#C99062' : '#C4885B');
+  const sleeve = charId === 'ayah' ? '#8E959C' : (bodyOpts.jacket ? '#94A3B8' : (bodyOpts.costume === 'home' ? '#8EC5FF' : '#F8FAFC'));
+  const isShort = charId !== 'ayah' && !bodyOpts.jacket;
+  if (view !== 'side') {
+    drawArmOverlay(ctx, bx + bw * 0.23, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, -1, charId === 'ayah');
+    drawArmOverlay(ctx, bx + bw * 0.77, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, 1, false);
+  } else {
+    drawArmOverlay(ctx, bx + bw * 0.52, by + bh * 0.25, bh * 0.30, sleeve, isShort, skin, 1, false);
+  }
+
+  const hs = 108 * scale;
+  ctx.drawImage(hCv, (210 - hs) / 2, by - 4, hs, hs);
+  return cv;
+}
+
+function drawExprCard(charId, expr, label) {
+  const card = document.createElement('div'); card.className = 'card';
+  const cv = document.createElement('canvas'); cv.width = 148; cv.height = 148;
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, { expr, tears: expr === 'menangis' ? 0.42 : 0, view: 'front' });
+  cv.getContext('2d').drawImage(hCv, 0, 0, 148, 148);
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = label;
+  card.append(cv, d);
+  return card;
+}
+
+const EXPRS = [
+  ['netral', '1. Netral'],
+  ['senyum_tipis', '2. Senyum Tipis'],
+  ['kaget', '3. Kaget'],
+  ['sedih', '4. Sedih'],
+  ['menangis', '5. Menangis'],
+  ['lega', '6. Lega'],
+];
+
+const av = document.getElementById('ayah-views');
+[
+  ['front', 'Depan (Helm + Sepatu Lama)', {}, true],
+  ['three_quarter', '3/4 (Tambalan Biru)', {}, false],
+  ['side', 'Samping (Bungkuk Tipis)', {}, false],
+  ['front', 'Jas Hujan Sobek (S7-S8)', { raincoat: true }, true],
+  ['front', 'Sepatu Baru Mengilap (S9-S11)', { newShoes: true }, true],
+].forEach(([v, lbl, opts, helm]) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.append(drawFullChar('ayah', v, opts, helm));
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = lbl;
+  card.append(d); av.append(card);
+});
+EXPRS.forEach(([e, lbl]) => document.getElementById('ayah-exprs').append(drawExprCard('ayah', e, lbl)));
+
+const bv = document.getElementById('bima-views');
+[
+  ['front', 'Depan (Sekolah S1,S3,S10)', { costume: 'school' }],
+  ['three_quarter', '3/4 (Sekolah + Ransel)', { costume: 'school' }],
+  ['side', 'Samping (Sekolah)', { costume: 'school' }],
+  ['front', 'Rumah/Malam (S4-S9)', { costume: 'home' }],
+  ['front', 'Jaket Abu (S7-S8)', { costume: 'home', jacket: true }],
+].forEach(([v, lbl, opts]) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.append(drawFullChar('bima', v, opts, false));
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = lbl;
+  card.append(d); bv.append(card);
+});
+EXPRS.forEach(([e, lbl]) => document.getElementById('bima-exprs').append(drawExprCard('bima', e, lbl)));
+
+const rv = document.getElementById('rafi-views');
+[
+  ['front', 'Tampak Depan (S3 & S10)'],
+  ['three_quarter', 'Tampak 3/4 (Kaus Basket)'],
+  ['side', 'Tampak Samping (Ransel Merah)'],
+].forEach(([v, lbl]) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.append(drawFullChar('rafi', v, {}, false));
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = lbl;
+  card.append(d); rv.append(card);
+});
+EXPRS.forEach(([e, lbl]) => document.getElementById('rafi-exprs').append(drawExprCard('rafi', e, lbl)));
+
+// Render Canonical 3D Props in Three.js
+const pCanvas = document.getElementById('props-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1560, 460, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#EEF2F6');
+const cam = new THREE.PerspectiveCamera(32, 1560 / 460, 0.1, 40);
+cam.position.set(0, 1.45, 7.6);
+cam.lookAt(0, 0.52, 0);
+
+scene.add(new THREE.AmbientLight('#ffffff', 1.15));
+const dl = new THREE.DirectionalLight('#fff8eb', 1.35);
+dl.position.set(3, 6, 5);
+scene.add(dl);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 5), new THREE.MeshStandardMaterial({ color: '#DDE3EC', roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+// 1. Motor Bebek Tua Krem
+const moto = makeOldMotorbike();
+moto.scale.setScalar(1.05);
+moto.position.set(-4.35, 0.02, 0);
+moto.rotation.y = 0.35;
+scene.add(moto);
+
+// 2. Buku Catatan
+const nb = makeNotebook3D().group;
+nb.scale.setScalar(0.95);
+nb.position.set(-2.45, 0.56, 0.2);
+nb.rotation.set(-0.22, 0.15, 0);
+scene.add(nb);
+
+// 3. Kotak Sepatu + Tali Rafia Merah (tilted so marker text is legible!)
+const box = makeShoeBox3D().group;
+box.scale.setScalar(1.08);
+box.position.set(-0.82, 0.28, 0.25);
+box.rotation.set(0.68, 0.15, 0);
+scene.add(box);
+
+// 4. Sepatu Lama (Lakban) & Sepatu Baru (Mengilap) separated side by side!
+const oldShoe = makeShoeProp3D('old');
+oldShoe.scale.setScalar(1.12);
+oldShoe.position.set(0.45, 0.12, 0.35);
+oldShoe.rotation.set(0.28, -0.45, 0);
+const newShoe = makeShoeProp3D('new');
+newShoe.scale.setScalar(1.12);
+newShoe.position.set(1.22, 0.12, 0.35);
+newShoe.rotation.set(0.28, -0.45, 0);
+scene.add(oldShoe, newShoe);
+
+// 5. Bungkus Nasi (tertutup & terbuka)
+const riceClosed = makeRiceWrap3D(false);
+riceClosed.scale.setScalar(1.55);
+riceClosed.position.set(2.10, 0.04, 0.35);
+const riceOpen = makeRiceWrap3D(true);
+riceOpen.scale.setScalar(1.45);
+riceOpen.position.set(2.25, 0.46, 0.1);
+riceOpen.rotation.x = 0.42;
+scene.add(riceClosed, riceOpen);
+
+// 6. Papan Jadwal Pos Ojek + Payung Hitam Polos
+const board = makeScheduleBoard3D().group;
+board.scale.setScalar(0.76);
+board.position.set(3.85, 0.65, -0.1);
+board.rotation.y = -0.22;
+const umb = makePlainBlackUmbrella();
+umb.scale.setScalar(0.85);
+umb.position.set(4.55, 0.12, 0.35);
+umb.rotation.z = -0.18;
+scene.add(board, umb);
+
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

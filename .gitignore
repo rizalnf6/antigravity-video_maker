@@ -12,5 +12,6 @@ shots/
 renders/
 tmp/
 *_trim.wav
+*_fit.wav
 .DS_Store
 Thumbs.db

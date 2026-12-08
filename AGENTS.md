@@ -46,9 +46,9 @@ When the user provides a reference video or asks to build a new video project:
 
 ## ElevenLabs Voice & TTS Defaults
 
-- **Default Voice ID for all future videos**: `ktuV36QFA8RfcsGzO0Ss` (use this `voice_id` for all generated voiceovers/narration unless the user explicitly specifies another voice).
-- **Default Model**: `eleven_v4`.
-- **API Key & Env Loading**: `ELEVENLABS_API_KEY` is stored in `.env` (gitignored; never open, print, or commit `.env`).
+- **Default Voice ID for all future videos**: `kpuGiOkiaFKT5KG9iFbD` (`Nara - Clear, Professional`, Indonesian, `free_users_allowed = true`) — use this `voice_id` for all generated voiceovers/narration unless the user explicitly specifies another voice.
+- **Default Model & Language**: `eleven_v4`, `language_code = "id"`.
+- **API Key & Cross-Machine Setup**: Run `.\setup.ps1` (or `.venv\Scripts\python.exe scripts\setup_elevenlabs.py --connect`) after `git pull` on a new machine to authorize `.env` and ensure Nara is added to My Voices. Never open, print, or commit `.env`.
 - **Shared Helpers**:
-  - Python: [lib/elevenlabs_tts.py](lib/elevenlabs_tts.py) (`DEFAULT_VOICE_ID = "ktuV36QFA8RfcsGzO0Ss"`, loads `.env` via `python-dotenv`).
-  - Node.js: [lib/elevenlabs.js](lib/elevenlabs.js) (`DEFAULT_VOICE_ID = "ktuV36QFA8RfcsGzO0Ss"`, loads `.env` via `dotenv`).
+  - Python: [lib/elevenlabs_tts.py](lib/elevenlabs_tts.py) (`DEFAULT_VOICE_ID = "kpuGiOkiaFKT5KG9iFbD"`, loads `.env` via `python-dotenv` with automatic fallback to global `elevenlabs` CLI).
+  - Node.js: [lib/elevenlabs.js](lib/elevenlabs.js) (`DEFAULT_VOICE_ID = "kpuGiOkiaFKT5KG9iFbD"`, loads `.env` via `dotenv`).

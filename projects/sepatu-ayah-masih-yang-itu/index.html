@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Sepatu Ayah Masih yang Itu — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #dissolve-cv { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 6; opacity: 0; }
+  #rain-cv { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 7; opacity: 0; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  /* G1: Watermark top-right, margin 64px, STRICTLY y 180-220, opacity 70% */
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  /* G1: Top Zone A (y 240-440) — Opening Caption (0.0-2.0s ONLY, NEVER simultaneous with topic labels!) */
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  /* G1 & G9: Top Zone A (y 240-440), margin L/R 64px (max-width 952px), text >= 42px, max 2 labels */
+  #topic-stack {
+    position: absolute; top: 242px; left: 64px; right: 64px;
+    max-height: 196px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 8px 20px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.08;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  /* G10: Dialogue Bubble — NO speaker name, >= 46px, max 60% width (648px), max 2 lines */
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 46px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  /* G1 & G8: Caption Zone STRICTLY y 1440-1560, margin 64px, FIXED 92px, white + 8px black outline */
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <canvas id="dissolve-cv" width="1080" height="1920"></canvas>
+  <canvas id="rain-cv" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="82" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeOldMotorbike, makeNotebook3D, makeShoeBox3D,
+  makeShoeProp3D, makeRiceWrap3D, makeScheduleBoard3D, makePlainBlackUmbrella,
+  makeYellowMarker3D, makeCanvasTex, roundRect,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+// ============================================================================
+// THREE.JS RENDERER & LIGHTING RIG (G4: Face Luminance >= 35% in all shots!)
+// ============================================================================
+const canvas = document.getElementById('c');
+const dissolveCv = document.getElementById('dissolve-cv');
+const dissolveCtx = dissolveCv.getContext('2d');
+const rainCv = document.getElementById('rain-cv');
+const rainCtx = rainCv.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#9ec5e6');
+scene.fog = new THREE.Fog('#9ec5e6', 18, 52);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.4, 0);
+
+const ambLight = new THREE.AmbientLight('#dbeafe', 0.72);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffe8bd', 1.35);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -12; keyLight.shadow.camera.right = 12;
+keyLight.shadow.camera.top = 12; keyLight.shadow.camera.bottom = -12;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+// 6500K Moon Blue Rim Light (G4: keeps faces >= 35% in night & rain shots!)
+const moonRim = new THREE.DirectionalLight('#93c5fd', 1.0);
+moonRim.position.set(-5, 6, 4);
+scene.add(moonRim);
+
+const localPoint = new THREE.PointLight('#ffbd66', 0.0, 16, 1.4);
+localPoint.castShadow = true;
+localPoint.shadow.mapSize.set(1024, 1024);
+scene.add(localPoint);
+
+// ============================================================================
+// LOCKED CANONICAL CHARACTERS (ONLY AYAH, BIMA, RAFI [S3 & S10 ONLY] per G7!)
+// ============================================================================
+const ayah = createCharacter('ayah');
+const bima = createCharacter('bima');
+const rafi = createCharacter('rafi');
+
+const L1 = new THREE.Group(); // Pos Ojek Pangkalan (Subuh & Malam Hujan)
+const L2 = new THREE.Group(); // Sekolah (Jalan Gerbang + Lorong Siang)
+const L3 = new THREE.Group(); // Rumah Kecil (Ruang Tamu + Teras)
+scene.add(L1, L2, L3);
+
+// ============================================================================
+// L1: POS OJEK PANGKALAN (Tenda terpal biru, bangku kayu, papan jadwal, neon)
+// ============================================================================
+const l1Ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), new THREE.MeshStandardMaterial({ color: '#1b2028', roughness: 0.94 }));
+l1Ground.rotation.x = -Math.PI / 2; l1Ground.receiveShadow = true;
+L1.add(l1Ground);
+
+// Pos Ojek shelter structure (blue tarp roof + wooden posts + back wall + wooden bench)
+const l1BackWall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.8, 0.16), new THREE.MeshStandardMaterial({ color: '#3b2e23', roughness: 0.92 }));
+l1BackWall.position.set(1.3, 1.4, -2.5); l1BackWall.receiveShadow = true;
+const l1Tarp = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 2.8), new THREE.MeshStandardMaterial({ color: '#1D4ED8', roughness: 0.68 }));
+l1Tarp.position.set(1.3, 2.78, -1.45); l1Tarp.rotation.x = 0.08; l1Tarp.castShadow = true;
+for (const px of [-0.6, 3.2]) {
+  for (const pz of [-2.4, -0.3]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.8, 8), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.85 }));
+    post.position.set(px, 1.4, pz); post.castShadow = true;
+    L1.add(post);
+  }
+}
+const l1Bench = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.12, 0.55), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.82 }));
+l1Bench.position.set(1.3, 0.48, -1.8); l1Bench.castShadow = true;
+for (const lx of [0.35, 2.25]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.46, 0.45), new THREE.MeshStandardMaterial({ color: '#5c3c22' }));
+  leg.position.set(lx, 0.23, -1.8);
+  L1.add(leg);
+}
+const l1Neon = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.07, 0.08), new THREE.MeshBasicMaterial({ color: '#fef9c3' }));
+l1Neon.position.set(1.3, 2.66, -1.9);
+// Schedule board on pos wall + standalone insert version
+const l1BoardWall = makeScheduleBoard3D().group;
+l1BoardWall.scale.setScalar(0.88);
+l1BoardWall.position.set(1.3, 1.72, -2.38);
+const l1BoardInsert = makeScheduleBoard3D();
+l1BoardInsert.group.visible = false;
+const l1MarkerS2 = makeYellowMarker3D();
+l1MarkerS2.visible = false;
+l1BoardInsert.group.add(l1MarkerS2);
+
+const l1Moto = makeOldMotorbike();
+const l1Rice = makeRiceWrap3D(true);
+const l1RiceClosed = makeRiceWrap3D(false);
+const l1Umbrella = makePlainBlackUmbrella();
+const l1HeldHelm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshStandardMaterial({ color: '#5E6B4A', roughness: 0.45 }));
+
+// Secondary motion in L1: exhaust puffs, neon mosquitoes, rain puddles
+const l1ExhaustPuffs = [];
+for (let i = 0; i < 4; i++) {
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ color: '#cbd5e1', transparent: true, opacity: 0.35 }));
+  L1.add(p); l1ExhaustPuffs.push(p);
+}
+const l1Bugs = [];
+for (let i = 0; i < 6; i++) {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+  L1.add(b); l1Bugs.push(b);
+}
+const l1Puddle = new THREE.Mesh(new THREE.CircleGeometry(1.1, 24), new THREE.MeshStandardMaterial({ color: '#1e3a5f', roughness: 0.12, metalness: 0.65, transparent: true, opacity: 0.65 }));
+l1Puddle.rotation.x = -Math.PI / 2; l1Puddle.position.set(-0.6, 0.012, 0.4);
+const l1TarpDrops = [];
+for (let i = 0; i < 5; i++) {
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), new THREE.MeshBasicMaterial({ color: '#bfdbfe', transparent: true, opacity: 0.75 }));
+  L1.add(d); l1TarpDrops.push(d);
+}
+L1.add(l1BackWall, l1Tarp, l1Bench, l1Neon, l1BoardWall, l1BoardInsert.group, l1Moto, l1Rice, l1RiceClosed, l1Umbrella, l1Puddle);
+
+// ============================================================================
+// L2: SEKOLAH (Jalan Depan Gerbang "SMA NUSA BAKTI" + Lorong Sekolah Siang)
+// ============================================================================
+const l2GateGroup = new THREE.Group();
+const l2Road = new THREE.Mesh(new THREE.PlaneGeometry(28, 22), new THREE.MeshStandardMaterial({ color: '#4b5563', roughness: 0.92 }));
+l2Road.rotation.x = -Math.PI / 2; l2Road.receiveShadow = true;
+const l2Sidewalk = new THREE.Mesh(new THREE.BoxGeometry(28, 0.14, 4.5), new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.88 }));
+l2Sidewalk.position.set(0, 0.07, -3.5); l2Sidewalk.receiveShadow = true;
+// School building facade behind gate
+const l2SchoolWall = new THREE.Mesh(new THREE.BoxGeometry(16, 4.8, 0.4), new THREE.MeshStandardMaterial({ color: '#e7e5e4', roughness: 0.9 }));
+l2SchoolWall.position.set(0.6, 2.4, -7.2);
+// Green iron gate + pillars + COMPLETE unclipped "SMA NUSA BAKTI" sign
+const gateMat = new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.48, metalness: 0.25 });
+const pillarMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85 });
+const l2PillarL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.1, 0.42), pillarMat);
+l2PillarL.position.set(-0.75, 1.55, -2.8); l2PillarL.castShadow = true;
+const l2PillarR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.1, 0.42), pillarMat);
+l2PillarR.position.set(1.95, 1.55, -2.8); l2PillarR.castShadow = true;
+// Green fence bars on left & right
+for (let fx = -6.5; fx < -1.0; fx += 0.35) {
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.9, 6), gateMat);
+  bar.position.set(fx, 1.0, -2.8); l2GateGroup.add(bar);
+}
+for (let fx = 2.30; fx < 7.5; fx += 0.35) {
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.9, 6), gateMat);
+  bar.position.set(fx, 1.0, -2.8); l2GateGroup.add(bar);
+}
+// Open gate leaves
+for (let gx of [-0.36, 1.56]) {
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.82, 1.85, 0.06), gateMat);
+  leaf.position.set(gx, 1.02, -2.85); leaf.castShadow = true;
+  l2GateGroup.add(leaf);
+}
+// Sharp decorative school sign: "SMA NUSA BAKTI" (G2: displayed intact!)
+const schoolSignTex = makeCanvasTex(960, 200, (ctx, w, h) => {
+  ctx.fillStyle = '#14532D'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 14; ctx.strokeRect(8, 8, w - 16, h - 16);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 80px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('SMA NUSA BAKTI', w / 2, 128);
+}).tex;
+const l2SchoolSign = new THREE.Mesh(
+  new THREE.BoxGeometry(2.65, 0.58, 0.14),
+  new THREE.MeshStandardMaterial({ map: schoolSignTex, roughness: 0.45 })
+);
+l2SchoolSign.position.set(0.60, 3.22, -2.8); l2SchoolSign.castShadow = true;
+const l2Moto = makeOldMotorbike();
+// Falling dry leaves & morning dust motes (secondary motion!)
+const l2Leaves = [];
+for (let i = 0; i < 6; i++) {
+  const lf = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.02, 0.06), new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? '#a16207' : '#ca8a04' }));
+  l2GateGroup.add(lf); l2Leaves.push(lf);
+}
+l2GateGroup.add(l2Road, l2Sidewalk, l2SchoolWall, l2PillarL, l2PillarR, l2SchoolSign, l2Moto);
+
+// L2 Hallway Group (S3: glass windows, bulletin board, long bench)
+const l2HallGroup = new THREE.Group();
+const hFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.35 }));
+hFloor.rotation.x = -Math.PI / 2; hFloor.receiveShadow = true;
+const hBack = new THREE.Mesh(new THREE.BoxGeometry(14, 4.4, 0.25), new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.9 }));
+hBack.position.set(0, 2.2, -2.8); hBack.receiveShadow = true;
+// Classroom door + Bulletin board with fluttering notice paper
+const hDoor = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.35, 0.12), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.75 }));
+hDoor.position.set(1.1, 1.18, -2.62);
+const hBoard = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.92, 0.08), new THREE.MeshStandardMaterial({ color: '#92400E', roughness: 0.8 }));
+hBoard.position.set(-1.35, 1.85, -2.62);
+const hNoticePaper = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.56), new THREE.MeshStandardMaterial({ color: '#fef9c3', side: THREE.DoubleSide }));
+hNoticePaper.position.set(-1.35, 1.85, -2.56);
+// Glass window + long wooden bench
+const hWindow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.25), new THREE.MeshBasicMaterial({ color: '#bae6fd' }));
+hWindow.position.set(-3.1, 2.0, -2.64);
+const hBench = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.45, 0.52), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.78 }));
+hBench.position.set(-1.35, 0.225, -2.1); hBench.castShadow = true;
+const hSunPatch = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.2), new THREE.MeshBasicMaterial({ color: '#fef08a', transparent: true, opacity: 0.22 }));
+hSunPatch.rotation.x = -Math.PI / 2; hSunPatch.position.set(-2.6, 0.01, -0.8);
+// Ayah's held moss-green Bogo helmet for S3
+const hAyahHelm = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshStandardMaterial({ color: '#5E6B4A', roughness: 0.45 }));
+l2HallGroup.add(hFloor, hBack, hDoor, hBoard, hNoticePaper, hWindow, hBench, hSunPatch, hAyahHelm);
+L2.add(l2GateGroup, l2HallGroup);
+
+// ============================================================================
+// L3: RUMAH KECIL (Ruang Tamu S4 + Teras Malam S5-S6 + Teras Sore S9)
+// ============================================================================
+const l3Living = new THREE.Group();
+const lrFloor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: '#9ca3af', roughness: 0.82 }));
+lrFloor.rotation.x = -Math.PI / 2; lrFloor.receiveShadow = true;
+const lrWall = new THREE.Mesh(new THREE.BoxGeometry(10, 4.8, 0.25), new THREE.MeshStandardMaterial({ color: '#D7C9A8', roughness: 0.92 }));
+lrWall.position.set(0, 2.4, -2.6); lrWall.receiveShadow = true;
+// Worn sofa + small side table + rice wrap + spinning small fan + 2700K bulb + moths
+const lrSofa = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.78, 0.92), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.85 }));
+lrSofa.position.set(-0.75, 0.39, -1.65); lrSofa.castShadow = true;
+const lrTable = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.48, 0.62), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.8 }));
+lrTable.position.set(-0.75, 0.24, -0.65); lrTable.castShadow = true;
+const lrRice = makeRiceWrap3D(true);
+lrRice.position.set(-0.75, 0.49, -0.65);
+const lrFanGroup = new THREE.Group();
+lrFanGroup.position.set(1.55, 1.35, -1.9);
+const lrFanStand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.14, 1.35, 10), new THREE.MeshStandardMaterial({ color: '#475569' }));
+lrFanStand.position.y = -0.675;
+const lrFanBlades = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.08, 0.04), new THREE.MeshStandardMaterial({ color: '#38bdf8' }));
+const lrFanBlades2 = lrFanBlades.clone(); lrFanBlades2.rotation.z = Math.PI / 2;
+const lrFanHead = new THREE.Group(); lrFanHead.add(lrFanBlades, lrFanBlades2);
+lrFanGroup.add(lrFanStand, lrFanHead);
+const lrBulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), new THREE.MeshBasicMaterial({ color: '#fde68a' }));
+lrBulb.position.set(0, 3.05, -1.2);
+const lrMoths = [];
+for (let i = 0; i < 3; i++) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), new THREE.MeshBasicMaterial({ color: '#fef9c3' }));
+  l3Living.add(m); lrMoths.push(m);
+}
+l3Living.add(lrFloor, lrWall, lrSofa, lrTable, lrRice, lrFanGroup, lrBulb);
+
+// L3 Porch (Teras: dingklik, half-open wooden door, 2700K porch light, plant pots, props)
+const l3Porch = new THREE.Group();
+const lpFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: '#6b7280', roughness: 0.88 }));
+lpFloor.rotation.x = -Math.PI / 2; lpFloor.receiveShadow = true;
+const lpWall = new THREE.Mesh(new THREE.BoxGeometry(10, 4.6, 0.25), new THREE.MeshStandardMaterial({ color: '#D7C9A8', roughness: 0.92 }));
+lpWall.position.set(0, 2.3, -2.4); lpWall.receiveShadow = true;
+// Half-open wooden door on left ("pintu kayu setengah terbuka")
+const lpDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.3, 0.28), new THREE.MeshStandardMaterial({ color: '#451a03' }));
+lpDoorFrame.position.set(-1.35, 1.15, -2.36);
+const lpDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.12, 2.2, 0.08), new THREE.MeshStandardMaterial({ color: '#7c4a21', roughness: 0.78 }));
+lpDoorLeaf.position.set(-0.95, 1.12, -2.05); lpDoorLeaf.rotation.y = 0.72;
+// Wooden stool ("dingklik") + plant pot + porch bulb
+const lpDingklik = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.42, 0.50), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.82 }));
+lpDingklik.position.set(0.65, 0.21, -1.1); lpDingklik.castShadow = true;
+const lpPot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.34, 12), new THREE.MeshStandardMaterial({ color: '#9a3412', roughness: 0.85 }));
+lpPot.position.set(1.75, 0.17, -1.55);
+const lpPlant = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.55, 8), new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.8 }));
+lpPlant.position.set(1.75, 0.58, -1.55);
+const lpBulb = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), new THREE.MeshBasicMaterial({ color: '#fde68a' }));
+lpBulb.position.set(0.2, 2.75, -1.8);
+// Duct tape roll + standalone old shoe insert (S5)
+const lpTapeRoll = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 8, 16), new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.4 }));
+lpTapeRoll.rotation.x = Math.PI / 2;
+const lpOldShoeInsert = makeShoeProp3D('old');
+lpOldShoeInsert.visible = false;
+// Notebook 3D (small on stool + large S6 insert with yellow marker!)
+const lpNotebookSmall = makeNotebook3D().group;
+lpNotebookSmall.scale.setScalar(0.32);
+const lpNotebookInsert = makeNotebook3D();
+lpNotebookInsert.group.visible = false;
+const l3MarkerS6 = makeYellowMarker3D();
+l3MarkerS6.visible = false;
+lpNotebookInsert.group.add(l3MarkerS6);
+// Shoebox 3D (held & S9 insert with yellow marker + shiny new shoe inside!)
+const lpShoeBoxSmall = makeShoeBox3D();
+const lpShoeBoxInsert = makeShoeBox3D();
+lpShoeBoxInsert.group.visible = false;
+const lpNewShoeInside = makeShoeProp3D('new');
+lpNewShoeInside.scale.setScalar(0.75);
+lpNewShoeInside.position.set(0, 0.16, 0);
+lpShoeBoxInsert.group.add(lpNewShoeInside);
+const l3MarkerS9 = makeYellowMarker3D();
+l3MarkerS9.visible = false;
+lpShoeBoxInsert.group.add(l3MarkerS9);
+// Porch moths (secondary motion)
+const lpMoths = [];
+for (let i = 0; i < 3; i++) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), new THREE.MeshBasicMaterial({ color: '#fef9c3' }));
+  l3Porch.add(m); lpMoths.push(m);
+}
+l3Porch.add(
+  lpFloor, lpWall, lpDoorFrame, lpDoorLeaf, lpDingklik, lpPot, lpPlant, lpBulb,
+  lpTapeRoll, lpOldShoeInsert, lpNotebookSmall, lpNotebookInsert.group,
+  lpShoeBoxSmall.group, lpShoeBoxInsert.group
+);
+L3.add(l3Living, l3Porch);
+
+// ============================================================================
+// HUD: TOPIC LABELS (G9) & DIALOGUE BUBBLES (G10)
+// ============================================================================
+const ICONS = {
+  alert: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  book:  `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5z"/><path d="M8 9h7M8 13h5"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.5-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg>`,
+  star:  `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.2 6.8.9-5 4.7 1.3 6.8L12 17.3 6 20.6l1.3-6.8-5-4.7 6.8-.9z"/></svg>`,
+};
+
+const TOPIC_ITEMS = [
+  { s: 2.02,  e: 4.95,  cls: 'red',    icon: 'alert', text: 'TURUN JAUH DARI GERBANG' },
+  { s: 5.50,  e: 12.90, cls: 'blue',   icon: 'clock', text: 'OJEK PANGKALAN' },
+  { s: 9.00,  e: 12.90, cls: 'blue',   icon: 'clock', text: 'TUJUH HARI SEMINGGU' },
+  { s: 14.00, e: 21.90, cls: 'red',    icon: 'alert', text: 'BIMA MALU' },
+  { s: 17.00, e: 21.90, cls: 'red',    icon: 'alert', text: 'DITERTAWAKAN TEMAN' },
+  { s: 23.00, e: 30.90, cls: 'red',    icon: 'alert', text: 'BIMA MELEDAK' },
+  { s: 31.50, e: 39.90, cls: 'red',    icon: 'alert', text: 'SEPATU DITAMBAL LAKBAN' },
+  { s: 36.00, e: 39.90, cls: 'blue',   icon: 'clock', text: 'EMPAT TAHUN' },
+  { s: 40.50, e: 48.90, cls: 'blue',   icon: 'book',  text: 'CATATAN HARIAN AYAH' },
+  { s: 45.00, e: 48.90, cls: 'red',    icon: 'alert', text: 'SEPATU AYAH: NANTI DULU' },
+  { s: 49.50, e: 56.90, cls: 'blue',   icon: 'clock', text: 'TENGAH MALAM' },
+  { s: 50.00, e: 56.90, cls: 'red',    icon: 'alert', text: 'TIDUR DI ATAS MOTOR' },
+  { s: 58.00, e: 64.90, cls: 'green',  icon: 'heart', text: 'AYAH TAK PERNAH MARAH' },
+  { s: 65.50, e: 71.90, cls: 'green',  icon: 'heart', text: 'DARI UANG JAJAN SENDIRI' },
+  { s: 72.50, e: 77.90, cls: 'green',  icon: 'star',  text: 'TURUN TEPAT DI GERBANG' },
+  { s: 78.30, e: 82.00, cls: 'orange', icon: 'heart', text: 'AYAH JARANG BILANG LELAH' },
+  { s: 79.50, e: 82.00, cls: 'orange', icon: 'star',  text: 'BILANG TERIMA KASIH HARI INI' },
+];
+
+const BUBBLE_SCHEDULE = [
+  { s: 16.20, e: 18.80, target: 'rafi', msg: 'BAPAKMU TUKANG OJEK YA?' },
+  { s: 25.20, e: 27.80, target: 'bima', msg: 'AYAH BIKIN BIMA MALU!' },
+  { s: 28.20, e: 30.80, target: 'ayah', msg: 'MAAF, NAK...' },
+  { s: 59.20, e: 61.10, target: 'ayah', msg: 'LHO, BIMA? KOK DI SINI?' },
+  { s: 61.15, e: 62.95, target: 'bima', msg: 'MAAFIN BIMA, YAH...' },
+  { s: 74.50, e: 77.50, target: 'bima', msg: 'TERIMA KASIH, AYAH!' },
+];
+
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+function setLoc(loc) {
+  L1.visible = loc === 'L1';
+  L2.visible = loc === 'L2';
+  L3.visible = loc === 'L3';
+}
+function attachTo(parent, chars) {
+  [ayah, bima, rafi].forEach((c) => {
+    c.root.visible = chars.includes(c);
+    if (c.root.parent !== parent) parent.add(c.root);
+    c.root.rotation.set(0, 0, 0);
+    c.root.scale.setScalar(1);
+    c.headPivot.rotation.set(0, 0, 0);
+    c.armL.rotation.set(0, 0, 0);
+    c.armR.rotation.set(0, 0, 0);
+  });
+}
+
+// Deterministic G16 Rain Streak Renderer (<= 20% density over face box!)
+function drawRainOverlay(t, intensity, faceBox) {
+  rainCtx.clearRect(0, 0, W, H);
+  if (intensity <= 0.01) { rainCv.style.opacity = '0'; return; }
+  rainCv.style.opacity = '1';
+  rainCtx.strokeStyle = `rgba(219, 234, 254, ${0.32 * intensity})`;
+  rainCtx.lineWidth = 2.2;
+  rainCtx.lineCap = 'round';
+  for (let i = 0; i < 68; i++) {
+    const seedX = ((i * 197 + 43) % 1080);
+    const speed = 1350 + (i % 5) * 140;
+    const len = 36 + (i % 4) * 14;
+    const y = ((i * 251 + t * speed) % (H + 120)) - 60;
+    const x = seedX - y * 0.08 + Math.floor(y / H) * 40;
+    const rx = ((x % W) + W) % W;
+    // Keep rain sparse over focus character face (G16 <= 20% density on face!)
+    if (faceBox && rx >= faceBox.x - 10 && rx <= faceBox.x + faceBox.w + 10 && y >= faceBox.y - 10 && y <= faceBox.y + faceBox.h + 10) {
+      if (i % 6 !== 0) continue;
+    }
+    rainCtx.beginPath();
+    rainCtx.moveTo(rx, y);
+    rainCtx.lineTo(rx - 7, y + len);
+    rainCtx.stroke();
+  }
+}
+
+let activeFocusChar = ayah;
+let currentShotNum = 1;
+
+function getShotAt(t) {
+  for (let i = 1; i <= 11; i++) {
+    const b = S[String(i)];
+    if (t >= b.start && t < b.end) return i;
+  }
+  return 11;
+}
+
+function renderSceneOnly(t, forceShot = null) {
+  const shotNum = forceShot || getShotAt(t);
+  currentShotNum = shotNum;
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+  const eu = easeInOut(u);
+
+  // Reset shot-specific props
+  l1BoardInsert.group.visible = false;
+  l1MarkerS2.visible = false;
+  l1Rice.visible = false;
+  l1RiceClosed.visible = false;
+  l1Umbrella.visible = false;
+  l2GateGroup.visible = false;
+  l2HallGroup.visible = false;
+  l3Living.visible = false;
+  l3Porch.visible = false;
+  lpOldShoeInsert.visible = false;
+  lpNotebookSmall.visible = false;
+  lpNotebookInsert.group.visible = false;
+  l3MarkerS6.visible = false;
+  lpShoeBoxSmall.group.visible = false;
+  lpShoeBoxInsert.group.visible = false;
+  l3MarkerS9.visible = false;
+  lpTapeRoll.visible = false;
+  moonRim.intensity = 0.85;
+  localPoint.intensity = 0;
+
+  // ==========================================================================
+  // SHOT 1 (0.0–5.0s | hook | W | L2 50m from school gate "SMA NUSA BAKTI")
+  // ==========================================================================
+  if (shotNum === 1) {
+    setLoc('L2');
+    l2GateGroup.visible = true;
+    attachTo(L2, [ayah, bima]);
+    activeFocusChar = bima;
+    scene.background.set('#a3cbe8');
+    scene.fog.color.set('#a3cbe8'); scene.fog.near = 20; scene.fog.far = 55;
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.88;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.45; keyLight.position.set(5, 9, 6);
+
+    // Motorbike stopped 50m from gate on left third; gate with "SMA NUSA BAKTI" intact on right third!
+    l2Moto.position.set(-1.15, 0, 0.25);
+    l2Moto.rotation.y = 0.25;
+
+    ayah.setBody({ view: 'three_quarter', newShoes: false, sit: true });
+    ayah.setArmOutfit('#8E959C', false);
+    ayah.setFace('senyum_tipis', 0, 'three_quarter', 0.4, true);
+    ayah.root.position.set(-1.22, 0.16, 0.35);
+    ayah.headPivot.rotation.z = Math.sin(u * Math.PI * 2) * 0.08; // gentle nod
+    ayah.armR.rotation.z = 0.35 + Math.sin(u * Math.PI * 3) * 0.22; // adjusting helmet!
+
+    bima.setBody({ costume: 'school', view: 'three_quarter' });
+    bima.setArmOutfit('#F8FAFC', true);
+    bima.setFace('sedih', 0, 'three_quarter', -0.4);
+    bima.root.position.set(lerp(-0.92, -0.25, Math.min(1, u * 1.6)), 0, lerp(0.42, 0.62, u));
+    bima.headPivot.rotation.z = Math.sin(u * Math.PI * 4) * 0.12; // looking left-right anxiously
+    bima.armL.rotation.z = -1.25 + Math.sin(u * Math.PI * 5) * 0.38; // waving Ayah away outward to the left!
+
+    // Secondary motion: falling dry leaves + morning dust
+    l2Leaves.forEach((lf, idx) => {
+      lf.position.set(-2.2 + idx * 0.9 + Math.sin(t * 1.4 + idx) * 0.25, 2.8 - ((t * 0.55 + idx * 0.4) % 2.7), -1.0 + (idx % 2));
+      lf.rotation.set(t + idx, t * 0.7, idx);
+    });
+
+    // Camera: slow dolly-in 8% + crane-down 4% (MATCH CUT template for S10!)
+    camera.fov = 44;
+    camera.position.set(0.05, lerp(2.25, 2.02, eu), lerp(9.35, 8.60, eu));
+    camTarget.set(0.05, 1.48, -1.2);
+  }
+
+  // ==========================================================================
+  // SHOT 2 (5.0–13.0s | turn flashback | W -> I -> M | L1 Pos Ojek Subuh 04.30)
+  // ==========================================================================
+  else if (shotNum === 2) {
+    setLoc('L1');
+    activeFocusChar = ayah;
+    scene.background.set('#131b2e');
+    scene.fog.color.set('#131b2e'); scene.fog.near = 14; scene.fog.far = 40;
+    ambLight.color.set('#93c5fd'); ambLight.intensity = 0.58;
+    keyLight.color.set('#bfdbfe'); keyLight.intensity = 0.92; keyLight.position.set(-4, 7, 5);
+    moonRim.intensity = 1.05;
+    localPoint.color.set('#fef08a'); localPoint.position.set(1.3, 2.5, -1.5);
+    localPoint.intensity = 2.6 + Math.sin(t * 28) * 0.18; // flickering neon secondary motion!
+
+    // Secondary motion: mosquitoes around neon + exhaust steam
+    l1Bugs.forEach((b, i) => {
+      b.position.set(1.3 + Math.cos(t * 4.5 + i) * 0.5, 2.55 + Math.sin(t * 6 + i) * 0.18, -1.7 + Math.sin(t * 3.5 + i) * 0.25);
+    });
+    l1ExhaustPuffs.forEach((p, i) => {
+      const cyc = (t * 0.9 + i * 0.25) % 1;
+      p.position.set(-1.95 - cyc * 0.45, 0.30 + cyc * 0.55, 0.25);
+      p.scale.setScalar(0.7 + cyc * 1.4);
+    });
+
+    if (t < 7.5) {
+      // 5.0–7.5s W: Pos ojek on right third, Ayah starting motorbike on left third, truck-right 6%
+      const wP = easeInOut(clamp01((t - 5.0) / 2.5));
+      attachTo(L1, [ayah]);
+      l1Moto.visible = true;
+      l1Moto.position.set(-1.15, 0, 0.15); l1Moto.rotation.y = 0.15;
+      ayah.setBody({ view: 'three_quarter', newShoes: false, sit: false });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('netral', 0, 'three_quarter', 0.3, true);
+      ayah.root.position.set(-1.35, 0, 0.48);
+      ayah.armR.rotation.z = 0.65 + Math.sin(t * 9) * 0.12; // gripping handlebar
+      ayah.headPivot.rotation.z = Math.sin(t * 3.5) * 0.05;
+      camera.fov = 44;
+      camera.position.set(lerp(-0.25, 0.18, wP), 1.72, 7.65);
+      camTarget.set(lerp(0.15, 0.35, wP), 1.32, -0.8);
+    } else if (t < 10.5) {
+      // 7.5–10.5s I: Schedule board "NARIK / 04.30 - 22.00 / SETIAP HARI" 100% intact inside frame (>= 35% width)
+      attachTo(L1, []);
+      l1Moto.visible = false;
+      l1BoardInsert.group.visible = true;
+      l1BoardInsert.group.position.set(0, 1.45, 2.45);
+      l1BoardInsert.group.rotation.set(0, 0, 0);
+      const mp = clamp01((t - 8.2) / 1.2);
+      l1BoardInsert.updateCircle(mp);
+      l1MarkerS2.visible = t >= 8.15 && t <= 9.55;
+      if (l1MarkerS2.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        l1MarkerS2.position.set(Math.cos(ang) * 0.56, Math.sin(ang) * 0.12 + 0.02, 0.12);
+      }
+      const iP = easeInOut(clamp01((t - 7.5) / 3.0));
+      camera.fov = 40;
+      camera.position.set(0, 1.48, lerp(6.65, 6.25, iP));
+      camTarget.set(0, 1.45, 2.45);
+    } else {
+      // 10.5–13.0s M: Ayah sitting on bench eating cold rice wrap, glancing at watch, rising & tightening helmet strap
+      const mP = easeInOut(clamp01((t - 10.5) / 2.5));
+      attachTo(L1, [ayah]);
+      l1Moto.visible = true; l1Moto.position.set(-1.35, 0, -0.35);
+      l1Rice.visible = true; l1Rice.position.set(1.05, 0.56, -1.65);
+      ayah.setBody({ view: 'front', newShoes: false, sit: mP < 0.65 });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('netral', 0, 'front', mP > 0.45 ? -0.4 : 0, true);
+      ayah.root.position.set(1.30, lerp(0.05, 0.12, Math.max(0, mP - 0.65) * 2.8), -1.55);
+      ayah.armR.rotation.z = mP < 0.45 ? -1.15 + Math.sin(t * 8) * 0.22 : -1.55;
+      ayah.armL.rotation.z = 0.75; // glancing at wrist watch
+      camera.fov = 42;
+      camera.position.set(1.30, 1.55, lerp(2.55, 2.25, mP));
+      camTarget.set(1.30, 1.25, -1.55);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 3 (13.0–22.0s | proof 1 | W -> M -> M | L2 Lorong Sekolah Siang)
+  // ==========================================================================
+  else if (shotNum === 3) {
+    setLoc('L2');
+    l2HallGroup.visible = true;
+    attachTo(L2, [ayah, bima, rafi]);
+    activeFocusChar = bima;
+    scene.background.set('#dbeafe');
+    scene.fog.color.set('#dbeafe'); scene.fog.near = 18; scene.fog.far = 45;
+    ambLight.color.set('#ffffff'); ambLight.intensity = 0.92;
+    keyLight.color.set('#fff7ed'); keyLight.intensity = 1.40; keyLight.position.set(-4, 7, 5);
+
+    // Secondary motion: notice board fluttering + window sun patch shifting
+    hNoticePaper.rotation.y = Math.sin(t * 4.2) * 0.14;
+    hSunPatch.position.x = -2.6 + Math.sin(t * 0.8) * 0.15;
+
+    bima.setBody({ costume: 'school', view: 'front' });
+    bima.setArmOutfit('#F8FAFC', true);
+    rafi.setBody({ view: 'front' });
+    rafi.setArmOutfit('#F8FAFC', true);
+
+    if (t < 16.0) {
+      // 13.0–16.0s W: Ayah walks in holding helmet, yellow towel, duct-taped shoes; Bima & Rafi at door
+      const wP = easeInOut(clamp01((t - 13.0) / 3.0));
+      ayah.setBody({ view: 'three_quarter', newShoes: false });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('senyum_tipis', 0, 'three_quarter', 0.4, false);
+      ayah.root.position.set(lerp(-2.45, -0.85, wP), Math.abs(Math.sin(t * 7)) * 0.04, -0.35);
+      ayah.armL.rotation.z = 0.55;
+      hAyahHelm.visible = true;
+      hAyahHelm.position.set(ayah.root.position.x - 0.34, 0.82, -0.25);
+
+      bima.setFace('sedih', 0, 'front', -0.4);
+      bima.root.position.set(0.45, 0, -1.15);
+      rafi.setFace('netral', 0, 'front', -0.4);
+      rafi.root.position.set(1.25, 0, -1.25);
+
+      camera.fov = 44;
+      camera.position.set(lerp(-0.6, 0.0, wP), 1.58, 6.45);
+      camTarget.set(lerp(-0.5, 0.05, wP), 1.25, -0.8);
+    } else if (t < 19.0) {
+      // 16.0–19.0s M: Ayah wipes hand on trousers then extends 5-finger hand to Rafi; Rafi smirks at shoes
+      const m1 = easeInOut(clamp01((t - 16.0) / 3.0));
+      ayah.setBody({ view: 'three_quarter', newShoes: false });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('senyum_tipis', 0, 'three_quarter', 0.5, false);
+      ayah.root.position.set(-0.78, 0, -0.45);
+      ayah.armR.rotation.z = m1 < 0.38 ? -0.25 + Math.sin(t * 14) * 0.15 : lerp(-0.25, 1.15, (m1 - 0.38) / 0.62);
+      hAyahHelm.visible = true; hAyahHelm.position.set(-1.12, 0.82, -0.35);
+
+      bima.setFace('sedih', 0, 'front', 0);
+      bima.root.position.set(0.05, 0, -1.25);
+      rafi.setFace('senyum_tipis', 0, 'three_quarter', -0.5);
+      rafi.root.position.set(0.95, 0, -0.65);
+      rafi.headPivot.rotation.z = -0.10;
+
+      camera.fov = 42;
+      camera.position.set(0.15, 1.62, lerp(3.95, 3.75, m1));
+      camTarget.set(0.12, 1.48, -0.65);
+    } else {
+      // 19.0–22.0s M two-shot: Bima bows head squeezing blue backpack strap; Ayah smiles calmly & pats Bima's shoulder
+      const m2 = easeInOut(clamp01((t - 19.0) / 3.0));
+      ayah.setBody({ view: 'three_quarter', newShoes: false });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('senyum_tipis', 0, 'three_quarter', 0.5, false);
+      ayah.root.position.set(-0.55, 0, -0.55);
+      ayah.armR.rotation.z = -1.25 + Math.sin(t * 5) * 0.08; // patting Bima's shoulder gently!
+      hAyahHelm.visible = true; hAyahHelm.position.set(-0.90, 0.82, -0.45);
+
+      bima.setFace('sedih', 0, 'front', 0);
+      bima.root.position.set(0.32, 0, -0.55);
+      bima.headPivot.rotation.z = lerp(0.05, 0.16, m2); // bowing head
+      bima.armL.rotation.z = 0.72 + Math.sin(t * 10) * 0.08; // squeezing backpack strap!
+      rafi.root.position.set(1.45, 0, -1.55);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.52, lerp(3.30, 3.05, m2));
+      camTarget.set(-0.08, 1.24, -0.55);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 4 (22.0–31.0s | turn | W -> M -> M | L3 Ruang Tamu Malam)
+  // ==========================================================================
+  else if (shotNum === 4) {
+    setLoc('L3');
+    l3Living.visible = true;
+    attachTo(L3, [ayah, bima]);
+    scene.background.set('#1e1b18');
+    scene.fog.color.set('#1e1b18'); scene.fog.near = 10; scene.fog.far = 28;
+    ambLight.color.set('#fde68a'); ambLight.intensity = 0.72;
+    keyLight.color.set('#fcd34d'); keyLight.intensity = 1.15; keyLight.position.set(2, 6, 4);
+    localPoint.color.set('#ffcf70'); localPoint.position.set(0, 2.8, -0.8); localPoint.intensity = 2.8;
+
+    // Secondary motion: fan spinning + moths circling 2700K bulb
+    lrFanHead.rotation.z = t * 14.0;
+    lrMoths.forEach((m, i) => {
+      m.position.set(Math.cos(t * 5 + i * 2) * 0.35, 3.0 + Math.sin(t * 7 + i) * 0.08, -1.2 + Math.sin(t * 5 + i * 2) * 0.35);
+    });
+
+    bima.setBody({ costume: 'home', view: 'front' });
+    bima.setArmOutfit('#8EC5FF', true);
+    ayah.setBody({ view: 'front', newShoes: false, sit: true });
+    ayah.setArmOutfit('#8E959C', false);
+
+    if (t < 25.0) {
+      // 22.0–25.0s W: Ayah seated on sofa eating cold rice wrap, Bima standing right third fists clenched
+      const wP = easeInOut(clamp01((t - 22.0) / 3.0));
+      activeFocusChar = bima;
+      ayah.setFace('netral', 0, 'front', 0.3, false);
+      ayah.root.position.set(-0.78, 0.02, -1.35);
+      ayah.armR.rotation.z = -1.25 + Math.sin(t * 4) * 0.15;
+      bima.setFace('sedih', 0, 'three_quarter', -0.5);
+      bima.root.position.set(0.85, 0, -0.85);
+      bima.armL.rotation.z = -0.25 - Math.sin(t * 9) * 0.06;
+      bima.armR.rotation.z = 0.25 + Math.sin(t * 9) * 0.06;
+
+      camera.fov = 44;
+      camera.position.set(0.05, 1.55, lerp(6.65, 6.25, wP));
+      camTarget.set(0.05, 1.15, -1.0);
+    } else if (t < 28.0) {
+      // 25.0–28.0s M: Bima pointing at Ayah, shoulders heaving ("AYAH BIKIN BIMA MALU!")
+      const m1 = easeInOut(clamp01((t - 25.0) / 3.0));
+      activeFocusChar = bima;
+      ayah.setFace('sedih', 0, 'front', 0.3, false);
+      ayah.root.position.set(-0.85, 0.02, -1.35);
+      bima.setFace('kaget', 0, 'three_quarter', -0.4);
+      bima.root.position.set(0.65, Math.abs(Math.sin(t * 6)) * 0.035, -0.75);
+      bima.armL.rotation.z = -1.48; // pointing left toward Ayah cleanly without crossing chest!
+      camera.fov = 42;
+      camera.position.set(0.65, 1.62, lerp(3.45, 3.25, m1));
+      camTarget.set(0.55, 1.42, -0.75);
+    } else {
+      // 28.0–31.0s M: Ayah sets spoon down slowly, bows head, smiles tiredly ("MAAF, NAK...") & resumes eating
+      const m2 = easeInOut(clamp01((t - 28.0) / 3.0));
+      activeFocusChar = ayah;
+      ayah.setFace('senyum_tipis', 0, 'front', 0.1, false);
+      ayah.root.position.set(-0.78, 0.02, -1.35);
+      ayah.headPivot.rotation.z = Math.sin(m2 * Math.PI) * 0.14;
+      ayah.armR.rotation.z = m2 < 0.55 ? lerp(-1.3, 0.25, m2 / 0.55) : lerp(0.25, -1.35, (m2 - 0.55) / 0.45);
+      bima.root.position.set(1.45, 0, -0.85);
+
+      camera.fov = 42;
+      camera.position.set(-0.78, 1.55, lerp(2.75, 2.55, m2));
+      camTarget.set(-0.78, 1.25, -1.35);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 5 (31.0–40.0s | proof 2 | W -> M -> I | L3 Teras Malam)
+  // ==========================================================================
+  else if (shotNum === 5) {
+    setLoc('L3');
+    l3Porch.visible = true;
+    attachTo(L3, [ayah, bima]);
+    scene.background.set('#0e1424');
+    scene.fog.color.set('#0e1424'); scene.fog.near = 10; scene.fog.far = 30;
+    ambLight.color.set('#cbd5e1'); ambLight.intensity = 0.62;
+    keyLight.color.set('#ffe4b5'); keyLight.intensity = 1.05; keyLight.position.set(2, 6, 4);
+    moonRim.intensity = 1.15;
+    localPoint.color.set('#ffcf70'); localPoint.position.set(0.2, 2.7, -1.5); localPoint.intensity = 2.6;
+
+    // Secondary motion: porch moths + subtle swaying porch light shadow
+    lpMoths.forEach((m, i) => {
+      m.position.set(0.2 + Math.cos(t * 4.5 + i * 2) * 0.3, 2.72 + Math.sin(t * 6 + i) * 0.08, -1.8 + Math.sin(t * 4.5 + i * 2) * 0.3);
+    });
+    localPoint.position.x = 0.2 + Math.sin(t * 2.1) * 0.14;
+
+    bima.setBody({ costume: 'home', view: 'three_quarter' });
+    bima.setArmOutfit('#8EC5FF', true);
+    ayah.setBody({ view: 'three_quarter', newShoes: false, sit: true });
+    ayah.setArmOutfit('#8E959C', false);
+
+    if (t < 34.0) {
+      // 31.0–34.0s W: Bima peeking from half-open door (left third), Ayah on stool taping shoe (right third)
+      const wP = easeInOut(clamp01((t - 31.0) / 3.0));
+      activeFocusChar = ayah;
+      bima.setFace('kaget', 0, 'three_quarter', 0.4);
+      bima.root.position.set(-1.35, 0, -1.78);
+      bima.armR.rotation.z = 0.55;
+
+      ayah.setFace('netral', 0, 'three_quarter', -0.2, false);
+      ayah.root.position.set(0.75, -0.14, -0.82);
+      ayah.headPivot.rotation.z = -0.14;
+      ayah.armL.rotation.z = 0.25 + Math.sin(t * 8) * 0.12;
+      ayah.armR.rotation.z = -0.25 - Math.sin(t * 8) * 0.12;
+      lpTapeRoll.visible = true; lpTapeRoll.position.set(0.75, 0.38, -0.70);
+
+      camera.fov = 44;
+      camera.position.set(-0.22, 1.58, lerp(6.65, 6.15, wP));
+      camTarget.set(-0.20, 1.18, -1.2);
+    } else if (t < 37.0) {
+      // 34.0–37.0s M: Ayah massaging calf with oil, slight wince & sigh; Bima's face lit in background!
+      const mP = easeInOut(clamp01((t - 34.0) / 3.0));
+      activeFocusChar = ayah;
+      bima.setFace('sedih', 0, 'front', 0.2);
+      bima.root.position.set(-0.85, 0, -1.85);
+
+      ayah.setFace('sedih', 0, 'three_quarter', 0, false);
+      ayah.root.position.set(0.65, -0.14, -0.82);
+      ayah.armL.rotation.z = 0.30 + Math.sin(t * 7) * 0.15;
+      ayah.armR.rotation.z = -0.30 - Math.sin(t * 7) * 0.15;
+      ayah.headPivot.rotation.z = Math.sin(mP * Math.PI) * 0.08;
+
+      camera.fov = 42;
+      camera.position.set(0.25, 1.48, lerp(3.05, 2.85, mP));
+      camTarget.set(0.15, 1.25, -1.2);
+    } else {
+      // 37.0–40.0s I: Insert Ayah's old black shoe (layered silver duct tape, gaping sole, loose threads), push-in 10%
+      const iP = easeInOut(clamp01((t - 37.0) / 3.0));
+      attachTo(L3, []);
+      activeFocusChar = null;
+      lpOldShoeInsert.visible = true;
+      lpOldShoeInsert.scale.setScalar(1.45);
+      lpOldShoeInsert.position.set(0, 0.92, 2.2);
+      lpOldShoeInsert.rotation.set(0.28, -0.45 + Math.sin(t * 1.2) * 0.04, 0);
+      localPoint.position.set(0.4, 2.2, 2.8); localPoint.intensity = 2.8;
+
+      camera.fov = 38;
+      camera.position.set(0, 1.15, lerp(4.10, 3.69, iP));
+      camTarget.set(0, 1.05, 2.2);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 6 (40.0–49.0s | proof 3 | M -> I -> M | L3 Teras Malam)
+  // ==========================================================================
+  else if (shotNum === 6) {
+    setLoc('L3');
+    l3Porch.visible = true;
+    scene.background.set('#0e1424');
+    scene.fog.color.set('#0e1424'); scene.fog.near = 10; scene.fog.far = 30;
+    ambLight.color.set('#cbd5e1'); ambLight.intensity = 0.65;
+    keyLight.color.set('#ffe4b5'); keyLight.intensity = 1.08; keyLight.position.set(2, 6, 4);
+    moonRim.intensity = 1.25;
+    localPoint.color.set('#ffcf70'); localPoint.position.set(0.2, 2.7, -1.5); localPoint.intensity = 2.7;
+
+    lpMoths.forEach((m, i) => {
+      m.position.set(0.2 + Math.cos(t * 4.5 + i * 2) * 0.3, 2.72 + Math.sin(t * 6 + i) * 0.08, -1.8 + Math.sin(t * 4.5 + i * 2) * 0.3);
+    });
+
+    bima.setBody({ costume: 'home', view: 'front' });
+    bima.setArmOutfit('#8EC5FF', true);
+    ayah.setBody({ view: 'three_quarter', newShoes: false });
+    ayah.setArmOutfit('#8E959C', false);
+
+    if (t < 42.5) {
+      // 40.0–42.5s M: Ayah walks inside, Bima steps out, picks up dull-blue notebook from stool & opens it
+      const m1 = easeInOut(clamp01((t - 40.0) / 2.5));
+      attachTo(L3, [ayah, bima]);
+      activeFocusChar = bima;
+      ayah.setFace('netral', 0, 'three_quarter', -0.4, false);
+      ayah.root.position.set(lerp(0.6, -1.35, m1), 0, lerp(-1.1, -2.0, m1));
+      ayah.root.scale.setScalar(lerp(1.0, 0.85, m1));
+
+      bima.setFace('sedih', 0, 'three_quarter', 0.3);
+      bima.root.position.set(lerp(-0.9, 0.25, m1), 0, lerp(-1.55, -0.95, m1));
+      bima.armL.rotation.z = 0.95; bima.armR.rotation.z = -0.95; // holding notebook open
+      lpNotebookSmall.visible = true;
+      lpNotebookSmall.position.set(lerp(0.65, 0.25, m1), lerp(0.48, 0.96, m1), lerp(-1.05, -0.68, m1));
+      lpNotebookSmall.rotation.x = -0.35;
+
+      camera.fov = 42;
+      camera.position.set(0.15, 1.52, lerp(2.55, 2.40, m1));
+      camTarget.set(0.15, 1.24, -1.0);
+    } else if (t < 46.5) {
+      // 42.5–46.5s I: Notebook page 100% intact inside frame (>= 35% width), hold 4.0s, yellow marker underlines "NANTI DULU" at 44.0-45.3s!
+      const iP = easeInOut(clamp01((t - 42.5) / 4.0));
+      attachTo(L3, []);
+      activeFocusChar = null;
+      lpNotebookInsert.group.visible = true;
+      lpNotebookInsert.group.position.set(0, 1.45, 2.35);
+      lpNotebookInsert.group.rotation.set(0, Math.sin(t * 2.5) * 0.025, 0);
+      const mp = clamp01((t - 44.0) / 1.3);
+      lpNotebookInsert.updateUnderline(mp);
+      l3MarkerS6.visible = t >= 43.95 && t <= 45.45;
+      if (l3MarkerS6.visible) {
+        l3MarkerS6.position.set(lerp(-0.42, 0.14, mp), -0.26, 0.14);
+      }
+      localPoint.position.set(0.3, 2.2, 3.0); localPoint.intensity = 2.6;
+
+      camera.fov = 40;
+      camera.position.set(0, 1.48, lerp(5.45, 5.15, iP));
+      camTarget.set(0, 1.45, 2.35);
+    } else {
+      // 46.5–49.0s M: Bima covers lower chin with back of hand (G3: eyes/upper face 100% open!), tears fall at 47.5s!
+      const m2 = easeInOut(clamp01((t - 46.5) / 2.5));
+      attachTo(L3, [bima]);
+      activeFocusChar = bima;
+      const tearProg = t >= 47.3 ? (t - 47.3) * 1.4 : 0;
+      bima.setFace('menangis', Math.max(0.2, tearProg), 'front', 0);
+      bima.root.position.set(0, 0, -0.75);
+      bima.armL.rotation.z = 2.02; // back of hand near chin ONLY
+      bima.armR.rotation.z = 0.28;
+      lpNotebookSmall.visible = true; lpNotebookSmall.position.set(0.32, 0.92, -0.52);
+
+      camera.fov = 42;
+      camera.position.set(0, 1.56, lerp(3.15, 2.90, m2));
+      camTarget.set(0, 1.32, -0.75);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 7 (49.0–57.0s | turn | W -> M | L1 Malam Hujan, Jas Hujan Sobek, Payung)
+  // ==========================================================================
+  else if (shotNum === 7) {
+    setLoc('L1');
+    attachTo(L1, [ayah, bima]);
+    scene.background.set('#0c1220');
+    scene.fog.color.set('#0c1220'); scene.fog.near = 12; scene.fog.far = 36;
+    const flash = (t > 51.6 && t < 51.82) ? 0.95 : 0; // distant lightning secondary motion!
+    ambLight.color.set('#93c5fd'); ambLight.intensity = 0.62 + flash * 0.5;
+    keyLight.color.set('#dbeafe'); keyLight.intensity = 1.05 + flash; keyLight.position.set(-4, 7, 5);
+    moonRim.intensity = 1.35;
+    localPoint.color.set('#e0f2fe'); localPoint.position.set(1.3, 2.5, -1.3); localPoint.intensity = 2.8;
+
+    // Secondary motion: tarp water droplets falling
+    l1TarpDrops.forEach((d, i) => {
+      d.position.set(-0.2 + i * 0.75, 2.65 - ((t * 1.8 + i * 0.4) % 2.6), -0.15);
+    });
+
+    // Ayah sleeping on motorbike, transparent torn raincoat on left shoulder, rice wrap on lap!
+    l1Moto.visible = true; l1Moto.position.set(0.45, 0, -0.35); l1Moto.rotation.y = 0.12;
+    l1RiceClosed.visible = true; l1RiceClosed.position.set(0.38, 0.94, -0.18);
+    ayah.setBody({ view: 'three_quarter', newShoes: false, raincoat: true, sit: true });
+    ayah.setArmOutfit('#8E959C', false);
+    ayah.setFace('netral', 0, 'three_quarter', 0, true);
+    ayah.root.position.set(0.36, 0.16, -0.24 + Math.sin(t * 2.2) * 0.015); // gentle breathing!
+    ayah.headPivot.rotation.z = -0.24; // head tilted sleeping against helmet
+
+    // Bima in home outfit + gray hooded jacket + plain black umbrella!
+    bima.setBody({ costume: 'home', jacket: true, view: 'three_quarter' });
+    bima.setArmOutfit('#94A3B8', false);
+    bima.setFace('sedih', 0, 'three_quarter', 0.4);
+    l1Umbrella.visible = true;
+
+    if (t < 53.0) {
+      // 49.0–53.0s W: Bima approaches from left third carrying umbrella, tracking-right 8%
+      const wP = easeInOut(clamp01((t - 49.0) / 4.0));
+      activeFocusChar = bima;
+      bima.root.position.set(lerp(-1.45, -0.55, wP), Math.abs(Math.sin(t * 6)) * 0.03, 0.15);
+      bima.armR.rotation.z = 1.65;
+      l1Umbrella.position.set(bima.root.position.x + 0.25, 1.32, 0.18);
+      camera.fov = 44;
+      camera.position.set(lerp(-0.35, -0.05, wP), 1.65, 7.25);
+      camTarget.set(lerp(-0.20, 0.05, wP), 1.25, -0.2);
+    } else {
+      // 53.0–57.0s M: Bima stops looking at Ayah sleeping under cool neon + 6500K moon rim light
+      const mP = easeInOut(clamp01((t - 53.0) / 4.0));
+      activeFocusChar = ayah;
+      bima.root.position.set(-0.55, 0, -0.15);
+      bima.armR.rotation.z = 1.65;
+      l1Umbrella.position.set(-0.28, 1.32, -0.10);
+      camera.fov = 42;
+      camera.position.set(0.05, 1.56, lerp(3.95, 3.75, mP));
+      camTarget.set(0.0, 1.26, -0.2);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 8 (57.0–65.0s | payoff 1 | M -> M -> C | L1 Malam Hujan)
+  // ==========================================================================
+  else if (shotNum === 8) {
+    setLoc('L1');
+    attachTo(L1, [ayah, bima]);
+    scene.background.set('#0e1628');
+    scene.fog.color.set('#0e1628'); scene.fog.near = 12; scene.fog.far = 36;
+    ambLight.color.set('#bfdbfe'); ambLight.intensity = 0.68;
+    keyLight.color.set('#e0f2fe'); keyLight.intensity = 1.15; keyLight.position.set(-4, 7, 5);
+    moonRim.intensity = 1.35;
+    localPoint.color.set('#fef08a'); localPoint.position.set(1.0, 2.5, -1.2); localPoint.intensity = 2.8;
+
+    l1TarpDrops.forEach((d, i) => {
+      d.position.set(-0.2 + i * 0.75, 2.65 - ((t * 1.4 + i * 0.4) % 2.6), -0.15);
+    });
+    l1Moto.visible = true; l1Moto.position.set(0.45, 0, -0.35); l1Moto.rotation.y = 0.12;
+    l1Umbrella.visible = true;
+
+    if (t < 60.0) {
+      // 57.0–60.0s M: Bima drapes his gray jacket onto Ayah's shoulders & shades both under umbrella
+      const m1 = easeInOut(clamp01((t - 57.0) / 3.0));
+      activeFocusChar = bima;
+      ayah.setBody({ view: 'three_quarter', newShoes: false, raincoat: true, sit: true });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace(t > 59.1 ? 'kaget' : 'netral', 0, 'three_quarter', -0.3, true);
+      ayah.root.position.set(0.36, 0.16, -0.24);
+      ayah.headPivot.rotation.z = lerp(-0.20, 0.0, Math.max(0, (t - 59.0)));
+
+      bima.setBody({ costume: 'home', jacket: m1 < 0.55, view: 'three_quarter' });
+      bima.setArmOutfit(m1 < 0.55 ? '#94A3B8' : '#8EC5FF', m1 >= 0.55);
+      bima.setFace('sedih', 0, 'three_quarter', 0.4);
+      bima.root.position.set(-0.42, 0, -0.18);
+      bima.armL.rotation.z = -0.35;
+      bima.armR.rotation.z = lerp(0.55, 1.45, m1); // reaching right toward Ayah!
+      l1Umbrella.position.set(-0.08 + Math.sin(t * 5) * 0.015, 1.38, -0.12);
+
+      camera.fov = 42;
+      camera.position.set(0.0, 1.62, lerp(4.05, 3.85, m1));
+      camTarget.set(0.0, 1.35, -0.2);
+    } else if (t < 63.0) {
+      // 60.0–63.0s M: Ayah wakes shocked ("LHO, BIMA?"), Bima hugs him from side ("MAAFIN BIMA, YAH...")
+      const m2 = easeInOut(clamp01((t - 60.0) / 3.0));
+      activeFocusChar = ayah;
+      ayah.setBody({ view: 'front', newShoes: false, raincoat: true, sit: true });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace(m2 < 0.45 ? 'kaget' : 'lega', 0.35, 'front', -0.2, true);
+      ayah.root.position.set(0.34, 0.16, -0.24);
+      ayah.armL.rotation.z = lerp(0.3, 0.85, m2);
+
+      bima.setBody({ costume: 'home', jacket: false, view: 'three_quarter' });
+      bima.setArmOutfit('#8EC5FF', true);
+      bima.setFace('menangis', 0.5, 'three_quarter', 0.5);
+      bima.root.position.set(lerp(-0.42, -0.12, m2), 0, -0.14);
+      bima.armL.rotation.z = -0.35; // relaxed left arm
+      bima.armR.rotation.z = 1.25;  // reaching right to hug Ayah!
+      l1Umbrella.position.set(-0.05, 1.52, -0.10);
+
+      camera.fov = 42;
+      camera.position.set(0.05, 1.62, lerp(3.85, 3.65, m2));
+      camTarget.set(0.10, 1.36, -0.2);
+    } else {
+      // 63.0–65.0s C: Ayah Close-Up (G5: head <= 55% height, BOTH shoulders clearly visible, NO top clipping!)
+      const cP = easeInOut(clamp01((t - 63.0) / 2.0));
+      activeFocusChar = ayah;
+      ayah.setBody({ view: 'front', newShoes: false, raincoat: true, sit: true });
+      ayah.setArmOutfit('#8E959C', false);
+      ayah.setFace('lega', 0.4 + cP * 0.9, 'front', 0, true);
+      ayah.root.position.set(0.34, 0.16, -0.24);
+      ayah.armL.rotation.z = -0.55 + Math.sin(t * 7) * 0.10; // patting Bima's back on the left gently!
+      bima.root.position.set(-0.55, 0, -0.22);
+      l1Umbrella.position.set(-0.55, 1.62, -0.18);
+
+      camera.fov = 40;
+      camera.position.set(0.34, 1.66, lerp(2.25, 2.08, cP));
+      camTarget.set(0.34, 1.55, -0.24);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 9 (65.0–72.0s | payoff 2 | M -> I -> M | L3 Teras Sore 3000K + Sepatu Baru!)
+  // ==========================================================================
+  else if (shotNum === 9) {
+    setLoc('L3');
+    l3Porch.visible = true;
+    scene.background.set('#fdba74');
+    scene.fog.color.set('#fdba74'); scene.fog.near = 14; scene.fog.far = 42;
+    ambLight.color.set('#ffedd5'); ambLight.intensity = 0.95;
+    keyLight.color.set('#fed7aa'); keyLight.intensity = 1.50; keyLight.position.set(5, 6, 4);
+    localPoint.color.set('#fb923c'); localPoint.position.set(1.5, 2.4, -0.5); localPoint.intensity = 2.0;
+
+    // Secondary motion: long evening shadow shifting gently
+    keyLight.position.x = 5.0 - eu * 0.8;
+
+    bima.setBody({ costume: 'home', view: 'three_quarter' });
+    bima.setArmOutfit('#8EC5FF', true);
+    ayah.setBody({ view: 'three_quarter', newShoes: true, sit: true }); // NEW SHINY SHOES START S9!
+    ayah.setArmOutfit('#8E959C', false);
+
+    if (t < 67.0) {
+      // 65.0–67.0s M: Bima hands brown shoebox with red raffia to Ayah seated on dingklik
+      const m1 = easeInOut(clamp01((t - 65.0) / 2.0));
+      attachTo(L3, [ayah, bima]);
+      activeFocusChar = ayah;
+      bima.setFace('senyum_tipis', 0, 'three_quarter', 0.4);
+      bima.root.position.set(-0.62, 0, -0.95);
+      bima.armL.rotation.z = 1.15; bima.armR.rotation.z = -0.95;
+      ayah.setFace('kaget', 0, 'three_quarter', -0.4, false);
+      ayah.root.position.set(0.68, -0.14, -0.82);
+      ayah.armL.rotation.z = 0.95;
+      lpShoeBoxSmall.group.visible = true;
+      lpShoeBoxSmall.group.position.set(lerp(-0.18, 0.16, m1), 0.92, -0.78);
+      lpShoeBoxSmall.group.rotation.set(0.2, 0.25, 0);
+
+      camera.fov = 42;
+      camera.position.set(0.05, 1.52, lerp(3.15, 2.95, m1));
+      camTarget.set(0.05, 1.18, -0.95);
+    } else if (t < 70.0) {
+      // 67.0–70.0s I: Shoebox lid "UNTUK AYAH" / "DARI TABUNGAN JAJAN BIMA" 100% intact (>= 35% width), hold 3.0s, marker circles 67.8-68.8s!
+      const iP = easeInOut(clamp01((t - 67.0) / 3.0));
+      attachTo(L3, []);
+      activeFocusChar = null;
+      lpShoeBoxInsert.group.visible = true;
+      lpNewShoeInside.visible = false; // hide shoe while box is still closed!
+      lpShoeBoxInsert.lidGroup.rotation.x = 0;
+      lpShoeBoxInsert.rafiaGroup.visible = true;
+      lpShoeBoxInsert.group.position.set(0, 1.32, 2.35);
+      lpShoeBoxInsert.group.rotation.set(1.28, Math.sin(t * 2.5) * 0.03, 0);
+      const mp = clamp01((t - 67.8) / 1.0);
+      lpShoeBoxInsert.updateCircle(mp);
+      l3MarkerS9.visible = t >= 67.75 && t <= 68.95;
+      if (l3MarkerS9.visible) {
+        const ang = -Math.PI * 0.85 + Math.PI * 2.08 * mp;
+        l3MarkerS9.rotation.set(-0.55, 0, -0.35);
+        l3MarkerS9.position.set(Math.cos(ang) * 0.25 + 0.06, 0.42, Math.sin(ang) * 0.06 - 0.16);
+      }
+
+      camera.fov = 40;
+      camera.position.set(0, 1.48, lerp(4.45, 4.25, iP));
+      camTarget.set(0, 1.38, 2.35);
+    } else {
+      // 70.0–72.0s M: Ayah opens box revealing shiny new black shoes, covers lower chin & cries happy tears!
+      const m2 = easeInOut(clamp01((t - 70.0) / 2.0));
+      attachTo(L3, [ayah, bima]);
+      activeFocusChar = ayah;
+      ayah.setFace('menangis', 0.4 + m2 * 0.8, 'three_quarter', -0.2, false);
+      ayah.root.position.set(0.55, -0.14, -0.82);
+      ayah.armL.rotation.z = 2.05;
+      bima.setFace('lega', 0, 'three_quarter', 0.4);
+      bima.root.position.set(-0.72, 0, -1.15);
+
+      lpShoeBoxInsert.group.visible = true;
+      lpNewShoeInside.visible = true;
+      lpShoeBoxInsert.group.position.set(0.05, 0.65, -0.58);
+      lpShoeBoxInsert.group.rotation.set(0.32, -0.2, 0);
+      lpShoeBoxInsert.rafiaGroup.visible = false;
+      lpShoeBoxInsert.lidGroup.rotation.x = -1.15;
+
+      camera.fov = 42;
+      camera.position.set(0.15, 1.48, lerp(3.25, 3.05, m2));
+      camTarget.set(0.15, 1.15, -0.85);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 10 (72.0–78.0s | payoff 3 | W — MATCH CUT IDENTICAL TO SHOT 1!)
+  // ==========================================================================
+  else if (shotNum === 10) {
+    setLoc('L2');
+    l2GateGroup.visible = true;
+    attachTo(L2, [ayah, bima, rafi]);
+    activeFocusChar = bima;
+    scene.background.set('#a3cbe8');
+    scene.fog.color.set('#a3cbe8'); scene.fog.near = 20; scene.fog.far = 55;
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.92;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.48; keyLight.position.set(5, 9, 6);
+
+    // Motorbike stops RIGHT AT THE GATE!
+    l2Moto.position.set(-0.15, 0, -1.95);
+    l2Moto.rotation.y = 0.18;
+
+    ayah.setBody({ view: 'three_quarter', newShoes: true, sit: true }); // SHINY NEW SHOES!
+    ayah.setArmOutfit('#8E959C', false);
+    ayah.setFace('lega', 0, 'three_quarter', 0.4, true);
+    ayah.root.position.set(-0.22, 0.16, -1.85);
+    ayah.armR.rotation.z = 1.05; // offering hand right toward Bima
+
+    bima.setBody({ costume: 'school', view: 'three_quarter' });
+    bima.setArmOutfit('#F8FAFC', true);
+    bima.setFace('lega', 0, 'three_quarter', -0.2);
+    bima.root.position.set(lerp(0.28, 0.72, eu), 0, lerp(-1.85, -2.35, eu));
+    if (u < 0.42) {
+      bima.headPivot.rotation.z = -0.26; // bowing to kiss Ayah's hand!
+      bima.armL.rotation.z = -1.05;
+    } else {
+      bima.headPivot.rotation.z = 0;
+      bima.armR.rotation.z = 2.25 + Math.sin(t * 10) * 0.25; // waving proudly outward to the right!
+    }
+
+    // Rafi on right third: drops mocking smile -> neutral respectful nod!
+    rafi.setBody({ view: 'front' });
+    rafi.setArmOutfit('#F8FAFC', true);
+    rafi.setFace(u < 0.35 ? 'senyum_tipis' : 'netral', 0, 'three_quarter', -0.5);
+    rafi.root.position.set(1.65, 0, -2.25);
+    rafi.headPivot.rotation.z = u > 0.55 ? Math.sin((u - 0.55) * Math.PI * 3) * 0.12 : 0;
+
+    l2Leaves.forEach((lf, idx) => {
+      lf.position.set(-2.2 + idx * 0.9 + Math.sin(t * 1.4 + idx) * 0.25, 2.8 - ((t * 0.55 + idx * 0.4) % 2.7), -1.0 + (idx % 2));
+      lf.rotation.set(t + idx, t * 0.7, idx);
+    });
+
+    // Match cut camera identical to Shot 1!
+    camera.fov = 44;
+    camera.position.set(0.05, lerp(2.25, 2.02, eu), lerp(9.35, 8.60, eu));
+    camTarget.set(0.05, 1.48, -1.2);
+  }
+
+  // ==========================================================================
+  // SHOT 11 (78.0–82.0s | coda CTA | W | Crane-up 6% + 1.0s Final Hold!)
+  // ==========================================================================
+  else {
+    setLoc('L2');
+    l2GateGroup.visible = true;
+    attachTo(L2, [ayah, bima]);
+    activeFocusChar = bima; // Focus char 18-25% frame height per spec!
+    scene.background.set('#a3cbe8');
+    scene.fog.color.set('#a3cbe8'); scene.fog.near = 22; scene.fog.far = 58;
+    ambLight.color.set('#fff7ed'); ambLight.intensity = 0.95;
+    keyLight.color.set('#ffedd5'); keyLight.intensity = 1.52; keyLight.position.set(5, 9, 6);
+
+    const holdStart = 81.0; // 1.0s final hold (81.0-82.0s)
+    const moveP = easeInOut(clamp01((t - sh.start) / (holdStart - sh.start)));
+
+    // Ayah rides cream motorbike away toward left-far while shiny new shoes glint!
+    const motoX = lerp(-0.35, -3.45, moveP);
+    l2Moto.position.set(motoX, 0, lerp(-1.45, -1.05, moveP));
+    l2Moto.rotation.y = Math.PI - 0.12;
+    ayah.setBody({ view: 'side', newShoes: true, sit: true });
+    ayah.setArmOutfit('#8E959C', false);
+    ayah.setFace('lega', 0, 'side', 0, true);
+    ayah.root.position.set(motoX + 0.12, 0.16, lerp(-1.40, -1.00, moveP));
+    ayah.root.scale.x = -1;
+
+    // Bima stands at gate waving goodbye (18-25% frame height!)
+    bima.setBody({ costume: 'school', view: 'front' });
+    bima.setArmOutfit('#F8FAFC', true);
+    bima.setFace('lega', 0, 'front', -0.3);
+    bima.root.position.set(0.60, 0, -2.35);
+    bima.armR.rotation.z = 2.25 + Math.sin(Math.min(t, holdStart) * 9) * 0.25; // waving outward to the right!
+
+    l2Leaves.forEach((lf, idx) => {
+      lf.position.set(-2.2 + idx * 0.9 + Math.sin(t * 1.4 + idx) * 0.25, 2.8 - ((t * 0.55 + idx * 0.4) % 2.7), -1.0 + (idx % 2));
+    });
+
+    // Crane-up 6% then 1.0s static hold!
+    camera.fov = 46;
+    camera.position.set(0.0, lerp(2.25, 2.65, moveP), lerp(7.90, 8.20, moveP));
+    camTarget.set(0.15, 1.45, -1.65);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+// ============================================================================
+// MASTER SEEK(t) WITH 0.4s DISSOLVE (S1 -> S2), G16 RAIN, & HUD
+// ============================================================================
+let lastTopicSig = '';
+
+function renderAt(t) {
+  const s1End = S['1'].end;
+  if (t >= s1End - 0.40 && t < s1End) {
+    const alpha = clamp01((t - (s1End - 0.40)) / 0.40);
+    renderSceneOnly(t, 1);
+    dissolveCtx.clearRect(0, 0, W, H);
+    dissolveCtx.drawImage(canvas, 0, 0);
+    renderSceneOnly(s1End + 0.02, 2);
+    dissolveCv.style.opacity = String(1 - alpha);
+  } else {
+    dissolveCv.style.opacity = '0';
+    renderSceneOnly(t, null);
+  }
+
+  // G16 Rain Overlay ONLY in S7 (49-57s) and softer in S8 (57-65s)
+  const rainInt = (t >= 49.0 && t < 57.0) ? 1.0 : ((t >= 57.0 && t < 65.0) ? 0.55 : 0.0);
+  let fb = null;
+  if (rainInt > 0 && activeFocusChar && activeFocusChar.root.visible) {
+    fb = projectBox3D(activeFocusChar.headMesh, 0.16, 0.16);
+  }
+  drawRainOverlay(t, rainInt, fb);
+
+  // 1. Opening Caption: "Ilustrasi cerita, Desember 2026" ONLY 0.0-2.0s (never simultaneous with labels!)
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  // 2. Topic Labels in Zone A (max 2 simultaneous, never overlapping opening cap)
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  // 3. Dialogue Bubbles (G10: NO speaker name, clamped strictly outside Zone A & Caption)
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 760;
+    const wp = new THREE.Vector3();
+    const tgt = activeBub.target === 'ayah' ? ayah : (activeBub.target === 'rafi' ? rafi : bima);
+    if (tgt.root.visible) {
+      tgt.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(585, Math.min(725, sy - 16));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  // 4. Fixed 1-Word Narration Caption (G8: y 1440-1560, 92px, forced alignment -80ms lead, NO punctuation!)
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c[0] && t <= c[1]) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap[2]) capEl.innerHTML = activeCap[2];
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+// ============================================================================
+// AUTOMATED QC PROBE
+// ============================================================================
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [
+    new THREE.Vector3(center.x - halfW, center.y - halfH, center.z),
+    new THREE.Vector3(center.x + halfW, center.y + halfH, center.z),
+  ];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  const x1 = Math.min(sp[0][0], sp[1][0]), x2 = Math.max(sp[0][0], sp[1][0]);
+  const y1 = Math.min(sp[0][1], sp[1][1]), y2 = Math.max(sp[0][1], sp[1][1]);
+  return { x: Math.round(x1), y: Math.round(y1), w: Math.round(x2 - x1), h: Math.round(y2 - y1) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    shot: currentShotNum,
+    faceBox,
+    charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_open',     t: 0.90 },
+  { name: '02_s1_label_red',     t: 3.10 },
+  { name: '03_s1_s2_dissolve',   t: 4.80 },
+  { name: '04_s2_pos_subuh',     t: 6.20 },
+  { name: '05_s2_jadwal_circle', t: 9.20 },
+  { name: '06_s2_makan_bangku',  t: 11.80 },
+  { name: '07_s3_lorong_masuk',  t: 14.50 },
+  { name: '08_s3_rafi_bubble',   t: 17.50 },
+  { name: '09_s3_bima_menunduk', t: 20.50 },
+  { name: '10_s4_sofa_nasi',     t: 23.40 },
+  { name: '11_s4_bima_meledak',  t: 26.40 },
+  { name: '12_s4_ayah_maaf',     t: 29.40 },
+  { name: '13_s5_intip_teras',   t: 32.40 },
+  { name: '14_s5_pijat_betis',   t: 35.50 },
+  { name: '15_s5_sepatu_lakban', t: 38.50 },
+  { name: '16_s6_ambil_buku',    t: 41.20 },
+  { name: '17_s6_buku_garis',    t: 45.10 },
+  { name: '18_s6_bima_menangis', t: 47.90 },
+  { name: '19_s7_tidur_motor',   t: 51.00 },
+  { name: '20_s7_bima_payung',   t: 55.00 },
+  { name: '21_s8_selimut_jaket', t: 58.60 },
+  { name: '22_s8_peluk_bubble',  t: 61.60 },
+  { name: '23_s8_cu_ayah',       t: 64.00 },
+  { name: '24_s9_sodorkan_box',  t: 66.00 },
+  { name: '25_s9_tutup_circle',  t: 68.70 },
+  { name: '26_s9_sepatu_baru',   t: 71.20 },
+  { name: '27_s10_match_gerbang',t: 75.20 },
+  { name: '28_s11_coda_crane',   t: 80.00 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+
+function seek(t) {
+  const clamped = Math.max(0, Math.min(DURATION, t));
+  tl.time(clamped);
+  renderAt(clamped);
+}
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar');
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex';
+  scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3');
+  let playing = false;
+  btn.onclick = () => {
+    playing = !playing;
+    btn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else { aud.pause(); }
+  };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  function tick() {
+    if (playing) {
+      const v = aud.currentTime;
+      scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`;
+      if (v >= DURATION) { playing = false; btn.textContent = 'Play'; }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

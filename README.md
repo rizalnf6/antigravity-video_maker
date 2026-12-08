@@ -10,8 +10,16 @@ A modular, skill-driven workspace for **analyzing reference videos** and **gener
 - `packages/rea-video/` — Local editable source of the `rea-video` reverse-engineering CLI.
 - `AGENTS.md` — Workflow rules connecting all skills into one end-to-end video pipeline.
 
-## Quick Start
+## Quick Start (After `git clone` / `git pull`)
 
+0. **Bootstrap Node, Python & ElevenLabs (Nara Indonesian Voice)**:
+   ```powershell
+   .\setup.ps1
+   ```
+   Atau langsung cek/konfigurasi ElevenLabs + suara Nara (`kpuGiOkiaFKT5KG9iFbD`):
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\setup_elevenlabs.py --connect
+   ```
 1. **Add & analyze a reference video** in `references/<style-name>/` using `watch` or `rea-video`:
    ```powershell
    .\.venv\Scripts\rea-video.exe --help
