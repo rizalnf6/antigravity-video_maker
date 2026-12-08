@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model Sheet — Ibu Sudah Makan, Nak</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F4F5F7; font-family: 'Montserrat', Arial, sans-serif; color: #111827; padding: 36px; width: 1600px; }
+  h1 { font-size: 36px; font-weight: 900; letter-spacing: 0.02em; margin-bottom: 6px; }
+  .sub { font-size: 16px; color: #4B5563; margin-bottom: 24px; }
+  .sheet { background: #FFFFFF; border: 3px solid #1A1A1A; border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+  .sheet h2 { font-size: 22px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid #E5E7EB; padding-bottom: 8px; }
+  .row { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+  .card { background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 12px; text-align: center; }
+  .card canvas { display: block; margin: 0 auto; }
+  .lbl { font-size: 13px; font-weight: 800; margin-top: 8px; color: #334155; text-transform: uppercase; }
+  .swatches { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F1F5F9; padding: 4px 10px; border-radius: 8px; border: 1px solid #CBD5E1; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #1A1A1A; }
+  #props-canvas { width: 1480px; height: 420px; border-radius: 14px; border: 2px solid #CBD5E1; display: block; }
+</style>
+</head>
+<body>
+  <div id="char-sheet">
+    <h1>MODEL SHEET TERKUNCI — "IBU SUDAH MAKAN, NAK"</h1>
+    <div class="sub">Gaya: 2D Flat-Outline (#1A1A1A, 6-8px) dalam Ruang 3D CGI • Tanpa Animasi Mulut • Ekspresi: Mata, Alis, Air Mata & Gestur</div>
+
+    <div class="sheet">
+      <h2>1. DINO (24 Tahun) — Tinggi 100% (1,72m) • Dominan Mustard #E8B730</h2>
+      <div class="row" id="dino-views"></div>
+      <div class="row" id="dino-exprs" style="margin-top: 16px;"></div>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#E8B730"></span>Hoodie #E8B730</div>
+        <div class="sw"><span class="dot" style="background:#D9C7A0"></span>Kargo #D9C7A0</div>
+        <div class="sw"><span class="dot" style="background:#2B2B2B"></span>Ransel #2B2B2B</div>
+        <div class="sw"><span class="dot" style="background:#C68B59"></span>Kulit #C68B59</div>
+        <div class="sw"><span class="dot" style="background:#1A1A1A"></span>Outline #1A1A1A</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h2>2. IBU (55 Tahun) — Tinggi 80% Dino (1,38m) • Dominan Biru-Putih (#3F6FA8 / #F2F2F2)</h2>
+      <div class="row" id="ibu-views"></div>
+      <div class="row" id="ibu-exprs" style="margin-top: 16px;"></div>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#BFC5CC"></span>Hijab #BFC5CC</div>
+        <div class="sw"><span class="dot" style="background:#3F6FA8"></span>Batik Parang #3F6FA8</div>
+        <div class="sw"><span class="dot" style="background:#F2F2F2"></span>Putih #F2F2F2</div>
+        <div class="sw"><span class="dot" style="background:#F5ECD7"></span>Celemek Krem</div>
+        <div class="sw"><span class="dot" style="background:#22A055"></span>Sandal Hijau</div>
+        <div class="sw"><span class="dot" style="background:#C98F5C"></span>Kulit #C98F5C</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prop-sheet" class="sheet">
+    <h2>3. LEMBAR PROPERTI BAKU 3D (Terkunci Antar Shot — G7 & G11)</h2>
+    <canvas id="props-canvas" width="1480" height="420"></canvas>
+    <div class="row" style="justify-content: space-around; margin-top: 10px;">
+      <div class="lbl">1. HP Hitam Berbezel 3D</div>
+      <div class="lbl">2. Toples Kaca + 12 Amplop + Catatan</div>
+      <div class="lbl">3. Piring Seng Garis Biru (Nasi+Garam+Kecap)</div>
+      <div class="lbl">4. Kantong Plastik Putih + Kotak Ayam</div>
+      <div class="lbl">5. Tiket Bus Malam (Kursi 12B)</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawDinoBody, drawIbuBody,
+  makeBezeledPhone, makeGlassJarWithEnvelopes, makeEnamelPlate, makeChickenBag, makeBusTicket3D, makeCanvasTex,
+} from './assets_rig.js';
+
+function drawFullChar(charId, view, lanyard = false) {
+  const cv = document.createElement('canvas');
+  cv.width = 220; cv.height = 310;
+  const ctx = cv.getContext('2d');
+  // Body offscreen
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  if (charId === 'dino') drawDinoBody(bCv.getContext('2d'), 512, 768, { view, lanyard, backpack: true });
+  else drawIbuBody(bCv.getContext('2d'), 512, 768, { view });
+  // Head offscreen
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, { expr: charId === 'dino' ? 'netral' : 'senyum_tipis', view });
+
+  const scale = charId === 'dino' ? 1.0 : 0.84;
+  const bw = 200 * scale, bh = 300 * scale;
+  ctx.drawImage(bCv, (220 - bw) / 2, 305 - bh, bw, bh);
+  const hs = 114 * scale;
+  ctx.drawImage(hCv, (220 - hs) / 2, 305 - bh + 2, hs, hs);
+  return cv;
+}
+
+function drawExprCard(charId, expr, label) {
+  const card = document.createElement('div'); card.className = 'card';
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 160;
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), charId, { expr, tears: expr === 'menangis' ? 0.4 : 0, view: 'front' });
+  cv.getContext('2d').drawImage(hCv, 0, 0, 160, 160);
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = label;
+  card.append(cv, d);
+  return card;
+}
+
+const VIEWS = [
+  ['front', 'Tampak Depan'],
+  ['three_quarter', 'Tampak 3/4'],
+  ['side', 'Tampak Samping'],
+];
+const EXPRS = [
+  ['netral', '1. Netral'],
+  ['senyum_tipis', '2. Senyum Tipis'],
+  ['kaget', '3. Kaget'],
+  ['sedih', '4. Sedih'],
+  ['menangis', '5. Menangis'],
+  ['lega', '6. Lega'],
+];
+
+const dv = document.getElementById('dino-views');
+VIEWS.forEach(([v, lbl], i) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.append(drawFullChar('dino', v, i === 0));
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = i === 0 ? `${lbl} (+Lanyard L1)` : lbl;
+  card.append(d); dv.append(card);
+});
+const de = document.getElementById('dino-exprs');
+EXPRS.forEach(([e, lbl]) => de.append(drawExprCard('dino', e, lbl)));
+
+const iv = document.getElementById('ibu-views');
+VIEWS.forEach(([v, lbl]) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.append(drawFullChar('ibu', v));
+  const d = document.createElement('div'); d.className = 'lbl'; d.textContent = lbl;
+  card.append(d); iv.append(card);
+});
+const ie = document.getElementById('ibu-exprs');
+EXPRS.forEach(([e, lbl]) => ie.append(drawExprCard('ibu', e, lbl)));
+
+// Render 5 Canonical 3D Props in Three.js!
+const pCanvas = document.getElementById('props-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1480, 420, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#EEF2F6');
+const cam = new THREE.PerspectiveCamera(34, 1480 / 420, 0.1, 40);
+cam.position.set(0, 1.35, 5.4);
+cam.lookAt(0, 0.55, 0);
+
+scene.add(new THREE.AmbientLight('#ffffff', 1.1));
+const dl = new THREE.DirectionalLight('#fff8eb', 1.3);
+dl.position.set(3, 6, 5);
+scene.add(dl);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 4), new THREE.MeshStandardMaterial({ color: '#DDE3EC', roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+// Prop 1: HP Berbezel 3D
+const sampleScr = makeCanvasTex(360, 640, (ctx, w, h) => {
+  ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1E8E3E'; ctx.fillRect(0, 0, w, 130);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('TRANSFER', w / 2, 62); ctx.fillText('BERHASIL', w / 2, 102);
+  ctx.fillStyle = '#0F172A'; ctx.font = '900 30px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('KE: IBU SURTI', w / 2, 240);
+  ctx.fillStyle = '#1E4FD8'; ctx.font = '900 44px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('Rp1.000.000', w / 2, 340);
+  ctx.fillStyle = '#475569'; ctx.font = '800 28px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('1 DES 2026', w / 2, 430);
+}).tex;
+const phone = makeBezeledPhone(sampleScr).group;
+phone.scale.setScalar(0.85);
+phone.position.set(-3.1, 0.65, 0);
+phone.rotation.y = 0.22;
+scene.add(phone);
+
+// Prop 2: Glass Jar + 12 Brown Envelopes + Red Lid + Handwritten Note
+const jar = makeGlassJarWithEnvelopes(true).group;
+jar.scale.setScalar(1.35);
+jar.position.set(-1.55, 0.0, 0);
+scene.add(jar);
+
+// Prop 3: Enamel White Plate with Blue Rim (Rice + Salt + Soy Sauce Drop)
+const plate = makeEnamelPlate('rice_salt');
+plate.scale.setScalar(2.1);
+plate.position.set(0.0, 0.24, 0.15);
+plate.rotation.x = 0.55;
+scene.add(plate);
+
+// Prop 4: White Plastic Bag with Fried Chicken Paper Box
+const bag = makeChickenBag();
+bag.scale.setScalar(2.4);
+bag.position.set(1.55, 0.0, 0);
+bag.rotation.y = -0.35;
+scene.add(bag);
+
+// Prop 5: Night Bus Ticket
+const ticket = makeBusTicket3D();
+ticket.scale.setScalar(1.05);
+ticket.position.set(3.15, 0.58, 0);
+ticket.rotation.y = -0.18;
+scene.add(ticket);
+
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

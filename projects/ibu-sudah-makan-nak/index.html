@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Ibu Sudah Makan, Nak — 3D CGI + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #dissolve-cv { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 6; opacity: 0; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  /* G1: Watermark top-right, right margin 64px, STRICTLY inside y 180-220, opacity 70% */
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  /* G1: Top Zone A (y 240-440) — Opening Caption (0.0-2.0s ONLY, NEVER simultaneous with topic labels!) */
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  /* G1 & G9: Top Zone A (y 240-440), margin L/R 64px (max-width 952px), text >= 42px, max 2 labels */
+  #topic-stack {
+    position: absolute; top: 246px; left: 64px; right: 64px;
+    max-height: 192px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    max-width: 952px; padding: 12px 28px; border-radius: 22px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  /* 2D Red Circle Marker for Shot 6 Salt Insert */
+  #red-circle-2d {
+    position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
+    width: 310px; height: 220px; z-index: 18; opacity: 0;
+  }
+
+  /* G10: Dialogue Bubble — NO speaker name inside! font >= 46px, max 60% width (648px), STRICTLY max 2 lines */
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 22px; font-size: 46px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  /* G1 & G8: Caption Zone STRICTLY y 1440-1560, margin 64px, FIXED 92px, white + 8px black outline */
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <canvas id="dissolve-cv" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <svg id="red-circle-2d" viewBox="0 0 440 340" fill="none">
+      <ellipse id="red-circle-path" cx="220" cy="170" rx="185" ry="130"
+        stroke="#EF4444" stroke-width="18" stroke-linecap="round"
+        stroke-dasharray="1020" stroke-dashoffset="1020"
+        transform="rotate(-5 220 170)"
+        style="filter: drop-shadow(0 6px 14px rgba(239,68,68,0.55));" />
+    </svg>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="82" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeEnamelPlate, makeGlassJarWithEnvelopes,
+  makeChickenBag, makeBezeledPhone, makeBusTicket3D, makeYellowMarker3D,
+  makeCanvasTex, roundRect, drawCharacterHead, drawIbuBody,
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+const SEGS = Object.fromEntries(tdata.segments.map(s => [s.id, s]));
+
+// ============================================================================
+// THREE.JS RENDERER & LIGHTING RIG (G4 compliant: face luminance >= 35% always!)
+// ============================================================================
+const canvas = document.getElementById('c');
+const dissolveCv = document.getElementById('dissolve-cv');
+const dissolveCtx = dissolveCv.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0c1220');
+scene.fog = new THREE.Fog('#0c1220', 14, 42);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.4, 0);
+
+const ambLight = new THREE.AmbientLight('#cbd5e1', 0.55);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffd9a0', 1.2);
+keyLight.position.set(4, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+// Dedicated 6500K Moon Blue Rim Light (G4: keeps Dino's mustard hoodie & face crisp in dark night shots!)
+const moonRim = new THREE.DirectionalLight('#93c5fd', 0.95);
+moonRim.position.set(-5, 6, 4);
+scene.add(moonRim);
+
+const localPoint = new THREE.PointLight('#ffbd66', 0.0, 14, 1.4);
+localPoint.castShadow = true;
+localPoint.shadow.mapSize.set(1024, 1024);
+scene.add(localPoint);
+
+const fillPoint = new THREE.PointLight('#ffe8cc', 0.0, 10, 1.6);
+scene.add(fillPoint);
+
+// ============================================================================
+// LOCKED CANONICAL CHARACTERS (ONLY DINO & IBU — ZERO EXTRA CHARACTERS per G7/G14!)
+// ============================================================================
+const dino = createCharacter('dino');
+const ibu = createCharacter('ibu');
+
+// 4 LOCATION GROUPS (L1, L2, L3, L4)
+const L1 = new THREE.Group(); // Kamar Kontrakan
+const L2 = new THREE.Group(); // Terminal Bus
+const L3 = new THREE.Group(); // Jalan & Halaman Kampung + Jendela L4
+const L4 = new THREE.Group(); // Dapur Ibu
+scene.add(L1, L2, L3, L4);
+
+// ============================================================================
+// L1: KAMAR KONTRAKAN (Dinding abu #8A8F98, kasur, meja, lampu 3000K, foto dinding, jendela gedung biru)
+// ============================================================================
+const l1Floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: '#6b7078', roughness: 0.9 }));
+l1Floor.rotation.x = -Math.PI / 2; l1Floor.receiveShadow = true;
+const l1Back = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 0.3), new THREE.MeshStandardMaterial({ color: '#8A8F98', roughness: 0.92 }));
+l1Back.position.set(0, 3, -3.2); l1Back.receiveShadow = true;
+const l1Left = new THREE.Mesh(new THREE.BoxGeometry(0.3, 6, 10), new THREE.MeshStandardMaterial({ color: '#7c818a', roughness: 0.92 }));
+l1Left.position.set(-3.8, 3, 0);
+L1.add(l1Floor, l1Back, l1Left);
+
+// Small bed
+const bedBase = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.48, 1.45), new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.85 }));
+bedBase.position.set(-0.35, 0.24, -1.65); bedBase.castShadow = true; bedBase.receiveShadow = true;
+const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.22, 1.38), new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.9 }));
+mattress.position.set(-0.35, 0.58, -1.65);
+const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.42), new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.9 }));
+pillow.position.set(-1.12, 0.74, -1.78);
+L1.add(bedBase, mattress, pillow);
+
+// Side desk + 3000K Desk Lamp (secondary motion: soft swaying shadow!)
+const l1Desk = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.78, 0.72), new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.75 }));
+l1Desk.position.set(1.65, 0.39, -2.25); l1Desk.castShadow = true;
+const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.46, 10), new THREE.MeshStandardMaterial({ color: '#334155' }));
+lampStem.position.set(1.55, 1.0, -2.25);
+const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.24, 14), new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.5 }));
+lampShade.position.set(1.55, 1.24, -2.25);
+const l1Bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), new THREE.MeshBasicMaterial({ color: '#ffdf9e' }));
+l1Bulb.position.set(1.55, 1.15, -2.25);
+L1.add(l1Desk, lampStem, lampShade, l1Bulb);
+
+// Window with distant blue city building lights
+const cityTex = makeCanvasTex(384, 384, (ctx, w, h) => {
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(30, 140, 80, 240); ctx.fillRect(140, 90, 95, 290); ctx.fillRect(260, 160, 90, 220);
+  ctx.fillStyle = '#60a5fa';
+  for (let x = 44; x < 340; x += 28) {
+    for (let y = 120; y < 350; y += 34) {
+      if ((x + y) % 3 !== 0) ctx.fillRect(x, y, 12, 16);
+    }
+  }
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 14; ctx.strokeRect(7, 7, w - 14, h - 14);
+  ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+}).tex;
+const l1Window = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), new THREE.MeshBasicMaterial({ map: cityTex }));
+l1Window.position.set(1.55, 2.35, -3.02);
+L1.add(l1Window);
+
+// Framed Photo of Dino & Ibu on L1 Wall (looked at in S2c!)
+const photoTex = makeCanvasTex(360, 280, (ctx, w, h) => {
+  ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#78350f'; ctx.lineWidth = 18; ctx.strokeRect(9, 9, w - 18, h - 18);
+  // Mini Dino & Ibu smiling together
+  const dH = document.createElement('canvas'); dH.width = 384; dH.height = 384;
+  drawCharacterHead(dH.getContext('2d'), 'dino', { expr: 'senyum_tipis' });
+  const iH = document.createElement('canvas'); iH.width = 384; iH.height = 384;
+  drawCharacterHead(iH.getContext('2d'), 'ibu', { expr: 'senyum_tipis' });
+  ctx.fillStyle = '#E8B730'; ctx.fillRect(62, 165, 92, 95);
+  ctx.fillStyle = '#3F6FA8'; ctx.fillRect(202, 185, 86, 75);
+  ctx.drawImage(dH, 42, 52, 132, 132);
+  ctx.drawImage(iH, 184, 78, 120, 120);
+}).tex;
+const l1Photo = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.72), new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.6 }));
+l1Photo.position.set(-0.35, 2.35, -3.02);
+L1.add(l1Photo);
+
+// L1 Prop: Shot 2 Insert — Bezeled 3D Transfer Phone + 3D Yellow Highlighter
+const transferTex = makeCanvasTex(640, 1220, (ctx, w, h) => {
+  ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1E8E3E'; ctx.fillRect(0, 0, w, 250);
+  // Check icon
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(w / 2, 100, 48, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#1E8E3E'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(w / 2 - 20, 100); ctx.lineTo(w / 2 - 4, 118); ctx.lineTo(w / 2 + 24, 82); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 44px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('TRANSFER BERHASIL', w / 2, 212);
+  ctx.fillStyle = '#475569'; ctx.font = '800 32px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('PENERIMA', w / 2, 345);
+  ctx.fillStyle = '#0F172A'; ctx.font = '900 54px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('KE: IBU SURTI', w / 2, 415);
+  // Amount block
+  ctx.fillStyle = '#EFF6FF'; roundRect(ctx, 48, 490, w - 96, 175, 26); ctx.fill();
+  ctx.strokeStyle = '#BFDBFE'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = '#1E4FD8'; ctx.font = '900 72px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('Rp1.000.000', w / 2, 602);
+  // Date & ref
+  ctx.fillStyle = '#0F172A'; ctx.font = '900 48px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('1 DES 2026', w / 2, 770);
+  ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(64, 840); ctx.lineTo(w - 64, 840); ctx.stroke();
+  ctx.fillStyle = '#64748B'; ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('STATUS: TERKIRIM', w / 2, 920);
+  ctx.fillText('NO. REF: TRF-20261201', w / 2, 985);
+}).tex;
+const phoneTransfer = makeBezeledPhone(transferTex).group;
+// Yellow highlighter overlay ON the 3D transfer phone screen
+const trHlCv = document.createElement('canvas'); trHlCv.width = 640; trHlCv.height = 1220;
+const trHlCtx = trHlCv.getContext('2d');
+const trHlTex = new THREE.CanvasTexture(trHlCv); trHlTex.colorSpace = THREE.SRGBColorSpace;
+function updateTransferHl(prog) {
+  trHlCtx.clearRect(0, 0, 640, 1220);
+  if (prog <= 0.01) { trHlTex.needsUpdate = true; return; }
+  trHlCtx.strokeStyle = 'rgba(250, 204, 21, 0.92)';
+  trHlCtx.lineWidth = 24; trHlCtx.lineCap = 'round';
+  trHlCtx.beginPath();
+  trHlCtx.ellipse(320, 578, 265, 86, -0.02, -Math.PI * 0.85, -Math.PI * 0.85 + Math.PI * 2.08 * Math.min(1, prog));
+  trHlCtx.stroke(); trHlTex.needsUpdate = true;
+}
+const trHlMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.67, 1.29), new THREE.MeshBasicMaterial({ map: trHlTex, transparent: true, depthWrite: false }));
+trHlMesh.position.z = 0.050;
+phoneTransfer.add(trHlMesh);
+const markerS2 = makeYellowMarker3D();
+markerS2.visible = false;
+phoneTransfer.add(markerS2);
+phoneTransfer.visible = false;
+L1.add(phoneTransfer);
+
+// L1 & L3 Prop: Video Call Screen (Ibu smiling, blurred green kitchen background, NO table visible!)
+const vcCv = document.createElement('canvas'); vcCv.width = 640; vcCv.height = 1220;
+const vcCtx = vcCv.getContext('2d');
+const vcTex = new THREE.CanvasTexture(vcCv); vcTex.colorSpace = THREE.SRGBColorSpace;
+const vcIbuHeadCv = document.createElement('canvas'); vcIbuHeadCv.width = 384; vcIbuHeadCv.height = 384;
+const vcIbuBodyCv = document.createElement('canvas'); vcIbuBodyCv.width = 512; vcIbuBodyCv.height = 768;
+drawIbuBody(vcIbuBodyCv.getContext('2d'), 512, 768, { view: 'front' });
+function updateVideoCallScreen(t, mode = 'call') {
+  const ctx = vcCtx;
+  ctx.clearRect(0, 0, 640, 1220);
+  if (mode === 'incoming') {
+    // Shot 7a: Incoming Video Call screen ("PANGGILAN VIDEO" / "IBU")
+    const gr = ctx.createLinearGradient(0, 0, 0, 1220);
+    gr.addColorStop(0, '#0F172A'); gr.addColorStop(1, '#1E293B');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, 640, 1220);
+    ctx.fillStyle = '#38BDF8'; ctx.font = '900 50px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('PANGGILAN VIDEO', 320, 220);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '900 84px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('IBU', 320, 340);
+    // Pulsing avatar ring
+    const pulse = 1 + Math.sin(t * 10) * 0.06;
+    ctx.strokeStyle = 'rgba(34, 197, 94, 0.55)'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(320, 600, 155 * pulse, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#9DB49A'; ctx.beginPath(); ctx.arc(320, 600, 140, 0, Math.PI * 2); ctx.fill();
+    drawCharacterHead(vcIbuHeadCv.getContext('2d'), 'ibu', { expr: 'senyum_tipis' });
+    ctx.drawImage(vcIbuHeadCv, 185, 465, 270, 270);
+    // Green accept / Red decline buttons
+    ctx.fillStyle = '#1E8E3E'; ctx.beginPath(); ctx.arc(465, 980, 66, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#D93025'; ctx.beginPath(); ctx.arc(175, 980, 66, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('TERIMA', 465, 1086); ctx.fillText('TOLAK', 175, 1086);
+  } else {
+    // Active Video Call: blurred warm green kitchen wall (NO table visible!) + Ibu nodding/smiling!
+    const gr = ctx.createLinearGradient(0, 0, 0, 1220);
+    gr.addColorStop(0, '#8FA88C'); gr.addColorStop(1, '#6C8469');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, 640, 1220);
+    // Soft out-of-focus warm ceiling bulb glow
+    const bgGlow = ctx.createRadialGradient(320, 160, 20, 320, 160, 260);
+    bgGlow.addColorStop(0, 'rgba(255, 232, 163, 0.55)'); bgGlow.addColorStop(1, 'rgba(255, 232, 163, 0)');
+    ctx.fillStyle = bgGlow; ctx.fillRect(0, 0, 640, 500);
+    // Ibu framed shoulders-up seamlessly connected (NO table visible!)
+    const nodY = Math.sin(t * 5.2) * 14;
+    ctx.drawImage(vcIbuBodyCv, 52, 415 + nodY * 0.4, 536, 804);
+    drawCharacterHead(vcIbuHeadCv.getContext('2d'), 'ibu', { expr: 'senyum_tipis' });
+    ctx.drawImage(vcIbuHeadCv, 118, 225 + nodY, 404, 404);
+    // Subtle call bar (generic UI, NO brand!)
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+    roundRect(ctx, 180, 46, 280, 54, 27); ctx.fill();
+    ctx.fillStyle = '#4ADE80'; ctx.beginPath(); ctx.arc(216, 73, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 28px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('VIDEO CALL', 336, 83);
+    // Red end-call button at bottom
+    ctx.fillStyle = '#D93025'; ctx.beginPath(); ctx.arc(320, 1110, 52, 0, Math.PI * 2); ctx.fill();
+  }
+  vcTex.needsUpdate = true;
+}
+const phoneVideoCall = makeBezeledPhone(vcTex).group;
+phoneVideoCall.visible = false;
+L1.add(phoneVideoCall);
+
+// ============================================================================
+// L2: TERMINAL BUS MALAM (Lampu natrium 2200K oranye, lapak "AYAM GORENG 15RB", bangku besi, bus lewat!)
+// ============================================================================
+const l2Floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), new THREE.MeshStandardMaterial({ color: '#2b2d34', roughness: 0.92 }));
+l2Floor.rotation.x = -Math.PI / 2; l2Floor.receiveShadow = true;
+L2.add(l2Floor);
+
+const l2Back = new THREE.Mesh(new THREE.BoxGeometry(24, 7, 0.4), new THREE.MeshStandardMaterial({ color: '#2a241f', roughness: 0.95 }));
+l2Back.position.set(0, 3.5, -5.2);
+L2.add(l2Back);
+
+// Iron terminal bench ("bangku besi")
+const l2Bench = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.46, 0.65), new THREE.MeshStandardMaterial({ color: '#4b5563', metalness: 0.6, roughness: 0.4 }));
+l2Bench.position.set(-2.2, 0.23, -1.8); l2Bench.castShadow = true;
+L2.add(l2Bench);
+
+// Fried Chicken Stall ("lapak ayam goreng" + sharp 3D sign "AYAM GORENG 15RB", ONLY vendor's hands, NO extra character!)
+const stallGroup = new THREE.Group();
+const stallCounter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.05, 0.95), new THREE.MeshStandardMaterial({ color: '#7c4a21', roughness: 0.8 }));
+stallCounter.position.set(0, 0.52, 0); stallCounter.castShadow = true; stallCounter.receiveShadow = true;
+const stallRoof = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.16, 1.3), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.7 }));
+stallRoof.position.set(0, 2.75, 0);
+for (const px of [-1.1, 1.1]) {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.75, 8), new THREE.MeshStandardMaterial({ color: '#475569' }));
+  pole.position.set(px, 1.37, 0.4);
+  stallGroup.add(pole);
+}
+// Sharp 3D Sign: "AYAM GORENG 15RB"
+const signTex = makeCanvasTex(960, 240, (ctx, w, h) => {
+  ctx.fillStyle = '#FEF3C7'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#D93025'; ctx.lineWidth = 16; ctx.strokeRect(8, 8, w - 16, h - 16);
+  ctx.fillStyle = '#B91C1C'; ctx.font = '900 84px Montserrat, Arial Black, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('AYAM GORENG', w / 2, 114);
+  ctx.fillStyle = '#0F172A'; ctx.font = '900 72px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('15RB', w / 2, 204);
+}).tex;
+const stallSign = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.50, 0.06), new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5 }));
+stallSign.position.set(0, 2.22, 0.48);
+// Glass display warmer with fried chicken pieces + vendor hand ONLY (no extra character!)
+const warmer = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.48, 0.55), new THREE.MeshStandardMaterial({ color: '#fef9c3', transparent: true, opacity: 0.35 }));
+warmer.position.set(-0.45, 1.29, 0.05);
+const vendorHand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), new THREE.MeshStandardMaterial({ color: '#C68B59', roughness: 0.7 }));
+vendorHand.position.set(0.32, 1.22, 0.25);
+const stallBag = makeChickenBag();
+stallBag.position.set(0.32, 1.05, 0.32);
+// Rising warm steam puffs (secondary motion!)
+const steamPuffsL2 = [];
+for (let i = 0; i < 5; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: '#fff7ed', transparent: true, opacity: 0.35 }));
+  stallGroup.add(sp); steamPuffsL2.push(sp);
+}
+stallGroup.add(stallCounter, stallRoof, stallSign, warmer, vendorHand, stallBag);
+stallGroup.position.set(1.35, 0, -1.65);
+L2.add(stallGroup);
+
+// Passing Night Bus in Background (secondary motion!)
+const busGroup = new THREE.Group();
+const busBody = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.4, 1.8), new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.5 }));
+busBody.position.y = 1.45;
+const busStripe = new THREE.Mesh(new THREE.BoxGeometry(5.64, 0.35, 1.82), new THREE.MeshStandardMaterial({ color: '#f59e0b' }));
+busStripe.position.y = 1.1;
+const busWin = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.72, 1.84), new THREE.MeshBasicMaterial({ color: '#fde68a' }));
+busWin.position.y = 1.95;
+busGroup.add(busBody, busStripe, busWin);
+busGroup.position.set(-8, 0, -3.6);
+L2.add(busGroup);
+
+// Shot 4c Insert: 3D Night Bus Ticket held in Dino's hands
+const ticketInsert = new THREE.Group();
+const busTicketMesh = makeBusTicket3D();
+const handL4 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), new THREE.MeshStandardMaterial({ color: '#C68B59' }));
+handL4.position.set(-0.56, -0.05, 0.04);
+const handR4 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), new THREE.MeshStandardMaterial({ color: '#C68B59' }));
+handR4.position.set(0.56, -0.05, 0.04);
+ticketInsert.add(busTicketMesh, handL4, handR4);
+ticketInsert.visible = false;
+L2.add(ticketInsert);
+
+// ============================================================================
+// L3: JALAN & HALAMAN KAMPUNG MALAM + JENDELA DAPUR BERTERALIS (S1, S5, S7)
+// ============================================================================
+const l3Ground = new THREE.Mesh(new THREE.PlaneGeometry(26, 20), new THREE.MeshStandardMaterial({ color: '#1b1d22', roughness: 0.96 }));
+l3Ground.rotation.x = -Math.PI / 2; l3Ground.receiveShadow = true;
+L3.add(l3Ground);
+
+// House Exterior Wall with Warm Lit Barred Kitchen Window ("jendela berteralis")
+const houseExt = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.45), new THREE.MeshStandardMaterial({ color: '#272c2a', roughness: 0.94 }));
+houseExt.position.set(2.2, 2.6, -2.5); houseExt.receiveShadow = true;
+L3.add(houseExt);
+
+// Warm kitchen interior alcove visible right through the barred window!
+const alcoveBack = new THREE.Mesh(new THREE.BoxGeometry(3.6, 3.2, 0.2), new THREE.MeshStandardMaterial({ color: '#9DB49A', roughness: 0.9, emissive: '#586955', emissiveIntensity: 0.35 }));
+alcoveBack.position.set(2.2, 1.9, -4.4);
+const alcoveTable = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.72, 0.85), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.75 }));
+alcoveTable.position.set(2.2, 0.36, -3.45);
+L3.add(alcoveBack, alcoveTable);
+
+// Window frame + Iron bars ("teralis") over warm glowing opening (cut into house facade by positioning flanking walls!)
+// Replace solid houseExt with left/right/top/bottom walls around the window opening x=[0.85..3.55], y=[1.15..2.85]!
+L3.remove(houseExt);
+const extMat = new THREE.MeshStandardMaterial({ color: '#2b3033', roughness: 0.94 });
+const wLeft = new THREE.Mesh(new THREE.BoxGeometry(5.85, 5.2, 0.4), extMat); wLeft.position.set(-2.08, 2.6, -2.5);
+const wRight = new THREE.Mesh(new THREE.BoxGeometry(4.5, 5.2, 0.4), extMat); wRight.position.set(5.8, 2.6, -2.5);
+const wBottom = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.15, 0.4), extMat); wBottom.position.set(2.2, 0.575, -2.5);
+const wTop = new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.4), extMat); wTop.position.set(2.2, 4.025, -2.5);
+L3.add(wLeft, wRight, wBottom, wTop);
+
+// Window wooden sill & 4 vertical iron bars
+const winSill = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.12, 0.52), new THREE.MeshStandardMaterial({ color: '#5c3a21' }));
+winSill.position.set(2.2, 1.16, -2.46);
+L3.add(winSill);
+for (const bx of [1.25, 1.88, 2.52, 3.15]) {
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.72, 8), new THREE.MeshStandardMaterial({ color: '#1f2937', metalness: 0.6 }));
+  bar.position.set(bx, 2.0, -2.42);
+  L3.add(bar);
+}
+
+// Bamboo Fence ("pagar bambu") + Swaying Bamboo Leaves (secondary motion!)
+const bambooMat = new THREE.MeshStandardMaterial({ color: '#6b5b3e', roughness: 0.85 });
+for (let i = 0; i < 14; i++) {
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 1.12, 8), bambooMat);
+  p.position.set(-5.2 + i * 0.42, 0.56, 0.25); p.castShadow = true;
+  L3.add(p);
+}
+const bRail = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 5.8, 8), bambooMat);
+bRail.rotation.z = Math.PI / 2; bRail.position.set(-2.45, 0.85, 0.25);
+L3.add(bRail);
+
+const bambooLeaves = new THREE.Group();
+for (let i = 0; i < 6; i++) {
+  const lf = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.72, 6), new THREE.MeshStandardMaterial({ color: '#2b4a2f', roughness: 0.9 }));
+  lf.position.set(-3.8 + (i % 3) * 0.5, 2.2 + Math.floor(i / 3) * 0.45, -1.6);
+  lf.rotation.z = 0.6 + i * 0.2;
+  bambooLeaves.add(lf);
+}
+L3.add(bambooLeaves);
+
+// Orange 2200K Street Lamp + Orbiting Night Insects (secondary motion!)
+const stPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.8, 10), new THREE.MeshStandardMaterial({ color: '#334155' }));
+stPole.position.set(-2.8, 2.4, -1.2);
+const stLamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshBasicMaterial({ color: '#fbbf24' }));
+stLamp.position.set(-2.3, 4.65, -1.2);
+L3.add(stPole, stLamp);
+
+const bugsL3 = [];
+for (let i = 0; i < 6; i++) {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+  L3.add(b); bugsL3.push(b);
+}
+const l3ChickenBag = makeChickenBag();
+l3ChickenBag.visible = false;
+L3.add(l3ChickenBag);
+const l3Plate = makeEnamelPlate('rice_salt');
+l3Plate.position.set(2.2, 0.74, -3.35);
+L3.add(l3Plate);
+const l3PhoneS7 = makeBezeledPhone(vcTex).group;
+l3PhoneS7.visible = false;
+L3.add(l3PhoneS7);
+
+// ============================================================================
+// L4: DAPUR IBU (Dinding #9DB49A, meja kayu #8B5E3C, 1 kursi plastik, rice cooker, lemari pojok rak atas, kipas)
+// ============================================================================
+const l4Floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: '#8f9188', roughness: 0.88 }));
+l4Floor.rotation.x = -Math.PI / 2; l4Floor.receiveShadow = true;
+const l4Back = new THREE.Mesh(new THREE.BoxGeometry(12, 6.5, 0.35), new THREE.MeshStandardMaterial({ color: '#9DB49A', roughness: 0.92 }));
+l4Back.position.set(0, 3.25, -3.4); l4Back.receiveShadow = true;
+const l4Left = new THREE.Mesh(new THREE.BoxGeometry(0.35, 6.5, 12), new THREE.MeshStandardMaterial({ color: '#8ea68b', roughness: 0.92 }));
+l4Left.position.set(-3.8, 3.25, 0);
+L4.add(l4Floor, l4Back, l4Left);
+
+// Small Wooden Kitchen Table (#8B5E3C)
+const kTableTop = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.10, 1.05), new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.7 }));
+kTableTop.position.set(0, 0.82, 0); kTableTop.castShadow = true; kTableTop.receiveShadow = true;
+L4.add(kTableTop);
+for (const [lx, lz] of [[-0.76, -0.44], [0.76, -0.44], [-0.76, 0.44], [0.76, 0.44]]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.82, 0.09), new THREE.MeshStandardMaterial({ color: '#6b4528' }));
+  leg.position.set(lx, 0.41, lz); leg.castShadow = true; L4.add(leg);
+}
+
+// Plastic chair ("satu kursi plastik")
+const pChair = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.46, 0.52), new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.45 }));
+pChair.position.set(0.0, 0.23, -0.82);
+L4.add(pChair);
+
+// Small Rice Cooker on side counter
+const rcCounter = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.82, 0.65), new THREE.MeshStandardMaterial({ color: '#7c583c' }));
+rcCounter.position.set(-2.35, 0.41, -2.7);
+const riceCooker = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.28, 18), new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.35 }));
+riceCooker.position.set(-2.35, 0.96, -2.7);
+const rcLid = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.20, 0.06, 18), new THREE.MeshStandardMaterial({ color: '#e11d48', roughness: 0.4 }));
+rcLid.position.set(-2.35, 1.12, -2.7);
+L4.add(rcCounter, riceCooker, rcLid);
+
+// Corner Wooden Cupboard with Top Shelf ("lemari kayu pojok dengan rak atas")
+const cupboard = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.05, 0.72), new THREE.MeshStandardMaterial({ color: '#784824', roughness: 0.78 }));
+cupboard.position.set(2.35, 1.025, -2.65); cupboard.castShadow = true;
+const topShelf = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.07, 0.78), new THREE.MeshStandardMaterial({ color: '#5c3518' }));
+topShelf.position.set(2.35, 2.06, -2.65);
+L4.add(cupboard, topShelf);
+
+// Overhead 2700K Yellow Kitchen Bulb (gentle swaying cord shadow — secondary motion!)
+const kBulbGroup = new THREE.Group();
+const kCord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.4, 6), new THREE.MeshStandardMaterial({ color: '#1f2937' }));
+kCord.position.y = -0.7;
+const kBulb = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 12), new THREE.MeshBasicMaterial({ color: '#ffe599' }));
+kBulb.position.y = -1.42;
+kBulbGroup.add(kCord, kBulb);
+kBulbGroup.position.set(0, 4.4, -0.2);
+L4.add(kBulbGroup);
+
+// Small Kitchen Fan spinning on wall (secondary motion for S8-S11!)
+const fanGroup = new THREE.Group();
+const fanCage = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.018, 8, 20), new THREE.MeshStandardMaterial({ color: '#cbd5e1' }));
+const fanBlades = new THREE.Group();
+for (let i = 0; i < 3; i++) {
+  const bl = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.24, 0.02), new THREE.MeshStandardMaterial({ color: '#38bdf8' }));
+  bl.position.set(Math.cos(i * 2.094) * 0.12, Math.sin(i * 2.094) * 0.12, 0);
+  bl.rotation.z = i * 2.094 + Math.PI / 2;
+  fanBlades.add(bl);
+}
+fanGroup.add(fanCage, fanBlades);
+fanGroup.position.set(-2.35, 2.35, -3.18);
+L4.add(fanGroup);
+
+// Kitchen Door on Left Wall (for S8 entry!)
+const kDoor = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.35, 1.05), new THREE.MeshStandardMaterial({ color: '#6b4226', roughness: 0.8 }));
+kDoor.position.set(-3.55, 1.18, -0.55);
+L4.add(kDoor);
+
+// Kitchen Props: Plate (rice+salt vs chicken), Water glass, Spoon, Chicken bag, Glass Jar + 12 envelopes + Note + 3D Yellow Marker
+const plateSalt = makeEnamelPlate('rice_salt');
+plateSalt.position.set(0, 0.885, 0.05);
+const plateChicken = makeEnamelPlate('chicken');
+plateChicken.position.set(0, 0.885, 0.05);
+plateChicken.visible = false;
+
+const waterGlass = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.068, 0.058, 0.17, 16),
+  new THREE.MeshStandardMaterial({ color: '#e0f2fe', transparent: true, opacity: 0.65, roughness: 0.15 })
+);
+waterGlass.position.set(0.42, 0.955, -0.10);
+
+const spoonMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.032, 0.012, 0.22),
+  new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.8, roughness: 0.2 })
+);
+spoonMesh.position.set(0.28, 0.88, 0.18);
+
+const l4Bag = makeChickenBag();
+l4Bag.position.set(-0.56, 0.87, 0.10);
+l4Bag.visible = false;
+
+// Steam puffs rising from warm rice/chicken (secondary motion!)
+const steamPuffsL4 = [];
+for (let i = 0; i < 4; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.30 }));
+  L4.add(sp); steamPuffsL4.push(sp);
+}
+
+// Glass Jar with 12 Brown Envelopes (shelf version & S9 close-up table version with readable note + 3D yellow highlighter!)
+const jarShelf = makeGlassJarWithEnvelopes(false).group;
+jarShelf.position.set(2.35, 2.10, -2.55);
+
+const jarTableObj = makeGlassJarWithEnvelopes(true);
+const jarTable = jarTableObj.group;
+jarTable.position.set(0, 0.87, 0.08);
+jarTable.visible = false;
+
+// 3D Yellow Highlighter Underline on S9 Note ("JANGAN DIPAKAI")
+const noteHlCv = document.createElement('canvas'); noteHlCv.width = 880; noteHlCv.height = 620;
+const noteHlCtx = noteHlCv.getContext('2d');
+const noteHlTex = new THREE.CanvasTexture(noteHlCv); noteHlTex.colorSpace = THREE.SRGBColorSpace;
+function updateNoteHl(prog) {
+  noteHlCtx.clearRect(0, 0, 880, 620);
+  if (prog <= 0.01) { noteHlTex.needsUpdate = true; return; }
+  noteHlCtx.strokeStyle = 'rgba(250, 204, 21, 0.92)';
+  noteHlCtx.lineWidth = 26; noteHlCtx.lineCap = 'round';
+  noteHlCtx.beginPath();
+  noteHlCtx.moveTo(95, 274);
+  noteHlCtx.lineTo(95 + 690 * Math.min(1, prog), 274);
+  noteHlCtx.stroke();
+  noteHlTex.needsUpdate = true;
+}
+const noteHlMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.44), new THREE.MeshBasicMaterial({ map: noteHlTex, transparent: true, depthWrite: false }));
+noteHlMesh.position.set(0, 0.56, 0.232);
+noteHlMesh.rotation.x = -0.18;
+jarTable.add(noteHlMesh);
+const markerS9 = makeYellowMarker3D();
+markerS9.visible = false;
+jarTable.add(markerS9);
+
+L4.add(plateSalt, plateChicken, waterGlass, spoonMesh, l4Bag, jarShelf, jarTable);
+
+// ============================================================================
+// HUD SCHEDULES (G1, G8, G9, G10 — STRICT LITERAL COMPLIANCE!)
+// ============================================================================
+const ICONS = {
+  alert: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  info:  `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" width="38" height="38" fill="#fff" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+};
+
+// G9: Max 2 simultaneous labels, >= 2.0s hold, NEVER simultaneous with opening caption (0-2.0s)!
+const TOPIC_ITEMS = [
+  { s: 2.05, e: S['1'].end - 0.05, cls: 'red', icon: 'alert', text: 'IBU BILANG: MAKAN AYAM' },
+  { s: S['2'].start + 0.15, e: S['2'].end - 0.10, cls: 'blue', icon: 'info', text: 'TIAP TANGGAL 1' },
+  { s: SEGS.s02b.start + 0.90, e: S['2'].end - 0.10, cls: 'blue', icon: 'info', text: 'SEPEREMPAT GAJI' },
+  { s: S['3'].start + 0.15, e: S['3'].end - 0.10, cls: 'red', icon: 'alert', text: 'KAMERA TAK PERNAH KE MEJA' },
+  { s: S['4'].start + 0.15, e: S['4'].end - 0.10, cls: 'green', icon: 'heart', text: 'PULANG TANPA KABAR' },
+  { s: S['5'].start + 0.15, e: S['5'].end - 0.10, cls: 'blue', icon: 'info', text: 'MALAM ITU, DI KAMPUNG' },
+  { s: S['6'].start + 0.15, e: S['6'].end - 0.10, cls: 'red', icon: 'alert', text: 'NASI + GARAM + KECAP' },
+  { s: SEGS.s06b.start - 0.15, e: S['6'].end - 0.10, cls: 'red', icon: 'alert', text: 'TIDAK ADA AYAM' },
+  { s: S['7'].start + 0.15, e: S['7'].end - 0.10, cls: 'red', icon: 'alert', text: 'IBU MENYEMBUNYIKAN PIRING' },
+  { s: S['8'].start + 0.15, e: S['8'].end - 0.10, cls: 'blue', icon: 'info', text: '12 AMPLOP, JANUARI-DESEMBER' },
+  { s: S['9'].start + 0.15, e: S['9'].end - 0.10, cls: 'green', icon: 'heart', text: 'UTUH, TAK TERSENTUH' },
+  { s: S['10'].start + 0.15, e: S['10'].end - 0.10, cls: 'green', icon: 'heart', text: 'GILIRAN IBU DIURUS' },
+  { s: S['11'].start + 0.15, e: DURATION, cls: 'orange', icon: 'spark', text: 'TANYA: IBU MAKAN APA?' },
+  { s: SEGS.s11b.start - 0.20, e: DURATION, cls: 'orange', icon: 'spark', text: 'BUKAN CUMA: SUDAH MAKAN?' },
+];
+
+// G10: NO speaker name inside bubble! Min 1.8s hold, max 7 words, STRICTLY max 2 lines, font 46px!
+const BUBBLE_SCHEDULE = [
+  { s: SEGS.s03c.start - 0.15, e: Math.max(SEGS.s03c.end + 0.10, SEGS.s03c.start + 1.85), target: 'phone_vc', msg: 'IBU SUDAH MAKAN,<br>NAK. AYAM!' },
+  { s: SEGS.s07b.start + 0.60, e: SEGS.s07b.start + 2.55, target: 'ibu_s7', msg: 'AYAMNYA ENAK, NAK' },
+  { s: SEGS.s07c.start - 0.10, e: Math.min(S['7'].end - 0.05, SEGS.s07c.start + 1.95), target: 'dino', msg: 'SYUKURLAH, BU...' },
+  { s: SEGS.s10a.start + 0.10, e: SEGS.s10a.start + 2.25, target: 'ibu', msg: 'IBU CUKUP LIHAT<br>KAMU SEHAT' },
+  { s: SEGS.s10b.start - 0.10, e: Math.min(S['10'].end - 0.05, SEGS.s10b.start + 2.15), target: 'dino', msg: 'SEKARANG IBU<br>YANG MAKAN' },
+];
+
+// ============================================================================
+// SCENE DIRECTOR & HELPERS
+// ============================================================================
+const openingEl = document.getElementById('opening-cap');
+const topicStackEl = document.getElementById('topic-stack');
+const bubbleEl = document.getElementById('bubble');
+const capEl = document.getElementById('caption');
+const redCircleEl = document.getElementById('red-circle-2d');
+const redCirclePath = document.getElementById('red-circle-path');
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const easeInOut = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+
+let activeFocusChar = dino;
+
+function setLoc(loc) {
+  L1.visible = loc === 'L1';
+  L2.visible = loc === 'L2';
+  L3.visible = loc === 'L3';
+  L4.visible = loc === 'L4';
+}
+
+function attachTo(group, list) {
+  for (const ch of [dino, ibu]) {
+    if (list.includes(ch)) {
+      if (ch.root.parent !== group) group.add(ch.root);
+      ch.root.visible = true;
+    } else {
+      ch.root.visible = false;
+    }
+  }
+}
+
+function resetRig(ch) {
+  ch.root.rotation.set(0, 0, 0);
+  ch.root.scale.set(1, 1, 1);
+  ch.headPivot.rotation.set(0, 0, 0);
+  ch.armL.rotation.set(0, 0, 0.10);
+  ch.armR.rotation.set(0, 0, -0.10);
+}
+
+function renderSceneOnly(t, forceShot = null) {
+  [dino, ibu].forEach(resetRig);
+  localPoint.intensity = 0;
+  fillPoint.intensity = 0;
+  moonRim.intensity = 0;
+  redCircleEl.style.opacity = '0';
+  phoneTransfer.visible = false;
+  markerS2.visible = false;
+  phoneVideoCall.visible = false;
+  ticketInsert.visible = false;
+  l3ChickenBag.visible = false;
+  l3PhoneS7.visible = false;
+  plateSalt.visible = true;
+  plateChicken.visible = false;
+  l4Bag.visible = false;
+  jarShelf.visible = true;
+  jarShelf.scale.setScalar(1.0);
+  jarShelf.position.set(2.35, 2.10, -2.55);
+  jarTable.visible = false;
+  stallGroup.visible = true;
+  markerS9.visible = false;
+  canvas.style.filter = 'none';
+
+  // Determine active shot
+  let shotNum = forceShot || 11;
+  if (!forceShot) {
+    for (let i = 1; i <= 11; i++) {
+      if (t < S[String(i)].end) { shotNum = i; break; }
+    }
+  }
+  const sh = S[String(shotNum)];
+  const u = clamp01((t - sh.start) / Math.max(0.01, sh.end - sh.start));
+  const eu = easeInOut(u);
+
+  // Secondary environment animations (always alive per G6!)
+  bugsL3.forEach((b, i) => {
+    const a = t * (2.6 + i * 0.45) + i * 1.1;
+    b.position.set(-2.3 + Math.cos(a) * (0.28 + i * 0.04), 4.55 + Math.sin(a * 1.3) * 0.16, -1.2 + Math.sin(a) * 0.25);
+  });
+  bambooLeaves.rotation.z = Math.sin(t * 1.8) * 0.045;
+  fanBlades.rotation.z = -t * 9.5;
+  kBulbGroup.rotation.z = Math.sin(t * 1.6) * 0.035;
+  steamPuffsL2.forEach((sp, i) => {
+    const p = (t * 0.55 + i * 0.2) % 1;
+    sp.position.set(0.32 + Math.sin(t * 2 + i) * 0.06, 1.32 + p * 0.55, 0.32);
+    sp.scale.setScalar(0.6 + p * 0.9);
+    sp.material.opacity = (1 - p) * 0.34;
+  });
+  steamPuffsL4.forEach((sp, i) => {
+    const p = (t * 0.50 + i * 0.25) % 1;
+    sp.position.set(Math.sin(t * 2.2 + i) * 0.05, 0.96 + p * 0.38, 0.05);
+    sp.scale.setScalar(0.6 + p * 0.8);
+    sp.material.opacity = (1 - p) * 0.28;
+  });
+
+  // ==========================================================================
+  // SHOT 1 | 0:00-5.0s | HOOK | W | L3 (Back-low Dino left 1/3, warm kitchen window right 1/3)
+  // ==========================================================================
+  if (shotNum === 1) {
+    setLoc('L3');
+    attachTo(L3, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#0a0f1c');
+    scene.fog.color.set('#0a0f1c'); scene.fog.near = 12; scene.fog.far = 36;
+    ambLight.color.set('#465878'); ambLight.intensity = 0.54;
+    keyLight.color.set('#ffba66'); keyLight.intensity = 1.05; keyLight.position.set(-2.5, 5.2, 2.5);
+    moonRim.color.set('#93c5fd'); moonRim.intensity = 1.15; moonRim.position.set(-4, 4, 4);
+    localPoint.color.set('#ffcf80'); localPoint.position.set(2.2, 2.5, -3.2); localPoint.intensity = 3.8;
+
+    // Dino on left 1/3 FULLY UNCLIPPED, looking toward warm kitchen window; shoulder rises + left hand grips strap!
+    dino.setBody({ lanyard: false, backpack: true, view: 'three_quarter' });
+    dino.setFace('sedih', 0, 'three_quarter', 0.4);
+    const breath = Math.sin(clamp01((t - 0.4) / 0.8) * Math.PI) * 0.045;
+    dino.root.position.set(-0.22, breath, 0.85);
+    dino.armL.rotation.z = 0.65 + Math.sin(t * 3.5) * 0.12; // clutching backpack strap
+    dino.armR.rotation.z = -0.18;
+
+    // Ibu inside warm window (right 1/3, plate hidden below window sill!), spooning & nodding twice
+    ibu.setBody({ view: 'front' });
+    ibu.setFace('senyum_tipis', 0, 'front', 0);
+    ibu.root.position.set(2.05, 0.88, -3.65);
+    ibu.headPivot.rotation.z = Math.sin(t * 4.2) * 0.07; // 2 gentle chewing nods
+    ibu.armR.rotation.z = -1.25 - Math.sin(t * 2.5) * 0.25;
+    l3Plate.visible = false; // piring tidak terlihat di S1!
+
+    // Slow dolly-in 10% (W framing: Dino ~28% height, BOTH Dino & Ibu 100% unclipped!)
+    camera.fov = 45;
+    camera.position.set(lerp(0.62, 0.72, eu), lerp(1.42, 1.50, eu), lerp(7.85, 7.06, eu));
+    camTarget.set(0.75, 1.48, -1.6);
+  }
+
+  // ==========================================================================
+  // SHOT 2 | TURN (FLASHBACK) | M -> I -> M | L1 Kamar Kontrakan
+  // ==========================================================================
+  else if (shotNum === 2) {
+    setLoc('L1');
+    attachTo(L1, [dino]);
+    activeFocusChar = dino;
+    scene.background.set('#282e38');
+    scene.fog.color.set('#282e38'); scene.fog.near = 12; scene.fog.far = 30;
+    ambLight.color.set('#d6ccb8'); ambLight.intensity = 0.72;
+    keyLight.color.set('#ffd79c'); keyLight.intensity = 1.18; keyLight.position.set(2.5, 4.5, 3.5);
+    localPoint.color.set('#ffcf87'); localPoint.position.set(1.55 + Math.sin(t * 1.4) * 0.08, 1.35, -2.0); localPoint.intensity = 2.6;
+
+    dino.setBody({ lanyard: true, backpack: false, view: 'three_quarter' }); // Lanyard ONLY in L1!
+
+    const insStart = SEGS.s02b.start + 0.45;
+    const insEnd = Math.min(SEGS.s02c.start + 0.10, insStart + 3.35);
+
+    if (t < insStart) {
+      // M 3/4: Dino sitting on bed holding phone, sighing & rubbing eye, truck-right 6%
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, insStart - sh.start)));
+      dino.setFace('netral', 0, 'three_quarter', 0.2);
+      dino.root.position.set(-0.35, 0.05 + Math.sin(t * 2.2) * 0.02, -1.55);
+      dino.armL.rotation.z = 1.65 + Math.sin(t * 3.8) * 0.14; // rubbing tired eye
+      dino.armR.rotation.z = -0.75;
+      camera.fov = 38;
+      camera.position.set(lerp(-0.45, -0.15, p), 1.68, 1.85);
+      camTarget.set(-0.32, 1.35, -1.55);
+    } else if (t < insEnd) {
+      // I: 3D Bezeled Phone cleanly BELOW the 2 blue topic pills & ABOVE caption (ZERO overlap per G2!)
+      const p = clamp01((t - insStart) / Math.max(0.1, insEnd - insStart));
+      dino.root.visible = false;
+      phoneTransfer.visible = true;
+      phoneTransfer.position.set(0, 1.42, 0.3);
+      phoneTransfer.rotation.y = Math.sin(t * 1.5) * 0.03;
+      const drawP = easeInOut(clamp01((p - 0.22) / 0.36));
+      updateTransferHl(drawP);
+      markerS2.visible = drawP > 0.01 && p < 0.72;
+      const ang = -Math.PI * 0.85 + Math.PI * 2.08 * drawP;
+      markerS2.position.set(Math.cos(ang) * 0.26, 0.04 - Math.sin(ang) * 0.09, 0.16);
+      camera.fov = 40;
+      camera.position.set(0, 1.62, 3.85);
+      camTarget.set(0, 1.58, 0.3);
+    } else {
+      // M: Dino puts phone down, smiles gently looking up at framed photo of him & Ibu on wall
+      const p = easeInOut(clamp01((t - insEnd) / Math.max(0.1, sh.end - insEnd)));
+      dino.setFace('senyum_tipis', 0, 'front', 0);
+      dino.root.position.set(-0.35, 0.06, -1.55);
+      dino.headPivot.rotation.z = lerp(0.06, -0.04, p);
+      dino.armL.rotation.z = 0.25; dino.armR.rotation.z = -0.35;
+      camera.fov = 40;
+      camera.position.set(-0.35, 1.72, lerp(2.25, 2.55, p));
+      camTarget.set(-0.35, 1.62, -1.8);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 3 | PROOF 1 | M -> W -> M | L1 + Video Call Bezeled Phone
+  // ==========================================================================
+  else if (shotNum === 3) {
+    setLoc('L1');
+    attachTo(L1, [dino]);
+    activeFocusChar = dino;
+    scene.background.set('#222833');
+    scene.fog.color.set('#222833'); scene.fog.near = 12; scene.fog.far = 30;
+    ambLight.color.set('#cbd5e1'); ambLight.intensity = 0.68;
+    keyLight.color.set('#ffd9a0'); keyLight.intensity = 1.05; keyLight.position.set(2.5, 4.5, 3.5);
+    fillPoint.color.set('#bfdbfe'); fillPoint.position.set(-0.1, 1.5, -0.6); fillPoint.intensity = 1.6;
+
+    dino.setBody({ lanyard: true, backpack: false, view: 'front' });
+    updateVideoCallScreen(t, 'call');
+
+    const wStart = SEGS.s03b.start - 0.10;
+    const m2Start = SEGS.s03c.start + 0.15;
+
+    if (t < wStart) {
+      // M side-by-side: Dino + FULL 3D Bezeled Video Call phone (Ibu nodding, NO table visible!)
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, wStart - sh.start)));
+      dino.setFace('netral', 0, 'three_quarter', 0.4);
+      dino.root.position.set(-0.62, 0.05, -1.35);
+      dino.headPivot.rotation.z = Math.sin(t * 3.0) * 0.05;
+      phoneVideoCall.visible = true;
+      phoneVideoCall.position.set(0.32, 1.32, -0.75);
+      phoneVideoCall.scale.setScalar(0.76);
+      phoneVideoCall.rotation.y = -0.15;
+      camera.fov = 40;
+      camera.position.set(-0.08, 1.48, lerp(3.15, 2.90, p)); // slow push-in 8%
+      camTarget.set(-0.08, 1.38, -1.05);
+    } else if (t < m2Start) {
+      // W: Dino sitting on bed holding lit phone in room, nodding & rubbing back of neck
+      const p = easeInOut(clamp01((t - wStart) / Math.max(0.1, m2Start - wStart)));
+      dino.setFace('sedih', 0, 'front', 0);
+      dino.root.position.set(-0.35, 0.06, -1.55);
+      dino.armL.rotation.z = 1.85 + Math.sin(t * 4) * 0.12; // rubbing back of neck
+      dino.armR.rotation.z = -0.82;
+      phoneVideoCall.visible = true;
+      phoneVideoCall.position.set(0.18, 1.18, -1.05);
+      phoneVideoCall.scale.setScalar(0.34);
+      camera.fov = 46;
+      camera.position.set(lerp(-0.1, 0.15, p), 1.75, 3.65); // W: Dino ~32% frame height!
+      camTarget.set(-0.2, 1.25, -1.55);
+    } else {
+      // M: Dino furrowing brow looking closer at FULL bezeled phone screen searching for table behind Ibu
+      const p = easeInOut(clamp01((t - m2Start) / Math.max(0.1, sh.end - m2Start)));
+      dino.setFace('sedih', 0, 'three_quarter', 0.35);
+      dino.root.position.set(-0.52, 0.05, -1.35);
+      dino.headPivot.rotation.z = lerp(-0.02, -0.09, p);
+      phoneVideoCall.visible = true;
+      phoneVideoCall.position.set(0.42, 1.30, -0.88);
+      phoneVideoCall.scale.setScalar(0.66);
+      phoneVideoCall.rotation.y = -0.20;
+      camera.fov = 40;
+      camera.position.set(-0.04, 1.50, lerp(3.10, 2.88, p));
+      camTarget.set(-0.04, 1.38, -1.15);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 4 | TURN | W -> M -> I | L2 Terminal Bus Malam (2200K sodium orange)
+  // ==========================================================================
+  else if (shotNum === 4) {
+    setLoc('L2');
+    attachTo(L2, [dino]);
+    activeFocusChar = dino;
+    scene.background.set('#14100d');
+    scene.fog.color.set('#14100d'); scene.fog.near = 10; scene.fog.far = 32;
+    ambLight.color.set('#d6a87c'); ambLight.intensity = 0.62;
+    keyLight.color.set('#ffad4d'); keyLight.intensity = 1.35; keyLight.position.set(3, 7, 5);
+    moonRim.color.set('#ffe4b5'); moonRim.intensity = 0.65; moonRim.position.set(-4, 4, 4);
+
+    dino.setBody({ lanyard: false, backpack: true, view: 'three_quarter' }); // NO lanyard outside L1!
+    // Passing bus secondary motion!
+    busGroup.position.x = lerp(-9.5, 9.5, u);
+
+    const mStart = SEGS.s04b.start + 0.10;
+    const iStart = SEGS.s04c.end - 2.35; // Guarantees >= 2.55s full ticket hold!
+
+    if (t < mStart) {
+      // W establishing terminal, dolly-right 8%
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, mStart - sh.start)));
+      dino.setFace('senyum_tipis', 0, 'three_quarter', 0.2);
+      dino.root.position.set(lerp(-1.2, -0.25, p), Math.abs(Math.sin(t * 6.5)) * 0.05, 0.2);
+      dino.armL.rotation.z = 0.25; dino.armR.rotation.z = -0.25;
+      camera.fov = 46;
+      camera.position.set(lerp(-1.1, -0.45, p), 1.95, 6.2); // W: Dino ~28% height!
+      camTarget.set(0.35, 1.45, -1.4);
+    } else if (t < iStart) {
+      // M: Dino at fried chicken stall ("AYAM GORENG 15RB" 100% UNCLIPPED & BELOW green topic pill!)
+      const p = easeInOut(clamp01((t - mStart) / Math.max(0.1, iStart - mStart)));
+      dino.setFace('senyum_tipis', 0, 'front', 0);
+      dino.root.position.set(0.62, 0, -0.65);
+      dino.armL.rotation.z = lerp(0.85, 1.05, p);
+      dino.armR.rotation.z = lerp(-0.95, -1.05, p); // hugging chicken bag warmly!
+      stallBag.position.set(lerp(0.32, -0.62, p), lerp(1.05, 1.02, p), lerp(0.32, 1.08, p));
+      camera.fov = 44;
+      camera.position.set(1.22, 1.72, 4.45);
+      camTarget.set(1.22, 1.62, -1.25);
+    } else {
+      // I: FULL UNCLIPPED 3D Bus Ticket ("TIKET BUS MALAM / 24 DES 2026 - 21:00 / KURSI 12B") held >= 2.5s!
+      const p = easeInOut(clamp01((t - iStart) / Math.max(0.1, sh.end - iStart)));
+      dino.root.visible = false;
+      stallGroup.visible = false; // clean dark terminal background behind ticket!
+      ticketInsert.visible = true;
+      ticketInsert.position.set(0, 1.45, 0.4);
+      ticketInsert.rotation.y = lerp(-0.05, 0.05, p);
+      camera.fov = 42;
+      camera.position.set(0, 1.45, 3.45);
+      camTarget.set(0, 1.45, 0.4);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 5 | TURN | W -> M | L3 Jalan & Halaman Kampung Malam (2200K + 6500K Blue Moon Rim!)
+  // ==========================================================================
+  else if (shotNum === 5) {
+    setLoc('L3');
+    attachTo(L3, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#090e1a');
+    scene.fog.color.set('#090e1a'); scene.fog.near = 11; scene.fog.far = 34;
+    ambLight.color.set('#384a69'); ambLight.intensity = 0.46;
+    keyLight.color.set('#ffb85c'); keyLight.intensity = 0.92; keyLight.position.set(-2.5, 5.2, 2.5);
+    moonRim.color.set('#93c5fd'); moonRim.intensity = 1.25; moonRim.position.set(-4, 4, 4); // 6500K moon rim!
+    localPoint.color.set('#ffcf80'); localPoint.position.set(2.2, 2.5, -3.2); localPoint.intensity = 3.8;
+
+    ibu.setBody({ view: 'front' });
+    ibu.setFace('netral', 0, 'front', 0);
+    ibu.root.position.set(2.2, 0.88, -3.65);
+    l3Plate.visible = false;
+
+    const mStart = SEGS.s05b.end + 0.10;
+    if (t < mStart) {
+      // W side tracking Dino walking slowly along dark village lane with backpack & chicken bag
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, mStart - sh.start)));
+      const dx = lerp(-3.2, -0.4, p);
+      dino.setBody({ lanyard: false, backpack: true, view: 'three_quarter' });
+      dino.setFace('netral', 0, 'three_quarter', 0.3);
+      dino.root.position.set(dx, Math.abs(Math.sin(t * 5.2)) * 0.055, 1.15);
+      dino.armL.rotation.z = 0.2 + Math.sin(t * 5.2) * 0.28;
+      dino.armR.rotation.z = -0.45;
+      l3ChickenBag.visible = true;
+      l3ChickenBag.position.set(dx + 0.36, 0.65 + Math.abs(Math.sin(t * 5.2)) * 0.04, 1.25);
+      camera.fov = 44;
+      camera.position.set(dx + 0.45, 1.72, 6.65); // W: Dino ~29% frame height!
+      camTarget.set(dx + 0.2, 1.28, 0.2);
+    } else {
+      // M: Dino stops at bamboo fence, holds hand over chest, peeks gently through barred window — BOTH unclipped!
+      const p = easeInOut(clamp01((t - mStart) / Math.max(0.1, sh.end - mStart)));
+      dino.setBody({ lanyard: false, backpack: true, view: 'three_quarter' });
+      dino.setFace('sedih', 0, 'three_quarter', 0.5);
+      dino.root.position.set(0.35, 0.02, -0.55);
+      dino.headPivot.rotation.z = lerp(0, -0.08, p);
+      dino.armL.rotation.z = 1.15; // holding hand over chest!
+      dino.armR.rotation.z = -0.35;
+      l3ChickenBag.visible = true;
+      l3ChickenBag.position.set(0.78, 0.62, -0.48);
+      camera.fov = 44;
+      camera.position.set(1.12, 1.62, lerp(4.15, 3.75, p));
+      camTarget.set(1.15, 1.48, -1.6);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 6 | PROOF 2 | I -> M (bust) | L4 POV Window (saturation -15% on plate!)
+  // ==========================================================================
+  else if (shotNum === 6) {
+    setLoc('L4');
+    attachTo(L4, [dino, ibu]);
+    activeFocusChar = dino;
+
+    const bustStart = SEGS.s06b.start - 0.55; // Plate insert ~3.9s (strictly within C+I <= 25%!), M bust ~5.3s!
+
+    if (t < bustStart) {
+      // I: Enamel Plate with white rice mound, salt crystals, 1 drop dark kecap, water glass — NO chicken!
+      const p = clamp01((t - sh.start) / Math.max(0.1, bustStart - sh.start));
+      canvas.style.filter = 'saturate(0.85)'; // LITERAL -15% saturation on plate scene!
+      scene.background.set('#384038');
+      scene.fog.color.set('#384038'); scene.fog.near = 10; scene.fog.far = 28;
+      ambLight.color.set('#e2d9c8'); ambLight.intensity = 0.85;
+      keyLight.color.set('#ffe4b5'); keyLight.intensity = 1.15; keyLight.position.set(2, 5, 3);
+      dino.root.visible = false;
+      ibu.root.visible = true;
+      ibu.setBody({ view: 'front' });
+      ibu.setFace('netral', 0, 'front', 0);
+      ibu.root.position.set(0, 0.0, -1.35);
+      ibu.armR.rotation.z = -0.95 + Math.sin(t * 2.4) * 0.2;
+      plateSalt.visible = true;
+      camera.fov = 36;
+      camera.position.set(0.06, lerp(1.75, 1.54, easeInOut(p)), lerp(1.18, 1.02, easeInOut(p))); // slow push-in 12%!
+      camTarget.set(0.05, 0.89, 0.05);
+      // 2D Red Circle circles the salt crystals cleanly!
+      if (p > 0.18) {
+        redCircleEl.style.opacity = '1';
+        const dp = easeInOut(clamp01((p - 0.18) / 0.28));
+        redCirclePath.setAttribute('stroke-dashoffset', String(1020 * (1 - dp)));
+      }
+    } else {
+      // M (bust, shoulders visible — cleanly BELOW 2 red topic pills!): Dino crying with 6500K blue moon rim!
+      const p = clamp01((t - bustStart) / Math.max(0.1, sh.end - bustStart));
+      scene.background.set('#0e1726');
+      scene.fog.color.set('#0e1726'); scene.fog.near = 10; scene.fog.far = 26;
+      ambLight.color.set('#7a94b8'); ambLight.intensity = 0.65;
+      keyLight.color.set('#ffe0a8'); keyLight.intensity = 0.95; keyLight.position.set(3, 4, 3);
+      moonRim.color.set('#93c5fd'); moonRim.intensity = 1.45; moonRim.position.set(-4, 3, 3); // Blue moon rim on cheek!
+      dino.setBody({ lanyard: false, backpack: true, view: 'front' });
+      const tearProg = p > 0.28 ? (p - 0.28) * 2.6 : 0;
+      dino.setFace(p > 0.25 ? 'menangis' : 'sedih', tearProg, 'front', 0);
+      dino.root.position.set(Math.sin(t * 18) * 0.012, 0, 1.35); // subtle shoulder tremble!
+      // Back of hand gently raised near lower chin/collar (covers < 5% of face per G3!)
+      dino.armR.rotation.z = -1.45;
+      dino.armL.rotation.z = 0.35;
+      ibu.root.position.set(1.25, 0, -1.65); // Ibu small in background spooning slowly
+      ibu.setFace('netral', 0, 'front', 0);
+      ibu.armR.rotation.z = -1.15 - Math.sin(t * 2.2) * 0.22;
+      camera.fov = 42;
+      camera.position.set(0.05, 1.66, lerp(4.15, 3.88, easeInOut(p))); // Clear headroom below 2 red topic pills!
+      camTarget.set(0.02, 1.54, 1.35);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 7 | TURN | W -> M | L3 (Dino left) + L4 (Ibu right) in one split window frame!
+  // ==========================================================================
+  else if (shotNum === 7) {
+    setLoc('L3');
+    attachTo(L3, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#0b111e');
+    scene.fog.color.set('#0b111e'); scene.fog.near = 12; scene.fog.far = 36;
+    ambLight.color.set('#4c607f'); ambLight.intensity = 0.56;
+    keyLight.color.set('#ffcf87'); keyLight.intensity = 1.05; keyLight.position.set(2, 6, 4);
+    moonRim.color.set('#93c5fd'); moonRim.intensity = 1.25; moonRim.position.set(-4, 4, 4);
+    localPoint.color.set('#ffcf80'); localPoint.position.set(2.2, 2.5, -3.2); localPoint.intensity = 4.2;
+
+    const mStart = SEGS.s07b.start + 0.55;
+    if (t < mStart) {
+      // W: Dino left (outside window) + UNCLIPPED vibrating 3D Phone ("PANGGILAN VIDEO / IBU") + Ibu right hiding plate!
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, mStart - sh.start)));
+      updateVideoCallScreen(t, 'incoming');
+      dino.setBody({ lanyard: false, backpack: true, view: 'three_quarter' });
+      dino.setFace('kaget', 0, 'three_quarter', 0.3);
+      dino.root.position.set(-0.62, 0, -0.35);
+      dino.armR.rotation.z = -0.85;
+
+      // Crisp vibrating 3D phone beside Dino (100% unclipped, >= 38% width readable, NOT touching Dino's face!)
+      l3PhoneS7.visible = true;
+      l3PhoneS7.position.set(0.32 + Math.sin(t * 48) * 0.012, 1.18, 0.95);
+      l3PhoneS7.scale.setScalar(0.76);
+      l3PhoneS7.rotation.y = 0.12;
+
+      // Ibu right inside lit kitchen window quickly hiding plate under table!
+      ibu.setBody({ view: 'front' });
+      ibu.setFace('senyum_tipis', 0, 'front', 0);
+      ibu.root.position.set(2.05, 0.88, -3.55);
+      ibu.armL.rotation.z = lerp(0.55, 1.25, p);
+      l3Plate.visible = true;
+      l3Plate.position.set(2.05, lerp(0.76, 0.22, p), -3.35); // plate pushed under table!
+
+      camera.fov = 45;
+      camera.position.set(0.58, 1.58, lerp(5.45, 5.15, p));
+      camTarget.set(0.58, 1.38, -1.0);
+    } else {
+      // M: Dino answers video call holding back tears; FULL bezeled phone screen beside him!
+      const p = easeInOut(clamp01((t - mStart) / Math.max(0.1, sh.end - mStart)));
+      updateVideoCallScreen(t, 'call');
+      dino.setBody({ lanyard: false, backpack: true, view: 'front' });
+      dino.setFace('menangis', 0.35 + p * 1.6, 'front', 0.2);
+      dino.root.position.set(-0.56, 0, -0.35);
+      dino.armR.rotation.z = -0.85;
+      ibu.root.visible = false;
+      l3PhoneS7.visible = true;
+      l3PhoneS7.position.set(0.46, 1.28, 0.15);
+      l3PhoneS7.scale.setScalar(0.72);
+      l3PhoneS7.rotation.y = -0.15;
+      camera.fov = 42;
+      camera.position.set(-0.04, 1.56, lerp(4.15, 3.92, p));
+      camTarget.set(-0.04, 1.38, -0.15);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 8 | PROOF 3 | W -> M -> M | L4 Dapur Ibu (Door opens -> Bag on table -> Jar from top shelf!)
+  // ==========================================================================
+  else if (shotNum === 8) {
+    setLoc('L4');
+    attachTo(L4, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#475345');
+    scene.fog.color.set('#475345'); scene.fog.near = 11; scene.fog.far = 30;
+    ambLight.color.set('#f5e6cc'); ambLight.intensity = 0.85;
+    keyLight.color.set('#ffd99b'); keyLight.intensity = 1.25; keyLight.position.set(2, 6, 4);
+    localPoint.color.set('#ffcf78'); localPoint.position.set(0, 2.95, -0.2); localPoint.intensity = 2.8;
+
+    dino.setBody({ lanyard: false, backpack: true, view: 'front' });
+    ibu.setBody({ view: 'front' });
+    plateSalt.visible = true;
+
+    const m1Start = SEGS.s08a.end + 0.15;
+    const m2Start = SEGS.s08b.start + 1.05;
+
+    if (t < m1Start) {
+      // W: Kitchen door swings open, BOTH Dino entering left & shocked Ibu right 100% framed!
+      const p = easeInOut(clamp01((t - sh.start) / Math.max(0.1, m1Start - sh.start)));
+      kDoor.rotation.y = lerp(0, 1.05, Math.min(1, p * 2.2));
+      dino.setFace('sedih', 0, 'three_quarter', 0.4);
+      dino.root.position.set(lerp(-1.25, -0.95, p), 0, -0.65);
+      dino.armR.rotation.z = -0.45;
+      l4Bag.visible = true;
+      l4Bag.position.set(lerp(-0.92, -0.62, p), 0.65, -0.55);
+
+      ibu.setFace('kaget', 0, 'front', -0.4);
+      ibu.root.position.set(lerp(0.45, 0.78, p), 0, -0.95);
+      ibu.armL.rotation.z = 1.15; ibu.armR.rotation.z = -1.15;
+      spoonMesh.position.set(0.35, lerp(0.92, 0.04, Math.min(1, p * 1.8)), -0.2); // spoon falls to floor!
+      spoonMesh.rotation.z = p * 1.4;
+
+      camera.fov = 46;
+      camera.position.set(-0.12, 1.85, lerp(5.95, 5.55, p)); // W: BOTH Dino & Ibu 100% framed!
+      camTarget.set(-0.12, 1.32, -0.8);
+    } else if (t < m2Start) {
+      // M: Dino places white chicken bag on table, Ibu looks down covering plate with palm
+      const p = easeInOut(clamp01((t - m1Start) / Math.max(0.1, m2Start - m1Start)));
+      kDoor.rotation.y = 1.05;
+      dino.setFace('sedih', 0, 'front', 0.3);
+      dino.root.position.set(-0.68, 0, -0.65);
+      dino.armR.rotation.z = lerp(-0.85, -0.52, p);
+      l4Bag.visible = true;
+      l4Bag.position.set(-0.48, lerp(1.12, 0.87, p), 0.08);
+
+      ibu.setFace('sedih', 0, 'front', -0.3);
+      ibu.root.position.set(0.66, 0, -0.75);
+      ibu.headPivot.rotation.z = 0.08;
+      ibu.armL.rotation.z = 0.92; // palm covering plate
+      camera.fov = 42;
+      camera.position.set(0.0, 1.65, 4.15);
+      camTarget.set(0.0, 1.25, -0.55);
+    } else {
+      // M: Dino tiptoes taking glass jar from top cupboard shelf, Ibu reaches then releases — ALL 100% framed!
+      const p = easeInOut(clamp01((t - m2Start) / Math.max(0.1, sh.end - m2Start)));
+      dino.setFace('kaget', 0, 'three_quarter', 0.2);
+      dino.root.position.set(1.42, lerp(0, 0.12, Math.sin(p * Math.PI)), -2.15); // tiptoeing!
+      dino.armR.rotation.z = lerp(-2.35, -1.65, p);
+      jarShelf.position.set(lerp(2.35, 1.98, p), lerp(2.10, 1.68, p), lerp(-2.55, -2.05, p));
+
+      ibu.setFace('sedih', 0, 'front', 0.4);
+      ibu.root.position.set(0.42, 0, -2.05);
+      ibu.armR.rotation.z = lerp(-1.45, -0.35, p); // holds arm then lets go!
+      camera.fov = 43;
+      camera.position.set(1.22, 1.78, 2.75);
+      camTarget.set(1.25, 1.52, -2.25);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 9 | PROOF 4 | I -> M | L4 (Glass Jar + 12 Envelopes + Handwritten Note >= 55% width!)
+  // ==========================================================================
+  else if (shotNum === 9) {
+    setLoc('L4');
+    attachTo(L4, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#475345');
+    scene.fog.color.set('#475345'); scene.fog.near = 11; scene.fog.far = 30;
+    ambLight.color.set('#f5e6cc'); ambLight.intensity = 0.88;
+    keyLight.color.set('#ffe0a8'); keyLight.intensity = 1.28; keyLight.position.set(2, 6, 4);
+    localPoint.color.set('#ffd480'); localPoint.position.set(0, 2.95, 0.2); localPoint.intensity = 2.8;
+
+    jarShelf.visible = false;
+    jarTable.visible = true;
+    plateSalt.visible = false;
+    l4Bag.visible = true; l4Bag.position.set(-0.68, 0.87, -0.15);
+
+    const mStart = SEGS.s09b.start - 0.15; // I holds ~3.6s (>= 3.2s min!), M holds ~2.4s!
+    if (t < mStart) {
+      // I: Glass Jar + 12 brown envelopes (JAN-DES) + Red Lid + Crisp Handwritten Note ("UANG DINO / JANGAN DIPAKAI / Rp12.000.000")
+      const p = clamp01((t - sh.start) / Math.max(0.1, mStart - sh.start));
+      dino.root.visible = false; ibu.root.visible = false;
+      const drawP = easeInOut(clamp01((p - 0.28) / 0.34));
+      updateNoteHl(drawP);
+      markerS9.visible = drawP > 0.01 && p < 0.72;
+      markerS9.position.set(-0.24 + drawP * 0.48, 0.56, 0.34);
+      camera.fov = 38;
+      camera.position.set(0, 1.54, lerp(2.58, 2.42, easeInOut(p))); // FULL unclipped note (~74% width >= 40%!) + jar below!
+      camTarget.set(0, 1.32, 0.12);
+    } else {
+      // M: Dino looking at Ibu with flowing tears, Ibu bowing head in quiet shyness
+      const p = easeInOut(clamp01((t - mStart) / Math.max(0.1, sh.end - mStart)));
+      updateNoteHl(1);
+      dino.setBody({ lanyard: false, backpack: true, view: 'front' });
+      dino.setFace('menangis', 0.3 + p * 2.0, 'front', 0.3);
+      dino.root.position.set(-0.56, 0, -0.82);
+      dino.armR.rotation.z = -0.65;
+
+      ibu.setBody({ view: 'front' });
+      ibu.setFace('sedih', 0.3, 'front', -0.3);
+      ibu.root.position.set(0.56, 0, -0.82);
+      ibu.headPivot.rotation.z = 0.11; // bowing head quietly
+      camera.fov = 40;
+      camera.position.set(0, 1.58, 3.45);
+      camTarget.set(0, 1.32, -0.82);
+    }
+  }
+
+  // ==========================================================================
+  // SHOT 10 | PAYOFF | M | L4 (Warm Golden C-Major! Hug -> Fried Chicken on Plate -> Right Orbit 15%!)
+  // ==========================================================================
+  else if (shotNum === 10) {
+    setLoc('L4');
+    attachTo(L4, [dino, ibu]);
+    activeFocusChar = dino;
+    scene.background.set('#565b48');
+    scene.fog.color.set('#565b48'); scene.fog.near = 12; scene.fog.far = 32;
+    ambLight.color.set('#ffebd0'); ambLight.intensity = 1.05;
+    keyLight.color.set('#ffe2a8'); keyLight.intensity = 1.42; keyLight.position.set(3, 6, 4);
+    localPoint.color.set('#ffd98a'); localPoint.position.set(0, 3.0, 0.1); localPoint.intensity = 3.2;
+
+    // Use clean glass jar (NO giant S9 floating note card blocking Ibu's face per G3!)
+    jarTable.visible = false;
+    jarShelf.visible = true; jarShelf.scale.setScalar(0.68); jarShelf.position.set(0.68, 0.87, 0.24);
+    plateSalt.visible = false;
+    plateChicken.visible = true; plateChicken.position.set(0.0, 0.885, 0.08);
+    l4Bag.visible = true; l4Bag.position.set(-0.68, 0.87, 0.18);
+
+    dino.setBody({ lanyard: false, backpack: false, view: 'front' });
+    ibu.setBody({ view: 'front' });
+
+    const hugPhase = clamp01(u / 0.45);
+    if (u < 0.45) {
+      // Warm embrace: Ibu's head resting warmly on Dino's chest!
+      dino.setFace('lega', 0.4 + u * 2.0, 'front', 0.1);
+      ibu.setFace('lega', 0.4 + u * 2.0, 'front', -0.1);
+      dino.root.position.set(-0.26, 0, -0.82);
+      ibu.root.position.set(0.24, 0, -0.76);
+      ibu.headPivot.rotation.z = -0.14;
+      dino.armR.rotation.z = -1.25; dino.armL.rotation.z = 0.85;
+      ibu.armL.rotation.z = 1.15;
+    } else {
+      // Dino places fried chicken on Ibu's plate & offers spoon; Ibu shakes/nods gently & wipes tears with hijab edge!
+      const p2 = clamp01((u - 0.45) / 0.55);
+      dino.setFace('lega', 0.8 + p2 * 1.5, 'front', 0.3);
+      ibu.setFace('lega', 0.5 + p2 * 1.2, 'front', -0.3);
+      dino.root.position.set(lerp(-0.26, -0.58, Math.min(1, p2 * 2)), 0, -0.82);
+      ibu.root.position.set(lerp(0.24, 0.56, Math.min(1, p2 * 2)), 0, -0.82);
+      dino.armR.rotation.z = -1.10; // offering spoon toward Ibu's chicken plate!
+      ibu.headPivot.rotation.z = Math.sin(p2 * Math.PI * 3) * 0.08;
+      ibu.armL.rotation.z = 2.05; // wiping tear with light-gray hijab edge!
+    }
+
+    // Smooth camera orbit right 15% (easing in-out) — BOTH Dino & Ibu 100% framed with clear headroom for bubble!
+    const ang = lerp(-0.12, 0.20, eu);
+    const rad = 4.15;
+    camera.fov = 42;
+    camera.position.set(Math.sin(ang) * rad, 1.66, Math.cos(ang) * rad - 0.4);
+    camTarget.set(0, 1.32, -0.75);
+  }
+
+  // ==========================================================================
+  // SHOT 11 | CODA CTA | W | L4 (Match cut! Both seated eating fried chicken warmly, crane-up 6% + 1.0s hold!)
+  // ==========================================================================
+  else {
+    setLoc('L4');
+    attachTo(L4, [dino, ibu]);
+    activeFocusChar = ibu;
+    scene.background.set('#5c634d');
+    scene.fog.color.set('#5c634d'); scene.fog.near = 12; scene.fog.far = 34;
+    ambLight.color.set('#fff0d8'); ambLight.intensity = 1.12;
+    keyLight.color.set('#ffe6b5'); keyLight.intensity = 1.48; keyLight.position.set(3, 7, 5);
+    localPoint.color.set('#ffde94'); localPoint.position.set(0, 3.0, 0.1); localPoint.intensity = 3.4;
+
+    // Clean glass jar on front-corner of table (0% occlusion of Ibu's smiling face per G3!)
+    jarTable.visible = false;
+    jarShelf.visible = true; jarShelf.scale.setScalar(0.68); jarShelf.position.set(0.66, 0.87, 0.34);
+    plateSalt.visible = false;
+    plateChicken.visible = true; plateChicken.position.set(0.20, 0.885, 0.06);
+    l4Bag.visible = true; l4Bag.position.set(-0.66, 0.87, 0.24);
+
+    // Dino & Ibu seated across small wooden table (W framing: ~33% height!)
+    dino.setBody({ lanyard: false, backpack: false, view: 'front' });
+    dino.setFace('lega', 0, 'front', 0.35);
+    dino.root.position.set(-0.88, -0.15, -0.45);
+    dino.armL.rotation.z = 1.55; // propping chin happily
+    dino.armR.rotation.z = -0.82; // sliding water glass gently toward Ibu!
+
+    ibu.setBody({ view: 'front' });
+    ibu.setFace('lega', 0, 'front', -0.35);
+    ibu.root.position.set(0.84, -0.12, -0.45);
+    ibu.headPivot.rotation.z = Math.sin(t * 4.5) * 0.06; // happy chewing nods!
+    ibu.armL.rotation.z = 1.12 + Math.sin(t * 3.0) * 0.18;
+
+    const holdStart = Math.max(sh.start + 0.5, sh.end - 1.0);
+    const craneP = easeInOut(clamp01((t - sh.start) / Math.max(0.1, holdStart - sh.start)));
+    waterGlass.position.set(lerp(-0.15, 0.05, craneP), 0.955, 0.08);
+
+    // Crane-up 6% then 1.0s clean hold!
+    camera.fov = 46;
+    camera.position.set(0.0, lerp(1.75, 2.05, craneP), lerp(5.15, 5.45, craneP));
+    camTarget.set(0.0, 1.18, -0.35);
+  }
+
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+}
+
+// ============================================================================
+// MASTER SEEK(t) INCLUDING LITERAL 0.4s DISSOLVE (S1 -> S2 per G12!) & HUD
+// ============================================================================
+let lastTopicSig = '';
+
+function renderAt(t) {
+  const s1End = S['1'].end;
+  // G12: Exact 0.4s dissolve transition from S1 to S2!
+  if (t >= s1End - 0.40 && t < s1End) {
+    const alpha = clamp01((t - (s1End - 0.40)) / 0.40);
+    renderSceneOnly(t, 1);
+    dissolveCtx.clearRect(0, 0, W, H);
+    dissolveCtx.drawImage(canvas, 0, 0);
+    renderSceneOnly(s1End + 0.02, 2);
+    dissolveCv.style.opacity = String(1 - alpha);
+  } else {
+    dissolveCv.style.opacity = '0';
+    renderSceneOnly(t, null);
+  }
+
+  // 1. Opening Caption: "Ilustrasi cerita, Desember 2026" strictly 0.0-2.0s (NEVER overlaps Topic Label!)
+  if (t >= 0.0 && t <= 1.98) {
+    openingEl.style.opacity = t < 1.82 ? '1' : String(clamp01((1.98 - t) / 0.16));
+  } else {
+    openingEl.style.opacity = '0';
+  }
+
+  // 2. Topic Labels in Zone A (y 240-440), max 2 simultaneous, starts >= 2.05s in S1!
+  const activeTopics = TOPIC_ITEMS.filter(x => t >= x.s && t <= x.e).slice(0, 2);
+  const sig = activeTopics.map(x => `${x.cls}:${x.text}`).join('|');
+  if (sig !== lastTopicSig) {
+    lastTopicSig = sig;
+    topicStackEl.innerHTML = activeTopics.map(x =>
+      `<div class="topic-pill ${x.cls}"><div class="topic-icon">${ICONS[x.icon]}</div><span>${x.text}</span></div>`
+    ).join('');
+  }
+
+  // 3. Dialogue Bubbles (G10: NO speaker name, >= 46px, max 60% width, clamped strictly outside Zone A & Caption!)
+  const activeBub = BUBBLE_SCHEDULE.find(b => t >= b.s && t <= b.e);
+  if (activeBub) {
+    let sx = W * 0.5, sy = 760;
+    const wp = new THREE.Vector3();
+    if (activeBub.target === 'dino' && dino.root.visible) {
+      dino.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    } else if (activeBub.target === 'ibu' && ibu.root.visible) {
+      ibu.bubbleAnchor.getWorldPosition(wp); wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    } else if (activeBub.target === 'phone_vc' && phoneVideoCall.visible) {
+      phoneVideoCall.getWorldPosition(wp); wp.y += 0.72; wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    } else if (activeBub.target === 'ibu_s7' && l3PhoneS7.visible) {
+      l3PhoneS7.getWorldPosition(wp); wp.y += 0.72; wp.project(camera);
+      sx = (wp.x * 0.5 + 0.5) * W; sy = (-wp.y * 0.5 + 0.5) * H;
+    }
+    // Enforce G1 & G10 margins: left/right >= 64px, y strictly between Zone A (440) & Caption (1440), ABOVE heads!
+    sx = Math.max(392, Math.min(W - 392, sx));
+    sy = Math.max(660, Math.min(735, sy - 42));
+    bubbleEl.innerHTML = activeBub.msg;
+    bubbleEl.style.left = `${sx}px`;
+    bubbleEl.style.top = `${sy}px`;
+    const pop = easeInOut(clamp01((t - activeBub.s) / 0.10));
+    bubbleEl.style.opacity = String(pop);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${lerp(0.88, 1.0, pop)})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  // 4. Fixed 1-Word Narration Caption (G8: y 1440-1560, 92px, forced alignment -80ms lead, NO punctuation!)
+  let activeCap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c[0] && t <= c[1]) { activeCap = c; break; }
+  }
+  if (activeCap) {
+    if (capEl.innerHTML !== activeCap[2]) capEl.innerHTML = activeCap[2];
+    capEl.style.opacity = '1';
+  } else {
+    capEl.style.opacity = '0';
+  }
+}
+
+// ============================================================================
+// AUTOMATED QC PROBE (Measures exact 2D face box, character height %, & HUD boxes for G1-G10!)
+// ============================================================================
+function projectBox3D(obj, halfW, halfH) {
+  const center = new THREE.Vector3();
+  obj.getWorldPosition(center);
+  const pts = [
+    new THREE.Vector3(center.x - halfW, center.y - halfH, center.z),
+    new THREE.Vector3(center.x + halfW, center.y + halfH, center.z),
+  ];
+  const sp = pts.map(p => { p.project(camera); return [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; });
+  const x1 = Math.min(sp[0][0], sp[1][0]), x2 = Math.max(sp[0][0], sp[1][0]);
+  const y1 = Math.min(sp[0][1], sp[1][1]), y2 = Math.max(sp[0][1], sp[1][1]);
+  return { x: Math.round(x1), y: Math.round(y1), w: Math.round(x2 - x1), h: Math.round(y2 - y1) };
+}
+
+function getQCProbe() {
+  const rectOf = (el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.opacity) < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), right: Math.round(r.right) };
+  };
+  let faceBox = null, charBox = null;
+  if (activeFocusChar && activeFocusChar.root.visible) {
+    faceBox = projectBox3D(activeFocusChar.headMesh, 0.14, 0.14);
+    const feet = activeFocusChar.root.position.clone();
+    const top = feet.clone(); top.y += activeFocusChar.height * 1.15;
+    feet.project(camera); top.project(camera);
+    const yTop = (-top.y * 0.5 + 0.5) * H;
+    const yBot = (-feet.y * 0.5 + 0.5) * H;
+    charBox = { yTop: Math.round(yTop), yBot: Math.round(yBot), heightPct: Math.round(((yBot - yTop) / H) * 1000) / 10 };
+  }
+  return {
+    faceBox,
+    charBox,
+    watermark: rectOf(document.getElementById('watermark')),
+    openingCap: rectOf(openingEl),
+    topicPills: Array.from(topicStackEl.children).map(rectOf).filter(Boolean),
+    bubble: rectOf(bubbleEl),
+    caption: rectOf(capEl),
+  };
+}
+
+// 22 QC Snapshots spanning EVERY shot, every insert, dissolve transition, and night luminance check!
+const SNAP_TIMES = [
+  { name: '01_s1_hook_open',      t: 0.90 },
+  { name: '02_s1_label_red',      t: 3.20 },
+  { name: '03_s1_s2_dissolve',    t: S['1'].end - 0.20 },
+  { name: '04_s2_bed_phone',      t: S['2'].start + 1.0 },
+  { name: '05_s2_transfer_hl',    t: SEGS.s02b.start + 2.45 },
+  { name: '06_s2_smile_photo',    t: S['2'].end - 0.5 },
+  { name: '07_s3_vc_screen',      t: S['3'].start + 1.4 },
+  { name: '08_s3_wide_room',      t: SEGS.s03b.start + 0.8 },
+  { name: '09_s3_bubble_ibu',     t: SEGS.s03c.start + 0.8 },
+  { name: '10_s4_terminal_w',     t: S['4'].start + 1.1 },
+  { name: '11_s4_ayam_stall',     t: SEGS.s04b.start + 1.3 },
+  { name: '12_s4_bus_ticket',     t: S['4'].end - 0.8 },
+  { name: '13_s5_lane_walk',      t: S['5'].start + 1.4 },
+  { name: '14_s5_window_peek',    t: S['5'].end - 0.9 },
+  { name: '15_s6_plate_salt',     t: S['6'].start + 2.4 },
+  { name: '16_s6_dino_cry_m',     t: SEGS.s06b.start + 1.2 },
+  { name: '17_s7_split_call',     t: S['7'].start + 1.6 },
+  { name: '18_s7_answer_bubble',  t: SEGS.s07c.start + 0.5 },
+  { name: '19_s8_door_shock',     t: S['8'].start + 1.1 },
+  { name: '20_s8_jar_shelf',      t: S['8'].end - 0.9 },
+  { name: '21_s9_jar_note_hl',    t: S['9'].start + 2.3 },
+  { name: '22_s9_dino_ibu_m',     t: S['9'].end - 0.8 },
+  { name: '23_s10_hug_payoff',    t: S['10'].start + 1.2 },
+  { name: '24_s10_chicken_offer', t: SEGS.s10b.start + 0.6 },
+  { name: '25_s11_coda_cta',      t: S['11'].end - 1.2 },
+];
+
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAt(proxy.t) });
+
+function seek(t) {
+  const clamped = Math.max(0, Math.min(DURATION, t));
+  tl.time(clamped);
+  renderAt(clamped);
+}
+seek(0);
+
+if (isDebug) {
+  const bar = document.getElementById('debug-bar');
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const btn = document.getElementById('play-btn');
+  bar.style.display = 'flex';
+  scrub.max = DURATION;
+  const aud = new Audio('./final-mix.mp3');
+  let playing = false;
+  btn.onclick = () => {
+    playing = !playing;
+    btn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) { aud.currentTime = parseFloat(scrub.value); aud.play(); } else { aud.pause(); }
+  };
+  scrub.oninput = () => { const v = parseFloat(scrub.value); aud.currentTime = v; seek(v); readout.textContent = `${v.toFixed(2)}s`; };
+  function tick() {
+    if (playing) {
+      const v = aud.currentTime;
+      scrub.value = v; seek(v); readout.textContent = `${v.toFixed(2)}s`;
+      if (v >= DURATION) { playing = false; btn.textContent = 'Play'; }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

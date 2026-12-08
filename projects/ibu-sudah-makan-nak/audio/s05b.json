@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Lampu",
+    "start": 0.1,
+    "end": 0.429541
+  },
+  {
+    "text": "dapur",
+    "start": 0.429541,
+    "end": 0.736374
+  },
+  {
+    "text": "masih",
+    "start": 0.736375,
+    "end": 0.986375
+  },
+  {
+    "text": "menyala",
+    "start": 0.986375,
+    "end": 1.509083
+  }
+]
