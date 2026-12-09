@@ -2,12 +2,40 @@
 
 A modular, skill-driven workspace for **analyzing reference videos** and **generating production-grade videos** across multiple styles: browser motion graphics & explainers, 9:16 documentary mixed-media collages, 3D Three.js scenes, and depth-parallax still-to-film projects.
 
-## Supported Video Styles & Engines
+## Apa Saja yang Bisa Dibuat (Selain Stickman)?
 
-- **2D/2.5D Motion Graphics & Explainers (`bang-motion`)** — Openers, product promos, kinetic typography, and 6 explainer styles (*Kartun kolase*, *Jurnalisme visual*, *Katalog putih*, *Sketsa vintage*, *Aksi kontinu vektor*, *Kartun panggung*, plus 2.5D stickman rigs).
-- **9:16 Documentary Mixed-Media Collage (`documentary-collage-motion`)** — Vertical editorial documentaries (*Vox / EarnEdits* craft standard) using HyperFrames, GSAP physical entrances, `archive.org` 35mm rotoscoping, tactile Polaroids/broadsheets, procedural Foley SFX, Look A (`10fps` CRT) / Look B (`12fps` Parchment) grading, and 3-Gate visual QA.
-- **3D Scenes, Shaders & Product Renders (`threejs-*`)** — WebGL/WebGPU + TSL scenes, skeletal/glTF animation, particles, and post-processing driven by deterministic timelines.
-- **Still-to-Film / 2.5D Depth Parallax (`still-to-film`)** — Animates still photos into cinematic films using depth maps, 4x upscaling, WebGL2 parallax cameras (`HyperFrames`), and optional Blender CG inserts.
+Workspace ini mendukung berbagai format video (16:9, 9:16, maupun 1:1) tanpa harus memakai karakter stickman:
+
+| Gaya / Format Video | Engine / Skill Utama | Ciri Visual & Penggunaan Terbaik | Contoh di Repo / Starter |
+|---|---|---|---|
+| **9:16 Documentary Mixed-Media Collage** *(Vox / EarnEdits)* | `documentary-collage-motion` (`.agents/plugins/`) | Video vertikal dokumenter cepat (10–14 beat/30s), entrance fisik GSAP, rotoscoping 35mm `archive.org` + teks di belakang subjek, Polaroid/koran taktil, Foley prosedural, QA 3-Gate. | Look A (`10fps` CRT), Look B (`12fps` Parchment), Hybrid (`--split-at`), *Cyanotype Blueprint*, *Broadsheet Newspaper*, *Dark Telemetry* |
+| **Explainer & Visual Journalism** *(6 Gaya)* | `bang-motion` (`references/explainer.md`) | **1. Kartun Kolase** (kertas krem + cutout)<br>**2. Jurnalisme Visual** (hitam + foto asli + highlighter)<br>**3. Katalog Putih** (grid putih + cutout produk)<br>**4. Sketsa Vintage** (sepia + ilustrasi ukiran)<br>**5. Aksi Kontinu Vektor** (dunia SVG mengalir)<br>**6. Kartun Panggung** (tokoh bersendi flat cerah) | `series/everyday-science-id/`, `series/chinese-indonesian-100/`, `.agents/skills/bang-motion/assets/starter-explainer-*.html` |
+| **Promo Produk, Opener, SaaS Tour & Kinetic Typography** | `bang-motion` (`references/opener-konsep.md`) | 19 konsep terstruktur: tur di dalam UI, before/after split, makro produk, estafet benda, tipografi lirik/kinetik mengikuti audio, bumper logo (3–8 dtk), intro/outro kanal, & lower-third. | `.agents/skills/bang-motion/assets/starter-opener.html` |
+| **Still-to-Film (2.5D Depth Parallax)** | `still-to-film` + `shot-director` | Mengubah foto atau gambar AI diam menjadi film sinematik dengan depth map (`Depth Anything V2`), upscale 4x, kamera WebGL2 (`HyperFrames`), animasi air/energi/sprite, & opsional CG Blender. | `.agents/skills/still-to-film/templates/depth-shot/` |
+| **3D Scenes, Shaders & Product Render** | `threejs-*` (13 skill) | Adegan 3D WebGL / WebGPU + TSL, animasi glTF/skeletal, partikel, dan post-processing (*bloom*, *DoF*) yang disinkronkan ke timeline deterministik `seek(t)`. | `series/chinese-indonesian-100/template.html` |
+| **Remix Video Referensi** | `watch` + `rea-video` + `shot-director` | Bedah video URL/lokal menjadi breakdown per shot (`VIDEO.md` + `report.html`), lalu adaptasi ritme & bahasanya ke salah satu engine di atas. | `references/*` |
+| **Audio, VO & Dubbing** | `elevenlabs` skills + `synth_foley.py` | Voiceover TTS (default Nara `kpuGiOkiaFKT5KG9iFbD`, `eleven_v4`), sound effects, musik latar, isolasi vokal, voice changer, dan dubbing. | `lib/elevenlabs_tts.py`, `lib/elevenlabs.js` |
+
+### Cara Memilih Gaya yang Tepat
+
+- **Konten edukasi / sejarah / finansial / biografi vertikal (9:16) bergaya editorial** → pakai `documentary-collage-motion` (*Look A* untuk topik modern/tech/ekonomi, *Look B* untuk arsip/sejarah, atau `--split-at` untuk transisi masa lalu → modern).
+- **Berita, isu viral, atau explainer tanpa wajah/karakter** → pakai `bang-motion` gaya **Jurnalisme Visual** atau **Sketsa Vintage**.
+- **Demo aplikasi, SaaS, peluncuran produk, atau tipografi musik/event** → pakai `bang-motion` (`starter-opener.html`) dengan salah satu dari 19 konsep non-template.
+- **Trailer atau video puitis/sinematik dari kumpulan foto/ilustrasi AI** → pakai `still-to-film`.
+- **Visualisasi objek 3D interaktif, makanan/produk 3D, atau shader** → pakai `threejs-*`.
+
+### Contoh Prompt untuk Memulai Proyek Baru
+
+- **Documentary Collage (Look A 10fps CRT)**:
+  > *"Buatkan video 9:16 berdurasi 30 detik gaya documentary-collage-motion Look A 10fps CRT tentang sejarah QRIS di Indonesia, lengkap dengan 12 beat taktil, rotoscoping arsip, Hand-Follow-Path, SFX Foley, dan QA 3-Gate."*
+- **Documentary Collage (Look B 12fps Parchment / Sejarah)**:
+  > *"Buatkan short 9:16 gaya documentary-collage-motion Look B 12fps Parchment tentang asal-usul jalur rempah Nusantara, pakai Polaroid, stempel tinta merah, dan transisi Torn-Paper Rip."*
+- **Jurnalisme Visual (`bang-motion`)**:
+  > *"Buatkan video explainer 9:16 berdurasi 45 detik gaya Jurnalisme Visual (latar gelap, foto arsip/berita, highlighter kuning) tentang dampak El Nino ke harga beras."*
+- **Promo / SaaS UI Tour (`bang-motion`)**:
+  > *"Buatkan opener/promo produk 16:9 berdurasi 30 detik untuk aplikasi [nama/deskripsi] menggunakan konsep Perjalanan di dalam UI atau Sebelum/Sesudah."*
+- **Still-to-Film (2.5D Parallax)**:
+  > *"Ubah 6 gambar ilustrasi di folder `projects/tes-film/assets/` menjadi video trailer 9:16 2.5D depth-parallax dengan still-to-film dan shot-director."*
 
 ## Directory Layout
 
