@@ -13,6 +13,7 @@ All skills are installed locally at project scope in `.agents/skills/`:
    - `shot-director` — Convert creative briefs and reference breakdowns into beat-grid clocks, structure, and 6-layer executable shot specs.
 3. **Production Engines**
    - `bang-motion` — Browser motion graphics (`index.html` with GSAP + CSS/SVG/Three.js, openers, promos, SaaS product tours, kinetic typography, 6 explainer styles).
+   - `documentary-collage-motion` (`.agents/plugins/documentary-collage-motion/`) — Studio-grade 9:16 mixed-media documentary collage engine (HyperFrames + GSAP Speed-Graph physical entrances, Speed-Blur Seam Law, 35mm `archive.org` rotoscoping via `roto_studio.py`, `tactile_studio.py`, `synth_foley.py`, Blender PBR props, Look A 10fps CRT / Look B 12fps Parchment grading, and 3-Gate visual QA via `collage-qa-reviewer`).
    - `threejs-*` (13 skills) — Three.js r186 & WebGPU/TSL (`threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-textures`, `threejs-loaders`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-asset-pipeline`).
    - `still-to-film` — WebGL2 depth-parallax camera (`HyperFrames`), depth plates, water/energy masks, finishing & QA.
 4. **Verification & Rendering**
@@ -31,6 +32,7 @@ When the user provides a reference video or asks to build a new video project:
 3. **Build (`projects/<project-name>/`)**
    - Choose the right engine (or hybrid):
      - **2D/2.5D Motion Graphics & Explainers**: follow `bang-motion` (single `index.html`, `window.OPENER = { W, H, ready, seek(t) }`, `?debug=1` scrub bar, `?clean=1` export mode).
+     - **9:16 Documentary Mixed-Media Collage**: follow `documentary-collage-motion` (HyperFrames `compositions/*.html`, `roto_studio.py`, `tactile_studio.py`, `style_grade.py`, `audit_motion.py`, and 3-Gate QA with `collage-qa-reviewer`).
      - **3D Scenes / Shaders / Product Renders**: follow `threejs-*` r186 APIs (WebGLRenderer or WebGPURenderer + TSL) and integrate with timeline-driven `seek(t)`.
      - **Still-to-Film / Depth Parallax**: follow `still-to-film` (`prep_plate.py`, `HyperFrames`, `finish.py`, `flash_check.py`).
 4. **Verify & Export**
@@ -39,7 +41,7 @@ When the user provides a reference video or asks to build a new video project:
 
 ## Environment Paths
 
-- Python venv: `.venv\Scripts\python.exe` (has `rea-video`, `videomd`, `rapidocr`, `onnxruntime`, `opencv-python-headless`, `pillow`, `scipy`, `playwright`, `yt-dlp`, `elevenlabs`, `python-dotenv`).
+- Python venv: `.venv\Scripts\python.exe` (has `rea-video`, `videomd`, `rapidocr`, `onnxruntime`, `opencv-python-headless`, `pillow`, `scipy`, `playwright`, `yt-dlp`, `elevenlabs`, `python-dotenv`, `rembg`, `scikit-image`).
 - Media binaries in `.venv\Scripts\`: `ffmpeg.exe`, `ffprobe.exe`, `yt-dlp.exe` (prepend `h:\printing_video\.venv\Scripts` to `PATH` before running `watch`, `rea-video`, `still-to-film`, or `bang-motion` export scripts).
 - `rea-video` CLI: `.venv\Scripts\rea-video.exe` (editable install from `packages\rea-video`).
 - Node dependencies: `node_modules/` (`puppeteer` with cached Chrome, `three`, `gsap`, `@elevenlabs/elevenlabs-js`, `dotenv`).

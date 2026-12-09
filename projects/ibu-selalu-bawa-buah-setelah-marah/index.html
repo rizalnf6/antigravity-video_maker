@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Ibu Selalu Bawa Buah Setelah Marah — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.blue { background: #1E4FD8; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; white-space: nowrap; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 10px 18px; font-size: 46px; font-weight: 800;
+    line-height: 1.12; text-align: center;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="81.88" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeGreenDiary3D, makeApplePlate3D,
+  makeSmallFork3D, makeCuttingBoardKitchenProps3D
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+const KNOCK = tdata.knock_times;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#E8DEC8');
+scene.fog = new THREE.Fog('#E8DEC8', 16, 38);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.05, -0.35);
+
+const ambLight = new THREE.AmbientLight('#fff7eb', 0.92);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffe4c4', 1.42);
+keyLight.position.set(3.5, 6.8, 5.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -8; keyLight.shadow.camera.right = 8;
+keyLight.shadow.camera.top = 8; keyLight.shadow.camera.bottom = -8;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight('#dbeafe', 0.56);
+fillLight.position.set(-4.2, 4.0, 4.2);
+scene.add(fillLight);
+
+const roomPoint = new THREE.PointLight('#ffd89b', 2.2, 16, 1.3);
+roomPoint.position.set(-0.2, 2.2, -0.35);
+scene.add(roomPoint);
+
+// 2 Canonical Characters ONLY (Naya + Ibu)
+const naya = createCharacter('naya');
+const ibu  = createCharacter('ibu');
+const allChars = [naya, ibu];
+allChars.forEach((ch) => {
+  ch.height = ch.h;
+  ch.bubbleAnchor = new THREE.Object3D();
+  ch.bubbleAnchor.position.set(0, ch.h * 1.14, 0.10);
+  ch.root.add(ch.bubbleAnchor);
+  scene.add(ch.root);
+});
+
+const woodMat = new THREE.MeshStandardMaterial({ color: '#8A5E3B', roughness: 0.68 });
+const wallMatWarm = new THREE.MeshStandardMaterial({ color: '#EAE0CE', roughness: 0.88 });
+
+function makeChair3D() {
+  const g = new THREE.Group();
+  const cMat = new THREE.MeshStandardMaterial({ color: '#784F30', roughness: 0.72 });
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.36), cMat); seat.position.y = 0.42; seat.castShadow = true;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.44, 0.05), cMat); back.position.set(0, 0.64, -0.155); back.castShadow = true;
+  [[-0.14, -0.14], [0.14, -0.14], [-0.14, 0.14], [0.14, 0.14]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.04), cMat);
+    leg.position.set(lx, 0.21, lz); g.add(leg);
+  });
+  g.add(seat, back);
+  return g;
+}
+
+// ============================================================================
+// L1: KAMAR NAYA (meja belajar, dua kursi, pintu kayu ke lorong kanan, lampu meja hangat, tirai)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+
+const floorL1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#D4C5AF', roughness: 0.85 }));
+floorL1.rotation.x = -Math.PI / 2; floorL1.receiveShadow = true;
+// Real doorway cutout (opening at x = 0.40..1.24, y = 0..2.18) so hall bench & Ibu outside in L2 are ACTUALLY visible!
+const wallL1Left = new THREE.Mesh(new THREE.BoxGeometry(7.4, 5.8, 0.25), wallMatWarm);
+wallL1Left.position.set(-3.30, 2.9, -2.45); wallL1Left.receiveShadow = true;
+const wallL1Right = new THREE.Mesh(new THREE.BoxGeometry(5.8, 5.8, 0.25), wallMatWarm);
+wallL1Right.position.set(4.14, 2.9, -2.45); wallL1Right.receiveShadow = true;
+const wallL1Header = new THREE.Mesh(new THREE.BoxGeometry(0.84, 3.62, 0.25), wallMatWarm);
+wallL1Header.position.set(0.82, 3.99, -2.45); wallL1Header.receiveShadow = true;
+
+// Study desk (left/center-left: x=-0.38, top y=0.72)
+const deskGroup = new THREE.Group();
+const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.055, 0.72), woodMat); deskTop.position.y = 0.695; deskTop.castShadow = true; deskTop.receiveShadow = true;
+[[-0.50, -0.28], [0.50, -0.28], [-0.50, 0.28], [0.50, 0.28]].forEach(([lx, lz]) => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.68, 0.055), woodMat);
+  leg.position.set(lx, 0.34, lz); deskGroup.add(leg);
+});
+deskGroup.add(deskTop);
+deskGroup.position.set(-0.38, 0, -0.38);
+
+// Two bedroom chairs ("dua kursi"): left Naya chair + second chair tucked neatly beside desk right end
+const chair1 = makeChair3D(); chair1.position.set(-0.46, 0, -0.68);
+const chair2 = makeChair3D(); chair2.position.set(-0.02, 0, -0.82);
+
+// Warm desk lamp + pencil on desk
+const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.03, 14), new THREE.MeshStandardMaterial({ color: '#334155' }));
+lampBase.position.set(-0.82, 0.735, -0.58);
+const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.24, 8), new THREE.MeshStandardMaterial({ color: '#475569' }));
+lampStem.position.set(-0.82, 0.86, -0.58);
+const lampHead = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.10, 14), new THREE.MeshStandardMaterial({ color: '#F59E0B', emissive: '#FBBF24', emissiveIntensity: 0.45 }));
+lampHead.position.set(-0.79, 0.96, -0.54); lampHead.rotation.z = -0.35;
+const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.14, 6), new THREE.MeshStandardMaterial({ color: '#FACC15' }));
+pencil.rotation.z = Math.PI / 2; pencil.position.set(-0.46, 0.728, -0.22);
+
+// Window + moving thin curtain ("jendela bertirai")
+const winL1 = new THREE.Mesh(new THREE.BoxGeometry(1.10, 1.32, 0.06), new THREE.MeshStandardMaterial({ color: '#334155', emissive: '#475569', emissiveIntensity: 0.4 }));
+winL1.position.set(-0.35, 1.68, -2.41);
+const curtainL1 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.44, 0.05), new THREE.MeshStandardMaterial({ color: '#F8FAFC', transparent: true, opacity: 0.78 }));
+curtainL1.position.set(-0.75, 1.66, -2.35);
+
+// Hollow 3-piece door frame (top lintel + left/right jambs) so doorway opening x=0.40..1.24 is ACTUALLY OPEN!
+const hallBackWall = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.4, 0.08), new THREE.MeshStandardMaterial({ color: '#DFD3C3' }));
+hallBackWall.position.set(0.95, 1.7, -3.25);
+const doorFrameL1 = new THREE.Group();
+const jambMat = new THREE.MeshStandardMaterial({ color: '#6B4423' });
+const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.18, 0.12), jambMat); jambL.position.set(0.38, 1.09, -2.41);
+const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.18, 0.12), jambMat); jambR.position.set(1.26, 1.09, -2.41);
+const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.08, 0.12), jambMat); lintel.position.set(0.82, 2.16, -2.41);
+doorFrameL1.add(jambL, jambR, lintel);
+const doorPivotL1 = new THREE.Group(); doorPivotL1.position.set(1.24, 0, -2.36);
+const doorLeafL1 = new THREE.Mesh(new THREE.BoxGeometry(0.84, 2.10, 0.05), new THREE.MeshStandardMaterial({ color: '#925E3A' }));
+doorLeafL1.position.set(-0.42, 1.05, 0);
+const doorKnobL1 = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), new THREE.MeshStandardMaterial({ color: '#FACC15' }));
+doorKnobL1.position.set(-0.74, 1.00, 0.04);
+doorPivotL1.add(doorLeafL1, doorKnobL1);
+
+// Small hallway bench visible OUTSIDE open door in L2 ("bangku kayu kecil di samping pintu")
+const benchL1View = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.44, 0.36), woodMat);
+benchL1View.position.set(0.76, 0.22, -2.74);
+
+L1.add(floorL1, wallL1Left, wallL1Right, wallL1Header, deskGroup, chair1, chair2, lampBase, lampStem, lampHead, pencil, winL1, curtainL1, hallBackWall, doorFrameL1, doorPivotL1, benchL1View);
+
+// ============================================================================
+// L2: LORONG (S5 POV Ibu di luar kamar, bangku kayu di samping pintu tertutup)
+// ============================================================================
+const L2 = new THREE.Group();
+scene.add(L2);
+
+const floorL2 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#CEC0AD', roughness: 0.85 }));
+floorL2.rotation.x = -Math.PI / 2; floorL2.receiveShadow = true;
+const wallL2 = new THREE.Mesh(new THREE.BoxGeometry(14, 5.8, 0.25), new THREE.MeshStandardMaterial({ color: '#DFD3C3', roughness: 0.88 }));
+wallL2.position.set(0, 2.9, -1.65); wallL2.receiveShadow = true;
+
+// Closed bedroom wooden door on LEFT (-X) & small wooden bench right beside door (+X)
+const doorOuterL2 = new THREE.Mesh(new THREE.BoxGeometry(0.88, 2.16, 0.08), new THREE.MeshStandardMaterial({ color: '#8C5835' }));
+doorOuterL2.position.set(-0.54, 1.08, -1.48);
+const knobOuterL2 = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), new THREE.MeshStandardMaterial({ color: '#FACC15' }));
+knobOuterL2.position.set(-0.18, 1.00, -1.42);
+const benchL2 = new THREE.Group();
+const bTop = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.38), woodMat); bTop.position.y = 0.43; bTop.castShadow = true;
+[[-0.25, -0.14], [0.25, -0.14], [-0.25, 0.14], [0.25, 0.14]].forEach(([lx, lz]) => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.05), woodMat);
+  leg.position.set(lx, 0.21, lz); benchL2.add(leg);
+});
+benchL2.add(bTop);
+benchL2.position.set(0.28, 0, -0.82);
+
+L2.add(floorL2, wallL2, doorOuterL2, knobOuterL2, benchL2);
+
+// ============================================================================
+// L3: DAPUR (S6 & S7a — meja kayu, talenan + pisau, bak keran menetes, laci garpu, tirai)
+// ============================================================================
+const L3 = new THREE.Group();
+scene.add(L3);
+
+const floorL3 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#D3D9CE', roughness: 0.85 }));
+floorL3.rotation.x = -Math.PI / 2; floorL3.receiveShadow = true;
+const wallL3 = new THREE.Mesh(new THREE.BoxGeometry(14, 5.8, 0.25), new THREE.MeshStandardMaterial({ color: '#E3E8DC', roughness: 0.88 }));
+wallL3.position.set(0, 2.9, -2.25); wallL3.receiveShadow = true;
+
+const kitchenCounter = new THREE.Group();
+const kBody = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.56, 0.76), new THREE.MeshStandardMaterial({ color: '#9C8A70' }));
+kBody.position.y = 0.28;
+const kTop = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.06, 0.82), woodMat);
+kTop.position.y = 0.59;
+const drawerFront = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 0.04), new THREE.MeshStandardMaterial({ color: '#6B4423' }));
+drawerFront.position.set(0.55, 0.44, 0.39);
+kitchenCounter.add(kBody, kTop, drawerFront);
+kitchenCounter.position.set(0, 0, -0.45);
+
+const sinkBasin = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.42), new THREE.MeshStandardMaterial({ color: '#94A3B8', metalness: 0.5 }));
+sinkBasin.position.set(-0.55, 0.625, -0.45);
+const faucetArc = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.015, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.7 }));
+faucetArc.position.set(-0.55, 0.73, -0.62);
+const waterDrop = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), new THREE.MeshBasicMaterial({ color: '#38BDF8' }));
+
+const winL3 = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.25, 0.06), new THREE.MeshStandardMaterial({ color: '#1E293B' }));
+winL3.position.set(0.15, 1.72, -2.11);
+const curtainL3 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.38, 0.05), new THREE.MeshStandardMaterial({ color: '#F8FAFC', transparent: true, opacity: 0.8 }));
+curtainL3.position.set(-0.22, 1.70, -2.05);
+
+const cuttingBoardProps = makeCuttingBoardKitchenProps3D();
+cuttingBoardProps.position.set(0.05, 0.63, -0.42);
+
+L3.add(floorL3, wallL3, kitchenCounter, sinkBasin, faucetArc, waterDrop, winL3, curtainL3, cuttingBoardProps);
+
+// ============================================================================
+// LOCKED CANONICAL PROPS 3D
+// ============================================================================
+const diaryObj   = makeGreenDiary3D();
+const applePlate = makeApplePlate3D();
+const fork1      = makeSmallFork3D();
+const fork2      = makeSmallFork3D();
+scene.add(diaryObj.group, applePlate.group, fork1, fork2);
+
+// Clean desk tabletop for S2b Insert ("BUKU NAYA")
+const insertStage = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.08, 2.0), woodMat);
+insertStage.position.set(0, -0.04, 0);
+scene.add(insertStage);
+
+// ============================================================================
+// TOPIC LABEL (G9: ONLY S2 M "TADI SORE"! NO label S8, NO label S10!)
+// ============================================================================
+const BLUE_ICON = `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5v.5"/></svg>`;
+const LABELS = [
+  { start: S['2'].start + 0.25, end: S['2'].end - 4.10, color: 'blue', text: 'TADI SORE' }, // Strictly inside S2 M (00:08-00:12) BEFORE I insert!
+];
+
+// BUBBLES (G10: >=46px, <=7 kata, <=2 baris, >=1.8s)
+const BUBBLES = [
+  { start: S['3'].start + 1.10, end: S['3'].start + 4.40, speaker: ibu,  text: 'PRESENTASI AJA<br>KOK TAKUT?' },
+  { start: S['8'].start + 1.40, end: S['8'].start + 4.80, speaker: ibu,  text: 'IBU SALAH BACA<br>BUKUMU.' },
+  { start: S['8'].start + 4.95, end: S['8'].end - 0.15,   speaker: ibu,  text: 'Maaf sudah meremehkan<br>rasa takutmu.' },
+  { start: S['9'].start + 0.70, end: S['9'].start + 4.40, speaker: naya, text: 'AKU BELUM MAU<br>CERITA, BU.' },
+  { start: S['9'].start + 4.55, end: S['9'].end - 0.15,   speaker: ibu,  text: 'NGGAK APA-APA.' },
+];
+
+const topicStackEl = document.getElementById('topic-stack');
+const openingCapEl = document.getElementById('opening-cap');
+const bubbleEl = document.getElementById('bubble');
+const captionEl = document.getElementById('caption');
+
+function easeInOut(u) {
+  const x = Math.max(0, Math.min(1, u));
+  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+}
+
+function resetVisuals() {
+  allChars.forEach((c) => {
+    c.root.visible = false;
+    c.root.position.set(0, 0, 0);
+    c.root.rotation.set(0, 0, 0);
+    c.armL.rotation.set(0, 0, -0.16);
+    c.armR.rotation.set(0, 0, 0.16);
+    c.headPivot.rotation.set(0, 0, 0);
+  });
+  L1.visible = false; L2.visible = false; L3.visible = false; insertStage.visible = false;
+  diaryObj.group.visible = false;
+  diaryObj.strap.position.x = 0.114;
+  applePlate.group.visible = false;
+  applePlate.setAppleState('fresh');
+  fork1.visible = false; fork2.visible = false;
+  doorPivotL1.rotation.y = 0;
+  chair1.position.set(-0.46, 0, -0.68);
+  chair2.position.set(-0.02, 0, -0.82);
+  drawerFront.position.z = 0.39;
+}
+
+function activeShotFor(t) {
+  for (let i = 1; i <= 10; i++) {
+    const sh = S[String(i)];
+    if (t >= sh.start && t < sh.end) return i;
+  }
+  return 10;
+}
+
+const tmpV = new THREE.Vector3();
+function projectToScreen(obj) {
+  obj.getWorldPosition(tmpV);
+  tmpV.project(camera);
+  return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H };
+}
+
+function updateHUD(t) {
+  if (t >= 0 && t < 1.98) {
+    const fi = Math.min(1, t / 0.15);
+    const fo = t > 1.80 ? Math.max(0, (1.98 - t) / 0.18) : 1;
+    openingCapEl.style.opacity = (fi * fo).toFixed(2);
+  } else {
+    openingCapEl.style.opacity = '0';
+  }
+
+  const visLabels = LABELS.filter(l => t >= l.start && t <= l.end).slice(0, 2);
+  const sig = visLabels.map(l => l.text).join('|');
+  if (topicStackEl.dataset.sig !== sig) {
+    topicStackEl.dataset.sig = sig;
+    topicStackEl.innerHTML = visLabels.map(l =>
+      `<div class="topic-pill ${l.color}"><span class="topic-icon">${BLUE_ICON}</span><span>${l.text}</span></div>`
+    ).join('');
+  }
+
+  const ab = BUBBLES.find(b => t >= b.start && t <= b.end);
+  if (ab && ab.speaker && ab.speaker.root.visible) {
+    bubbleEl.innerHTML = ab.text;
+    const p = projectToScreen(ab.speaker.bubbleAnchor);
+    const bh = bubbleEl.offsetHeight || 138;
+    const minBottomY = 446 + bh + 10;
+    const bx = Math.max(388, Math.min(692, p.x));
+    const by = Math.max(minBottomY, Math.min(1385, p.y - 18));
+    bubbleEl.style.left = `${bx}px`;
+    bubbleEl.style.top = `${by}px`;
+    const fi = Math.min(1, (t - ab.start) / 0.14);
+    const fo = Math.min(1, (ab.end - t) / 0.14);
+    bubbleEl.style.opacity = Math.min(fi, fo).toFixed(2);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${0.92 + 0.08 * fi})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let cap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t < c.selesai) { cap = c; break; }
+  }
+  if (cap) {
+    captionEl.innerHTML = cap.html;
+    captionEl.style.opacity = '1';
+  } else {
+    captionEl.style.opacity = '0';
+  }
+}
+
+function setLighting(isAfternoon) {
+  if (isAfternoon) {
+    scene.background.set('#F5EDE0'); scene.fog.color.set('#F5EDE0');
+    renderer.toneMappingExposure = 1.08;
+    ambLight.color.set('#FFF8EB'); ambLight.intensity = 1.00;
+    keyLight.color.set('#FDE6BA'); keyLight.intensity = 1.48;
+    fillLight.color.set('#FFF3D6'); fillLight.intensity = 0.72;
+    roomPoint.intensity = 1.2;
+    winL1.material.color.set('#FEF3C7'); winL1.material.emissive.set('#FDE68A');
+  } else {
+    // Evening/night room/hall/kitchen — warm lamp + soft cool window rim keeping ALL faces >= 35% luminance!
+    scene.background.set('#DCD2C0'); scene.fog.color.set('#DCD2C0');
+    renderer.toneMappingExposure = 1.06;
+    ambLight.color.set('#FFF1DC'); ambLight.intensity = 0.92;
+    keyLight.color.set('#FFD8A8'); keyLight.intensity = 1.40;
+    fillLight.color.set('#BFDBFE'); fillLight.intensity = 0.64;
+    roomPoint.intensity = 2.4;
+    winL1.material.color.set('#1E293B'); winL1.material.emissive.set('#334155');
+  }
+}
+
+let currentFocusChar = naya;
+
+function renderAtTime(t) {
+  const ct = Math.max(0, Math.min(DURATION, t));
+  resetVisuals();
+
+  const sn = activeShotFor(ct);
+  const sh = S[String(sn)];
+  const u = Math.max(0, Math.min(1, (ct - sh.start) / Math.max(0.01, sh.end - sh.start)));
+  const holdFreeze = (sn === 10 && ct >= S['10'].end - 1.05);
+  const animT = holdFreeze ? (S['10'].end - 1.05) : ct;
+
+  setLighting(sn === 2 || sn === 3);
+
+  // Subtle ambient curtain & water drop motion
+  curtainL1.position.x = -0.75 + Math.sin(animT * 1.4) * 0.03;
+  curtainL3.position.x = -0.22 + Math.sin(animT * 1.5) * 0.025;
+  waterDrop.position.set(-0.55, 0.79 - ((animT * 0.85) % 0.16), -0.54);
+
+  if (sn === 1) {
+    // S1 (W): POV Naya inside kamar — sets pencil down, listens to 2 knocks, opens right-hinged door (+Y) -> apple plate on hallway bench!
+    L1.visible = true;
+    naya.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    naya.setFace(u > 0.45 ? 'kaget' : 'netral', false, 'three_quarter', 0.4);
+
+    const openP = easeInOut(Math.max(0, Math.min(1, (u - 0.35) / 0.25)));
+    doorPivotL1.rotation.y = 1.25 * openP; // right-hinged swings RIGHT revealing open hall & bench!
+
+    const standMove = easeInOut(Math.max(0, Math.min(1, (u - 0.22) / 0.35)));
+    naya.root.position.set(-0.46 + 0.64 * standMove, 0, -0.66 - 0.92 * standMove);
+    naya.root.rotation.y = 0.25 + 0.18 * standMove;
+    naya.armR.rotation.z = openP > 0.1 ? 1.15 : 0.35;
+
+    applePlate.group.visible = true;
+    applePlate.group.position.set(0.76, 0.46, -2.72);
+
+    const p = easeInOut(u);
+    camera.position.set(0.06, 1.38, 6.20 - 0.38 * p);
+    camTarget.set(0.10, 1.04, -1.05);
+    currentFocusChar = naya;
+  } else if (sn === 2) {
+    // S2 (M -> I): Naya nervous pinching sleeves; Ibu (NO apron!) slides elastic strap off closed green "BUKU NAYA" -> 4.0s Cover Insert!
+    const tInsertStart = S['2'].end - 4.00;
+    if (ct < tInsertStart) {
+      L1.visible = true;
+      naya.root.visible = true; ibu.root.visible = true;
+      naya.setBody({ view: 'three_quarter' });
+      ibu.setBody({ view: 'three_quarter', apron: false });
+
+      naya.setFace('kaget', false, 'three_quarter', 0.35);
+      ibu.setFace('netral', false, 'three_quarter', -0.35);
+
+      naya.root.position.set(-0.56, 0, -0.45); naya.root.rotation.y = 0.30;
+      ibu.root.position.set(0.38, 0, -0.48);  ibu.root.rotation.y = -0.28;
+
+      // Nervous Naya squeezing shirt sleeves tightly across front!
+      const squeeze = 0.38 + 0.08 * Math.sin(ct * 8.0);
+      naya.armL.rotation.z = squeeze; naya.armR.rotation.z = -squeeze;
+
+      const subU = (ct - sh.start) / (tInsertStart - sh.start);
+      diaryObj.group.visible = true;
+      diaryObj.group.position.set(0.10, 0.92, -0.32);
+      diaryObj.group.rotation.set(-0.45, 0, 0);
+      diaryObj.strap.position.x = 0.114 + 0.04 * easeInOut(Math.max(0, (subU - 0.45) / 0.5));
+      ibu.armL.rotation.z = -1.18;
+
+      const p = easeInOut(subU);
+      camera.position.set(0.06 - 0.22 * p, 1.24, 3.35);
+      camTarget.set(-0.04 - 0.12 * p, 1.02, -0.45);
+      currentFocusChar = naya;
+    } else {
+      // EXACT 4.0s INSERT of "BUKU NAYA" cover (NO inner pages shown! Ibu lowers book slightly)
+      insertStage.visible = true;
+      diaryObj.group.visible = true;
+      diaryObj.strap.position.x = 0.16; // strap loosened to edge
+      const ip = easeInOut((ct - tInsertStart) / 4.00);
+      diaryObj.group.position.set(0, 0.48 - 0.04 * ip, 0);
+      diaryObj.group.rotation.set(-0.18 + 0.06 * ip, 0, 0);
+      diaryObj.group.scale.setScalar(1.36);
+
+      camera.position.set(0, 0.72, 1.52 - 0.06 * ip);
+      camTarget.set(0, 0.46, 0);
+      currentFocusChar = null;
+    }
+  } else if (sn === 3) {
+    // S3 (M): Ibu points at closed diary ("PRESENTASI AJA KOK TAKUT?"), places on desk; Naya clutches book to chest & steps back!
+    L1.visible = true;
+    naya.root.visible = true; ibu.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    ibu.setBody({ view: 'three_quarter', apron: false });
+
+    const tookBook = u > 0.50;
+    ibu.setFace('tegas', false, 'three_quarter', -0.4);
+    naya.setFace('sedih', false, 'three_quarter', 0.35);
+
+    const stepBack = easeInOut(Math.max(0, (u - 0.50) / 0.42));
+    naya.root.position.set(-0.48 - 0.20 * stepBack, 0, -0.45); naya.root.rotation.y = 0.28;
+    ibu.root.position.set(0.42, 0, -0.45); ibu.root.rotation.y = -0.32;
+
+    diaryObj.group.visible = true;
+    diaryObj.group.scale.setScalar(0.85);
+    if (!tookBook) {
+      diaryObj.group.position.set(-0.08, 0.75, -0.28);
+      diaryObj.group.rotation.set(-Math.PI / 2, 0, 0);
+      ibu.armL.rotation.z = -1.35;
+      naya.armL.rotation.z = 0.22; naya.armR.rotation.z = -0.22;
+    } else {
+      // Naya holds green book tightly against chest
+      diaryObj.group.position.set(naya.root.position.x + 0.06, 0.90, -0.30);
+      diaryObj.group.rotation.set(0, 0.25, 0);
+      naya.armL.rotation.z = 0.52; naya.armR.rotation.z = -0.52;
+      ibu.armL.rotation.z = -0.25;
+    }
+
+    const p = easeInOut(u);
+    camera.position.set(-0.04, 1.24, 3.45 - 0.18 * p);
+    camTarget.set(-0.04, 1.02, -0.45);
+    currentFocusChar = ibu;
+  } else if (sn === 4) {
+    // S4 (M): Night L1! Naya brings apple plate to desk, takes 1 slice with small fork, stops looking sad at green diary beside plate
+    L1.visible = true;
+    naya.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    naya.setFace('sedih', false, 'three_quarter', 0.25);
+
+    naya.root.position.set(-0.46, 0, -0.66); naya.root.rotation.y = 0.22;
+    applePlate.group.visible = true;
+    applePlate.group.position.set(-0.28, 0.74, -0.28);
+    fork1.visible = true; fork1.position.set(-0.18, 0.78, -0.24); fork1.rotation.set(0.25, 0.3, 0);
+
+    diaryObj.group.visible = true;
+    diaryObj.group.position.set(-0.62, 0.745, -0.26);
+    diaryObj.group.rotation.set(-Math.PI / 2, 0, 0.15);
+    diaryObj.group.scale.setScalar(0.80);
+
+    naya.armR.rotation.z = u < 0.45 ? 1.28 : 0.85;
+    naya.armL.rotation.z = -0.25;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.32, 1.34 - 0.14 * p, 3.05);
+    camTarget.set(-0.38, 0.94, -0.42);
+    currentFocusChar = naya;
+  } else if (sn === 5) {
+    // S5 (W): POV Ibu in L2 Lorong! Ibu (+celemek krem) knocks twice cleanly (KNOCK.s5!), rubs plate rim with thumb, puts plate on bench, raises hand then retreats!
+    L2.visible = true;
+    ibu.root.visible = true;
+    ibu.setBody({ view: 'three_quarter', apron: true });
+    ibu.setFace('sedih', false, 'three_quarter', -0.35);
+
+    const walkAway = easeInOut(Math.max(0, (u - 0.68) / 0.30));
+    ibu.root.position.set(0.10 + 0.55 * walkAway, 0, -0.78);
+    ibu.root.rotation.y = walkAway > 0.1 ? 0.35 : -0.32;
+
+    const knockAnim = Math.exp(-Math.pow((ct - KNOCK.s5) / 0.25, 2)) + Math.exp(-Math.pow((ct - (KNOCK.s5 + 0.28)) / 0.25, 2));
+    const putPlate = u > 0.38;
+    applePlate.group.visible = true;
+    if (!putPlate) {
+      applePlate.group.position.set(ibu.root.position.x - 0.12, 0.86, -0.62);
+      ibu.armL.rotation.z = -1.35 - 0.45 * knockAnim; // tapping door / thumb rubbing rim!
+      ibu.armR.rotation.z = -0.48; // supporting plate
+    } else {
+      applePlate.group.position.set(0.28, 0.47, -0.82); // placed on hallway bench beside door!
+      const secondTry = u < 0.66 ? Math.sin(((u - 0.45) / 0.21) * Math.PI) : 0;
+      ibu.armL.rotation.z = -0.25 - 1.15 * Math.max(0, secondTry); // hand lifts to knock again, then drops & retreats
+      ibu.armR.rotation.z = 0.18;
+    }
+
+    const p = easeInOut(u);
+    camera.position.set(-0.08 + 0.26 * p, 1.36, 5.95);
+    camTarget.set(-0.04 + 0.12 * p, 1.02, -0.95);
+    currentFocusChar = ibu;
+  } else if (sn === 6) {
+    // S6 (M): L3 Dapur! Ibu washes knife at dripping faucet, tidies cutting board, gazes sadly at empty apple plate
+    L3.visible = true;
+    ibu.root.visible = true;
+    ibu.setBody({ view: 'three_quarter', apron: true });
+    ibu.setFace('sedih', false, 'three_quarter', 0.25);
+
+    ibu.root.position.set(-0.18, 0, -0.92); ibu.root.rotation.y = 0.18;
+    applePlate.group.visible = true;
+    applePlate.setAppleState('empty');
+    applePlate.group.position.set(0.55, 0.63, -0.42);
+
+    ibu.armL.rotation.z = -0.85 + 0.14 * Math.sin(ct * 4.5); // washing knife/board at sink
+    ibu.armR.rotation.z = 0.80;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.05, 1.38, 3.15 - 0.22 * p);
+    camTarget.set(-0.02, 1.12, -0.75);
+    currentFocusChar = ibu;
+  } else if (sn === 7) {
+    // S7 (M): L3 -> L2! Ibu takes 2 forks from drawer, shuts drawer, walks to hall outside Naya's closed door WITHOUT touching knob!
+    if (u < 0.42) {
+      L3.visible = true;
+      ibu.root.visible = true;
+      ibu.setBody({ view: 'three_quarter', apron: true });
+      ibu.setFace('netral', false, 'three_quarter', 0.35);
+      drawerFront.position.z = u < 0.25 ? 0.56 : 0.39;
+      ibu.root.position.set(0.45, 0, -0.92); ibu.root.rotation.y = 0.25;
+      ibu.armR.rotation.z = 1.15;
+      fork1.visible = true; fork1.position.set(0.56, 0.63, -0.58);
+      fork2.visible = true; fork2.position.set(0.60, 0.63, -0.58);
+
+      const p = easeInOut(u / 0.42);
+      camera.position.set(0.25 + 0.18 * p, 1.38, 3.10);
+      camTarget.set(0.42, 1.12, -0.82);
+    } else {
+      L2.visible = true;
+      ibu.root.visible = true;
+      ibu.setBody({ view: 'three_quarter', apron: true });
+      ibu.setFace('sedih', false, 'three_quarter', -0.35);
+      benchL2.position.set(0.45, 0, -1.25); // tucked cleanly beside door behind Ibu
+      const sub = easeInOut((u - 0.42) / 0.58);
+      ibu.root.position.set(0.72 - 0.52 * sub, 0, -0.66); ibu.root.rotation.y = -0.32;
+      ibu.armL.rotation.z = -0.32; ibu.armR.rotation.z = -0.45;
+      fork1.visible = true; fork1.position.set(ibu.root.position.x - 0.10, 0.62, -0.52); fork1.rotation.set(0.3, 0, 1.15);
+      fork2.visible = true; fork2.position.set(ibu.root.position.x - 0.06, 0.60, -0.52); fork2.rotation.set(0.3, 0, 1.05);
+
+      camera.position.set(0.35 - 0.24 * sub, 1.28, 3.25);
+      camTarget.set(0.22 - 0.14 * sub, 1.06, -0.70);
+    }
+    currentFocusChar = ibu;
+  } else if (sn === 8) {
+    // S8 (M): Right-hinged door swings +0.76 (half-way open!) cleanly showing Ibu OUTSIDE in illuminated hallway without any door occlusion!
+    L1.visible = true;
+    naya.root.visible = true; ibu.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    ibu.setBody({ view: 'three_quarter', apron: true });
+
+    const doorOpen = easeInOut(Math.min(1, Math.max(0, (u - 0.15) / 0.25)));
+    doorPivotL1.rotation.y = 0.98 * doorOpen; // half-open doorway cleanly showing BOTH Ibu's eyes outside!
+
+    // Naya inside L1 left; Ibu STRICTLY OUTSIDE in real L2 open doorway illuminated warmly!
+    naya.root.position.set(-0.22, 0, -1.78); naya.root.rotation.y = 0.34;
+    ibu.root.position.set(0.66, 0, -2.62);   ibu.root.rotation.y = -0.24; // STRICTLY OUTSIDE!
+
+    naya.setFace('kaget', false, 'three_quarter', 0.45);
+    ibu.setFace('sedih', false, 'three_quarter', -0.4);
+
+    const knockAnim = Math.exp(-Math.pow((ct - KNOCK.s8) / 0.22, 2)) + Math.exp(-Math.pow((ct - (KNOCK.s8 + 0.28)) / 0.22, 2));
+    ibu.armL.rotation.z = -0.35 - 1.15 * knockAnim;
+    naya.armR.rotation.z = 0.88;
+
+    fork1.visible = true; fork1.position.set(0.56, 0.68, -2.44); fork1.rotation.set(0.3, 0, 1.1);
+    fork2.visible = true; fork2.position.set(0.60, 0.66, -2.44); fork2.rotation.set(0.3, 0, 1.0);
+
+    roomPoint.position.set(0.72, 2.2, -2.25);
+
+    const p = easeInOut(u);
+    camera.position.set(0.24, 1.24, 1.12 - 0.12 * p);
+    camTarget.set(0.26, 1.02, -2.25);
+    currentFocusChar = ibu;
+  } else if (sn === 9) {
+    // S9 (M): Naya releases door grip slowly & opens slightly wider (+1.22); Ibu nods calmly outside threshold ("NGGAK APA-APA.")
+    L1.visible = true;
+    naya.root.visible = true; ibu.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    ibu.setBody({ view: 'three_quarter', apron: true });
+
+    const openMore = easeInOut(Math.min(1, u / 0.45));
+    doorPivotL1.rotation.y = 0.98 + 0.32 * openMore;
+
+    naya.root.position.set(-0.22, 0, -1.78); naya.root.rotation.y = 0.34;
+    ibu.root.position.set(0.68, 0, -2.62);   ibu.root.rotation.y = -0.24; // STILL OUTSIDE!
+    roomPoint.position.set(0.72, 2.2, -2.25);
+
+    naya.setFace(u > 0.65 ? 'senyum_tipis' : 'sedih', false, 'three_quarter', 0.4);
+    ibu.setFace('senyum_tipis', false, 'three_quarter', -0.4);
+    ibu.headPivot.rotation.x = u > 0.60 ? 0.08 * Math.sin(ct * 4.5) : 0;
+
+    naya.armR.rotation.z = 0.88 * (1 - openMore) + 0.20 * openMore;
+    ibu.armL.rotation.z = -0.35;
+
+    const p = easeInOut(u);
+    camera.position.set(0.26 - 0.14 * p, 1.24, 1.35);
+    camTarget.set(0.24 - 0.08 * p, 1.02, -2.25);
+    currentFocusChar = naya;
+  } else {
+    // S10 (W): Naya closes green book & slides chair2 beside hers, points to chair -> Ibu enters, sits & places 1 fork! Oxidized apples! No hug! Hold 1.05s!
+    L1.visible = true;
+    naya.root.visible = true; ibu.root.visible = true;
+    naya.setBody({ view: 'three_quarter' });
+    ibu.setBody({ view: 'three_quarter', apron: true });
+
+    doorPivotL1.rotation.y = 1.25;
+    roomPoint.position.set(-0.2, 2.2, -0.35);
+    const chairSlide = easeInOut(Math.min(1, u / 0.30));
+    chair2.position.set(-0.02 + 0.20 * chairSlide, 0, -0.82 + 0.16 * chairSlide);
+
+    naya.root.position.set(-0.46, 0, -0.66); naya.root.rotation.y = 0.24;
+
+    const enterP = easeInOut(Math.max(0, Math.min(1, (u - 0.30) / 0.32)));
+    ibu.root.position.set(0.82 - 0.64 * enterP, 0, -2.50 + 1.84 * enterP);
+    ibu.root.rotation.y = -0.24;
+
+    naya.setFace('lega', false, 'three_quarter', 0.35);
+    ibu.setFace('lega', false, 'three_quarter', -0.35);
+
+    // Points to second chair around u=0.22..0.38, then calmly shares apples
+    naya.armR.rotation.z = (u >= 0.18 && u <= 0.42) ? 1.35 : 0.95;
+    ibu.armL.rotation.z = u > 0.62 ? -1.18 : -0.25;
+
+    diaryObj.group.visible = true;
+    diaryObj.group.position.set(-0.74, 0.745, -0.34);
+    diaryObj.group.rotation.set(-Math.PI / 2, 0, 0.05);
+    diaryObj.group.scale.setScalar(0.80);
+
+    applePlate.group.visible = true;
+    applePlate.setAppleState('oxidized'); // "Apelnya sudah agak cokelat."
+    applePlate.group.position.set(-0.14, 0.74, -0.28);
+
+    // Two forks neatly placed on plate edges
+    fork1.visible = true; fork1.position.set(-0.28, 0.76, -0.24); fork1.rotation.set(0, 0.3, 0);
+    fork2.visible = u > 0.60; fork2.position.set(0.02, 0.76, -0.24); fork2.rotation.set(0, -0.3, 0);
+
+    const motionU = holdFreeze ? 1.0 : easeInOut((ct - sh.start) / (sh.end - 1.05 - sh.start));
+    camera.position.set(-0.14, 1.36, 5.75 + 0.34 * motionU);
+    camTarget.set(-0.16, 1.04, -0.58);
+    currentFocusChar = naya;
+  }
+
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+  updateHUD(ct);
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_door_w',        t: 4.50 },
+  { name: '02_s2_nervous_m',     t: 9.20 },
+  { name: '03_s2_buku_naya_i',   t: 13.50 },
+  { name: '04_s3_presentasi_m',  t: 17.80 },
+  { name: '05_s4_apel_meja_m',   t: 27.50 },
+  { name: '06_s5_ketuk_lorong_w',t: 33.80 },
+  { name: '07_s5_mundur_w',      t: 38.20 },
+  { name: '08_s6_dapur_m',       t: 44.20 },
+  { name: '09_s7_lorong_garpu_m',t: 53.60 },
+  { name: '10_s8_apology_1_m',   t: 58.60 },
+  { name: '11_s8_apology_2_m',   t: 62.20 },
+  { name: '12_s9_batas_naya_m',  t: 66.80 },
+  { name: '13_s10_kursi_w',      t: 78.50 },
+  { name: '14_s10_final_hold',   t: 81.20 },
+];
+
+function getBox(el) {
+  if (!el) return null;
+  const st = getComputedStyle(el);
+  if (parseFloat(st.opacity) < 0.05) return null;
+  const r = el.getBoundingClientRect();
+  return {
+    x: Math.round(r.left), y: Math.round(r.top),
+    w: Math.round(r.width), h: Math.round(r.height),
+    right: Math.round(r.right), bottom: Math.round(r.bottom),
+  };
+}
+
+function getQCProbe() {
+  let faceBox = null, charBox = null;
+  if (currentFocusChar && currentFocusChar.root.visible) {
+    const ch = currentFocusChar;
+    const minP = new THREE.Vector3(-0.26, 0, -0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const maxP = new THREE.Vector3(0.26, ch.h * 1.03, 0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMin = new THREE.Vector3(-0.14, ch.h * 0.72, -0.05).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMax = new THREE.Vector3(0.14, ch.h * 0.94, 0.12).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const yTop = Math.round((-maxP.y * 0.5 + 0.5) * H);
+    const yBot = Math.round((-minP.y * 0.5 + 0.5) * H);
+    charBox = { yTop, yBot, heightPct: Number((((yBot - yTop) / H) * 100).toFixed(1)) };
+    const fx1 = Math.round((fMin.x * 0.5 + 0.5) * W);
+    const fx2 = Math.round((fMax.x * 0.5 + 0.5) * W);
+    const fy1 = Math.round((-fMax.y * 0.5 + 0.5) * H);
+    const fy2 = Math.round((-fMin.y * 0.5 + 0.5) * H);
+    faceBox = { x: Math.min(fx1, fx2), y: Math.min(fy1, fy2), w: Math.abs(fx2 - fx1), h: Math.abs(fy2 - fy1) };
+  }
+  const pills = Array.from(topicStackEl.querySelectorAll('.topic-pill')).map((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };
+  });
+  return {
+    watermark: getBox(document.getElementById('watermark')),
+    openingCap: getBox(openingCapEl),
+    topicPills: pills,
+    bubble: getBox(bubbleEl),
+    caption: getBox(captionEl),
+    faceBox,
+    charBox,
+  };
+}
+
+const tl = gsap.timeline({ paused: true });
+const state = { t: 0 };
+tl.to(state, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAtTime(state.t) });
+
+function seek(t) {
+  state.t = t;
+  tl.time(t, true);
+  renderAtTime(t);
+}
+
+if (isDebug) {
+  document.getElementById('debug-bar').style.display = 'flex';
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const playBtn = document.getElementById('play-btn');
+  scrub.max = DURATION;
+  scrub.addEventListener('input', () => { seek(parseFloat(scrub.value)); readout.textContent = `${parseFloat(scrub.value).toFixed(2)}s`; });
+  let playing = false;
+  playBtn.addEventListener('click', () => {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) tl.play(); else tl.pause();
+  });
+}
+
+await document.fonts.ready;
+seek(0);
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

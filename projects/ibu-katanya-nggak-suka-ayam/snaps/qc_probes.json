@@ -1,0 +1,509 @@
+[
+  {
+    "name": "01_s1_hook_w",
+    "t": 3.4,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 202,
+          "y": 244,
+          "w": 676,
+          "h": 73,
+          "right": 878,
+          "bottom": 317
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 394,
+        "y": 1443,
+        "w": 292,
+        "h": 114,
+        "right": 686,
+        "bottom": 1557
+      },
+      "faceBox": {
+        "x": 279,
+        "y": 844,
+        "w": 113,
+        "h": 119
+      },
+      "charBox": {
+        "yTop": 795,
+        "yBot": 1341,
+        "heightPct": 28.4
+      }
+    }
+  },
+  {
+    "name": "02_s2_bubble_m",
+    "t": 11.2,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": {
+        "x": 368,
+        "y": 456,
+        "w": 648,
+        "h": 137,
+        "right": 1016,
+        "bottom": 593
+      },
+      "caption": {
+        "x": 261,
+        "y": 1454,
+        "w": 558,
+        "h": 92,
+        "right": 819,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 814,
+        "y": 663,
+        "w": 174,
+        "h": 228
+      },
+      "charBox": {
+        "yTop": 563,
+        "yBot": 1564,
+        "heightPct": 52.1
+      }
+    }
+  },
+  {
+    "name": "03_s3_tas_dika_w",
+    "t": 17.5,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 184,
+          "y": 244,
+          "w": 713,
+          "h": 73,
+          "right": 896,
+          "bottom": 317
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 394,
+        "y": 1443,
+        "w": 292,
+        "h": 114,
+        "right": 686,
+        "bottom": 1557
+      },
+      "faceBox": {
+        "x": 185,
+        "y": 845,
+        "w": 100,
+        "h": 103
+      },
+      "charBox": {
+        "yTop": 802,
+        "yBot": 1281,
+        "heightPct": 24.9
+      }
+    }
+  },
+  {
+    "name": "04_s3_tudung_w",
+    "t": 22.1,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [
+        {
+          "x": 184,
+          "y": 244,
+          "w": 713,
+          "h": 73,
+          "right": 896,
+          "bottom": 317
+        }
+      ],
+      "bubble": null,
+      "caption": {
+        "x": 269,
+        "y": 1454,
+        "w": 542,
+        "h": 92,
+        "right": 811,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 192,
+        "y": 839,
+        "w": 105,
+        "h": 108
+      },
+      "charBox": {
+        "yTop": 794,
+        "yBot": 1294,
+        "heightPct": 26
+      }
+    }
+  },
+  {
+    "name": "05_s4_kriuk_m",
+    "t": 26.4,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 199,
+        "y": 1454,
+        "w": 682,
+        "h": 92,
+        "right": 881,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 794,
+        "y": 727,
+        "w": 154,
+        "h": 198
+      },
+      "charBox": {
+        "yTop": 640,
+        "yBot": 1522,
+        "heightPct": 45.9
+      }
+    }
+  },
+  {
+    "name": "06_s5_tudung_m",
+    "t": 34.8,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 438,
+        "y": 1454,
+        "w": 204,
+        "h": 92,
+        "right": 642,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 783,
+        "y": 647,
+        "w": 174,
+        "h": 231
+      },
+      "charBox": {
+        "yTop": 544,
+        "yBot": 1558,
+        "heightPct": 52.8
+      }
+    }
+  },
+  {
+    "name": "07_s5_untuk_dika_i",
+    "t": 38.2,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 403,
+        "y": 1454,
+        "w": 274,
+        "h": 92,
+        "right": 677,
+        "bottom": 1546
+      },
+      "faceBox": null,
+      "charBox": null
+    }
+  },
+  {
+    "name": "08_s6_tanya_m",
+    "t": 44.5,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": {
+        "x": 64,
+        "y": 456,
+        "w": 648,
+        "h": 137,
+        "right": 712,
+        "bottom": 593
+      },
+      "caption": {
+        "x": 414,
+        "y": 1454,
+        "w": 252,
+        "h": 92,
+        "right": 666,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 102,
+        "y": 746,
+        "w": 195,
+        "h": 207
+      },
+      "charBox": {
+        "yTop": 660,
+        "yBot": 1598,
+        "heightPct": 48.9
+      }
+    }
+  },
+  {
+    "name": "09_s7_bagi_dua_m",
+    "t": 54.8,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 322,
+        "y": 1454,
+        "w": 436,
+        "h": 92,
+        "right": 758,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 115,
+        "y": 700,
+        "w": 192,
+        "h": 208
+      },
+      "charBox": {
+        "yTop": 613,
+        "yBot": 1551,
+        "heightPct": 48.9
+      }
+    }
+  },
+  {
+    "name": "10_s8_berbagi_m",
+    "t": 60.8,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": {
+        "x": 80,
+        "y": 456,
+        "w": 615,
+        "h": 86,
+        "right": 696,
+        "bottom": 542
+      },
+      "caption": {
+        "x": 428,
+        "y": 1443,
+        "w": 224,
+        "h": 114,
+        "right": 652,
+        "bottom": 1557
+      },
+      "faceBox": {
+        "x": 84,
+        "y": 718,
+        "w": 191,
+        "h": 209
+      },
+      "charBox": {
+        "yTop": 631,
+        "yBot": 1573,
+        "heightPct": 49.1
+      }
+    }
+  },
+  {
+    "name": "11_s9_balasan_m",
+    "t": 68.5,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": {
+        "x": 368,
+        "y": 456,
+        "w": 648,
+        "h": 137,
+        "right": 1016,
+        "bottom": 593
+      },
+      "caption": {
+        "x": 331,
+        "y": 1454,
+        "w": 417,
+        "h": 92,
+        "right": 749,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 815,
+        "y": 665,
+        "w": 176,
+        "h": 227
+      },
+      "charBox": {
+        "yTop": 566,
+        "yBot": 1564,
+        "heightPct": 52
+      }
+    }
+  },
+  {
+    "name": "12_s10_match_w",
+    "t": 76.6,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": {
+        "x": 368,
+        "y": 1454,
+        "w": 344,
+        "h": 92,
+        "right": 712,
+        "bottom": 1546
+      },
+      "faceBox": {
+        "x": 282,
+        "y": 846,
+        "w": 112,
+        "h": 117
+      },
+      "charBox": {
+        "yTop": 797,
+        "yBot": 1337,
+        "heightPct": 28.1
+      }
+    }
+  },
+  {
+    "name": "13_s10_final_hold",
+    "t": 80.2,
+    "probe": {
+      "watermark": {
+        "x": 815,
+        "y": 184,
+        "w": 201,
+        "h": 34,
+        "right": 1016,
+        "bottom": 218
+      },
+      "openingCap": null,
+      "topicPills": [],
+      "bubble": null,
+      "caption": null,
+      "faceBox": {
+        "x": 288,
+        "y": 848,
+        "w": 109,
+        "h": 115
+      },
+      "charBox": {
+        "yTop": 801,
+        "yBot": 1329,
+        "heightPct": 27.5
+      }
+    }
+  }
+]

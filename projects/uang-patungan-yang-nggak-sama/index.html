@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Uang Patungan Yang Nggak Sama — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 24px; font-size: 46px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="81.19" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makeContributionPhone3D, makeRecipeBook3D, makeReceipt3D,
+  makeContributionChart3D, makePandanCake3D, makeBurnedCakeTrash3D,
+  makeCanvasTex, roundRect, drawFiveFingerHand
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#EAE0CE');
+scene.fog = new THREE.Fog('#EAE0CE', 16, 38);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.25, 0);
+
+const ambLight = new THREE.AmbientLight('#fff7e6', 0.92);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffe4c4', 1.40);
+keyLight.position.set(4.5, 7.2, 5.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10; keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10; keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#60A5FA', 0.45);
+rimLight.position.set(4.5, 4.0, 2.5);
+scene.add(rimLight);
+
+const localPoint = new THREE.PointLight('#fff0d4', 2.0, 16, 1.4);
+localPoint.position.set(0, 3.0, 0.5);
+scene.add(localPoint);
+
+// 4 Canonical Characters (from locked assets_rig.js)
+const bagas = createCharacter('bagas');
+const ayu   = createCharacter('ayu');
+const tara  = createCharacter('tara');
+const ibu   = createCharacter('ibu');
+const allChars = [bagas, ayu, tara, ibu];
+allChars.forEach((ch) => {
+  ch.height = ch.h;
+  ch.bubbleAnchor = new THREE.Object3D();
+  ch.bubbleAnchor.position.set(0, ch.h * 1.14, 0.10);
+  ch.root.add(ch.bubbleAnchor);
+  scene.add(ch.root);
+});
+
+// ============================================================================
+// L1: RUANG TAMU KELUARGA (sofa lusuh, karpet, meja kopi kayu, tirai, party S8-S10)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+
+const floorL1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#D7C4A9', roughness: 0.85 }));
+floorL1.rotation.x = -Math.PI / 2; floorL1.receiveShadow = true;
+const wallL1 = new THREE.Mesh(new THREE.BoxGeometry(14, 5.8, 0.25), new THREE.MeshStandardMaterial({ color: '#EAE0CE', roughness: 0.88 }));
+wallL1.position.set(0, 2.9, -2.95); wallL1.receiveShadow = true;
+
+const baseboardL1 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.16, 0.28), new THREE.MeshStandardMaterial({ color: '#A68A6D', roughness: 0.82 }));
+baseboardL1.position.set(0, 0.08, -2.92);
+
+// Area rug
+const rugL1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.018, 2.3), new THREE.MeshStandardMaterial({ color: '#A65E4E', roughness: 0.92 }));
+rugL1.position.set(0, 0.01, -0.35); rugL1.receiveShadow = true;
+const rugInner = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.021, 1.7), new THREE.MeshStandardMaterial({ color: '#C68468', roughness: 0.90 }));
+rugInner.position.set(0, 0.011, -0.35); rugInner.receiveShadow = true;
+
+// Sofa lusuh (background center-back)
+const sofaGroup = new THREE.Group();
+const sofaMat = new THREE.MeshStandardMaterial({ color: '#8C624A', roughness: 0.82 });
+const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.36, 0.78), sofaMat); sofaBase.position.y = 0.22; sofaBase.castShadow = true; sofaBase.receiveShadow = true;
+const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.56, 0.18), sofaMat); sofaBack.position.set(0, 0.66, -0.28); sofaBack.castShadow = true;
+const sofaArmL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.78), sofaMat); sofaArmL.position.set(-1.26, 0.42, 0);
+const sofaArmR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.78), sofaMat); sofaArmR.position.set(1.26, 0.42, 0);
+sofaGroup.add(sofaBase, sofaBack, sofaArmL, sofaArmR);
+sofaGroup.position.set(0, 0, -2.15);
+
+// Low Coffee Table (y_top = 0.44)
+const coffeeTable = new THREE.Group();
+const woodMat = new THREE.MeshStandardMaterial({ color: '#784F30', roughness: 0.68 });
+const ctTop = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.055, 0.82), woodMat); ctTop.position.y = 0.415; ctTop.castShadow = true; ctTop.receiveShadow = true;
+[[-0.58, -0.32], [0.58, -0.32], [-0.58, 0.32], [0.58, 0.32]].forEach(([lx, lz]) => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.40, 0.06), woodMat);
+  leg.position.set(lx, 0.20, lz); leg.castShadow = true; coffeeTable.add(leg);
+});
+coffeeTable.add(ctTop);
+coffeeTable.position.set(0, 0, 0.28);
+
+// Family framed picture on wall
+const { tex: famPicTex } = makeCanvasTex(256, 192, (c, w, h) => {
+  c.fillStyle = '#F7EFE2'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#8E6BB5'; c.beginPath(); c.arc(92, 95, 22, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#2E5AA8'; c.beginPath(); c.arc(140, 82, 18, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#A8D5BA'; c.beginPath(); c.arc(166, 98, 16, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#5FA3DC'; c.beginPath(); c.arc(118, 118, 15, 0, Math.PI * 2); c.fill();
+});
+const wallFrame = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.56, 0.05), new THREE.MeshStandardMaterial({ color: '#5C3A21' }));
+const wallFrameArt = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.46), new THREE.MeshBasicMaterial({ map: famPicTex }));
+wallFrameArt.position.z = 0.028; wallFrame.add(wallFrameArt);
+wallFrame.position.set(-1.35, 1.95, -2.80);
+
+// Window on right wall with gentle moving curtain
+const winL1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.35, 0.06), new THREE.MeshStandardMaterial({ color: '#FEF08A', emissive: '#FDE68A', emissiveIntensity: 0.42 }));
+winL1.position.set(1.95, 1.72, -2.81);
+const curtainL1 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.55, 0.07), new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.85 }));
+curtainL1.position.set(1.48, 1.70, -2.76);
+
+// Doorframe on far left for Ibu entrance S9
+const doorL1 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.25, 0.09), new THREE.MeshStandardMaterial({ color: '#8C5835', roughness: 0.72 }));
+doorL1.position.set(-2.35, 1.125, -2.76);
+
+L1.add(floorL1, wallL1, baseboardL1, rugL1, rugInner, sofaGroup, coffeeTable, wallFrame, winL1, curtainL1, doorL1);
+
+// Party Decor Group (visible ONLY in S8, S9, S10)
+const partyGroup = new THREE.Group();
+L1.add(partyGroup);
+
+// Banner "SELAMAT ULANG TAHUN, BU!" (positioned in safe mid-wall zone)
+const { tex: bdayBannerTex } = makeCanvasTex(1024, 176, (c, w, h) => {
+  c.fillStyle = '#D93025'; roundRect(c, 8, 8, w - 16, h - 16, 22); c.fill();
+  c.strokeStyle = '#FACC15'; c.lineWidth = 10; c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 54px Montserrat, Arial Black, sans-serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('SELAMAT ULANG TAHUN, BU!', w / 2, h / 2 + 2);
+});
+const bdayBanner = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.40), new THREE.MeshBasicMaterial({ map: bdayBannerTex }));
+bdayBanner.position.set(0, 2.46, -2.72);
+partyGroup.add(bdayBanner);
+
+// Balloons cluster spaced widely so banner text is never occluded
+const balloonColors = ['#F472B6', '#FACC15', '#60A5FA', '#34D399', '#A78BFA', '#FB7185'];
+const partyBalloons = [];
+[[-1.64, 2.38], [-1.38, 2.66], [-1.34, 2.02], [1.34, 2.02], [1.38, 2.66], [1.64, 2.38]].forEach(([bx, by], i) => {
+  const bl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 14), new THREE.MeshStandardMaterial({ color: balloonColors[i], roughness: 0.28 }));
+  bl.scale.set(0.88, 1.16, 0.88);
+  bl.position.set(bx, by, -2.55);
+  bl.castShadow = true;
+  partyGroup.add(bl);
+  partyBalloons.push(bl);
+});
+
+// Snack trays for Ayu (S8-S10)
+function makeSnackTray3D(x, z, clr) {
+  const g = new THREE.Group();
+  const tray = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.035, 0.24), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.4 }));
+  const food = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.055, 16), new THREE.MeshStandardMaterial({ color: clr, roughness: 0.65 }));
+  food.position.y = 0.04;
+  g.add(tray, food);
+  g.position.set(x, 0.46, z);
+  return g;
+}
+const snackTray1 = makeSnackTray3D(0.44, 0.34, '#D97706');
+const snackTray2 = makeSnackTray3D(-0.44, 0.32, '#B45309');
+partyGroup.add(snackTray1, snackTray2);
+
+// ============================================================================
+// L2: DAPUR MALAM 23:10 (counter, oven, wall clock 23:10, night window + 6500K rim)
+// ============================================================================
+const L2 = new THREE.Group();
+scene.add(L2);
+
+const floorL2 = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: '#CBD5C0', roughness: 0.82 }));
+floorL2.rotation.x = -Math.PI / 2; floorL2.receiveShadow = true;
+const wallL2 = new THREE.Mesh(new THREE.BoxGeometry(14, 5.8, 0.25), new THREE.MeshStandardMaterial({ color: '#DCE4D3', roughness: 0.88 }));
+wallL2.position.set(0, 2.9, -2.55); wallL2.receiveShadow = true;
+
+// Kitchen wood countertop
+const kitchenCounter = new THREE.Group();
+const ctrBody = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.84, 0.78), new THREE.MeshStandardMaterial({ color: '#9C8A70', roughness: 0.78 }));
+ctrBody.position.y = 0.42; ctrBody.castShadow = true; ctrBody.receiveShadow = true;
+const ctrTop = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.06, 0.84), new THREE.MeshStandardMaterial({ color: '#784F30', roughness: 0.58 }));
+ctrTop.position.y = 0.86; ctrTop.castShadow = true; ctrTop.receiveShadow = true;
+kitchenCounter.add(ctrBody, ctrTop);
+kitchenCounter.position.set(0, 0, -0.18);
+
+// Small vintage oven on left side of counter
+const ovenGroup = new THREE.Group();
+const ovenBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.40, 0.44), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45 }));
+const ovenGlass = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.22, 0.03), new THREE.MeshStandardMaterial({ color: '#F97316', emissive: '#FB923C', emissiveIntensity: 0.78 }));
+ovenGlass.position.set(-0.04, 0.01, 0.22);
+ovenGroup.add(ovenBox, ovenGlass);
+ovenGroup.position.set(-0.88, 1.09, -0.22);
+
+// Mixing bowl + flour bag + spoon on counter
+const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.11, 0.12, 20), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.3 }));
+bowl.position.set(0.28, 0.95, 0.02); bowl.castShadow = true;
+const flourBag = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.12), new THREE.MeshStandardMaterial({ color: '#F1F5F9', roughness: 0.85 }));
+flourBag.position.set(-0.22, 1.01, -0.08);
+const spoon = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.26, 8), new THREE.MeshStandardMaterial({ color: '#E2E8F0', metalness: 0.35, roughness: 0.35 }));
+spoon.rotation.z = 0.45; spoon.position.set(0.32, 1.05, 0.04);
+
+// Wall clock fixed at 23:10
+const { tex: clockTex } = makeCanvasTex(256, 256, (c, w, h) => {
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(128, 128, 114, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#1A1A1A'; c.lineWidth = 10; c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+    c.beginPath(); c.moveTo(128 + Math.cos(a) * 88, 128 + Math.sin(a) * 88);
+    c.lineTo(128 + Math.cos(a) * 102, 128 + Math.sin(a) * 102);
+    c.lineWidth = 5; c.stroke();
+  }
+  // 23:10 -> hour near 11 (-115 deg), minute at 2 (-30 deg)
+  c.strokeStyle = '#1A1A1A'; c.lineCap = 'round';
+  const ha = ((11 + 10 / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+  c.lineWidth = 9; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(ha) * 58, 128 + Math.sin(ha) * 58); c.stroke();
+  const ma = (10 / 60) * Math.PI * 2 - Math.PI / 2;
+  c.lineWidth = 6; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(ma) * 84, 128 + Math.sin(ma) * 84); c.stroke();
+  c.fillStyle = '#1A1A1A'; c.beginPath(); c.arc(128, 128, 8, 0, Math.PI * 2); c.fill();
+});
+const kitchenClock = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 24), [
+  new THREE.MeshStandardMaterial({ color: '#334155' }),
+  new THREE.MeshBasicMaterial({ map: clockTex }),
+  new THREE.MeshStandardMaterial({ color: '#334155' }),
+]);
+kitchenClock.rotation.x = Math.PI / 2; kitchenClock.rotation.y = Math.PI / 2;
+kitchenClock.position.set(-0.78, 2.08, -2.38);
+// Re-orient cylinder side cleanly using flat plane in front
+const clockPlane = new THREE.Mesh(new THREE.CircleGeometry(0.23, 28), new THREE.MeshBasicMaterial({ map: clockTex }));
+clockPlane.position.set(-0.78, 2.08, -2.34);
+
+// Night window on right showing deep night + crescent moon + 6500K rim feel
+const { tex: nightWinTex } = makeCanvasTex(256, 320, (c, w, h) => {
+  c.fillStyle = '#0F172A'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#E0F2FE'; c.beginPath(); c.arc(178, 86, 26, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#0F172A'; c.beginPath(); c.arc(190, 78, 23, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#475569'; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10);
+  c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+});
+const nightWin = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.18), new THREE.MeshBasicMaterial({ map: nightWinTex }));
+nightWin.position.set(1.22, 1.88, -2.38);
+
+// Warm hanging lamp
+const pendCord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 8), new THREE.MeshStandardMaterial({ color: '#1E293B' }));
+pendCord.position.set(0.1, 2.85, -0.15);
+const pendShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.16, 18, 1, true), new THREE.MeshStandardMaterial({ color: '#D97706', side: THREE.DoubleSide }));
+pendShade.position.set(0.1, 2.38, -0.15);
+const pendBulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: '#FEF08A' }));
+pendBulb.position.set(0.1, 2.30, -0.15);
+
+L2.add(floorL2, wallL2, kitchenCounter, ovenGroup, bowl, flourBag, spoon, clockPlane, nightWin, pendCord, pendShade, pendBulb);
+
+// ============================================================================
+// LOCKED PROPS 3D INSTANCES (from assets_rig.js)
+// ============================================================================
+const phoneProp = makeContributionPhone3D();
+scene.add(phoneProp.group);
+
+const recipeProp = makeRecipeBook3D();
+scene.add(recipeProp.group);
+
+const trashProp = makeBurnedCakeTrash3D();
+scene.add(trashProp);
+
+const receiptProp = makeReceipt3D();
+scene.add(receiptProp.group);
+
+const chartProp = makeContributionChart3D();
+scene.add(chartProp.group);
+
+const pandanCake = makePandanCake3D();
+scene.add(pandanCake.group);
+
+// Laptop bag prop for Bagas to set down in S6
+const bagProp = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.30, 0.14), new THREE.MeshStandardMaterial({ color: '#64748B', roughness: 0.65 }));
+scene.add(bagProp);
+
+// Desk backdrop plate for crisp clean Inserts (S1a, S4a, S5a, S7b)
+const insertMat = new THREE.MeshStandardMaterial({ color: '#8A5E3B', roughness: 0.72 });
+const insertStage = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 2.2), insertMat);
+insertStage.position.set(0, -10, 0);
+scene.add(insertStage);
+
+// ============================================================================
+// TOPIC LABELS (G9: >=42px bold, <=28 chars/line, <=2 lines, >=2.0s)
+// ============================================================================
+const ICONS = {
+  red:    `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>`,
+  blue:   `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5v.5"/></svg>`,
+  green:  `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>`,
+  orange: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>`,
+};
+
+const LABELS = [
+  { start: S['1'].start + 2.00, end: S['1'].end - 0.15,  color: 'red',    text: 'PATUNGAN TIDAK SAMA' },
+  { start: S['2'].start + 0.40, end: S['2'].start + 4.40, color: 'red',   text: 'BAGAS KESAL' },
+  { start: S['3'].start + 0.60, end: S['3'].start + 5.60, color: 'blue',  text: 'TARA DI DAPUR SAMPAI LARUT' },
+  { start: S['4'].start + 4.00, end: S['4'].end - 0.50,  color: 'red',    text: 'PERCOBAAN PERTAMA GOSONG' },
+  { start: S['5'].start + 4.20, end: S['5'].end - 0.30,  color: 'blue',   text: 'TARA PAKAI UANGNYA SENDIRI' },
+  { start: S['6'].start + 4.35, end: S['6'].end - 0.05,  color: 'green',  text: 'BAGAS SADAR' },
+  { start: S['7'].start + 5.65, end: S['7'].end - 0.20,  color: 'green',  text: 'BAGI ULANG SESUAI KEMAMPUAN' },
+  { start: S['8'].start + 2.00, end: S['8'].end - 0.40,  color: 'green',  text: 'SEMUA PUNYA PERAN' },
+  { start: S['9'].start + 4.10, end: S['9'].end - 0.25,  color: 'green',  text: 'RASANYA PERSIS RESEP IBU' },
+  { start: S['10'].start + 1.15, end: S['10'].end - 0.25, color: 'orange', text: 'ADIL BUKAN SELALU SAMA RATA' },
+];
+
+// BUBBLES (G10: >=46px, <=7 kata, <=2 baris, <=60% width, >=1.8s, no speaker name)
+const BUBBLES = [
+  { start: S['1'].start + 2.25, end: S['1'].end - 0.25,  speaker: bagas, text: 'KOK TARA CUMA LIMA PULUH RIBU?' },
+  { start: S['2'].start + 0.45, end: S['2'].start + 3.40, speaker: bagas, text: 'TIAP ORANG Rp300.000!' },
+  { start: S['2'].start + 3.60, end: S['2'].end - 0.20,   speaker: tara,  text: 'AKU CUMA BISA SEGITU, KAK.' },
+  { start: S['4'].start + 5.55, end: S['4'].end - 0.15,   speaker: tara,  text: 'SEMOGA IBU SUKA...' },
+  { start: S['6'].start + 0.35, end: S['6'].start + 2.40, speaker: bagas, text: 'KENAPA NGGAK BILANG, RA?' },
+  { start: S['6'].start + 2.50, end: S['6'].start + 4.50, speaker: tara,  text: 'TAKUT KAKAK KIRA PAMER.' },
+  { start: S['6'].start + 4.60, end: S['6'].end - 0.08,   speaker: bagas, text: 'KAKAK YANG SALAH NILAI KAMU.' },
+  { start: S['9'].start + 4.00, end: S['9'].end - 0.20,   speaker: ibu,   text: 'INI... RASA KUE IBU DULU.' },
+];
+
+const topicStackEl = document.getElementById('topic-stack');
+const openingCapEl = document.getElementById('opening-cap');
+const bubbleEl = document.getElementById('bubble');
+const captionEl = document.getElementById('caption');
+
+function easeInOut(u) {
+  const x = Math.max(0, Math.min(1, u));
+  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+}
+
+function resetVisuals() {
+  allChars.forEach((c) => {
+    c.root.visible = false;
+    c.root.position.set(0, 0, 0);
+    c.root.rotation.set(0, 0, 0);
+    c.root.scale.set(1, 1, 1);
+    c.armL.rotation.set(0, 0, 0.14);
+    c.armR.rotation.set(0, 0, -0.14);
+    c.headPivot.rotation.set(0, 0, 0);
+  });
+  phoneProp.group.visible = false;
+  recipeProp.group.visible = false;
+  trashProp.visible = false;
+  receiptProp.group.visible = false;
+  chartProp.group.visible = false;
+  pandanCake.group.visible = false;
+  bagProp.visible = false;
+  insertStage.visible = false;
+  L1.visible = false;
+  L2.visible = false;
+  partyGroup.visible = false;
+}
+
+function activeShotFor(t) {
+  for (let i = 1; i <= 10; i++) {
+    const sh = S[String(i)];
+    if (t >= sh.start && t < sh.end) return i;
+  }
+  return 10;
+}
+
+const tmpV = new THREE.Vector3();
+function projectToScreen(obj) {
+  obj.getWorldPosition(tmpV);
+  tmpV.project(camera);
+  return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H };
+}
+
+function updateHUD(t) {
+  // Opening caption strict 0.0-1.98s
+  if (t >= 0 && t < 1.98) {
+    const fi = Math.min(1, t / 0.15);
+    const fo = t > 1.80 ? Math.max(0, (1.98 - t) / 0.18) : 1;
+    openingCapEl.style.opacity = (fi * fo).toFixed(2);
+  } else {
+    openingCapEl.style.opacity = '0';
+  }
+
+  // Topic Pills (G9: max 2 simultaneous, none during openingCap)
+  const visLabels = LABELS.filter(l => t >= l.start && t <= l.end).slice(0, 2);
+  const sig = visLabels.map(l => l.text).join('|');
+  if (topicStackEl.dataset.sig !== sig) {
+    topicStackEl.dataset.sig = sig;
+    topicStackEl.innerHTML = visLabels.map(l =>
+      `<div class="topic-pill ${l.color}"><span class="topic-icon">${ICONS[l.color]}</span><span>${l.text}</span></div>`
+    ).join('');
+  }
+
+  // Bubble Dialog (G10: strictly below Zona Atas A y=444 and clear above speaker's head)
+  const ab = BUBBLES.find(b => t >= b.start && t <= b.end);
+  if (ab && ab.speaker && ab.speaker.root.visible) {
+    bubbleEl.textContent = ab.text;
+    const p = projectToScreen(ab.speaker.bubbleAnchor);
+    const bh = bubbleEl.offsetHeight || 138;
+    const minBottomY = 446 + bh + 10;
+    const bx = Math.max(388, Math.min(692, p.x));
+    const by = Math.max(minBottomY, Math.min(1385, p.y - 20));
+    bubbleEl.style.left = `${bx}px`;
+    bubbleEl.style.top = `${by}px`;
+    const fi = Math.min(1, (t - ab.start) / 0.14);
+    const fo = Math.min(1, (ab.end - t) / 0.14);
+    bubbleEl.style.opacity = Math.min(fi, fo).toFixed(2);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${0.92 + 0.08 * fi})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  // Caption Word-level Forced Alignment (G8)
+  let cap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t < c.selesai) { cap = c; break; }
+  }
+  if (cap) {
+    captionEl.innerHTML = cap.html;
+    captionEl.style.opacity = '1';
+  } else {
+    captionEl.style.opacity = '0';
+  }
+}
+
+function setDayLighting(warm) {
+  scene.background.set('#EAE0CE');
+  scene.fog.color.set('#EAE0CE');
+  renderer.toneMappingExposure = warm ? 1.09 : 1.05;
+  ambLight.color.set('#FFF7E6');
+  ambLight.intensity = warm ? 0.96 : 0.90;
+  keyLight.color.set('#FFE4C4');
+  keyLight.intensity = warm ? 1.48 : 1.38;
+  rimLight.color.set('#BFDBFE');
+  rimLight.intensity = 0.38;
+  localPoint.color.set('#FFF0D4');
+  localPoint.position.set(0, 2.9, 0.6);
+  localPoint.intensity = 2.0;
+}
+
+function setNightKitchenLighting() {
+  // G4: Background <= 18% moody night, focal characters >= 35% luminance with 2700K lamp + 6500K moon rim
+  scene.background.set('#141A26');
+  scene.fog.color.set('#141A26');
+  renderer.toneMappingExposure = 1.08;
+  ambLight.color.set('#CBD5E1');
+  ambLight.intensity = 0.84;
+  keyLight.color.set('#FFD8A8'); // 2700K hanging lamp warm key
+  keyLight.intensity = 1.40;
+  rimLight.color.set('#60A5FA'); // 6500K moon rim light from night window
+  rimLight.position.set(4.8, 3.8, 1.8);
+  rimLight.intensity = 0.95;
+  localPoint.color.set('#FFE8C8');
+  localPoint.position.set(0.1, 2.25, 0.3);
+  localPoint.intensity = 2.2;
+}
+
+let currentFocusChar = bagas;
+
+function renderAtTime(t) {
+  const ct = Math.max(0, Math.min(DURATION, t));
+  resetVisuals();
+
+  const sn = activeShotFor(ct);
+  const sh = S[String(sn)];
+  const u = Math.max(0, Math.min(1, (ct - sh.start) / Math.max(0.01, sh.end - sh.start)));
+
+  // Default gentle curtain sway
+  curtainL1.position.x = 1.48 + Math.sin(ct * 1.4) * 0.025;
+  // Gentle balloon sway & candle flicker in party shots
+  partyBalloons.forEach((bl, idx) => {
+    const holdFreeze = (sn === 10 && ct >= S['10'].end - 1.08);
+    if (!holdFreeze) bl.rotation.z = Math.sin(ct * 1.8 + idx) * 0.06;
+  });
+  pandanCake.flames.forEach((fl, idx) => {
+    const s = 0.92 + 0.14 * Math.sin(ct * 9.0 + idx * 1.7);
+    fl.scale.set(1, s, 1);
+  });
+
+  if (sn === 1) {
+    const split = sh.start + 2.15;
+    setDayLighting(false);
+    if (ct < split) {
+      // S1a (I): Insert HP Daftar Patungan + red marker circling "TARA Rp50.000"
+      L1.visible = false;
+      insertStage.visible = true;
+      insertStage.position.set(0, -0.04, 0);
+      phoneProp.group.visible = true;
+      phoneProp.group.position.set(0, 0.56, 0);
+      phoneProp.group.rotation.set(-0.18, 0, 0);
+      phoneProp.group.scale.setScalar(1.56);
+      const cp = Math.max(0, Math.min(1, (ct - 0.55) / 0.95));
+      phoneProp.setCircle(cp);
+
+      const p = easeInOut(ct / 2.15);
+      camera.position.set(0, 0.70, 1.16 - 0.08 * p);
+      camTarget.set(0, 0.56, 0);
+      currentFocusChar = null;
+    } else {
+      // S1b (W): Bagas pointing to phone offset to his side (no face occlusion!)
+      L1.visible = true;
+      bagas.root.visible = true;
+      bagas.setBody({ view: 'three_quarter', bag: false });
+      bagas.setFace('tegas', false, 'three_quarter', -0.2);
+      bagas.root.position.set(0.08, 0, -0.25);
+      bagas.root.rotation.y = -0.14;
+
+      const s1u = (ct - split) / (sh.end - split);
+      // Right hand points toward phone held in left hand beside torso
+      bagas.armL.rotation.z = -0.58;
+      bagas.armR.rotation.z = -0.45 - 0.25 * Math.sin(ct * 4.2);
+      bagas.headPivot.rotation.z = Math.sin(ct * 2.2) * 0.03;
+
+      phoneProp.group.visible = true;
+      phoneProp.group.position.set(-0.36, 0.96, -0.10);
+      phoneProp.group.rotation.set(-0.1, 0.35, 0);
+      phoneProp.group.scale.setScalar(0.55);
+      phoneProp.setCircle(1.0);
+
+      const p = easeInOut(s1u);
+      camera.position.set(0.02, 1.32, 7.25 - 0.38 * p);
+      camTarget.set(0, 1.02, -0.25);
+      currentFocusChar = bagas;
+    }
+  } else if (sn === 2) {
+    // S2 (W -> M): Bagas, Ayu, Tara melingkar di ruang tamu
+    L1.visible = true;
+    setDayLighting(false);
+    bagas.root.visible = true; ayu.root.visible = true; tara.root.visible = true;
+
+    bagas.setBody({ view: 'three_quarter', bag: false });
+    ayu.setBody({ view: 'front' });
+    tara.setBody({ view: 'three_quarter', apron: false });
+
+    const bagasPose = u < 0.52 ? 'tegas' : 'tegas';
+    const taraPose = u < 0.45 ? 'netral' : 'sedih';
+    bagas.setFace(bagasPose, false, 'three_quarter', 0.35);
+    ayu.setFace('sedih', false, 'front', 0.25);
+    tara.setFace(taraPose, false, 'three_quarter', -0.25);
+
+    bagas.root.position.set(-0.56, 0, -0.25); bagas.root.rotation.y = 0.28;
+    ayu.root.position.set(0.04, 0, -0.34);    ayu.root.rotation.y = 0.05;
+    tara.root.position.set(0.54, 0, -0.20);   tara.root.rotation.y = -0.28;
+
+    // Bagas assertive hand gesture, Ayu leaning to comfort Tara, Tara bowed shoulders
+    bagas.armL.rotation.z = -0.22 - 0.22 * Math.sin(ct * 3.6);
+    bagas.armR.rotation.z = -0.32;
+    ayu.armL.rotation.z = -0.14;
+    ayu.armR.rotation.z = 0.46; // reaching +X toward Tara's shoulder cleanly
+    tara.headPivot.rotation.z = -0.05;
+    tara.armL.rotation.z = 0.18; tara.armR.rotation.z = -0.18;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.04 + 0.06 * p, 1.38 - 0.04 * p, 6.85 - 3.92 * p);
+    camTarget.set(0, 1.12, -0.25);
+    currentFocusChar = u < 0.48 ? bagas : tara;
+  } else if (sn === 3) {
+    // S3 (W -> M): L2 Dapur Malam 23:10, Bagas pulang bawa tas laptop, Tara penuh tepung
+    L2.visible = true;
+    setNightKitchenLighting();
+    bagas.root.visible = true; tara.root.visible = true;
+
+    bagas.setBody({ view: 'three_quarter', bag: true });
+    bagas.setFace('netral', false, 'three_quarter', 0.4);
+    tara.setBody({ view: 'three_quarter', apron: true });
+    tara.setFace('netral', false, 'three_quarter', -0.2, true);
+
+    bagas.root.position.set(-0.74, 0, -0.78); bagas.root.rotation.y = 0.36;
+    tara.root.position.set(0.32, 0, -0.62);  tara.root.rotation.y = -0.18;
+
+    // Tara busy stirring/weighing at counter; Bagas watches quietly
+    tara.armL.rotation.z = -0.42 + 0.12 * Math.sin(ct * 5.0);
+    tara.armR.rotation.z = 0.38 - 0.10 * Math.cos(ct * 5.0);
+    bagas.armL.rotation.z = -0.14;
+    bagas.armR.rotation.z = -0.12;
+    recipeProp.group.visible = true;
+    recipeProp.group.position.set(-0.02, 0.93, 0.05);
+    recipeProp.group.rotation.set(-0.85, 0, 0);
+    recipeProp.group.scale.setScalar(0.55);
+
+    const p = easeInOut(u);
+    camera.position.set(-0.22 + 0.42 * p, 1.38 - 0.08 * p, 6.60 - 2.55 * p);
+    camTarget.set(0.12 * p, 1.05, -0.58);
+    currentFocusChar = tara;
+  } else if (sn === 4) {
+    // S4 (I -> M): Buku resep (yellow marker 25.00-26.20s) -> kue gosong -> Tara cicipi adonan
+    L2.visible = true;
+    setNightKitchenLighting();
+
+    const tTrash = 26.28;
+    const tTaraM = 27.32;
+    if (ct < tTrash) {
+      // Recipe book insert cleanly displayed (no counter occlusion!)
+      L2.visible = false;
+      insertStage.visible = true;
+      insertStage.position.set(0, -0.04, 0);
+      recipeProp.group.visible = true;
+      recipeProp.group.position.set(0, 0.56, 0);
+      recipeProp.group.rotation.set(-0.16, 0, 0);
+      recipeProp.group.scale.setScalar(1.24);
+      const hl = Math.max(0, Math.min(1, (ct - 25.00) / 1.20));
+      recipeProp.setHighlight(hl);
+
+      const p = easeInOut((ct - sh.start) / (tTrash - sh.start));
+      camera.position.set(0, 0.78, 1.85 - 0.12 * p);
+      camTarget.set(0, 0.56, 0);
+      currentFocusChar = null;
+    } else if (ct < tTaraM) {
+      // Quick insert onto clean charred cake in kitchen trash bin
+      L2.visible = false;
+      insertStage.visible = true;
+      insertStage.position.set(0, -0.04, 0);
+      trashProp.visible = true;
+      trashProp.position.set(0, 0.02, 0);
+      trashProp.scale.setScalar(1.42);
+      const p = easeInOut((ct - tTrash) / (tTaraM - tTrash));
+      camera.position.set(0, 1.18, 1.85 - 0.14 * p);
+      camTarget.set(0, 0.36, 0);
+      currentFocusChar = null;
+    } else {
+      // M: Tara tasting batter cheerfully (M = 45-70% -> ~54%)
+      tara.root.visible = true;
+      tara.setBody({ view: 'front', apron: true });
+      tara.setFace('senyum_tipis', false, 'front', 0, true);
+      tara.root.position.set(0.18, 0, -0.62);
+      tara.armL.rotation.z = -0.35;
+      tara.armR.rotation.z = -0.58 + 0.10 * Math.sin(ct * 4.5);
+      tara.headPivot.rotation.z = 0.04 * Math.sin(ct * 2.5);
+
+      const p = easeInOut((ct - tTaraM) / (sh.end - tTaraM));
+      camera.position.set(0.16, 1.20, 2.75 - 0.22 * p);
+      camTarget.set(0.18, 1.00, -0.58);
+      currentFocusChar = tara;
+    }
+  } else if (sn === 5) {
+    // S5 (I -> M): Struk Rp186.000 (yellow marker 34.00-35.20s) -> Bagas membaca di balik bahu Tara
+    L2.visible = true;
+    setNightKitchenLighting();
+    const split = 35.44;
+    if (ct < split) {
+      L2.visible = false;
+      insertStage.visible = true;
+      insertStage.position.set(0, -0.04, 0);
+      receiptProp.group.visible = true;
+      receiptProp.group.position.set(0, 0.56, 0);
+      receiptProp.group.rotation.set(-0.14, 0, 0);
+      receiptProp.group.scale.setScalar(1.36);
+      const hl = Math.max(0, Math.min(1, (ct - 34.00) / 1.20));
+      receiptProp.setHighlight(hl);
+
+      const p = easeInOut((ct - sh.start) / (split - sh.start));
+      camera.position.set(0, 0.72, 1.48 - 0.10 * p);
+      camTarget.set(0, 0.56, 0);
+      currentFocusChar = null;
+    } else {
+      bagas.root.visible = true; tara.root.visible = true;
+      bagas.setBody({ view: 'three_quarter', bag: true });
+      bagas.setFace('kaget', false, 'three_quarter', 0.45);
+      tara.setBody({ view: 'three_quarter', apron: true });
+      tara.setFace('netral', false, 'three_quarter', -0.1, true);
+
+      // Z-staggered: Tara at foreground counter, Bagas slightly behind & left reading receipt
+      bagas.root.position.set(-0.44, 0, -0.82); bagas.root.rotation.y = 0.28;
+      tara.root.position.set(0.30, 0, -0.56);  tara.root.rotation.y = -0.18;
+      bagas.armL.rotation.z = -0.16; bagas.armR.rotation.z = -0.30;
+      tara.armL.rotation.z = -0.25 + 0.10 * Math.sin(ct * 4.0);
+      tara.armR.rotation.z = 0.25;
+
+      receiptProp.group.visible = true;
+      receiptProp.group.position.set(-0.10, 0.92, 0.10);
+      receiptProp.group.rotation.set(-1.1, 0, 0);
+      receiptProp.group.scale.setScalar(0.55);
+      receiptProp.setHighlight(1.0);
+
+      const p = easeInOut((ct - split) / (sh.end - split));
+      camera.position.set(-0.08, 1.26, 3.85 - 0.22 * p);
+      camTarget.set(-0.06, 1.04, -0.68);
+      currentFocusChar = bagas;
+    }
+  } else if (sn === 6) {
+    // S6 (M): Bagas melangkah masuk, menepuk kepala/bahu Tara lembut, tanpa marah
+    L2.visible = true;
+    setNightKitchenLighting();
+    bagas.root.visible = true; tara.root.visible = true;
+
+    const p = easeInOut(u);
+    const bagPlaced = ct > sh.start + 1.1;
+    bagas.setBody({ view: 'three_quarter', bag: !bagPlaced });
+    if (bagPlaced) {
+      bagProp.visible = true;
+      bagProp.position.set(-0.92, 0.16, -0.78);
+    }
+
+    const exprB = u < 0.35 ? 'sedih' : 'senyum_tipis';
+    const exprT = u < 0.35 ? 'netral' : (u < 0.72 ? 'sedih' : 'lega');
+    bagas.setFace(exprB, false, 'three_quarter', 0.35);
+    tara.setBody({ view: 'three_quarter', apron: true });
+    tara.setFace(exprT, false, 'three_quarter', -0.35, true);
+
+    const walk = Math.min(1, u / 0.25);
+    bagas.root.position.set(-0.56 + 0.22 * walk, 0, -0.70);
+    bagas.root.rotation.y = 0.30;
+    tara.root.position.set(0.28, 0, -0.58);
+    tara.root.rotation.y = -0.30;
+
+    // Gentle pat with Bagas's right hand extending toward Tara (+X -> negative Z on armR)
+    const patWave = u > 0.45 ? Math.sin((ct - sh.start) * 4.5) * 0.12 : 0;
+    bagas.armL.rotation.z = -0.14;
+    bagas.armR.rotation.z = (u > 0.45 ? 0.58 + patWave : -0.22); // wait: remember armR +Z rotates OUTWARD +X toward Tara!
+    tara.headPivot.rotation.z = u > 0.45 ? 0.04 : -0.05;
+    tara.armL.rotation.z = -0.22; tara.armR.rotation.z = 0.22;
+
+    camera.position.set(0.06 - 0.14 * p, 1.50, 3.05 - 0.14 * p);
+    camTarget.set(-0.04, 1.32, -0.62);
+    currentFocusChar = u < 0.55 ? bagas : tara;
+  } else if (sn === 7) {
+    // S7 (M -> I): Tiga saudara menulis kertas besar di ruang tamu -> Insert "PATUNGAN KEMAMPUAN" (yellow marker 54.00-55.20s)
+    L1.visible = true;
+    setDayLighting(false);
+    const split = 51.94;
+    if (ct < split) {
+      bagas.root.visible = true; ayu.root.visible = true; tara.root.visible = true;
+      bagas.setBody({ view: 'three_quarter', bag: false });
+      ayu.setBody({ view: 'front' });
+      tara.setBody({ view: 'three_quarter', apron: false });
+      bagas.setFace('senyum_tipis', false, 'three_quarter', 0.2);
+      ayu.setFace('senyum_tipis', false, 'front', 0);
+      tara.setFace('lega', false, 'three_quarter', -0.2);
+
+      bagas.root.position.set(-0.62, -0.35, -0.18); bagas.root.rotation.y = 0.24;
+      ayu.root.position.set(0.00, -0.35, -0.26);    ayu.root.rotation.y = 0;
+      tara.root.position.set(0.58, -0.35, -0.14);   tara.root.rotation.y = -0.24;
+
+      // Writing gestures leaning toward table chart
+      tara.armL.rotation.z = -0.45 + 0.14 * Math.sin(ct * 5.2);
+      bagas.armR.rotation.z = 0.36;
+      ayu.armL.rotation.z = 0.28; ayu.armR.rotation.z = -0.28;
+
+      chartProp.group.visible = true;
+      chartProp.group.position.set(0, 0.48, 0.28);
+      chartProp.group.rotation.set(-1.35, 0, 0);
+      chartProp.group.scale.setScalar(0.75);
+      chartProp.setHighlight(0);
+
+      const p = easeInOut((ct - sh.start) / (split - sh.start));
+      camera.position.set(0, 1.15 - 0.08 * p, 3.85 - 0.30 * p);
+      camTarget.set(0, 0.72, -0.05);
+      currentFocusChar = tara;
+    } else {
+      L1.visible = false;
+      insertStage.visible = true;
+      insertStage.position.set(0, -0.04, 0);
+      chartProp.group.visible = true;
+      chartProp.group.position.set(0, 0.56, 0);
+      chartProp.group.rotation.set(-0.14, 0, Math.sin(ct * 2.1) * 0.012);
+      chartProp.group.scale.setScalar(1.06);
+      const hl = Math.max(0, Math.min(1, (ct - 54.00) / 1.20));
+      chartProp.setHighlight(hl);
+
+      const p = easeInOut((ct - split) / (sh.end - split));
+      camera.position.set(0, 0.78, 1.85 - 0.12 * p);
+      camTarget.set(0, 0.56, 0);
+      currentFocusChar = null;
+    }
+  } else if (sn === 8) {
+    // S8 (W): Hari H sore, balon + spanduk "SELAMAT ULANG TAHUN, BU!", Ayu tata makanan, Tara taruh kue pandan
+    L1.visible = true;
+    partyGroup.visible = true;
+    setDayLighting(true);
+
+    bagas.root.visible = true; ayu.root.visible = true; tara.root.visible = true;
+    bagas.setBody({ view: 'three_quarter', bag: false });
+    ayu.setBody({ view: 'three_quarter' });
+    tara.setBody({ view: 'front', apron: false });
+
+    bagas.setFace('senyum_tipis', false, 'three_quarter', 0.25);
+    ayu.setFace('lega', false, 'three_quarter', -0.25);
+    tara.setFace('lega', false, 'front', 0);
+
+    bagas.root.position.set(-0.74, 0, -0.28); bagas.root.rotation.y = 0.22;
+    tara.root.position.set(0.00, 0, -0.22);  tara.root.rotation.y = 0;
+    ayu.root.position.set(0.72, 0, -0.26);   ayu.root.rotation.y = -0.22;
+
+    const tos = u > 0.72;
+    bagas.armL.rotation.z = -0.68 - 0.15 * Math.sin(ct * 3.0);
+    bagas.armR.rotation.z = tos ? 0.54 : -0.18;
+    ayu.armR.rotation.z = 0.52 + 0.12 * Math.sin(ct * 3.5);
+    ayu.armL.rotation.z = tos ? -0.54 : 0.18;
+    tara.armL.rotation.z = tos ? -0.54 : -0.26;
+    tara.armR.rotation.z = tos ? 0.54 : 0.26;
+
+    // Pandan cake descends neatly onto coffee table center
+    const drop = Math.min(1, u / 0.45);
+    pandanCake.group.visible = true;
+    pandanCake.group.position.set(0, 0.45 + 0.22 * (1 - drop), 0.28);
+
+    const p = easeInOut(u);
+    camera.position.set(0, 1.38 - 0.08 * p, 7.20 - 0.48 * p);
+    camTarget.set(0, 1.05, -0.25);
+    currentFocusChar = tara;
+  } else if (sn === 9) {
+    // S9 (W -> M): Ibu masuk terkejut -> cicipi kue -> menangis haru (tanpa lirik lagu)
+    L1.visible = true;
+    partyGroup.visible = true;
+    setDayLighting(true);
+    pandanCake.group.visible = true;
+    pandanCake.group.position.set(0, 0.45, 0.28);
+
+    bagas.root.visible = true; ayu.root.visible = true; tara.root.visible = true; ibu.root.visible = true;
+    bagas.setBody({ view: 'three_quarter', bag: false });
+    ayu.setBody({ view: 'three_quarter' });
+    tara.setBody({ view: 'three_quarter', apron: false });
+    ibu.setBody({ view: 'three_quarter' });
+
+    const split = 69.65;
+    if (ct < split) {
+      // W: Ibu enters from left doorway amazed; 3 siblings clapping joyfully
+      const enter = Math.min(1, (ct - sh.start) / 2.2);
+      ibu.setFace('kaget', false, 'three_quarter', 0.35);
+      bagas.setFace('lega', false, 'three_quarter', -0.25);
+      ayu.setFace('lega', false, 'three_quarter', -0.35);
+      tara.setFace('lega', false, 'three_quarter', -0.4);
+
+      ibu.root.position.set(-0.92 + 0.32 * enter, 0, -0.18); ibu.root.rotation.y = 0.28;
+      bagas.root.position.set(-0.08, 0, -0.40); bagas.root.rotation.y = -0.12;
+      tara.root.position.set(0.36, 0, -0.22);  tara.root.rotation.y = -0.18;
+      ayu.root.position.set(0.84, 0, -0.32);   ayu.root.rotation.y = -0.25;
+
+      // Ibu hands amazed beside shoulders (never over face), siblings clap rhythmically
+      ibu.armL.rotation.z = -0.48; ibu.armR.rotation.z = 0.48;
+      const clp = 0.38 + 0.16 * Math.abs(Math.sin(ct * 8.5));
+      [bagas, tara, ayu].forEach((c) => { c.armL.rotation.z = clp; c.armR.rotation.z = -clp; });
+
+      const p = easeInOut((ct - sh.start) / (split - sh.start));
+      camera.position.set(-0.04, 1.38, 7.25 - 0.35 * p);
+      camTarget.set(0, 1.02, -0.24);
+      currentFocusChar = ibu;
+    } else {
+      // M: Ibu tastes Pandan cake & wells up with tears; Tara cries happy tears beside her
+      const mp = (ct - split) / (sh.end - split);
+      ibu.setFace('menangis', true, 'three_quarter', 0.2);
+      tara.setFace('menangis', true, 'three_quarter', -0.25);
+      bagas.setFace('lega', false, 'three_quarter', 0.2);
+      ayu.setFace('senyum_tipis', false, 'three_quarter', -0.2);
+
+      ibu.root.position.set(-0.28, 0, -0.14);  ibu.root.rotation.y = 0.20;
+      tara.root.position.set(0.28, 0, -0.18);  tara.root.rotation.y = -0.20;
+      bagas.root.position.set(-0.82, 0, -0.45); bagas.root.rotation.y = 0.22;
+      ayu.root.position.set(0.80, 0, -0.44);   ayu.root.rotation.y = -0.22;
+
+      // Ibu tasting spoon below chin (armR inward -Z); Tara gently dabbing near cheek (armL inward +Z)
+      ibu.armL.rotation.z = -0.22; ibu.armR.rotation.z = -0.56 + 0.10 * Math.sin(ct * 3.0);
+      tara.armL.rotation.z = 0.46; tara.armR.rotation.z = 0.16;
+
+      camera.position.set(0, 1.52, 3.85 - 0.22 * easeInOut(mp));
+      camTarget.set(0, 1.34, -0.18);
+      currentFocusChar = ibu;
+    }
+  } else {
+    // S10 (W): Pelukan berempat hangat di depan kue + hold 1.08 detik bersih di akhir!
+    L1.visible = true;
+    partyGroup.visible = true;
+    setDayLighting(true);
+    pandanCake.group.visible = true;
+    pandanCake.group.position.set(0, 0.45, 0.34);
+
+    bagas.root.visible = true; ayu.root.visible = true; tara.root.visible = true; ibu.root.visible = true;
+    bagas.setBody({ view: 'three_quarter', bag: false });
+    ayu.setBody({ view: 'three_quarter' });
+    tara.setBody({ view: 'front', apron: false });
+    ibu.setBody({ view: 'front' });
+
+    bagas.setFace('lega', false, 'three_quarter', 0.2);
+    tara.setFace('lega', false, 'front', 0);
+    ibu.setFace('lega', true, 'front', 0);
+    ayu.setFace('lega', false, 'three_quarter', -0.2);
+
+    // Horizontal & Z staggered hug so ALL 4 FACES are cleanly visible without blocking each other!
+    bagas.root.position.set(-0.72, 0, -0.26); bagas.root.rotation.y = 0.20;
+    tara.root.position.set(-0.24, 0, -0.10);  tara.root.rotation.y = 0.08;
+    ibu.root.position.set(0.24, 0, -0.14);    ibu.root.rotation.y = -0.06;
+    ayu.root.position.set(0.72, 0, -0.24);    ayu.root.rotation.y = -0.20;
+
+    // Gentle embracing arms reaching toward neighbors (zero arm/chest overlap!)
+    bagas.armL.rotation.z = -0.16; bagas.armR.rotation.z = 0.30;
+    tara.armL.rotation.z = -0.20; tara.armR.rotation.z = 0.26;
+    ibu.armL.rotation.z  = -0.26; ibu.armR.rotation.z  = 0.28;
+    ayu.armL.rotation.z  = -0.30; ayu.armR.rotation.z  = 0.16;
+
+    // G6: Crane-up 5% until last 1.08s, then STRICT 1.08s hold!
+    const holdStart = sh.end - 1.08;
+    const motionU = ct >= holdStart ? 1.0 : easeInOut((ct - sh.start) / (holdStart - sh.start));
+    camera.position.set(0, 1.32 + 0.18 * motionU, 7.15 - 0.25 * motionU);
+    camTarget.set(0, 1.02 + 0.05 * motionU, -0.20);
+    currentFocusChar = ibu;
+  }
+
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+  updateHUD(ct);
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_phone_i',       t: 1.45 },
+  { name: '02_s1_bagas_w',       t: 3.40 },
+  { name: '03_s2_tiga_saudara_w',t: 8.20 },
+  { name: '04_s2_comfort_m',     t: 11.80 },
+  { name: '05_s3_dapur_malam_w', t: 15.60 },
+  { name: '06_s4_resep_i',       t: 25.95 },
+  { name: '07_s4_gosong_i',      t: 26.80 },
+  { name: '08_s4_tara_cicip_m',  t: 29.00 },
+  { name: '09_s5_struk_i',       t: 34.95 },
+  { name: '10_s5_bagas_baca_m',  t: 37.20 },
+  { name: '11_s6_bagas_sadar_m', t: 44.80 },
+  { name: '12_s7_catatan_i',     t: 55.30 },
+  { name: '13_s8_party_prep_w',  t: 61.50 },
+  { name: '14_s9_ibu_haru_m',    t: 71.80 },
+  { name: '15_s10_hug_cta_w',    t: 78.20 },
+  { name: '16_s10_final_hold',   t: 80.70 },
+];
+
+function getBox(el) {
+  if (!el) return null;
+  const st = getComputedStyle(el);
+  if (parseFloat(st.opacity) < 0.05) return null;
+  const r = el.getBoundingClientRect();
+  return {
+    x: Math.round(r.left), y: Math.round(r.top),
+    w: Math.round(r.width), h: Math.round(r.height),
+    right: Math.round(r.right), bottom: Math.round(r.bottom),
+  };
+}
+
+function getQCProbe() {
+  let faceBox = null, charBox = null;
+  if (currentFocusChar && currentFocusChar.root.visible) {
+    const ch = currentFocusChar;
+    const minP = new THREE.Vector3(-0.26, 0, -0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const maxP = new THREE.Vector3(0.26, ch.h * 1.03, 0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMin = new THREE.Vector3(-0.14, ch.h * 0.72, -0.05).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMax = new THREE.Vector3(0.14, ch.h * 0.94, 0.12).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const yTop = Math.round((-maxP.y * 0.5 + 0.5) * H);
+    const yBot = Math.round((-minP.y * 0.5 + 0.5) * H);
+    charBox = { yTop, yBot, heightPct: Number((((yBot - yTop) / H) * 100).toFixed(1)) };
+    const fx1 = Math.round((fMin.x * 0.5 + 0.5) * W);
+    const fx2 = Math.round((fMax.x * 0.5 + 0.5) * W);
+    const fy1 = Math.round((-fMax.y * 0.5 + 0.5) * H);
+    const fy2 = Math.round((-fMin.y * 0.5 + 0.5) * H);
+    faceBox = { x: Math.min(fx1, fx2), y: Math.min(fy1, fy2), w: Math.abs(fx2 - fx1), h: Math.abs(fy2 - fy1) };
+  }
+  const pills = Array.from(topicStackEl.querySelectorAll('.topic-pill')).map((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };
+  });
+  return {
+    watermark: getBox(document.getElementById('watermark')),
+    openingCap: getBox(openingCapEl),
+    topicPills: pills,
+    bubble: getBox(bubbleEl),
+    caption: getBox(captionEl),
+    faceBox,
+    charBox,
+  };
+}
+
+const tl = gsap.timeline({ paused: true });
+const state = { t: 0 };
+tl.to(state, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAtTime(state.t) });
+
+function seek(t) {
+  state.t = t;
+  tl.time(t, true);
+  renderAtTime(t);
+}
+
+if (isDebug) {
+  document.getElementById('debug-bar').style.display = 'flex';
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const playBtn = document.getElementById('play-btn');
+  scrub.max = DURATION;
+  scrub.addEventListener('input', () => { seek(parseFloat(scrub.value)); readout.textContent = `${parseFloat(scrub.value).toFixed(2)}s`; });
+  let playing = false;
+  playBtn.addEventListener('click', () => {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) tl.play(); else tl.pause();
+  });
+}
+
+await document.fonts.ready;
+seek(0);
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

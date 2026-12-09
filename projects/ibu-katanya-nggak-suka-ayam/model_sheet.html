@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model Sheet & Lembar Properti — Ibu Katanya Nggak Suka Ayam</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f8fafc; font-family: system-ui, -apple-system, sans-serif; color: #0f172a; padding: 28px; }
+  h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #475569; margin-bottom: 20px; }
+  .char-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+  .char-head { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .expr-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .cell { border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 8px; text-align: center; background: #fff; }
+  .cell canvas { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+  .lbl { font-size: 12px; font-weight: 700; color: #334155; }
+  .props-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+</style>
+</head>
+<body>
+<h1>MODEL SHEET &amp; LEMBAR PROPERTI TERKUNCI — "IBU KATANYA NGGAK SUKA AYAM"</h1>
+<p class="sub">Gaya: L1 Dapur Rumah (Malam 2900K / Sore Hangat / Menjelang Malam) + 2 Karakter 2D Outline #1A1A1A (6-8 px) | Tanpa Animasi Mulut | Tangan 5 Jari (G15)</p>
+
+<div id="chars"></div>
+<div class="char-card">
+  <div class="char-head"><span>LEMBAR PROPERTI 3D TERKUNCI (Dirender dari assets_rig.js)</span></div>
+  <div class="props-grid" id="props"></div>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawFaceCanvas, drawIbuBody, drawDikaBody, drawFiveFingerHand,
+  makePlate3D, makeChickenLeg3D, makeTudungSaji3D, makeSpinachPot3D, makeUntukDikaCard3D, makeBrickSchoolBag3D
+} from './assets_rig.js';
+
+const CHAR_SPECS = [
+  {
+    id: 'ibu', title: 'IBU (Bu Ningsih, 43) — Daster Hijau Sage #748B66 + Celemek Krem #D8C3A5 + Sanggul Rendah',
+    skin: '#B9794B', isIbu: true, drawBody: drawIbuBody, bagS3: false,
+    bodyViews: [
+      { label: 'Tampak Depan', view: 'front', bag: false },
+      { label: 'Tampak 3/4', view: 'three_quarter', bag: false },
+      { label: 'Tampak Samping', view: 'side', bag: false },
+      { label: 'Kostum L1 (Semua Shot)', view: 'front', bag: false },
+    ],
+  },
+  {
+    id: 'dika', title: 'DIKA (13, Anak Tunggal) — Rambut Cepak 1 Jambul + Kaus Biru Pudar #547CA6 + Tas S3 #A85442',
+    skin: '#C99062', isIbu: false, drawBody: drawDikaBody, bagS3: true,
+    bodyViews: [
+      { label: 'Tampak Depan', view: 'front', bag: false },
+      { label: 'Tampak 3/4', view: 'three_quarter', bag: false },
+      { label: 'Tampak Samping', view: 'side', bag: false },
+      { label: 'Kostum Pulang S3 (+Tas)', view: 'front', bag: true },
+    ],
+  },
+];
+
+const EXPRS = [
+  ['netral', 'Netral / Cekatan', false],
+  ['senyum_tipis', 'Senyum Tipis / Cicip', false],
+  ['kaget', 'Terkejut (S9)', false],
+  ['sedih', 'Sedih / Menahan', false],
+  ['menangis', 'Berkaca-Kaca', true],
+  ['lega', 'Hangat / Lepas (S10)', false],
+];
+
+const charsEl = document.getElementById('chars');
+
+for (const sp of CHAR_SPECS) {
+  const card = document.createElement('div'); card.className = 'char-card';
+  card.innerHTML = `<div class="char-head"><span>${sp.title}</span></div>`;
+  const row = document.createElement('div'); row.className = 'row';
+  for (const bv of sp.bodyViews) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 310;
+    const ctx = cv.getContext('2d');
+    const bCv = document.createElement('canvas'); bCv.width = 400; bCv.height = 560;
+    sp.drawBody(bCv.getContext('2d'), 400, 560, { view: bv.view, bag: bv.bag });
+    ctx.drawImage(bCv, 20, 92, 200, 210);
+    const fCv = document.createElement('canvas'); fCv.width = 320; fCv.height = 320;
+    drawFaceCanvas(fCv.getContext('2d'), 320, 320, { skin: sp.skin, isIbu: sp.isIbu, expr: 'netral', view: bv.view });
+    ctx.drawImage(fCv, 52, 8, 136, 136);
+    drawFiveFingerHand(ctx, 206, 265, sp.skin, 1, 0.72);
+    cell.appendChild(cv);
+    cell.insertAdjacentHTML('beforeend', `<div class="lbl">${bv.label}</div>`);
+    row.appendChild(cell);
+  }
+  const erow = document.createElement('div'); erow.className = 'expr-row';
+  for (const [ek, elbl, tr] of EXPRS) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const cv = document.createElement('canvas'); cv.width = 180; cv.height = 175;
+    const fCv = document.createElement('canvas'); fCv.width = 320; fCv.height = 320;
+    drawFaceCanvas(fCv.getContext('2d'), 320, 320, { skin: sp.skin, isIbu: sp.isIbu, expr: ek, tears: tr });
+    cv.getContext('2d').drawImage(fCv, 10, 6, 160, 160);
+    cell.appendChild(cv);
+    cell.insertAdjacentHTML('beforeend', `<div class="lbl">${elbl}</div>`);
+    erow.appendChild(cell);
+  }
+  card.append(row, erow);
+  charsEl.appendChild(card);
+}
+
+const propSpecs = [
+  ['Piring Biru Dika (Kiri)', () => { const p = makePlate3D('#6096BA', '#1E40AF'); p.spinachGrp.visible = true; return p.group; }, [0, 0.35, 0.45], 1.15],
+  ['Piring Krem Ibu (+Bayam)', () => { const p = makePlate3D('#F5EFE6', '#C8B59B'); p.spinachGrp.visible = true; return p.group; }, [0, 0.35, 0.45], 1.15],
+  ['Paha Ayam Utuh (Kulit Penuh)', () => { const c = makeChickenLeg3D(); c.setSkinState('full'); return c.group; }, [0, 0.25, 0.35], 2.0],
+  ['Tudung Saji & Panci Bayam', () => { const g = new THREE.Group(); const t = makeTudungSaji3D(); t.position.set(-0.14, 0, 0); const s = makeSpinachPot3D().group; s.position.set(0.18, 0, 0); g.add(t, s); return g; }, [0, 0.38, 0.80], 0.85],
+  ['Kartu "UNTUK DIKA" (S5b)', () => makeUntukDikaCard3D(), [0, 0.08, 0.72], 1.2],
+  ['Tas Sekolah Merah Bata (S3)', () => makeBrickSchoolBag3D(), [0.16, 0.28, 0.75], 1.0],
+];
+
+const propsEl = document.getElementById('props');
+for (const [label, fn, camPos, sc] of propSpecs) {
+  const cell = document.createElement('div'); cell.className = 'cell';
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setSize(230, 180);
+  const sc3 = new THREE.Scene(); sc3.background = new THREE.Color('#F1F5F9');
+  sc3.add(new THREE.AmbientLight('#ffffff', 1.35));
+  const dl = new THREE.DirectionalLight('#fff5e6', 1.1); dl.position.set(2, 4, 3); sc3.add(dl);
+  const obj = fn(); obj.scale.setScalar(sc); sc3.add(obj);
+  const cam = new THREE.PerspectiveCamera(34, 230 / 180, 0.1, 20);
+  cam.position.set(...camPos); cam.lookAt(0, 0.05, 0);
+  r.render(sc3, cam);
+  cell.appendChild(r.domElement);
+  cell.insertAdjacentHTML('beforeend', `<div class="lbl">${label}</div>`);
+  propsEl.appendChild(cell);
+}
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

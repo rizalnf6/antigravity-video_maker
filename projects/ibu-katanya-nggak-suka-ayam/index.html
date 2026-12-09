@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Ibu Katanya Nggak Suka Ayam — 3D + 2D Cartoon (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; background: #07090d; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px;
+    overflow: hidden; background: #0b0e14; transform-origin: center center;
+  }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+  #watermark {
+    position: absolute; top: 184px; right: 64px; height: 34px; line-height: 32px;
+    z-index: 30; opacity: 0.70;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 2px #000;
+    padding: 0 12px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  #opening-cap {
+    position: absolute; top: 288px; left: 50%; transform: translateX(-50%);
+    max-width: 952px; z-index: 26; opacity: 0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px; padding: 14px 32px;
+    color: #ffffff; font-size: 40px; font-weight: 800;
+    white-space: nowrap; text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  #topic-stack {
+    position: absolute; top: 244px; left: 64px; right: 64px;
+    max-height: 194px; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .topic-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    max-width: 952px; padding: 9px 22px; border-radius: 20px;
+    border: 4px solid #ffffff; color: #ffffff;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; text-align: center; letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .topic-pill.red    { background: #D93025; }
+  .topic-pill.blue   { background: #1E4FD8; }
+  .topic-pill.green  { background: #1E8E3E; }
+  .topic-pill.orange { background: #F57C00; }
+  .topic-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  #bubble {
+    position: absolute; z-index: 22; opacity: 0;
+    transform: translate(-50%, -100%) scale(0.90);
+    width: max-content; max-width: 648px; background: #ffffff; color: #111827;
+    border: 5px solid #1A1A1A; border-radius: 26px;
+    padding: 12px 24px; font-size: 46px; font-weight: 900;
+    line-height: 1.12; text-align: center; text-transform: uppercase;
+    letter-spacing: -0.02em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  #bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -22px;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 22px solid #1A1A1A;
+  }
+  #bubble::before {
+    content: ''; position: absolute; left: 50%; bottom: -14px; z-index: 1;
+    transform: translateX(-50%); width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 16px solid #ffffff;
+  }
+
+  #caption-wrap {
+    position: absolute; top: 1440px; left: 64px; right: 64px; height: 120px;
+    z-index: 28; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  #caption {
+    font-family: 'Montserrat', 'Poppins', 'Arial Black', sans-serif;
+    font-size: 92px; font-weight: 900; line-height: 1.0;
+    color: #ffffff; letter-spacing: 0.01em;
+    -webkit-text-stroke: 8px #000000; paint-order: stroke fill;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+  }
+  .hl-blue {
+    display: inline-block; background: #2F6BFF; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+  .hl-orange {
+    display: inline-block; background: #FF8A1F; color: #ffffff;
+    padding: 4px 24px 6px; border-radius: 20px;
+    border: 6px solid #000000; -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  #debug-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 100; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 8px 16px; border-radius: 12px; display: none; align-items: center; gap: 12px;
+    font-size: 14px; font-family: monospace;
+  }
+  #debug-bar input { width: 420px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hud">
+    <div id="watermark">rizalfarhannn</div>
+    <div id="opening-cap">Ilustrasi cerita, Desember 2026</div>
+    <div id="topic-stack"></div>
+    <div id="bubble"></div>
+    <div id="caption-wrap"><div id="caption"></div></div>
+  </div>
+</div>
+
+<div id="debug-bar">
+  <button id="play-btn">Play</button>
+  <input id="scrub" type="range" min="0" max="80.83" step="0.033" value="0" />
+  <span id="time-readout">0.00s</span>
+</div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  createCharacter, makePlate3D, makeChickenLeg3D, makeTudungSaji3D,
+  makeSpinachPot3D, makeUntukDikaCard3D, makeUtensil3D, makeBrickSchoolBag3D
+} from './assets_rig.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const isClean = params.get('clean') === '1';
+const isDebug = params.get('debug') === '1';
+
+function fitStage() {
+  const st = document.getElementById('stage');
+  if (isClean) { st.style.transform = 'none'; return; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  st.style.transform = `scale(${s})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+const tdata = await fetch('./timeline_data.json').then(r => r.json());
+const DURATION = tdata.duration;
+const S = tdata.shots;
+const CRUNCH = tdata.crunch_times;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#EFE6D5');
+scene.fog = new THREE.Fog('#EFE6D5', 16, 38);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 120);
+const camTarget = new THREE.Vector3(0, 1.05, -0.35);
+
+const ambLight = new THREE.AmbientLight('#fff7e6', 0.92);
+scene.add(ambLight);
+
+const keyLight = new THREE.DirectionalLight('#ffe4c4', 1.42);
+keyLight.position.set(3.5, 6.8, 5.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -8; keyLight.shadow.camera.right = 8;
+keyLight.shadow.camera.top = 8; keyLight.shadow.camera.bottom = -8;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight('#fef3c7', 0.56);
+fillLight.position.set(-4.0, 4.2, 4.0);
+scene.add(fillLight);
+
+const pendantLight = new THREE.PointLight('#ffd89b', 2.0, 14, 1.3);
+pendantLight.position.set(0, 2.35, -0.35);
+scene.add(pendantLight);
+
+// 2 Canonical Characters ONLY (180-deg locked: Dika LEFT -X, Ibu RIGHT +X)
+const dika = createCharacter('dika');
+const ibu  = createCharacter('ibu');
+const allChars = [dika, ibu];
+allChars.forEach((ch) => {
+  ch.height = ch.h;
+  ch.bubbleAnchor = new THREE.Object3D();
+  ch.bubbleAnchor.position.set(0, ch.h * 1.14, 0.10);
+  ch.root.add(ch.bubbleAnchor);
+  scene.add(ch.root);
+});
+
+// ============================================================================
+// L1: DAPUR RUMAH (dinding krem, meja kayu kecil, 2 kursi, jendela tirai tipis, kipas dinding, pintu kiri)
+// ============================================================================
+const L1 = new THREE.Group();
+scene.add(L1);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ color: '#D6C7B2', roughness: 0.85 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const wall = new THREE.Mesh(new THREE.BoxGeometry(14, 5.8, 0.25), new THREE.MeshStandardMaterial({ color: '#EFE6D5', roughness: 0.88 }));
+wall.position.set(0, 2.9, -2.55); wall.receiveShadow = true;
+const baseboard = new THREE.Mesh(new THREE.BoxGeometry(14, 0.16, 0.28), new THREE.MeshStandardMaterial({ color: '#A68A6D', roughness: 0.82 }));
+baseboard.position.set(0, 0.08, -2.52);
+
+// Small wooden dining table (top y = 0.72) at center (0, 0, -0.35)
+const woodMat = new THREE.MeshStandardMaterial({ color: '#8A5E3B', roughness: 0.65 });
+const tableGrp = new THREE.Group();
+const tblTop = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.055, 0.76), woodMat);
+tblTop.position.y = 0.695; tblTop.castShadow = true; tblTop.receiveShadow = true;
+[[-0.50, -0.30], [0.50, -0.30], [-0.50, 0.30], [0.50, 0.30]].forEach(([lx, lz]) => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.68, 0.055), woodMat);
+  leg.position.set(lx, 0.34, lz); leg.castShadow = true; tableGrp.add(leg);
+});
+tableGrp.add(tblTop);
+tableGrp.position.set(0, 0, -0.35);
+
+// Two chairs: Left chair (Dika -X) & Right chair (Ibu +X)
+function makeChair3D() {
+  const g = new THREE.Group();
+  const cMat = new THREE.MeshStandardMaterial({ color: '#784F30', roughness: 0.72 });
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.36), cMat); seat.position.y = 0.42; seat.castShadow = true;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.36), cMat); back.position.set(-0.155, 0.64, 0); back.castShadow = true;
+  [[-0.14, -0.14], [0.14, -0.14], [-0.14, 0.14], [0.14, 0.14]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.04), cMat);
+    leg.position.set(lx, 0.21, lz); g.add(leg);
+  });
+  g.add(seat, back);
+  return g;
+}
+const chairDika = makeChair3D();
+chairDika.position.set(-0.68, 0, -0.35);
+const chairIbu = makeChair3D();
+chairIbu.rotation.y = Math.PI;
+chairIbu.position.set(0.68, 0, -0.35);
+
+// Window with thin curtain ("jendela bertirai tipis")
+const winGlassMat = new THREE.MeshStandardMaterial({ color: '#FEF9C3', emissive: '#FEF08A', emissiveIntensity: 0.45 });
+const winPane = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.32, 0.06), winGlassMat);
+winPane.position.set(0.05, 1.66, -2.41);
+const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.05, 0.08), woodMat); winFrame.position.set(0.05, 1.00, -2.40);
+const winCrossV = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.32, 0.08), woodMat); winCrossV.position.set(0.05, 1.66, -2.38);
+const winCrossH = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.04, 0.08), woodMat); winCrossH.position.set(0.05, 1.66, -2.38);
+const curtainMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', transparent: true, opacity: 0.78, roughness: 0.88 });
+const curtainL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.44, 0.05), curtainMat); curtainL.position.set(-0.42, 1.64, -2.34);
+const curtainR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.44, 0.05), curtainMat); curtainR.position.set(0.52, 1.64, -2.34);
+
+// Wall fan ("kipas dinding") on right wall upper corner
+const fanGroup = new THREE.Group();
+const fanMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.10, 14), new THREE.MeshStandardMaterial({ color: '#CBD5E1' }));
+fanMotor.rotation.x = Math.PI / 2;
+const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 8, 24), new THREE.MeshStandardMaterial({ color: '#94A3B8' }));
+const fanBlades = new THREE.Group();
+for (let bi = 0; bi < 3; bi++) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.21, 0.012), new THREE.MeshStandardMaterial({ color: '#60A5FA' }));
+  const pivot = new THREE.Group(); pivot.rotation.z = (bi / 3) * Math.PI * 2; b.position.y = 0.11; pivot.add(b);
+  fanBlades.add(pivot);
+}
+fanBlades.position.z = 0.05;
+fanGroup.add(fanMotor, fanRing, fanBlades);
+fanGroup.position.set(1.48, 2.02, -2.34);
+
+// Kitchen Doorway on FAR LEFT (-X) to preserve strict 180-degree line when Dika arrives in S3/S4/S6
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.92, 2.18, 0.08), new THREE.MeshStandardMaterial({ color: '#6B4423', roughness: 0.78 }));
+doorFrame.position.set(-1.62, 1.09, -2.41);
+const doorLeafGrp = new THREE.Group();
+doorLeafGrp.position.set(-2.04, 0, -2.36);
+const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.84, 2.10, 0.05), new THREE.MeshStandardMaterial({ color: '#925E3A', roughness: 0.75 }));
+doorLeaf.position.set(0.42, 1.05, 0);
+const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), new THREE.MeshStandardMaterial({ color: '#FACC15', metalness: 0.5 }));
+doorKnob.position.set(0.76, 1.00, 0.04);
+doorLeafGrp.add(doorLeaf, doorKnob);
+
+// Hanging kitchen pendant lamp above table
+const lampCord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.85, 8), new THREE.MeshStandardMaterial({ color: '#1E293B' }));
+lampCord.position.set(0, 2.82, -0.35);
+const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.15, 18, 1, true), new THREE.MeshStandardMaterial({ color: '#D97706', side: THREE.DoubleSide }));
+lampShade.position.set(0, 2.38, -0.35);
+const lampBulbMat = new THREE.MeshBasicMaterial({ color: '#FEF08A' });
+const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), lampBulbMat);
+lampBulb.position.set(0, 2.31, -0.35);
+
+L1.add(
+  floor, wall, baseboard, tableGrp, chairDika, chairIbu,
+  winPane, winFrame, winCrossV, winCrossH, curtainL, curtainR,
+  fanGroup, doorFrame, doorLeafGrp, lampCord, lampShade, lampBulb
+);
+
+// ============================================================================
+// LOCKED CANONICAL PROPS 3D (Dika blue left -X, Ibu cream right +X)
+// ============================================================================
+const plateDika = makePlate3D('#6096BA', '#1E40AF'); // LEFT (-X)
+const plateIbu  = makePlate3D('#F5EFE6', '#C8B59B'); // RIGHT (+X)
+const chicken   = makeChickenLeg3D();
+const tudung    = makeTudungSaji3D();
+const pot       = makeSpinachPot3D();
+const cardObj   = makeUntukDikaCard3D();
+const schoolBag = makeBrickSchoolBag3D();
+const spoon     = makeUtensil3D('spoon');
+const fork      = makeUtensil3D('fork');
+
+scene.add(
+  plateDika.group, plateIbu.group, chicken.group,
+  tudung, pot.group, cardObj, schoolBag, spoon, fork
+);
+
+// Warm subtle steam wisps rising from rice & spinach pot
+const steamWisps = [];
+const steamMat = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.34, depthWrite: false });
+for (let si = 0; si < 5; si++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), steamMat.clone());
+  sp.scale.set(1.1, 1.5, 1.0);
+  scene.add(sp);
+  steamWisps.push(sp);
+}
+
+// Clean insert tabletop stage for S5b ("UNTUK DIKA" card insert)
+const insertStage = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.08, 2.0), new THREE.MeshStandardMaterial({ color: '#8A5E3B', roughness: 0.72 }));
+insertStage.position.set(0, -0.04, 0);
+scene.add(insertStage);
+
+// ============================================================================
+// TOPIC LABELS (G9: only S1 red & S3 blue; NO label/CTA in S10!)
+// ============================================================================
+const ICONS = {
+  red:  `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>`,
+  blue: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5v.5"/></svg>`,
+};
+
+const LABELS = [
+  { start: S['1'].start + 2.05, end: S['1'].end - 0.25, color: 'red',  text: 'IBU SELALU PILIH SAYUR' },
+  { start: S['3'].start + 0.80, end: S['3'].end - 0.45, color: 'blue', text: 'PULANG SEBELUM MAKAN' },
+];
+
+// BUBBLES (G10: >=46px, <=7 kata, <=2 baris, >=1.8s)
+const BUBBLES = [
+  { start: S['2'].start + 1.80, end: S['2'].end - 0.30, speaker: ibu,  text: 'IBU LAGI PENGIN BAYAM.' },
+  { start: S['6'].start + 1.60, end: S['6'].end - 0.40, speaker: dika, text: 'IBU SUKA KULITNYA, YA?' },
+  { start: S['8'].start + 1.40, end: S['8'].end - 0.30, speaker: dika, text: 'YANG KRIUK BUAT IBU.' },
+  { start: S['9'].start + 1.90, end: S['9'].end - 0.35, speaker: ibu,  text: 'KAMU JUGA SUKA, KAN?' },
+];
+
+const topicStackEl = document.getElementById('topic-stack');
+const openingCapEl = document.getElementById('opening-cap');
+const bubbleEl = document.getElementById('bubble');
+const captionEl = document.getElementById('caption');
+
+function easeInOut(u) {
+  const x = Math.max(0, Math.min(1, u));
+  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+}
+
+function resetVisuals() {
+  allChars.forEach((c) => {
+    c.root.visible = false;
+    c.root.position.set(0, 0, 0);
+    c.root.rotation.set(0, 0, 0);
+    c.root.scale.set(1, 1, 1);
+    c.armL.rotation.set(0, 0, -0.14);
+    c.armR.rotation.set(0, 0, 0.14);
+    c.headPivot.rotation.set(0, 0, 0);
+  });
+  plateDika.group.visible = true;
+  plateDika.group.position.set(-0.32, 0.74, -0.35);
+  plateDika.spinachGrp.visible = false;
+
+  plateIbu.group.visible = true;
+  plateIbu.group.position.set(0.32, 0.74, -0.35);
+  plateIbu.spinachGrp.visible = true; // Piring Ibu selalu berisi bayam!
+
+  chicken.group.visible = true;
+  chicken.group.rotation.set(0, 0, 0);
+  chicken.upperGrp.position.set(-0.024, 0.022, 0);
+  chicken.lowerGrp.position.set(0.028, 0.018, 0);
+  chicken.crispBite.visible = false;
+  chicken.setSkinState('full');
+
+  tudung.visible = false;
+  pot.group.visible = true;
+  pot.group.position.set(0.04, 0.725, -0.58);
+  pot.ladle.rotation.z = -0.35;
+
+  cardObj.visible = false;
+  schoolBag.visible = false;
+  spoon.visible = false;
+  fork.visible = false;
+  insertStage.visible = false;
+  L1.visible = true;
+  doorLeafGrp.rotation.y = 0;
+  steamWisps.forEach((s) => { s.visible = false; });
+}
+
+function activeShotFor(t) {
+  for (let i = 1; i <= 10; i++) {
+    const sh = S[String(i)];
+    if (t >= sh.start && t < sh.end) return i;
+  }
+  return 10;
+}
+
+const tmpV = new THREE.Vector3();
+function projectToScreen(obj) {
+  obj.getWorldPosition(tmpV);
+  tmpV.project(camera);
+  return { x: (tmpV.x * 0.5 + 0.5) * W, y: (-tmpV.y * 0.5 + 0.5) * H };
+}
+
+function updateHUD(t) {
+  if (t >= 0 && t < 1.98) {
+    const fi = Math.min(1, t / 0.15);
+    const fo = t > 1.80 ? Math.max(0, (1.98 - t) / 0.18) : 1;
+    openingCapEl.style.opacity = (fi * fo).toFixed(2);
+  } else {
+    openingCapEl.style.opacity = '0';
+  }
+
+  const visLabels = LABELS.filter(l => t >= l.start && t <= l.end).slice(0, 2);
+  const sig = visLabels.map(l => l.text).join('|');
+  if (topicStackEl.dataset.sig !== sig) {
+    topicStackEl.dataset.sig = sig;
+    topicStackEl.innerHTML = visLabels.map(l =>
+      `<div class="topic-pill ${l.color}"><span class="topic-icon">${ICONS[l.color]}</span><span>${l.text}</span></div>`
+    ).join('');
+  }
+
+  const ab = BUBBLES.find(b => t >= b.start && t <= b.end);
+  if (ab && ab.speaker && ab.speaker.root.visible) {
+    bubbleEl.textContent = ab.text;
+    const p = projectToScreen(ab.speaker.bubbleAnchor);
+    const bh = bubbleEl.offsetHeight || 138;
+    const minBottomY = 446 + bh + 10;
+    const bx = Math.max(388, Math.min(692, p.x));
+    const by = Math.max(minBottomY, Math.min(1385, p.y - 18));
+    bubbleEl.style.left = `${bx}px`;
+    bubbleEl.style.top = `${by}px`;
+    const fi = Math.min(1, (t - ab.start) / 0.14);
+    const fo = Math.min(1, (ab.end - t) / 0.14);
+    bubbleEl.style.opacity = Math.min(fi, fo).toFixed(2);
+    bubbleEl.style.transform = `translate(-50%, -100%) scale(${0.92 + 0.08 * fi})`;
+  } else {
+    bubbleEl.style.opacity = '0';
+  }
+
+  let cap = null;
+  for (let i = 0; i < tdata.captions.length; i++) {
+    const c = tdata.captions[i];
+    if (t >= c.tampil && t < c.selesai) { cap = c; break; }
+  }
+  if (cap) {
+    captionEl.innerHTML = cap.html;
+    captionEl.style.opacity = '1';
+  } else {
+    captionEl.style.opacity = '0';
+  }
+}
+
+function applyShotLighting(sn) {
+  if (sn <= 2) {
+    // S1-S2: makan malam lampu 2900K (G4 face >= 35%)
+    scene.background.set('#EAE0CE');
+    scene.fog.color.set('#EAE0CE');
+    renderer.toneMappingExposure = 1.04;
+    ambLight.color.set('#FFE8C8'); ambLight.intensity = 0.88;
+    keyLight.color.set('#FFD8A8'); keyLight.intensity = 1.42;
+    fillLight.color.set('#FDE68A'); fillLight.intensity = 0.56;
+    pendantLight.intensity = 2.4;
+    winGlassMat.color.set('#1E293B'); winGlassMat.emissive.set('#0F172A'); winGlassMat.emissiveIntensity = 0.25;
+    lampBulbMat.color.set('#FEF08A');
+  } else if (sn <= 6) {
+    // S3-S6: sore berikutnya, cahaya jendela hangat + fill wajah lembut >= 35%
+    scene.background.set('#F5EDE0');
+    scene.fog.color.set('#F5EDE0');
+    renderer.toneMappingExposure = 1.09;
+    ambLight.color.set('#FFF7EB'); ambLight.intensity = 1.00;
+    keyLight.color.set('#FDE6BA'); keyLight.intensity = 1.48;
+    fillLight.color.set('#FFF3D6'); fillLight.intensity = 0.74;
+    pendantLight.intensity = 0.6;
+    winGlassMat.color.set('#FEF3C7'); winGlassMat.emissive.set('#FDE68A'); winGlassMat.emissiveIntensity = 0.72;
+    lampBulbMat.color.set('#CBD5E1');
+  } else {
+    // S7-S10: menjelang malam, lampu dapur menyala
+    scene.background.set('#E6DAC6');
+    scene.fog.color.set('#E6DAC6');
+    renderer.toneMappingExposure = 1.05;
+    ambLight.color.set('#FFE8CC'); ambLight.intensity = 0.90;
+    keyLight.color.set('#FFD59E'); keyLight.intensity = 1.45;
+    fillLight.color.set('#FDE68A'); fillLight.intensity = 0.54;
+    pendantLight.intensity = 2.6;
+    winGlassMat.color.set('#334155'); winGlassMat.emissive.set('#1E293B'); winGlassMat.emissiveIntensity = 0.35;
+    lampBulbMat.color.set('#FEF08A');
+  }
+}
+
+let currentFocusChar = dika;
+
+function renderAtTime(t) {
+  const ct = Math.max(0, Math.min(DURATION, t));
+  resetVisuals();
+
+  const sn = activeShotFor(ct);
+  const sh = S[String(sn)];
+  const u = Math.max(0, Math.min(1, (ct - sh.start) / Math.max(0.01, sh.end - sh.start)));
+  const holdFreeze = (sn === 10 && ct >= S['10'].end - 1.05);
+
+  applyShotLighting(sn);
+
+  // Secondary environment motions (frozen cleanly during S10 final 1.0s hold)
+  const animT = holdFreeze ? (S['10'].end - 1.05) : ct;
+  curtainL.position.x = -0.42 + Math.sin(animT * 1.5) * 0.025;
+  curtainR.position.x = 0.52 - Math.sin(animT * 1.5 + 0.6) * 0.025;
+  fanBlades.rotation.z = animT * 8.0;
+  fanGroup.rotation.y = Math.sin(animT * 1.1) * 0.22;
+
+  // Gentle soup/rice steam drifting up away from character faces
+  const steamShow = sn <= 9 && !(sn === 5 && ct >= S['5'].end - 4.0);
+  if (steamShow) {
+    steamWisps.forEach((sp, idx) => {
+      sp.visible = true;
+      const phase = ((animT * 0.55 + idx * 0.22) % 1.0);
+      sp.position.set(0.04 + Math.sin(animT * 2 + idx) * 0.04, 0.90 + phase * 0.34, -0.56);
+      sp.material.opacity = (sn === 9 ? 0.14 : 0.32) * (1.0 - phase);
+    });
+  }
+
+  // Constant 180-deg seated/standing X/Z anchors unless overruled cleanly on LEFT side (-X)
+  dika.setBody({ view: 'three_quarter', bag: false });
+  ibu.setBody({ view: 'three_quarter' });
+
+  if (sn === 1) {
+    // S1 (W): Dika pulls left chair & glances at 2 plates; Ibu slides blue chicken plate left toward Dika, ladles spinach right
+    dika.root.visible = true; ibu.root.visible = true;
+    dika.setFace('netral', false, 'three_quarter', 0.35);
+    ibu.setFace('senyum_tipis', false, 'three_quarter', -0.35);
+
+    const chairSlide = easeInOut(Math.min(1, u / 0.35));
+    chairDika.position.x = -0.78 + 0.10 * chairSlide;
+    dika.root.position.set(-0.62 + 0.06 * chairSlide, 0, -0.36); dika.root.rotation.y = 0.24;
+    ibu.root.position.set(0.58, 0, -0.34); ibu.root.rotation.y = -0.24;
+
+    const slidePlate = easeInOut(Math.max(0, Math.min(1, (u - 0.15) / 0.45)));
+    plateDika.group.position.x = -0.14 - 0.18 * slidePlate;
+    chicken.group.position.set(plateDika.group.position.x + 0.02, 0.76, -0.36);
+
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.18; // hand resting neatly on table edge
+    ibu.armL.rotation.z = -1.32 + 0.18 * slidePlate; // Ibu's left arm reaches cleanly OVER tabletop (-X)
+    ibu.armR.rotation.z = 0.20;
+    pot.ladle.rotation.z = -0.35 + Math.sin(ct * 3.5) * 0.22;
+
+    const p = easeInOut(u);
+    camera.position.set(0, 1.38 - 0.04 * p, 6.28 - 0.50 * p);
+    camTarget.set(0, 1.06, -0.35);
+    currentFocusChar = dika;
+  } else if (sn === 2) {
+    // S2 (M): Dika lifts chicken & nudges blue plate right; Ibu shakes head & pushes back with 2 fingers OVER tabletop!
+    dika.root.visible = true; ibu.root.visible = true;
+    dika.setFace('netral', false, 'three_quarter', 0.35);
+    ibu.setFace('senyum_tipis', false, 'three_quarter', -0.4);
+
+    dika.root.position.set(-0.56, 0, -0.34); dika.root.rotation.y = 0.26;
+    ibu.root.position.set(0.56, 0, -0.36);  ibu.root.rotation.y = -0.26;
+
+    const nudgeIn = Math.sin(Math.min(Math.PI, u * Math.PI * 1.4));
+    plateDika.group.position.x = -0.32 + 0.14 * nudgeIn;
+    chicken.group.position.set(plateDika.group.position.x + 0.02, 0.76 + (u < 0.35 ? 0.06 * Math.sin(u / 0.35 * Math.PI) : 0), -0.36);
+
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.32; // reaching OVER tabletop toward blue plate
+    ibu.armL.rotation.z = u > 0.38 ? -1.42 : -1.12; // Ibu extends left hand OVER tabletop pushing plate back
+    ibu.armR.rotation.z = 0.18;
+    ibu.headPivot.rotation.y = u > 0.35 ? Math.sin(ct * 6.5) * 0.12 : 0;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.08 + 0.24 * p, 1.24, 3.35 - 0.10 * p);
+    camTarget.set(-0.04 + 0.12 * p, 1.02, -0.35);
+    currentFocusChar = ibu;
+  } else if (sn === 3) {
+    // S3 (W): Sore berikutnya, Dika di pintu KIRI bawa tas merah bata lalu menurunkannya; Ibu di kanan angkat tudung saji!
+    dika.root.visible = true; ibu.root.visible = true;
+    doorLeafGrp.rotation.y = 0.82;
+
+    const dropBag = u > 0.32;
+    dika.setBody({ view: 'three_quarter', bag: !dropBag });
+    dika.setFace('kaget', false, 'three_quarter', 0.45);
+    ibu.setFace('netral', false, 'three_quarter', -0.3);
+
+    const walk = Math.min(1, u / 0.32);
+    dika.root.position.set(-1.18 + 0.14 * walk, 0, -0.96); dika.root.rotation.y = 0.35;
+    if (dropBag) {
+      schoolBag.visible = true;
+      schoolBag.position.set(-1.14, 0, -0.88);
+    }
+
+    // Ibu slightly angled right/back-to-door yet readable on right side (+X)
+    ibu.root.position.set(0.54, 0, -0.34); ibu.root.rotation.y = -0.32;
+    plateIbu.group.position.set(0.36, 0.74, -0.35);
+    // Whole chicken on center/left serving zone with tudung saji lifted by Ibu OVER table
+    chicken.group.position.set(-0.02, 0.755, -0.32);
+    chicken.setSkinState('full');
+    tudung.visible = true;
+    const liftT = Math.min(1, Math.max(0, (u - 0.35) / 0.45));
+    tudung.position.set(-0.02 + 0.28 * liftT, 0.745 + 0.26 * liftT, -0.32);
+    ibu.armL.rotation.z = -1.36 - 0.30 * liftT;
+    ibu.armR.rotation.z = 0.18;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.18 + 0.08 * p, 1.38, 6.45 - 0.40 * p);
+    camTarget.set(-0.15, 1.04, -0.45);
+    currentFocusChar = dika;
+  } else if (sn === 4) {
+    // S4 (M): Ibu mencuil kulit renyah (permanen hilang dari ayam!), mencicipi + senyum lepas (KRIUK!), Dika memiringkan kepala di kiri tanpa crop
+    dika.root.visible = true; ibu.root.visible = true;
+    doorLeafGrp.rotation.y = 0.82;
+    dika.setBody({ view: 'three_quarter', bag: false });
+    schoolBag.visible = true; schoolBag.position.set(-1.28, 0, -1.06);
+
+    const pinched = ct >= CRUNCH.s4 - 0.35;
+    chicken.group.position.set(-0.02, 0.755, -0.32);
+    chicken.setSkinState(pinched ? 'pinched' : 'full');
+
+    const tasteSmile = ct >= CRUNCH.s4;
+    ibu.setFace(tasteSmile ? 'lega' : 'netral', false, 'three_quarter', -0.2);
+    dika.setFace('senyum_tipis', false, 'three_quarter', 0.45);
+
+    dika.root.position.set(-0.82, 0, -0.66); dika.root.rotation.y = 0.34;
+    dika.headPivot.rotation.z = 0.09; // head tilt curious smile
+    dika.armL.rotation.z = -0.22; dika.armR.rotation.z = 0.24;
+
+    ibu.root.position.set(0.48, 0, -0.34); ibu.root.rotation.y = -0.24;
+    // Left arm brings pinched bite up cleanly toward cheek (zero mouth animation!) above tabletop
+    ibu.armL.rotation.z = pinched ? -2.05 : -1.35;
+    ibu.armR.rotation.z = 0.18;
+    tudung.visible = true; tudung.position.set(-0.22, 0.745, -0.62);
+
+    const p = easeInOut(u);
+    camera.position.set(-0.14 + 0.12 * p, 1.28, 3.88 - 0.22 * p);
+    camTarget.set(-0.12 + 0.10 * p, 1.06, -0.42);
+    currentFocusChar = ibu;
+  } else if (sn === 5) {
+    // S5 (M -> I): 0..tInsert Ibu moves pinched chicken to blue plate, covers tudung, places "UNTUK DIKA" card -> HARD CUT to 4.0s Insert!
+    const tInsertStart = S['5'].end - 4.00; // exact 4.00s insert!
+    if (ct < tInsertStart) {
+      dika.root.visible = false; ibu.root.visible = true;
+      ibu.setFace('senyum_tipis', false, 'three_quarter', -0.3);
+      ibu.root.position.set(0.46, 0, -0.34); ibu.root.rotation.y = -0.25;
+
+      const subU = (ct - sh.start) / (tInsertStart - sh.start);
+      const placedChicken = easeInOut(Math.min(1, subU / 0.42));
+      chicken.group.position.set(-0.02 - 0.30 * placedChicken, 0.755, -0.34);
+      chicken.setSkinState('pinched');
+
+      const dropTudung = easeInOut(Math.max(0, Math.min(1, (subU - 0.35) / 0.35)));
+      tudung.visible = true;
+      tudung.position.set(-0.32, 0.96 - 0.215 * dropTudung, -0.35);
+
+      cardObj.visible = subU > 0.58;
+      cardObj.position.set(-0.32, 0.736, -0.02);
+      cardObj.rotation.set(-Math.PI / 2, 0, 0);
+      cardObj.scale.setScalar(0.55);
+
+      ibu.armL.rotation.z = -1.42; ibu.armR.rotation.z = 0.18;
+
+      const p = easeInOut(subU);
+      camera.position.set(0.18 - 0.22 * p, 1.26, 3.40 - 0.16 * p);
+      camTarget.set(0.08 - 0.16 * p, 1.00, -0.35);
+      currentFocusChar = ibu;
+    } else {
+      // EXACT 4.0s INSERT ("UNTUK DIKA", ALL 4 borders 100% intact inside frame, >= 55% width!)
+      L1.visible = false;
+      insertStage.visible = true;
+      plateDika.group.visible = false;
+      plateIbu.group.visible = false;
+      chicken.group.visible = false;
+      pot.group.visible = false;
+      cardObj.visible = true;
+      cardObj.position.set(0, 0.48, 0);
+      cardObj.rotation.set(-0.18 + Math.sin(ct * 4.5) * 0.014, 0, Math.sin(ct * 3.1) * 0.016);
+      cardObj.scale.setScalar(1.20);
+
+      const p = easeInOut((ct - tInsertStart) / 4.00);
+      camera.position.set(0, 0.80, 2.08 - 0.10 * p);
+      camTarget.set(0, 0.48, 0);
+      currentFocusChar = null;
+    }
+  } else if (sn === 6) {
+    // S6 (M): Dika steps in left pointing to covered blue plate OVER tabletop; Ibu stops stirring spinach pot & nods gently
+    dika.root.visible = true; ibu.root.visible = true;
+    dika.setFace('senyum_tipis', false, 'three_quarter', 0.35);
+    ibu.setFace(u > 0.45 ? 'lega' : 'senyum_tipis', false, 'three_quarter', -0.35);
+
+    dika.root.position.set(-0.56, 0, -0.34); dika.root.rotation.y = 0.28;
+    ibu.root.position.set(0.54, 0, -0.38);  ibu.root.rotation.y = -0.30;
+
+    tudung.visible = true; tudung.position.set(-0.32, 0.745, -0.35);
+    chicken.group.visible = false; // tucked cleanly under tudung
+    cardObj.visible = true; cardObj.position.set(-0.32, 0.736, -0.02); cardObj.rotation.set(-Math.PI / 2, 0, 0); cardObj.scale.setScalar(0.55);
+
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.48; // Dika points clearly OVER tabletop at covered plate
+    ibu.armL.rotation.z = -1.28; ibu.armR.rotation.z = 0.18; // resting on ladle handle over table
+    ibu.headPivot.rotation.x = u > 0.45 ? 0.06 * Math.sin((ct - sh.start) * 4.0) : 0;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.04, 1.26, 3.45 - 0.18 * p);
+    camTarget.set(-0.02, 1.04, -0.35);
+    currentFocusChar = dika;
+  } else if (sn === 7) {
+    // S7 (M): Menjelang malam lamp ON! Dika lifts tudung aside cleanly (to table back-left), pins & splits chicken at joint!
+    dika.root.visible = true; ibu.root.visible = true;
+    const isSplit = u > 0.45;
+    dika.setFace('netral', false, 'three_quarter', 0.15);
+    ibu.setFace(isSplit ? 'kaget' : 'netral', false, 'three_quarter', -0.4);
+
+    dika.root.position.set(-0.54, 0, -0.34); dika.root.rotation.y = 0.24;
+    ibu.root.position.set(0.54, 0, -0.34);  ibu.root.rotation.y = -0.24;
+
+    // Set tudung cleanly away on floor beside left chair so it never sits behind Dika's chin!
+    tudung.visible = true;
+    const liftT = Math.min(1, u / 0.25);
+    tudung.position.set(-0.32 - 0.68 * liftT, 0.745 - 0.72 * liftT, -0.35 + 0.18 * liftT);
+
+    chicken.group.position.set(-0.32, 0.76, -0.34);
+    chicken.setSkinState('pinched');
+    if (isSplit) {
+      const sp = easeInOut(Math.min(1, (u - 0.45) / 0.25));
+      chicken.upperGrp.position.x = -0.024 - 0.026 * sp;
+      chicken.lowerGrp.position.x = 0.028 + 0.030 * sp;
+    }
+
+    fork.visible = true;  fork.position.set(-0.38, 0.80, -0.30); fork.rotation.set(0.2, 0.4, 0);
+    spoon.visible = true; spoon.position.set(-0.24, 0.82 - 0.03 * Math.abs(Math.sin(ct * 4)), -0.30); spoon.rotation.set(0.2, -0.4, 0);
+    dika.armL.rotation.z = 0.88; dika.armR.rotation.z = 1.42; // both hands reaching OVER plate splitting chicken!
+    ibu.armL.rotation.z = -1.30; ibu.armR.rotation.z = 0.18;
+
+    const p = easeInOut(u);
+    camera.position.set(-0.04, 1.32 - 0.14 * p, 3.38);
+    camTarget.set(-0.02, 1.00 - 0.04 * p, -0.35);
+    currentFocusChar = dika;
+  } else if (sn === 8) {
+    // S8 (M): Dika moves crispy upper thigh to Ibu's cream plate (+0.32), then scoops spinach to his blue plate (-0.32)!
+    dika.root.visible = true; ibu.root.visible = true;
+    dika.setFace('senyum_tipis', false, 'three_quarter', 0.35);
+    ibu.setFace('lega', false, 'three_quarter', -0.35);
+
+    dika.root.position.set(-0.56, 0, -0.34); dika.root.rotation.y = 0.24;
+    ibu.root.position.set(0.56, 0, -0.34);  ibu.root.rotation.y = -0.24;
+
+    chicken.setSkinState('pinched');
+    const moveChick = easeInOut(Math.min(1, u / 0.45));
+    chicken.group.position.set(0, 0.76, -0.34);
+    chicken.lowerGrp.position.set(-0.32, 0.018, 0);
+    chicken.upperGrp.position.set(-0.32 + 0.64 * moveChick, 0.022 + 0.06 * Math.sin(moveChick * Math.PI), 0);
+
+    plateDika.spinachGrp.visible = u > 0.55;
+    const pullPlate = easeInOut(Math.max(0, (u - 0.55) / 0.45));
+    plateIbu.group.position.x = 0.32 + 0.04 * pullPlate;
+
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.44 - 0.12 * moveChick;
+    ibu.armL.rotation.z = -1.26; ibu.armR.rotation.z = 0.18;
+
+    const p = easeInOut(u);
+    camera.position.set(0.10 - 0.20 * p, 1.24, 3.35);
+    camTarget.set(0.06 - 0.12 * p, 1.00, -0.35);
+    currentFocusChar = dika;
+  } else if (sn === 9) {
+    // S9 (M): Ibu rotates her cream plate, pinches half crisp skin onto Dika's blue plate! Dika surprises -> raises brows smiling
+    dika.root.visible = true; ibu.root.visible = true;
+    plateDika.spinachGrp.visible = true;
+
+    const gaveBack = u > 0.40;
+    dika.setFace(gaveBack ? (u > 0.70 ? 'lega' : 'kaget') : 'netral', false, 'three_quarter', 0.35);
+    ibu.setFace('senyum_tipis', false, 'three_quarter', -0.35);
+
+    dika.root.position.set(-0.56, 0, -0.34); dika.root.rotation.y = 0.24;
+    ibu.root.position.set(0.56, 0, -0.34);  ibu.root.rotation.y = -0.24;
+
+    chicken.group.position.set(0, 0.76, -0.34);
+    chicken.lowerGrp.position.set(-0.32, 0.018, 0);
+    chicken.upperGrp.position.set(0.32, 0.022, 0);
+    chicken.setSkinState(gaveBack ? 'half_skin' : 'pinched');
+
+    const biteArc = easeInOut(Math.max(0, Math.min(1, (u - 0.25) / 0.32)));
+    chicken.crispBite.visible = u > 0.25;
+    chicken.crispBite.position.set(0.32 - 0.60 * biteArc, 0.038 + 0.08 * Math.sin(biteArc * Math.PI), 0.02);
+
+    ibu.armL.rotation.z = -1.42 - 0.16 * Math.sin(biteArc * Math.PI); // reaching OVER to Dika's plate!
+    ibu.armR.rotation.z = 0.18;
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.22;
+
+    const p = easeInOut(u);
+    camera.position.set(0, 1.24, 3.42 - 0.16 * p);
+    camTarget.set(0, 1.02, -0.35);
+    currentFocusChar = ibu;
+  } else {
+    // S10 (W): Match cut composition to S1! Both plates have chicken + spinach, alternating kriuk SFX (ZERO mouth animation, ZERO label/CTA!)
+    dika.root.visible = true; ibu.root.visible = true;
+    plateDika.spinachGrp.visible = true;
+
+    dika.setFace('lega', false, 'three_quarter', 0.35);
+    ibu.setFace('lega', false, 'three_quarter', -0.35);
+
+    dika.root.position.set(-0.56, 0, -0.36); dika.root.rotation.y = 0.24;
+    ibu.root.position.set(0.58, 0, -0.34);  ibu.root.rotation.y = -0.24;
+
+    chicken.group.position.set(0, 0.76, -0.34);
+    chicken.lowerGrp.position.set(-0.32, 0.018, 0);
+    chicken.upperGrp.position.set(0.32, 0.022, 0);
+    chicken.setSkinState('half_skin');
+    chicken.crispBite.visible = true; chicken.crispBite.position.set(-0.28, 0.036, 0.02);
+
+    // Ibu tastes crispy piece cleanly near cheek around CRUNCH.s10_a; Dika shares warm bite/chuckle around CRUNCH.s10_b
+    const ibuTaste = Math.exp(-Math.pow((ct - CRUNCH.s10_a) / 0.55, 2));
+    const dikaTaste = Math.exp(-Math.pow((ct - CRUNCH.s10_b) / 0.55, 2));
+    ibu.armL.rotation.z = -1.30 - 0.75 * ibuTaste; ibu.armR.rotation.z = 0.18;
+    dika.armL.rotation.z = -0.18; dika.armR.rotation.z = 1.30 + 0.75 * dikaTaste;
+
+    if (!holdFreeze && u > 0.65) {
+      dika.headPivot.rotation.z = Math.sin(ct * 9.0) * 0.03;
+      ibu.headPivot.rotation.z = -Math.sin(ct * 9.0) * 0.03;
+    }
+
+    // Dolly-out 5% from S1 composition, strict hold last 1.05s
+    const motionU = holdFreeze ? 1.0 : easeInOut((ct - sh.start) / (sh.end - 1.05 - sh.start));
+    camera.position.set(0, 1.36, 5.95 + 0.35 * motionU);
+    camTarget.set(0, 1.06, -0.35);
+    currentFocusChar = dika;
+  }
+
+  camera.lookAt(camTarget);
+  renderer.render(scene, camera);
+  updateHUD(ct);
+}
+
+const SNAP_TIMES = [
+  { name: '01_s1_hook_w',       t: 3.40 },
+  { name: '02_s2_bubble_m',     t: 11.20 },
+  { name: '03_s3_tas_dika_w',   t: 17.50 },
+  { name: '04_s3_tudung_w',     t: 22.10 },
+  { name: '05_s4_kriuk_m',      t: 26.40 },
+  { name: '06_s5_tudung_m',     t: 34.80 },
+  { name: '07_s5_untuk_dika_i', t: 38.20 },
+  { name: '08_s6_tanya_m',      t: 44.50 },
+  { name: '09_s7_bagi_dua_m',   t: 54.80 },
+  { name: '10_s8_berbagi_m',    t: 60.80 },
+  { name: '11_s9_balasan_m',    t: 68.50 },
+  { name: '12_s10_match_w',     t: 76.60 },
+  { name: '13_s10_final_hold',  t: 80.20 },
+];
+
+function getBox(el) {
+  if (!el) return null;
+  const st = getComputedStyle(el);
+  if (parseFloat(st.opacity) < 0.05) return null;
+  const r = el.getBoundingClientRect();
+  return {
+    x: Math.round(r.left), y: Math.round(r.top),
+    w: Math.round(r.width), h: Math.round(r.height),
+    right: Math.round(r.right), bottom: Math.round(r.bottom),
+  };
+}
+
+function getQCProbe() {
+  let faceBox = null, charBox = null;
+  if (currentFocusChar && currentFocusChar.root.visible) {
+    const ch = currentFocusChar;
+    const minP = new THREE.Vector3(-0.26, 0, -0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const maxP = new THREE.Vector3(0.26, ch.h * 1.03, 0.15).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMin = new THREE.Vector3(-0.14, ch.h * 0.72, -0.05).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const fMax = new THREE.Vector3(0.14, ch.h * 0.94, 0.12).applyMatrix4(ch.root.matrixWorld).project(camera);
+    const yTop = Math.round((-maxP.y * 0.5 + 0.5) * H);
+    const yBot = Math.round((-minP.y * 0.5 + 0.5) * H);
+    charBox = { yTop, yBot, heightPct: Number((((yBot - yTop) / H) * 100).toFixed(1)) };
+    const fx1 = Math.round((fMin.x * 0.5 + 0.5) * W);
+    const fx2 = Math.round((fMax.x * 0.5 + 0.5) * W);
+    const fy1 = Math.round((-fMax.y * 0.5 + 0.5) * H);
+    const fy2 = Math.round((-fMin.y * 0.5 + 0.5) * H);
+    faceBox = { x: Math.min(fx1, fx2), y: Math.min(fy1, fy2), w: Math.abs(fx2 - fx1), h: Math.abs(fy2 - fy1) };
+  }
+  const pills = Array.from(topicStackEl.querySelectorAll('.topic-pill')).map((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };
+  });
+  return {
+    watermark: getBox(document.getElementById('watermark')),
+    openingCap: getBox(openingCapEl),
+    topicPills: pills,
+    bubble: getBox(bubbleEl),
+    caption: getBox(captionEl),
+    faceBox,
+    charBox,
+  };
+}
+
+const tl = gsap.timeline({ paused: true });
+const state = { t: 0 };
+tl.to(state, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => renderAtTime(state.t) });
+
+function seek(t) {
+  state.t = t;
+  tl.time(t, true);
+  renderAtTime(t);
+}
+
+if (isDebug) {
+  document.getElementById('debug-bar').style.display = 'flex';
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('time-readout');
+  const playBtn = document.getElementById('play-btn');
+  scrub.max = DURATION;
+  scrub.addEventListener('input', () => { seek(parseFloat(scrub.value)); readout.textContent = `${parseFloat(scrub.value).toFixed(2)}s`; });
+  let playing = false;
+  playBtn.addEventListener('click', () => {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) tl.play(); else tl.pause();
+  });
+}
+
+await document.fonts.ready;
+seek(0);
+window.OPENER = { W, H, DURATION, tl, seek, ready: true, SNAP_TIMES, getQCProbe };
+</script>
+</body>
+</html>

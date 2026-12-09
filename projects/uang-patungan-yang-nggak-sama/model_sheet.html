@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Model &amp; Property Sheet — Uang Patungan yang Nggak Sama</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; font-family: 'Montserrat', 'Arial Black', sans-serif; padding: 24px; width: 1680px; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #475569; margin-bottom: 18px; }
+  .section { background: #fff; border: 3px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+  .section h2 { font-size: 16px; margin-bottom: 10px; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .card { border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px; text-align: center; background: #f8fafc; }
+  .card canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+  .label { font-size: 11px; font-weight: 800; margin-top: 5px; color: #334155; }
+  #props-gl { width: 100%; height: 340px; border-radius: 12px; background: #e2e8f0; display: block; }
+</style>
+</head>
+<body>
+  <h1>MODEL SHEET &amp; LEMBAR PROPERTI TERKUNCI — "UANG PATUNGAN YANG NGGAK SAMA"</h1>
+  <p class="sub">Gaya: L1 Ruang Tamu 3200K &amp; L2 Dapur Malam 2700K + Rim Biru + 4 Karakter 2D Outline #1A1A1A (6-8 px) | Tanpa Animasi Mulut | Tangan 5 Jari (G15)</p>
+
+  <div id="chars-root"></div>
+
+  <div class="section">
+    <h2>LEMBAR PROPERTI 3D TERKUNCI (Dirender dari assets_rig.js)</h2>
+    <canvas id="props-gl" width="1600" height="340"></canvas>
+    <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; margin-top:8px; font-size:12px; font-weight:800; text-align:center;">
+      <div>HP Daftar Patungan (+ Lingkaran Merah)</div>
+      <div>Buku Resep "BOLU PANDAN IBU"</div>
+      <div>Tong + Kue Gosong S4</div>
+      <div>Struk "TOTAL Rp186.000"</div>
+      <div>Tabel "TOTAL: Rp1.036.000"</div>
+      <div>Kue Bolu Pandan Berlilin</div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import {
+  drawCharacterHead, drawBagasBody, drawAyuBody, drawTaraBody, drawIbuBody,
+  drawFiveFingerHand, makeContributionPhone3D, makeRecipeBook3D, makeBurnedCakeTrash3D,
+  makeReceipt3D, makeContributionChart3D, makePandanCake3D
+} from './assets_rig.js';
+
+const CHARS = [
+  { id: 'bagas', title: 'BAGAS (28, Kakak) — Dominan Biru (#2E5AA8 Kemeja Kotak-Kotak + Rambut Cepak + Tas Laptop Abu S3/S5/S6)', drawBody: drawBagasBody, skin: '#C68B59', hRatio: 1.0, bodyOpts: { bag: true } },
+  { id: 'ayu',   title: 'AYU (24) — Dominan Mint (Hijab Krem Pastel #E6D5B8 + Sweater Mint #A8D5BA + Rok Panjang Abu)', drawBody: drawAyuBody, skin: '#C99062', hRatio: 0.92, bodyOpts: {} },
+  { id: 'tara',  title: 'TARA (19, Bungsu — Paling Pendek) — Jaket Jeans Biru Muda + Kaus Putih (+ Celemek Bunga & Tepung Dapur S3-S6)', drawBody: drawTaraBody, skin: '#C99062', hRatio: 0.84, bodyOpts: { apron: true }, flour: true },
+  { id: 'ibu',   title: 'IBU (Bu Rukmi, 55 — Mulai S9) — Daster Ungu #8E6BB5 + Kacamata + Rambut Disanggul', drawBody: drawIbuBody, skin: '#C68B59', hRatio: 0.90, bodyOpts: {} },
+];
+
+const EXPRS = [
+  ['netral', 'Netral / Pemalu'],
+  ['tegas', 'Tegas / Perhitungan'],
+  ['senyum_tipis', 'Senyum Lembut'],
+  ['kaget', 'Terkejut / Sadar'],
+  ['menangis', 'Berkaca Haru'],
+  ['lega', 'Hangat / Lega'],
+];
+
+function renderFullCharSheet(c, view, overrideOpts = null) {
+  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 340;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 280, 340);
+  const scaleY = c.hRatio;
+  const bCv = document.createElement('canvas'); bCv.width = 512; bCv.height = 768;
+  c.drawBody(bCv.getContext('2d'), 512, 768, { view, ...(overrideOpts ?? c.bodyOpts) });
+  const bh = Math.round(238 * scaleY);
+  const by = 334 - bh;
+  ctx.drawImage(bCv, 20, by, 240, bh);
+  const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+  drawCharacterHead(hCv.getContext('2d'), c.id, { expr: 'netral', view, flour: !!c.flour });
+  const hs = Math.round(138 * (0.9 + 0.1 * scaleY));
+  ctx.drawImage(hCv, (280 - hs) / 2, by - Math.round(90 * scaleY), hs, hs);
+  drawFiveFingerHand(ctx, 242, 294, c.skin, 0.42, 1, true);
+  return cv;
+}
+
+const root = document.getElementById('chars-root');
+for (const c of CHARS) {
+  const sec = document.createElement('div');
+  sec.className = 'section';
+  sec.innerHTML = `<h2>${c.title}</h2>`;
+  const rowV = document.createElement('div'); rowV.className = 'grid-4';
+  const cards = c.id === 'tara'
+    ? [['front', 'Tampak Depan (Dapur)', { apron: true }], ['three_quarter', 'Tampak 3/4 (L1 Jeans)', { apron: false }], ['side', 'Tampak Samping', { apron: true }], ['front', 'Kostum Dapur + Tepung', { apron: true }]]
+    : [['front', 'Tampak Depan', {}], ['three_quarter', 'Tampak 3/4', {}], ['side', 'Tampak Samping', {}], ['front', 'Kostum Baku Lokasi', c.bodyOpts]];
+  for (const [v, lbl, bo] of cards) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(renderFullCharSheet(c, v, bo));
+    card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowV.appendChild(card);
+  }
+  sec.appendChild(rowV);
+
+  const rowE = document.createElement('div'); rowE.className = 'grid-6'; rowE.style.marginTop = '8px';
+  for (const [ex, lbl] of EXPRS) {
+    const card = document.createElement('div'); card.className = 'card';
+    const cv = document.createElement('canvas'); cv.width = 220; cv.height = 220;
+    const hCv = document.createElement('canvas'); hCv.width = 384; hCv.height = 384;
+    drawCharacterHead(hCv.getContext('2d'), c.id, { expr: ex, tears: ex === 'menangis' ? 0.65 : 0, view: 'front', flour: !!c.flour });
+    const cctx = cv.getContext('2d'); cctx.fillStyle = '#ffffff'; cctx.fillRect(0, 0, 220, 220);
+    cctx.drawImage(hCv, 0, 0, 220, 220);
+    card.appendChild(cv); card.insertAdjacentHTML('beforeend', `<div class="label">${lbl}</div>`);
+    rowE.appendChild(card);
+  }
+  sec.appendChild(rowE);
+  root.appendChild(sec);
+}
+
+const pCanvas = document.getElementById('props-gl');
+const renderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 340, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#eef2f7');
+const cam = new THREE.PerspectiveCamera(28, 1600 / 340, 0.1, 50);
+cam.position.set(0, 0.45, 5.8); cam.lookAt(0, 0.22, 0);
+scene.add(new THREE.AmbientLight('#ffffff', 1.0));
+const dl = new THREE.DirectionalLight('#fff7ed', 1.3); dl.position.set(4, 7, 5); scene.add(dl);
+
+const ph = makeContributionPhone3D(); ph.group.position.set(-2.5, 0.22, 0); ph.group.scale.setScalar(3.1);
+const rb = makeRecipeBook3D(); rb.setHighlight(1.0); rb.group.position.set(-1.5, 0.22, 0); rb.group.scale.setScalar(1.8);
+const tr = makeBurnedCakeTrash3D(); tr.position.set(-0.55, 0, 0); tr.scale.setScalar(1.3);
+const rc = makeReceipt3D(); rc.setHighlight(1.0); rc.group.position.set(0.45, 0.22, 0); rc.group.scale.setScalar(1.8);
+const ch = makeContributionChart3D(); ch.setHighlight(1.0); ch.group.position.set(1.50, 0.22, 0); ch.group.scale.setScalar(1.4);
+const ck = makePandanCake3D(); ck.group.position.set(2.55, 0.10, 0); ck.group.scale.setScalar(1.5);
+
+scene.add(ph.group, rb.group, tr, rc.group, ch.group, ck.group);
+renderer.render(scene, cam);
+window.MODEL_SHEET_READY = true;
+</script>
+</body>
+</html>

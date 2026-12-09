@@ -183,12 +183,12 @@ export function drawCharacterHead(ctx, charId, opts = {}) {
     ctx.quadraticCurveTo(cx + 30, cy - 34, cx, cy - 52);
     ctx.quadraticCurveTo(cx - 30, cy - 34, cx - r - 6, cy - 12);
     ctx.fill(); ctx.stroke();
-    // Side swoosh hair lock across one cheek for Foto 3 comedy ("rambut Kakak menutup wajah")
+    // Side hair sweep along outer right temple ONLY when messyHair (never blocking eyes/nose!)
     if (messyHair) {
       ctx.beginPath();
-      ctx.moveTo(cx + 25, cy - r + 10);
-      ctx.quadraticCurveTo(cx + 55, cy + 10, cx + 8, cy + 52);
-      ctx.quadraticCurveTo(cx - 10, cy + 45, cx + 6, cy - r + 25);
+      ctx.moveTo(cx + 52, cy - r + 18);
+      ctx.quadraticCurveTo(cx + 84, cy + 8, cx + 66, cy + 56);
+      ctx.quadraticCurveTo(cx + 52, cy + 32, cx + 44, cy - r + 32);
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
   } else {
@@ -298,6 +298,7 @@ export function drawIbuBody(ctx, w, h, opts = {}) {
   ctx.save();
   roundRect(ctx, cx - hw * 0.88, h * 0.54, hw * 1.76, h * 0.34, 12);
   ctx.fillStyle = '#5C3419'; ctx.fill();
+  ctx.strokeStyle = outline; ctx.lineWidth = 10.5; ctx.stroke();
   ctx.save(); ctx.clip();
   ctx.fillStyle = '#F59E0B';
   for (let gx = cx - 120; gx <= cx + 120; gx += 34) {
@@ -306,7 +307,6 @@ export function drawIbuBody(ctx, w, h, opts = {}) {
     }
   }
   ctx.restore();
-  ctx.strokeStyle = outline; ctx.lineWidth = 10.5; ctx.stroke();
   ctx.restore();
 
   // Teal brokat kebaya #2AA198 ("kebaya brokat teal #2AA198")
@@ -344,6 +344,7 @@ export function drawAyahBody(ctx, w, h, opts = {}) {
   ctx.quadraticCurveTo(cx - hw * 1.15, h * 0.44, cx - hw * 0.82, h * 0.22);
   ctx.closePath();
   ctx.fillStyle = '#8B5E3C'; ctx.fill();
+  ctx.strokeStyle = outline; ctx.lineWidth = 11; ctx.stroke();
   ctx.save(); ctx.clip();
   ctx.fillStyle = '#FDE68A';
   for (let gx = cx - 120; gx <= cx + 120; gx += 38) {
@@ -352,7 +353,6 @@ export function drawAyahBody(ctx, w, h, opts = {}) {
     }
   }
   ctx.restore();
-  ctx.strokeStyle = outline; ctx.lineWidth = 11; ctx.stroke();
   ctx.restore();
 }
 
@@ -535,8 +535,8 @@ export function drawFamilyPhotoScene(ctx, x, y, w, h, variant = 1, markerP = 0) 
   ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   // Room backdrop + HUT banner inside photo
   ctx.fillStyle = '#F5E6C8'; ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = '#D93025'; ctx.fillRect(x + w * 0.16, y + h * 0.06, w * 0.68, h * 0.12);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(h * 0.075)}px Montserrat, Arial, sans-serif`; ctx.textAlign = 'center';
+  ctx.fillStyle = '#D93025'; ctx.fillRect(x + w * 0.14, y + h * 0.06, w * 0.72, h * 0.12);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(h * 0.056)}px Montserrat, Arial, sans-serif`; ctx.textAlign = 'center';
   ctx.fillText('HUT NENEK KE-70', x + w / 2, y + h * 0.14);
 
   // Sofa silhouette behind them
@@ -610,10 +610,10 @@ export function drawFamilyPhotoScene(ctx, x, y, w, h, variant = 1, markerP = 0) 
         ctx.beginPath(); ctx.arc(mx - exO, my, hr * 0.18, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
         ctx.beginPath(); ctx.arc(mx + exO, my, hr * 0.18, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
       }
-      // Kakak windblown hair lock over side of face
+      // Kakak outer windblown hair lock cleanly on far-right temple (not a face glitch)
       if (m.id === 'kakak') {
         ctx.fillStyle = '#1E2028';
-        ctx.beginPath(); ctx.ellipse(mx + hr * 0.35, my, hr * 0.36, hr * 0.72, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(mx + hr * 0.62, my + hr * 0.05, hr * 0.24, hr * 0.68, 0.25, 0, Math.PI * 2); ctx.fill();
       }
     }
 

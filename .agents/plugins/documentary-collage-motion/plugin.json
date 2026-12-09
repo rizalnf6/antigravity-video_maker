@@ -1,0 +1,21 @@
+{
+  "name": "documentary-collage-motion",
+  "displayName": "Documentary Collage Motion Studio",
+  "version": "2.0.0",
+  "description": "Studio-grade 9:16 documentary mixed-media collage motion graphics engine (HyperFrames + GSAP Speed-Graph physical entrances + Speed-Blur Seam Law + 35mm archive.org rotoscoping + Blender PBR metallic props + Hand-Follow-Path + Pixel-Exact Torn-Paper Rip & 1:1 Hollow Portal transitions + Look A 10fps CRT / Look B 12fps Parchment grading + bundled 3-Gate visual QA reviewer).",
+  "author": {
+    "name": "Paul Dantas",
+    "url": "https://github.com/99phx"
+  },
+  "homepage": "https://github.com/99phx/documentary-collage-motion",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/99phx/documentary-collage-motion"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Crie um vídeo curto documental em colagem mista 9:16 sobre um fato atual de tecnologia ou economia no Look A 10fps CRT",
+    "Transforme um roteiro de 30s em 12 beats táteis com rotoscopia 35mm, Polaroids, Hand-Follow-Path e transições físicas",
+    "Audite e eleve um projeto HyperFrames aplicando Speed-Blur Seam Law, entradas físicas e o loop de 3 Gates visuais"
+  ]
+}
