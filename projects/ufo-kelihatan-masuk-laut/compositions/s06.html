@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S06 — Lautnya Ada di Belakang</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Phase 1: Wide uncropped IR view showing ocean backdrop */
+    #wide-ir {
+      position: absolute;
+      left: 70px;
+      top: 250px;
+      width: 940px;
+      height: 680px;
+      background: #101214;
+      border: 3px solid #e04f44;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 8;
+    }
+    #wide-ir video {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      background: #0b0d10;
+      display: block;
+    }
+    .ir-badge {
+      padding: 12px 16px;
+      background: #141214;
+      border-top: 2px solid #e04f44;
+      color: #f4f2ec;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Phase 2: Split-screen Left=IR Angle, Right=Figure 1 Map (over land!) */
+    #split-right-map {
+      position: absolute;
+      left: 550px;
+      top: 250px;
+      width: 460px;
+      height: 680px;
+      background: #ece2cc;
+      border: 3px solid #c9a24b;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 9;
+      opacity: 0;
+    }
+    #split-right-map img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      background: #ece2cc;
+      display: block;
+    }
+    .map-tag {
+      padding: 10px 12px;
+      background: #18140e;
+      border-top: 2px solid #c9a24b;
+      color: #f4dc9e;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Phase 3: Figure 4 Contrast Comparison Stills (no falling-into-water animation!) */
+    .fig4-row {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 970px;
+      height: 440px;
+      display: flex;
+      gap: 24px;
+      z-index: 12;
+    }
+    .fig4-card {
+      flex: 1;
+      background: #17191d;
+      border: 3px solid #484d56;
+      padding: 16px;
+      opacity: 0;
+    }
+    .fig4-card img {
+      width: 100%;
+      height: 315px;
+      object-fit: cover;
+      display: block;
+    }
+    .fig4-cap {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #e8e7e3;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    .fig4-card.low { border-color: #e04f44; }
+    .fig4-card.low .fig4-cap { color: #f6b0aa; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s06" data-start="46.0" data-duration="11.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-rekaman" id="s6-lbl-l">REKAMAN ASLI • 2013</div>
+        <div class="doc-stamp stamp-rekonstruksi" id="s6-lbl-r" style="opacity:0">REKONSTRUKSI AARO</div>
+      </div>
+
+      <!-- Wide IR Video playing at normal 30fps speed (never zoomed, never animated into water) -->
+      <div id="wide-ir" data-layout-allow-overlap>
+        <video id="s6-video" src="../assets/clip_s6_open.mp4" data-start="0" data-duration="11.0" data-track-index="1" muted playsinline data-layout-ignore></video>
+        <div class="mono-tag ir-badge" id="ir-side-tag">SUDUT KAMERA • LATAR LAUT</div>
+      </div>
+
+      <!-- Split-Screen Right: Figure 1 Map confirming still over land -->
+      <div id="split-right-map" data-layout-allow-overlap>
+        <img src="../assets/fig1_map.jpg" alt="Peta Figure 1" data-layout-ignore />
+        <div class="mono-tag map-tag">POSISI DI PETA: MASIH DI DARATAN</div>
+      </div>
+
+      <!-- Figure 4 Thermal Contrast Comparison Stills -->
+      <div class="fig4-row" data-layout-allow-overlap>
+        <div class="fig4-card" id="f4-hi">
+          <img src="../assets/fig4_a.jpg" alt="Figure 4 Kontras Tinggi" data-layout-ignore />
+          <div class="mono-tag fig4-cap">FIGURE 4A • KONTRAS TINGGI</div>
+        </div>
+        <div class="fig4-card low" id="f4-lo">
+          <img src="../assets/fig4_b.jpg" alt="Figure 4 Kontras Melemah" data-layout-ignore />
+          <div class="mono-tag fig4-cap">FIGURE 4B • KONTRAS MELEMAH</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-6" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 11.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Speed-Blur Arrival (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { scale: 1.14, filter: "blur(12px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Split screen at t=3.80s: shrink wide-ir cleanly to left half (460px) while revealing Figure 1 map on right
+      cTl.to("#wide-ir", { width: 460, duration: 0.45, ease: "power4.out" }, 3.80);
+      cTl.set("#split-right-map", { opacity: 1 }, 3.95);
+      cTl.fromTo("#split-right-map", { x: 480 }, { x: 0, duration: 0.45, ease: "power4.out" }, 3.95);
+      cTl.set("#s6-lbl-r", { opacity: 1 }, 4.10);
+
+      // Bring in Figure 4 contrast stills below (5.80s & 6.25s)
+      cTl.set("#f4-hi", { opacity: 1 }, 5.75);
+      cTl.fromTo("#f4-hi", { y: 260, rotationX: 28, scale: 1.15 }, { y: 0, rotationX: 0, scale: 1.0, duration: 0.40, ease: "power4.out" }, 5.75);
+      cTl.set("#f4-lo", { opacity: 1 }, 6.20);
+      cTl.fromTo("#f4-lo", { y: 260, rotationX: 28, scale: 1.15 }, { y: 0, rotationX: 0, scale: 1.0, duration: 0.40, ease: "power4.out" }, 6.20);
+
+      // Z-Rotation Exit Sweep to S07 (10.74 -> 11.00s)
+      cTl.to("#cam", { rotation: -24, scale: 1.32, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 10.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 6, "capz-6");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

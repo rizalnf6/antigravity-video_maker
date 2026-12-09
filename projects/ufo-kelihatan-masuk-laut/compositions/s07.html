@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S07 — Jadi Benda Apa?</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Completely separate specimen card (NEVER overlaid on original IR footage!) */
+    .specimen-card {
+      position: absolute;
+      left: 96px;
+      top: 255px;
+      width: 888px;
+      height: 820px;
+      background: #efe3c8;
+      border: 4px solid #2b2218;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72);
+      padding: 42px;
+      z-index: 8;
+      opacity: 1;
+    }
+    .spec-grid {
+      position: absolute;
+      inset: 22px;
+      border: 2px dashed rgba(60, 48, 34, 0.35);
+      pointer-events: none;
+    }
+    .lantern-sil {
+      position: absolute;
+      left: 72px;
+      top: 120px;
+      width: 390px;
+      filter: drop-shadow(8px 14px 20px rgba(20, 14, 8, 0.35));
+    }
+    .spec-notes {
+      position: absolute;
+      right: 48px;
+      top: 130px;
+      width: 340px;
+      color: #1c140d;
+    }
+    .spec-k { font-size: 20px; color: #70583c; font-weight: 700; letter-spacing: 0.1em; }
+    .spec-v { margin-top: 4px; margin-bottom: 24px; font-family: "Oswald", sans-serif; font-size: 46px; line-height: 1.05; color: #1c140d; }
+
+    .stamp-dugaan {
+      position: absolute;
+      right: 42px;
+      bottom: 145px;
+      padding: 12px 22px;
+      border: 5px solid #8c241b;
+      color: #8c241b;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      background: rgba(244, 232, 208, 0.9);
+      opacity: 0;
+    }
+    .stamp-sedang {
+      position: absolute;
+      right: 42px;
+      bottom: 58px;
+      padding: 10px 22px;
+      border: 4px solid #a86812;
+      color: #8a5108;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transform: rotate(2deg);
+      background: rgba(250, 236, 198, 0.94);
+      opacity: 0;
+    }
+
+    .photo-ref-card {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 1120px;
+      height: 290px;
+      background: #171a20;
+      border: 3px solid #484d56;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      z-index: 12;
+      opacity: 0;
+    }
+    .photo-ref-card img {
+      height: 230px;
+      width: auto;
+      object-fit: contain;
+    }
+    .photo-ref-txt {
+      color: #e8e7e3;
+    }
+    .photo-ref-txt .h { font-family: "Oswald", sans-serif; font-size: 40px; color: #f4d06f; }
+    .photo-ref-txt .d { margin-top: 8px; font-size: 21px; color: #b8c2ce; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s07" data-start="57.0" data-duration="11.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-rekonstruksi">HIPOTESIS AARO</div>
+        <div class="stamp-case-code">KARTU SPESIMEN TERPISAH</div>
+      </div>
+
+      <!-- Separate Specimen Card with Sky Lantern Silhouette -->
+      <div class="specimen-card" id="spec-card" data-layout-allow-overlap>
+        <div class="spec-grid"></div>
+        <img class="lantern-sil" id="lantern-sil" src="../assets/sky_lantern_silhouette.png" alt="Siluet Lampion" data-layout-ignore />
+
+        <div class="spec-notes">
+          <div class="mono-tag spec-k">ESTIMASI UKURAN</div>
+          <div class="spec-v">&lt; 1 METER</div>
+          <div class="mono-tag spec-k">JEJAK TERMAL</div>
+          <div class="spec-v">REDUP BERTAHAP</div>
+        </div>
+
+        <div class="stamp-dugaan" id="st-dugaan">DUGAAN: LAMPION TERBANG</div>
+        <div class="stamp-sedang" id="st-sedang">KEYAKINAN SEDANG</div>
+      </div>
+
+      <!-- Secondary reference card explaining blur limit -->
+      <div class="photo-ref-card" id="ref-card" data-layout-allow-overlap>
+        <img src="../assets/sky_lantern.png" alt="Referensi Lampion Kertas" data-layout-ignore />
+        <div class="photo-ref-txt">
+          <div class="h">CITRA TERLALU BURAM</div>
+          <div class="mono-tag d">Bentuk pasti tidak dapat dipastikan dari piksel IR.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-7" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 11.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Z-Rotation Sweep Arrival (0.00 -> 0.26s) with Specimen Card ALREADY on stage (zero black void)
+      cTl.fromTo("#cam", { rotation: 28, scale: 1.28, filter: "blur(14px)" }, { rotation: 0, scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+      cTl.fromTo("#spec-card", { y: 90, rotationY: 24, scale: 1.12 }, { y: 0, rotationY: 0, scale: 1.0, duration: 0.38, ease: "power4.out" }, 0);
+
+      // Stamp Pop: DUGAAN: LAMPION TERBANG (t=1.20s)
+      cTl.set("#st-dugaan", { opacity: 1 }, 1.20);
+      cTl.fromTo("#st-dugaan", { scale: 1.75 }, { scale: 1.0, duration: 0.24, ease: "back.out(1.8)" }, 1.20);
+
+      // Stamp Pop: KEYAKINAN SEDANG (t=2.80s)
+      cTl.set("#st-sedang", { opacity: 1 }, 2.80);
+      cTl.fromTo("#st-sedang", { scale: 1.75 }, { scale: 1.0, duration: 0.24, ease: "back.out(1.8)" }, 2.80);
+
+      // Secondary reference card enters below (t=5.80s)
+      cTl.set("#ref-card", { opacity: 1 }, 5.80);
+      cTl.fromTo("#ref-card", { y: 280, scale: 1.12 }, { y: 0, scale: 1.0, duration: 0.42, ease: "power4.out" }, 5.80);
+
+      // Speed-Blur Zoom Exit into S08 (10.74 -> 11.00s)
+      cTl.to("#cam", { scale: 1.20, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 10.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 7, "capz-7");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

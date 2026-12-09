@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S03 — Kamera Juga Bergerak</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .map-board {
+      position: absolute;
+      left: 88px;
+      top: 224px;
+      width: 904px;
+      height: 1033px;
+      background: #efe4cc;
+      border: 3px solid #2e2418;
+      box-shadow: 12px 20px 36px rgba(18, 12, 6, 0.48);
+      overflow: hidden;
+      z-index: 5;
+    }
+    .map-board img.map-bg {
+      width: 904px;
+      height: 1033px;
+      display: block;
+    }
+    .traj-svg {
+      position: absolute;
+      inset: 0;
+      width: 904px;
+      height: 1033px;
+      z-index: 8;
+      overflow: visible;
+    }
+    #hand-pencil-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #hand-pencil-img {
+      width: 470px;
+      height: 467px;
+      /* Measured normalized nib (0.0128, 0.5485) scaled to 0.84x */
+      margin-left: -6.0px;
+      margin-top: -256.2px;
+      transform-origin: 6.0px 256.2px;
+      filter: drop-shadow(10px 14px 18px rgba(14, 10, 5, 0.48));
+    }
+    .metrics-row {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 1290px;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      z-index: 16;
+    }
+    .metric-card {
+      flex: 1;
+      padding: 20px 24px;
+      background: #efe3c8;
+      border: 3px solid #1c140d;
+      box-shadow: 8px 12px 22px rgba(16, 11, 5, 0.40);
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    .metric-card.obj { border-color: #c75b12; transform: rotate(-0.8deg); }
+    .metric-card.wind { border-color: #2f5728; transform: rotate(0.9deg); }
+    .metric-lbl {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #5a4834;
+    }
+    .metric-val {
+      margin-top: 4px;
+      font-family: "Oswald", sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #1c140d;
+    }
+    .metric-card.obj .metric-val { color: #b84a0c; }
+    .metric-card.wind .metric-val { color: #2b5922; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s03" data-start="16.0" data-duration="10.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-rekonstruksi">REKONSTRUKSI AARO</div>
+        <div class="stamp-case-code">TRAJEKTORI STK</div>
+      </div>
+
+      <div class="map-board" id="map-board" data-layout-allow-overlap>
+        <img class="map-bg" src="../assets/fig1_map.jpg" alt="Figure 1 Peta Rekonstruksi" data-layout-ignore />
+        <svg class="traj-svg" viewBox="0 0 904 1033" data-layout-ignore>
+          <!-- Line-of-sight rays connecting aircraft arc to object flight path -->
+          <g id="los-rays" stroke="#787268" stroke-width="2" stroke-dasharray="6 6" opacity="0">
+            <line x1="550" y1="312" x2="328" y2="322" />
+            <line x1="485" y1="184" x2="314" y2="331" />
+            <line x1="330" y1="168" x2="302" y2="337" />
+            <line x1="152" y1="242" x2="291" y2="344" />
+            <line x1="88" y1="450" x2="282" y2="351" />
+            <line x1="210" y1="710" x2="275" y2="356" />
+          </g>
+          <!-- Curved green aircraft path traced over Figure 1 -->
+          <path id="plane-path"
+            d="M 550 312 C 556 220, 470 164, 385 162 C 260 160, 120 220, 78 360 C 48 475, 110 620, 326 895"
+            fill="none" stroke="#2f6626" stroke-width="9" stroke-linecap="round" />
+          <!-- Short straight orange object path -->
+          <path id="obj-path"
+            d="M 332 318 L 272 358"
+            fill="none" stroke="#e06d1b" stroke-width="10" stroke-linecap="round" />
+        </svg>
+
+        <!-- Hand-Follow-Path Pencil Wrapper -->
+        <div id="hand-pencil-wrap" data-layout-allow-overlap>
+          <img id="hand-pencil-img" src="../assets/hand_pencil.png" alt="" data-layout-ignore />
+        </div>
+      </div>
+
+      <!-- Held 3+ seconds (5.4s -> 9.4s): OBJEK ≈ 3,6 m/s and ANGIN ≈ 4,4 m/s -->
+      <div class="metrics-row" data-layout-allow-overlap>
+        <div class="metric-card obj" id="card-obj">
+          <div class="metric-lbl">OBJEK (LURUS)</div>
+          <div class="metric-val">OBJEK ≈ 3,6 m/s</div>
+        </div>
+        <div class="metric-card wind" id="card-wind">
+          <div class="metric-lbl">DATA ANGIN LOKAL</div>
+          <div class="metric-val">ANGIN ≈ 4,4 m/s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone" id="capz-3" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 10.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      const planePath = document.getElementById("plane-path");
+      const planeLen = planePath.getTotalLength();
+      planePath.style.strokeDasharray = String(planeLen);
+      planePath.style.strokeDashoffset = String(planeLen);
+
+      const objPath = document.getElementById("obj-path");
+      const objLen = objPath.getTotalLength();
+      objPath.style.strokeDasharray = String(objLen);
+      objPath.style.strokeDashoffset = String(objLen);
+
+      const handWrap = document.getElementById("hand-pencil-wrap");
+      const handImg = document.getElementById("hand-pencil-img");
+
+      // Speed-Blur Arrival (0.00 -> 0.25s)
+      cTl.fromTo("#cam", { scale: 1.14, filter: "blur(10px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Hand-Follow-Path 1: Trace curved CBP aircraft trajectory (0.80 -> 2.85s)
+      const p0 = planePath.getPointAtLength(0);
+      cTl.set(handWrap, { opacity: 1, x: p0.x + 280, y: p0.y - 180 }, 0.65);
+      cTl.to(handWrap, { x: p0.x, y: p0.y, duration: 0.35, ease: "power4.out" }, 0.65);
+
+      const planeProxy = { p: 0 };
+      cTl.to(planeProxy, {
+        p: 1, duration: 1.85, ease: "power2.inOut",
+        onUpdate: function () {
+          const pr = planeProxy.p;
+          planePath.style.strokeDashoffset = String(planeLen * (1 - pr));
+          const pt = planePath.getPointAtLength(pr * planeLen);
+          gsap.set(handWrap, { x: pt.x, y: pt.y });
+          gsap.set(handImg, { rotation: -4 + Math.sin(pr * Math.PI * 3) * 4.5 });
+        }
+      }, 1.00);
+
+      // Hand-Follow-Path 2: Jump to short straight object path (3.00 -> 4.15s)
+      const o0 = objPath.getPointAtLength(0);
+      cTl.to(handWrap, { x: o0.x, y: o0.y, duration: 0.30, ease: "power3.out" }, 2.90);
+      const objProxy = { p: 0 };
+      cTl.to(objProxy, {
+        p: 1, duration: 0.85, ease: "power2.out",
+        onUpdate: function () {
+          const pr = objProxy.p;
+          objPath.style.strokeDashoffset = String(objLen * (1 - pr));
+          const pt = objPath.getPointAtLength(pr * objLen);
+          gsap.set(handWrap, { x: pt.x, y: pt.y });
+        }
+      }, 3.25);
+
+      // Exit pencil cleanly off bottom-right & reveal Line-of-Sight rays
+      cTl.to(handWrap, { x: 1120, y: 1180, opacity: 0, duration: 0.38, ease: "power3.in" }, 4.20);
+      cTl.fromTo("#los-rays", { opacity: 0 }, { opacity: 0.92, duration: 0.45, ease: "power2.out" }, 4.30);
+
+      // Stamp Pop in OBJEK ≈ 3,6 m/s & ANGIN ≈ 4,4 m/s (t=5.20s -> held cleanly > 3s until 10.00s!)
+      cTl.set("#card-obj", { opacity: 1 }, 5.15);
+      cTl.fromTo("#card-obj", { scale: 1.38, y: 40 }, { scale: 1.0, y: 0, duration: 0.28, ease: "back.out(1.7)" }, 5.15);
+      cTl.set("#card-wind", { opacity: 1 }, 5.45);
+      cTl.fromTo("#card-wind", { scale: 1.38, y: 40 }, { scale: 1.0, y: 0, duration: 0.28, ease: "back.out(1.7)" }, 5.45);
+
+      // Keep final frame 9.50..10.00s 100% clean for Pixel-Exact Torn-Paper Rip capture into S04!
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 3, "capz-3");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

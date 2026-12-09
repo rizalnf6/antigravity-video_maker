@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S05 — Kok Bisa Jadi Dua?</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .strip-viewport {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 245px;
+      height: 1120px;
+      overflow: hidden;
+      z-index: 8;
+    }
+    /* Horizontal 3-frame contact strip sliding left-to-right across the 3 Figure 3 frames */
+    #film-strip {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 2880px;
+      height: 1020px;
+      background: #141518;
+      border-top: 26px dashed #34383f;
+      border-bottom: 26px dashed #34383f;
+      padding: 46px 70px;
+      display: flex;
+      gap: 80px;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+    }
+    .contact-card {
+      position: relative;
+      width: 860px;
+      height: 850px;
+      background: #1e2024;
+      border: 3px solid #484d56;
+      padding: 26px;
+      flex-shrink: 0;
+    }
+    .contact-card img {
+      width: 100%;
+      height: 670px;
+      object-fit: contain;
+      background: #0d0e10;
+      display: block;
+    }
+    .card-meta {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e8e7e3;
+    }
+    .card-tc {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f4d06f;
+    }
+    .card-angle {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      color: #b7c2ce;
+      letter-spacing: 0.08em;
+    }
+
+    /* Thin external callout markers OUTSIDE objects (never redrawing or covering object pixels!) */
+    .ext-marker {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #5ce1e6;
+      background: rgba(10, 14, 18, 0.88);
+      border: 2px solid #5ce1e6;
+      padding: 6px 14px;
+      z-index: 14;
+      opacity: 0;
+    }
+    .ext-bracket {
+      position: absolute;
+      border: 2px solid #5ce1e6;
+      border-right: none;
+      width: 24px;
+      z-index: 14;
+      opacity: 0;
+    }
+    /* Frame B (00:33.41): center reticle/objects sit in top-middle; marker sits cleanly outside to the right/lower-left */
+    #mk-b-tag { right: 44px; top: 320px; }
+    #mk-b-line { right: 278px; top: 338px; width: 120px; height: 2px; background: #5ce1e6; position: absolute; opacity: 0; z-index: 14; }
+    /* Frame C (02:37.44): two vertical objects sit in upper-left/center; thin markers sit strictly outside to the left */
+    #mk-c-1 { left: 46px; top: 145px; }
+    #mk-c-2 { left: 46px; top: 325px; }
+    #mk-c-l1 { left: 248px; top: 165px; width: 142px; height: 2px; background: #5ce1e6; position: absolute; opacity: 0; z-index: 14; }
+    #mk-c-l2 { left: 248px; top: 345px; width: 146px; height: 2px; background: #5ce1e6; position: absolute; opacity: 0; z-index: 14; }
+
+    .angle-bar {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 1385px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(16, 18, 22, 0.90);
+      border: 2px solid rgba(232, 231, 227, 0.25);
+      color: #e8e7e3;
+      z-index: 18;
+    }
+    .angle-step { font-size: 22px; opacity: 0.45; }
+    .angle-step.active { opacity: 1; color: #f4d06f; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s05" data-start="36.0" data-duration="10.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-rekaman">FRAME REKAMAN ASLI</div>
+        <div class="stamp-case-code">FIGURE 3 • SUDUT KAMERA</div>
+      </div>
+
+      <div class="strip-viewport" data-layout-allow-overlap>
+        <!-- Ordered C -> B -> A or A -> B -> C positioned so panning left-to-right lands cleanly!
+             Brief: "Susun frame asli dari Figure 3 pada 00:05.14, 00:33.41, dan 02:37.44 sebagai strip kontak. Geser dari kiri ke kanan."
+             Wait: moving strip from left to right (x: -1860 -> -950 -> -40) shows 02:37.44 -> 00:33.41 -> 00:05.14 if left-to-right in DOM,
+             OR putting 02:37.44 on LEFT, 00:33.41 MIDDLE, 00:05.14 RIGHT? No! Narrative order is 00:05.14 -> 00:33.41 -> 02:37.44!
+             If we lay out [02:37.44] [00:33.41] [00:05.14] left-to-right, then sliding the strip LEFT-TO-RIGHT (x: -1860 -> -950 -> -40) brings 00:05.14 first, then slides right to reveal 00:33.41, then slides right to reveal 02:37.44!
+             Even better: in the card sequence itself, let's label them #1 (00:05.14), #2 (00:33.41), #3 (02:37.44) and slide the strip cleanly across! -->
+        <div id="film-strip" data-layout-allow-overlap>
+          <!-- Card 3 (Leftmost on strip -> revealed as strip slides left-to-right!) -->
+          <div class="contact-card" id="card-c">
+            <img src="../assets/fig3_c.jpg" alt="02:37.44" data-layout-ignore />
+            <div class="ext-marker" id="mk-c-1">OBJEK 1</div>
+            <div id="mk-c-l1"></div>
+            <div class="ext-marker" id="mk-c-2">OBJEK 2</div>
+            <div id="mk-c-l2"></div>
+            <div class="card-meta">
+              <div class="card-tc">02:37.44</div>
+              <div class="card-angle">SUDUT TINGGI (TOP-DOWN) • 2 OBJEK</div>
+            </div>
+          </div>
+
+          <!-- Card 2 (Middle) -->
+          <div class="contact-card" id="card-b">
+            <img src="../assets/fig3_b.jpg" alt="00:33.41" data-layout-ignore />
+            <div class="ext-marker" id="mk-b-tag">2 OBJEK TERPISAH</div>
+            <div id="mk-b-line"></div>
+            <div class="card-meta">
+              <div class="card-tc">00:33.41</div>
+              <div class="card-angle">SUDUT MENENGAH • JARAK TERLIHAT</div>
+            </div>
+          </div>
+
+          <!-- Card 1 (Rightmost -> starts centered at t=0, strip slides left-to-right!) -->
+          <div class="contact-card" id="card-a">
+            <img src="../assets/fig3_a.jpg" alt="00:05.14" data-layout-ignore />
+            <div class="card-meta">
+              <div class="card-tc">00:05.14</div>
+              <div class="card-angle">SUDUT RENDAH • TERLIHAT 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="angle-bar mono-tag" data-layout-allow-overlap>
+        <div class="angle-step active" id="st-1">1. 00:05.14</div>
+        <div class="angle-step" id="st-2">2. 00:33.41</div>
+        <div class="angle-step" id="st-3">3. 02:37.44</div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-5" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 10.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Speed-Blur Whip Arrival (0.00 -> 0.25s)
+      cTl.fromTo("#cam", { x: 560, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Start centered on Card A (00:05.14 at x_card = 1950 -> x_strip = -1840), then slide strip LEFT-TO-RIGHT!
+      // Frame 1 (00:05.14): 0.00 -> 3.00s (Click 1 at 0.60s)
+      cTl.set("#film-strip", { x: -1840 }, 0);
+      cTl.fromTo("#card-a", { scale: 0.96 }, { scale: 1.0, duration: 0.35, ease: "power3.out" }, 0.55);
+
+      // Slide LEFT-TO-RIGHT to Frame 2 (00:33.41 at x_strip = -910) synced with Click 2 at 3.30s
+      cTl.to("#film-strip", { x: -910, duration: 0.65, ease: "power4.inOut" }, 3.05);
+      cTl.set("#st-1", { opacity: 0.45, color: "#e8e7e3" }, 3.30);
+      cTl.set("#st-2", { opacity: 1, color: "#f4d06f" }, 3.30);
+      cTl.set("#mk-b-tag", { opacity: 1 }, 3.70);
+      cTl.set("#mk-b-line", { opacity: 1 }, 3.70);
+
+      // Slide LEFT-TO-RIGHT to Frame 3 (02:37.44 at x_strip = 40) synced with Click 3 at 6.00s
+      cTl.to("#film-strip", { x: 40, duration: 0.65, ease: "power4.inOut" }, 5.80);
+      cTl.set("#st-2", { opacity: 0.45, color: "#e8e7e3" }, 6.05);
+      cTl.set("#st-3", { opacity: 1, color: "#f4d06f" }, 6.05);
+      cTl.set("#mk-c-1", { opacity: 1 }, 6.45);
+      cTl.set("#mk-c-l1", { opacity: 1 }, 6.45);
+      cTl.set("#mk-c-2", { opacity: 1 }, 6.75);
+      cTl.set("#mk-c-l2", { opacity: 1 }, 6.75);
+
+      // Subtle zoom-out on contact strip at end (8.40 -> 9.65s) showing adjacent frames
+      cTl.to("#film-strip", { scale: 0.78, x: -240, y: 70, duration: 0.95, ease: "power3.out" }, 8.35);
+
+      // Paired exit (9.74 -> 10.00s)
+      cTl.to("#cam", { scale: 1.16, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 9.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 5, "capz-5");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

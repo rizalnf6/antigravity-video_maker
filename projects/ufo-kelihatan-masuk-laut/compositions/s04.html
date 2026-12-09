@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S04 — Ilustrasi Paralaks</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(70, 174, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 174, 232, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Phase 1: Car Window Parallax Scene */
+    #car-scene {
+      position: absolute;
+      left: 70px;
+      top: 300px;
+      width: 940px;
+      height: 820px;
+      overflow: hidden;
+      border: 3px solid rgba(70, 174, 232, 0.45);
+      background: #101924;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      z-index: 6;
+    }
+    .horizon-layer {
+      position: absolute;
+      left: -40px;
+      top: -20px;
+      width: 1360px;
+      height: 860px;
+      object-fit: cover;
+      z-index: 2;
+    }
+    .pole-pass {
+      position: absolute;
+      left: 360px;
+      top: -60px;
+      height: 980px;
+      width: auto;
+      z-index: 4;
+      filter: drop-shadow(8px 0 16px rgba(0, 0, 0, 0.55));
+    }
+    .car-win-mask {
+      position: absolute;
+      left: -60px;
+      top: -20px;
+      width: 1120px;
+      height: 860px;
+      object-fit: cover;
+      z-index: 7;
+      pointer-events: none;
+    }
+    .parallax-note {
+      position: absolute;
+      left: 86px;
+      top: 1165px;
+      right: 86px;
+      text-align: center;
+      z-index: 12;
+    }
+    .parallax-note .big {
+      font-size: 62px;
+      color: #bde4fa;
+      letter-spacing: 0.04em;
+    }
+    .parallax-note .sub {
+      margin-top: 8px;
+      font-size: 24px;
+      color: #93b0c4;
+    }
+
+    /* Phase 2: Match Cut to Aircraft Parallax Diagram */
+    #plane-diagram {
+      position: absolute;
+      left: 72px;
+      top: 280px;
+      width: 936px;
+      height: 1120px;
+      background: rgba(11, 17, 25, 0.94);
+      border: 3px solid #3595cc;
+      overflow: hidden;
+      z-index: 14;
+      opacity: 0;
+    }
+    .diag-svg {
+      position: absolute;
+      inset: 0;
+      width: 936px;
+      height: 1120px;
+      z-index: 3;
+    }
+    .cbp-diag-plane {
+      position: absolute;
+      left: 120px;
+      top: 140px;
+      width: 390px;
+      z-index: 8;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+    }
+    .diag-callout {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 42px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 10;
+    }
+    .diag-box {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid rgba(189, 228, 250, 0.35);
+      background: rgba(16, 28, 42, 0.92);
+      color: #e8f1f8;
+    }
+    .diag-box .k { font-size: 18px; color: #7ebce0; letter-spacing: 0.1em; }
+    .diag-box .v { margin-top: 4px; font-family: "Oswald", sans-serif; font-size: 38px; color: #ffffff; }
+
+    /* Pixel-Exact Torn-Paper Rip Halves from S03 final frame */
+    .tear-half {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: url("../assets/s03_final_snap_lookb.jpg") center/cover no-repeat;
+      z-index: 40;
+      pointer-events: none;
+    }
+    #tear-left {
+      clip-path: polygon(0% 0%, 51% 0%, 48% 12%, 53% 24%, 47% 37%, 52% 49%, 48% 62%, 53% 75%, 47% 88%, 51% 100%, 0% 100%);
+      transform-origin: 25% 50%;
+    }
+    #tear-right {
+      clip-path: polygon(51% 0%, 100% 0%, 100% 100%, 51% 100%, 47% 88%, 53% 75%, 48% 62%, 52% 49%, 47% 37%, 53% 24%, 48% 12%);
+      transform-origin: 75% 50%;
+    }
+    .tear-fiber-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s04" data-start="26.0" data-duration="10.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-ilustrasi">ILUSTRASI PARALAKS</div>
+        <div class="stamp-case-code">EFEK GERAK KAMERA</div>
+      </div>
+
+      <!-- Phase 1: Car Window Parallax -->
+      <div id="car-scene" data-layout-allow-overlap>
+        <img class="horizon-layer" id="horizon" src="../assets/coast_horizon_bg.jpg" alt="" data-layout-ignore />
+        <img class="pole-pass" id="pole-1" src="../assets/utility_pole.png" alt="" data-layout-allow-overlap />
+        <img class="car-win-mask" id="car-win" src="../assets/car_window.png" alt="" data-layout-ignore />
+      </div>
+
+      <div class="parallax-note" id="p-note" data-layout-allow-overlap>
+        <div class="hero-word big" id="p-title">PARALAKS GERAK</div>
+        <div class="mono-tag sub" id="p-sub">LATAR JAUH LAMBAT • TIANG DEKAT MELESAT</div>
+      </div>
+
+      <!-- Phase 2: Match Cut to CBP Aircraft & Object Sightlines -->
+      <div id="plane-diagram" data-layout-allow-overlap>
+        <svg class="diag-svg" viewBox="0 0 936 1120" data-layout-ignore>
+          <!-- Distant static ground grid lines -->
+          <line x1="60" y1="820" x2="876" y2="820" stroke="#35556e" stroke-width="2" stroke-dasharray="10 8" />
+          <line x1="60" y1="900" x2="876" y2="900" stroke="#284054" stroke-width="2" />
+          <!-- Aircraft vector arrow -->
+          <line id="ac-vec" x1="180" y1="130" x2="720" y2="130" stroke="#5ec2f2" stroke-width="5" stroke-dasharray="14 8" />
+          <!-- Sweeping camera sightline -->
+          <line id="sight-line" x1="290" y1="260" x2="468" y2="620" stroke="#f0b243" stroke-width="4" />
+          <!-- Glowing Match Point (matches pole top!) -->
+          <circle id="match-dot" cx="468" cy="620" r="18" fill="#f59e0b" stroke="#ffffff" stroke-width="4" />
+          <circle id="match-halo" cx="468" cy="620" r="42" fill="none" stroke="#f59e0b" stroke-width="3" opacity="0.6" />
+          <!-- Short actual drift of object -->
+          <line x1="468" y1="620" x2="532" y2="620" stroke="#ff6b4a" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <img class="cbp-diag-plane" id="diag-plane" src="../assets/cbp_plane.png" alt="" data-layout-allow-overlap />
+        <div class="diag-callout" data-layout-allow-overlap>
+          <div class="diag-box">
+            <div class="k">KAMERA PESAWAT</div>
+            <div class="v">TERBANG MELINGKAR</div>
+          </div>
+          <div class="diag-box">
+            <div class="k">EFEK KE LATAR</div>
+            <div class="v">TAMPAK NGEBUT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pixel-Exact Torn-Paper Rip from S03 Final Frame -->
+      <div class="tear-half" id="tear-left" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-l" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="tear-half" id="tear-right" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-r" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-4" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 10.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Pixel-Exact Torn-Paper Rip: clean at t=0, white fiber rims appear at 0.02s & rip wide apart
+      cTl.set("#edge-l", { opacity: 1 }, 0.02);
+      cTl.set("#edge-r", { opacity: 1 }, 0.02);
+      cTl.to("#tear-left", { x: -660, rotation: -12, duration: 0.46, ease: "power2.inOut" }, 0.02);
+      cTl.to("#tear-right", { x: 660, rotation: 12, duration: 0.46, ease: "power2.inOut" }, 0.02);
+      cTl.set("#tear-left", { opacity: 0 }, 0.50);
+      cTl.set("#tear-right", { opacity: 0 }, 0.50);
+
+      // Car window parallax: slow distant coast + utility pole rushing past twice
+      cTl.fromTo("#horizon", { x: 0 }, { x: -160, duration: 4.8, ease: "none" }, 0.10);
+      cTl.fromTo("#pole-1", { x: 740 }, { x: -760, duration: 1.45, ease: "none" }, 0.70);
+      cTl.fromTo("#pole-1", { x: 740 }, { x: -760, duration: 1.25, ease: "none" }, 2.65);
+
+      // Match Cut at t=4.85s: pole centers & snaps into glowing target dot on aircraft parallax diagram!
+      cTl.fromTo("#pole-1", { x: 740 }, { x: 96, scale: 0.52, duration: 0.50, ease: "power3.out" }, 4.20);
+      cTl.to("#car-scene", { scale: 1.18, filter: "blur(10px)", opacity: 0, duration: 0.25, ease: "power3.in" }, 4.75);
+      cTl.to("#p-note", { opacity: 0, duration: 0.20 }, 4.75);
+
+      // Flip CBP plane nose-right so it flies nose-first left-to-right!
+      cTl.set("#diag-plane", { scaleX: -1 }, 0);
+
+      // Reveal Aircraft Parallax Diagram (t=4.95s, monitor switch SFX at 5.20s)
+      cTl.set("#plane-diagram", { opacity: 1 }, 4.95);
+      cTl.fromTo("#plane-diagram", { scale: 1.14, filter: "blur(10px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 4.95);
+      cTl.fromTo("#match-halo", { scale: 0.5, opacity: 1 }, { scale: 1.8, opacity: 0.25, duration: 0.75, ease: "power2.out" }, 5.10);
+
+      // Aircraft sweeps right while camera sightline tracks the slow drifting dot (5.25 -> 9.65s)
+      cTl.fromTo("#diag-plane", { x: -40 }, { x: 350, duration: 4.3, ease: "power1.inOut" }, 5.25);
+      cTl.fromTo("#sight-line", { attr: { x1: 290, y1: 260, x2: 468, y2: 620 } }, { attr: { x1: 680, y1: 260, x2: 528, y2: 620 }, duration: 4.3, ease: "power1.inOut" }, 5.25);
+      cTl.fromTo("#match-dot", { attr: { cx: 468 } }, { attr: { cx: 528 }, duration: 4.3, ease: "power1.inOut" }, 5.25);
+
+      // Speed-Blur Whip Exit to S05 (9.74 -> 10.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 9.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 4, "capz-4");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

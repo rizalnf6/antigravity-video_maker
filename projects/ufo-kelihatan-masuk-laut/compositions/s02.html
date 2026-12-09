@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S02 — Buka Berkas Aguadilla</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .map-sheet {
+      position: absolute;
+      left: 90px;
+      top: 290px;
+      width: 900px;
+      height: 1028px;
+      background: #ece2cc;
+      padding: 18px;
+      border: 2px solid #9e8c72;
+      box-shadow: 10px 18px 34px rgba(18, 12, 6, 0.45);
+      transform-origin: 41% 24%;
+      z-index: 6;
+    }
+    .map-sheet img.map-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .airport-svg {
+      position: absolute;
+      inset: 18px;
+      width: 864px;
+      height: 992px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .mini-clip-card {
+      position: absolute;
+      left: 96px;
+      top: 1120px;
+      width: 310px;
+      padding: 12px 12px 26px 12px;
+      background: #efe4ce;
+      border: 2px solid #968468;
+      box-shadow: 8px 12px 22px rgba(15, 10, 5, 0.42);
+      transform: rotate(-4.5deg);
+      z-index: 12;
+    }
+    .mini-clip-card img {
+      width: 100%;
+      display: block;
+      filter: contrast(1.06);
+    }
+    .mini-clip-card .lbl {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #4b3b28;
+      font-weight: 700;
+    }
+    .aguadilla-card {
+      position: absolute;
+      left: 96px;
+      top: 204px;
+      padding: 16px 26px;
+      background: #f4ead4;
+      border: 3px solid #261d14;
+      box-shadow: 8px 14px 24px rgba(18, 12, 6, 0.48);
+      z-index: 16;
+      opacity: 0;
+    }
+    .aguadilla-card .ttl {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #8c241b;
+      letter-spacing: 0.08em;
+    }
+    .aguadilla-card .sub {
+      margin-top: 4px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 24px;
+      color: #1c140d;
+    }
+    .tape-top {
+      position: absolute;
+      left: 50%;
+      top: -28px;
+      width: 155px;
+      margin-left: -77px;
+      transform: rotate(-2deg);
+      opacity: 0;
+      z-index: 18;
+      pointer-events: none;
+    }
+    .hand-point {
+      position: absolute;
+      left: 440px;
+      top: 380px;
+      width: 520px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(10px 14px 18px rgba(14, 10, 5, 0.48));
+      opacity: 0;
+    }
+    .plane-badge {
+      position: absolute;
+      right: 92px;
+      top: 1125px;
+      width: 390px;
+      padding: 14px;
+      background: #e9ddc3;
+      border: 2px solid #8a795f;
+      transform: rotate(2.4deg);
+      box-shadow: 8px 12px 22px rgba(15, 10, 5, 0.36);
+      z-index: 13;
+      opacity: 0;
+    }
+    .plane-badge img {
+      width: 100%;
+      display: block;
+    }
+    .plane-badge .cap {
+      margin-top: 6px;
+      font-size: 17px;
+      color: #32271b;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s02" data-start="7.0" data-duration="9.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-rekonstruksi">REKONSTRUKSI AARO</div>
+        <div class="stamp-case-code">BERKAS 25-P-0553</div>
+      </div>
+
+      <!-- Case Map Sheet (Figure 1) -->
+      <div class="map-sheet" id="map-sheet" data-layout-allow-overlap>
+        <img class="map-img" src="../assets/fig1_map.jpg" alt="Peta kasus Figure 1" data-layout-ignore />
+        <svg class="airport-svg" viewBox="0 0 864 992" data-layout-ignore>
+          <!-- Circle around Rafael Hernandez Airport & Orange Object Zone -->
+          <ellipse id="airport-ring" cx="298" cy="316" rx="68" ry="48" fill="none" stroke="#8c241b" stroke-width="5" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Shrinking IR frame from S1 into corner photo snippet -->
+      <div class="mini-clip-card" id="mini-clip" data-layout-allow-overlap>
+        <img src="../assets/fig3_a.jpg" alt="" data-layout-ignore />
+        <div class="mono-tag lbl">REKAMAN CBP • 2013</div>
+      </div>
+
+      <!-- CBP Dash 8 Patrol Aircraft Reference Card -->
+      <div class="plane-badge" id="plane-badge" data-layout-allow-overlap>
+        <img src="../assets/cbp_plane.png" alt="Pesawat Patroli CBP" data-layout-ignore />
+        <div class="mono-tag cap">PESAWAT PATROLI CBP • DASH-8</div>
+      </div>
+
+      <!-- Aguadilla Case Card + Translucent Masking Tape -->
+      <div class="aguadilla-card" id="ag-card" data-layout-allow-overlap>
+        <img class="tape-top" id="tape-top" src="../assets/tape_strip.png" alt="" data-layout-ignore />
+        <div class="ttl">AGUADILLA • 26 APRIL 2013</div>
+        <div class="sub">Bandara Rafael Hernández, Puerto Riko</div>
+      </div>
+
+      <!-- Rotoscoped Pointing Hand -->
+      <img class="hand-point" id="hand-point" src="../assets/hand_point.png" alt="" data-layout-allow-overlap />
+    </div>
+
+    <div class="caption-zone" id="capz-2" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 9.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      const ring = document.getElementById("airport-ring");
+      const ringLen = ring.getTotalLength();
+      ring.style.strokeDasharray = String(ringLen);
+      ring.style.strokeDashoffset = String(ringLen);
+
+      // Speed-Blur Arrival (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { x: 420, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0);
+
+      // Video frame shrinks to desk photo snippet on left
+      cTl.fromTo("#mini-clip", { x: 220, y: -340, scale: 2.1, rotation: 0 }, { x: 0, y: 0, scale: 1.0, rotation: -4.5, duration: 0.72, ease: "power4.out" }, 0.05);
+
+      // Map unfolds with 3D perspective toss
+      cTl.fromTo("#map-sheet", { y: 460, rotationX: 16, scale: 1.12 }, { y: 0, rotationX: 0, scale: 1.0, duration: 0.55, ease: "power4.out" }, 0.06);
+
+      // Pointing hand brings Aguadilla card & presses masking tape (tape press SFX at 2.35s)
+      cTl.set("#ag-card", { opacity: 1 }, 0.90);
+      cTl.fromTo("#ag-card", { x: 460, y: -120, rotation: 10, scale: 1.18 }, { x: 0, y: 0, rotation: -1.4, scale: 1.0, duration: 0.42, ease: "power4.out" }, 0.90);
+      cTl.set("#hand-point", { opacity: 1 }, 0.95);
+      cTl.fromTo("#hand-point", { x: 560, y: -140, rotation: 12 }, { x: 80, y: -175, rotation: -4, duration: 0.45, ease: "power4.out" }, 0.95);
+
+      // Press tape at t=2.30s + 3-frame micro-nudge (keep AGUADILLA 26 APRIL 2013 clear!)
+      cTl.set("#tape-top", { opacity: 1 }, 2.15);
+      cTl.fromTo("#tape-top", { scale: 1.55, y: -40 }, { scale: 1.0, y: 0, duration: 0.24, ease: "back.out(1.7)" }, 2.15);
+      cTl.to("#hand-point", { x: 160, y: -40, rotation: -6, duration: 0.75, ease: "power2.inOut" }, 2.65);
+
+      // Follow finger toward Rafael Hernandez Airport (gentle zoom keeping all map labels inside safe margin!)
+      cTl.to("#map-sheet", { scale: 1.12, x: 24, y: 24, duration: 2.40, ease: "power2.inOut" }, 3.80);
+      cTl.to("#airport-ring", { attr: { "stroke-dashoffset": 0 }, duration: 0.95, ease: "power3.out" }, 4.55);
+      cTl.to("#hand-point", { x: 640, y: 80, opacity: 0, duration: 0.50, ease: "power3.in" }, 5.65);
+
+      // CBP Dash 8 card enters on lower-right
+      cTl.set("#plane-badge", { opacity: 1 }, 5.80);
+      cTl.fromTo("#plane-badge", { x: 480, rotationY: -45, scale: 1.25 }, { x: 0, rotationY: 0, scale: 1.0, duration: 0.45, ease: "power4.out" }, 5.80);
+
+      // Paired exit into S03 (8.76 -> 9.00s)
+      cTl.to("#cam", { scale: 1.16, filter: "blur(10px)", duration: 0.24, ease: "power3.in" }, 8.76);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 2, "capz-2");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

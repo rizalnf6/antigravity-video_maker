@@ -1,0 +1,1101 @@
+{
+  "duration": 76.0,
+  "split_at": 26.0,
+  "loudness_lufs": "-14.29",
+  "true_peak_dbtp": "-1.60",
+  "s8_music_off_at": 71.839,
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 7.0,
+      "vo_start": 0.25,
+      "vo_end": 6.654,
+      "text": "Benda ini kelihatan melesat, terbelah dua, lalu masuk laut. Tapi apa yang sebenarnya direkam kamera?"
+    },
+    {
+      "shot": 2,
+      "start": 7.0,
+      "end": 16.0,
+      "vo_start": 7.25,
+      "vo_end": 15.657,
+      "text": "Ini Aguadilla, Puerto Riko, dua puluh enam April dua ribu tiga belas. Kamera inframerah di pesawat patroli merekam objek itu dekat bandara."
+    },
+    {
+      "shot": 3,
+      "start": 16.0,
+      "end": 26.0,
+      "vo_start": 16.25,
+      "vo_end": 25.651,
+      "text": "Tim penyelidik memetakan posisi pesawat dan arah kameranya. Begitu jalur objek direkonstruksi, lajunya sekitar tiga koma enam meter per detik, sebanding dengan laju angin."
+    },
+    {
+      "shot": 4,
+      "start": 26.0,
+      "end": 36.0,
+      "vo_start": 26.45,
+      "vo_end": 35.697,
+      "text": "Bayangin lihat tiang dari mobil yang sedang jalan. Tiangnya tampak melesat melewati jendela. Gerak pesawat ikut membuat objek di video tadi kelihatan jauh lebih cepat."
+    },
+    {
+      "shot": 5,
+      "start": 36.0,
+      "end": 46.0,
+      "vo_start": 36.25,
+      "vo_end": 45.652,
+      "text": "Di awal, dua objek yang berdekatan terlihat seperti satu. Saat pesawat naik dan sudut kameranya berubah, jarak di antara keduanya jadi lebih jelas."
+    },
+    {
+      "shot": 6,
+      "start": 46.0,
+      "end": 57.0,
+      "vo_start": 46.25,
+      "vo_end": 56.654,
+      "text": "Bagian yang kelihatan seperti menyelam ternyata paling menipu. Menurut rekonstruksi, keduanya masih di atas daratan. Saat laut muncul di latar, kontras di kamera inframerah melemah."
+    },
+    {
+      "shot": 7,
+      "start": 57.0,
+      "end": 68.0,
+      "vo_start": 57.25,
+      "vo_end": 67.654,
+      "text": "Dugaan utama AARO: dua lampion terbang. Ukuran dan jejak panasnya cocok. Tapi gambarnya terlalu buram untuk memastikan benda apa yang sebenarnya tertangkap kamera."
+    },
+    {
+      "shot": 8,
+      "start": 68.0,
+      "end": 76.0,
+      "vo_start": 68.2,
+      "vo_end": 74.401,
+      "text": "Putar lagi bagian terakhir. Objeknya masih di atas daratan. Yang hilang kontrasnya, bukan bendanya."
+    }
+  ],
+  "captions": [
+    {
+      "shot": 1,
+      "start": 0.25,
+      "end": 0.534,
+      "text": "Benda"
+    },
+    {
+      "shot": 1,
+      "start": 0.606,
+      "end": 0.748,
+      "text": "ini"
+    },
+    {
+      "shot": 1,
+      "start": 0.819,
+      "end": 1.174,
+      "text": "kelihatan"
+    },
+    {
+      "shot": 1,
+      "start": 1.246,
+      "end": 1.957,
+      "text": "melesat,"
+    },
+    {
+      "shot": 1,
+      "start": 2.028,
+      "end": 2.312,
+      "text": "terbelah"
+    },
+    {
+      "shot": 1,
+      "start": 2.383,
+      "end": 2.881,
+      "text": "dua,"
+    },
+    {
+      "shot": 1,
+      "start": 2.917,
+      "end": 3.166,
+      "text": "lalu"
+    },
+    {
+      "shot": 1,
+      "start": 3.237,
+      "end": 3.379,
+      "text": "masuk"
+    },
+    {
+      "shot": 1,
+      "start": 3.45,
+      "end": 4.019,
+      "text": "laut."
+    },
+    {
+      "shot": 1,
+      "start": 4.232,
+      "end": 4.517,
+      "text": "Tapi"
+    },
+    {
+      "shot": 1,
+      "start": 4.801,
+      "end": 5.014,
+      "text": "apa"
+    },
+    {
+      "shot": 1,
+      "start": 5.086,
+      "end": 5.157,
+      "text": "yang"
+    },
+    {
+      "shot": 1,
+      "start": 5.228,
+      "end": 5.654,
+      "text": "sebenarnya"
+    },
+    {
+      "shot": 1,
+      "start": 5.761,
+      "end": 6.01,
+      "text": "direkam"
+    },
+    {
+      "shot": 1,
+      "start": 6.046,
+      "end": 6.721,
+      "text": "kamera?"
+    },
+    {
+      "shot": 2,
+      "start": 7.25,
+      "end": 7.467,
+      "text": "Ini"
+    },
+    {
+      "shot": 2,
+      "start": 7.54,
+      "end": 8.336,
+      "text": "Aguadilla,"
+    },
+    {
+      "shot": 2,
+      "start": 8.372,
+      "end": 8.626,
+      "text": "Puerto"
+    },
+    {
+      "shot": 2,
+      "start": 8.662,
+      "end": 9.205,
+      "text": "Riko,"
+    },
+    {
+      "shot": 2,
+      "start": 9.278,
+      "end": 9.386,
+      "text": "dua"
+    },
+    {
+      "shot": 2,
+      "start": 9.422,
+      "end": 9.531,
+      "text": "puluh"
+    },
+    {
+      "shot": 2,
+      "start": 9.567,
+      "end": 9.712,
+      "text": "enam"
+    },
+    {
+      "shot": 2,
+      "start": 9.784,
+      "end": 10.147,
+      "text": "April"
+    },
+    {
+      "shot": 2,
+      "start": 10.291,
+      "end": 10.4,
+      "text": "dua"
+    },
+    {
+      "shot": 2,
+      "start": 10.436,
+      "end": 10.581,
+      "text": "ribu"
+    },
+    {
+      "shot": 2,
+      "start": 10.653,
+      "end": 10.726,
+      "text": "tiga"
+    },
+    {
+      "shot": 2,
+      "start": 10.798,
+      "end": 11.667,
+      "text": "belas."
+    },
+    {
+      "shot": 2,
+      "start": 11.764,
+      "end": 11.957,
+      "text": "Kamera"
+    },
+    {
+      "shot": 2,
+      "start": 12.029,
+      "end": 12.536,
+      "text": "inframerah"
+    },
+    {
+      "shot": 2,
+      "start": 12.572,
+      "end": 12.609,
+      "text": "di"
+    },
+    {
+      "shot": 2,
+      "start": 12.681,
+      "end": 12.971,
+      "text": "pesawat"
+    },
+    {
+      "shot": 2,
+      "start": 13.043,
+      "end": 13.55,
+      "text": "patroli"
+    },
+    {
+      "shot": 2,
+      "start": 13.622,
+      "end": 14.057,
+      "text": "merekam"
+    },
+    {
+      "shot": 2,
+      "start": 14.166,
+      "end": 14.347,
+      "text": "objek"
+    },
+    {
+      "shot": 2,
+      "start": 14.419,
+      "end": 14.636,
+      "text": "itu"
+    },
+    {
+      "shot": 2,
+      "start": 14.709,
+      "end": 14.998,
+      "text": "dekat"
+    },
+    {
+      "shot": 2,
+      "start": 15.071,
+      "end": 15.722,
+      "text": "bandara."
+    },
+    {
+      "shot": 3,
+      "start": 16.25,
+      "end": 16.382,
+      "text": "Tim"
+    },
+    {
+      "shot": 3,
+      "start": 16.449,
+      "end": 16.912,
+      "text": "penyelidik"
+    },
+    {
+      "shot": 3,
+      "start": 16.978,
+      "end": 17.375,
+      "text": "memetakan"
+    },
+    {
+      "shot": 3,
+      "start": 17.475,
+      "end": 17.706,
+      "text": "posisi"
+    },
+    {
+      "shot": 3,
+      "start": 17.806,
+      "end": 18.236,
+      "text": "pesawat"
+    },
+    {
+      "shot": 3,
+      "start": 18.335,
+      "end": 18.435,
+      "text": "dan"
+    },
+    {
+      "shot": 3,
+      "start": 18.501,
+      "end": 18.699,
+      "text": "arah"
+    },
+    {
+      "shot": 3,
+      "start": 18.765,
+      "end": 19.692,
+      "text": "kameranya."
+    },
+    {
+      "shot": 3,
+      "start": 19.725,
+      "end": 20.023,
+      "text": "Begitu"
+    },
+    {
+      "shot": 3,
+      "start": 20.089,
+      "end": 20.222,
+      "text": "jalur"
+    },
+    {
+      "shot": 3,
+      "start": 20.288,
+      "end": 20.553,
+      "text": "objek"
+    },
+    {
+      "shot": 3,
+      "start": 20.652,
+      "end": 21.612,
+      "text": "direkonstruksi,"
+    },
+    {
+      "shot": 3,
+      "start": 21.645,
+      "end": 22.009,
+      "text": "lajunya"
+    },
+    {
+      "shot": 3,
+      "start": 22.075,
+      "end": 22.34,
+      "text": "sekitar"
+    },
+    {
+      "shot": 3,
+      "start": 22.473,
+      "end": 22.737,
+      "text": "tiga"
+    },
+    {
+      "shot": 3,
+      "start": 22.804,
+      "end": 23.002,
+      "text": "koma"
+    },
+    {
+      "shot": 3,
+      "start": 23.068,
+      "end": 23.245,
+      "text": "enam"
+    },
+    {
+      "shot": 3,
+      "start": 23.355,
+      "end": 23.465,
+      "text": "meter"
+    },
+    {
+      "shot": 3,
+      "start": 23.532,
+      "end": 23.598,
+      "text": "per"
+    },
+    {
+      "shot": 3,
+      "start": 23.664,
+      "end": 24.194,
+      "text": "detik,"
+    },
+    {
+      "shot": 3,
+      "start": 24.293,
+      "end": 24.723,
+      "text": "sebanding"
+    },
+    {
+      "shot": 3,
+      "start": 24.789,
+      "end": 24.922,
+      "text": "dengan"
+    },
+    {
+      "shot": 3,
+      "start": 24.988,
+      "end": 25.12,
+      "text": "laju"
+    },
+    {
+      "shot": 3,
+      "start": 25.187,
+      "end": 25.716,
+      "text": "angin."
+    },
+    {
+      "shot": 4,
+      "start": 26.45,
+      "end": 26.909,
+      "text": "Bayangin"
+    },
+    {
+      "shot": 4,
+      "start": 26.975,
+      "end": 27.499,
+      "text": "lihat"
+    },
+    {
+      "shot": 4,
+      "start": 27.565,
+      "end": 27.827,
+      "text": "tiang"
+    },
+    {
+      "shot": 4,
+      "start": 27.86,
+      "end": 27.958,
+      "text": "dari"
+    },
+    {
+      "shot": 4,
+      "start": 28.024,
+      "end": 28.286,
+      "text": "mobil"
+    },
+    {
+      "shot": 4,
+      "start": 28.352,
+      "end": 28.417,
+      "text": "yang"
+    },
+    {
+      "shot": 4,
+      "start": 28.483,
+      "end": 28.68,
+      "text": "sedang"
+    },
+    {
+      "shot": 4,
+      "start": 28.712,
+      "end": 29.237,
+      "text": "jalan."
+    },
+    {
+      "shot": 4,
+      "start": 29.401,
+      "end": 29.86,
+      "text": "Tiangnya"
+    },
+    {
+      "shot": 4,
+      "start": 29.925,
+      "end": 30.188,
+      "text": "tampak"
+    },
+    {
+      "shot": 4,
+      "start": 30.22,
+      "end": 30.647,
+      "text": "melesat"
+    },
+    {
+      "shot": 4,
+      "start": 30.68,
+      "end": 30.975,
+      "text": "melewati"
+    },
+    {
+      "shot": 4,
+      "start": 31.04,
+      "end": 31.598,
+      "text": "jendela."
+    },
+    {
+      "shot": 4,
+      "start": 31.761,
+      "end": 31.958,
+      "text": "Gerak"
+    },
+    {
+      "shot": 4,
+      "start": 32.024,
+      "end": 32.483,
+      "text": "pesawat"
+    },
+    {
+      "shot": 4,
+      "start": 32.614,
+      "end": 32.745,
+      "text": "ikut"
+    },
+    {
+      "shot": 4,
+      "start": 32.778,
+      "end": 33.007,
+      "text": "membuat"
+    },
+    {
+      "shot": 4,
+      "start": 33.073,
+      "end": 33.335,
+      "text": "objek"
+    },
+    {
+      "shot": 4,
+      "start": 33.401,
+      "end": 33.466,
+      "text": "di"
+    },
+    {
+      "shot": 4,
+      "start": 33.565,
+      "end": 33.663,
+      "text": "video"
+    },
+    {
+      "shot": 4,
+      "start": 33.729,
+      "end": 34.057,
+      "text": "tadi"
+    },
+    {
+      "shot": 4,
+      "start": 34.122,
+      "end": 34.581,
+      "text": "kelihatan"
+    },
+    {
+      "shot": 4,
+      "start": 34.712,
+      "end": 34.975,
+      "text": "jauh"
+    },
+    {
+      "shot": 4,
+      "start": 35.04,
+      "end": 35.171,
+      "text": "lebih"
+    },
+    {
+      "shot": 4,
+      "start": 35.237,
+      "end": 35.761,
+      "text": "cepat."
+    },
+    {
+      "shot": 5,
+      "start": 36.25,
+      "end": 36.4,
+      "text": "Di"
+    },
+    {
+      "shot": 5,
+      "start": 36.476,
+      "end": 37.077,
+      "text": "awal,"
+    },
+    {
+      "shot": 5,
+      "start": 37.152,
+      "end": 37.303,
+      "text": "dua"
+    },
+    {
+      "shot": 5,
+      "start": 37.378,
+      "end": 37.679,
+      "text": "objek"
+    },
+    {
+      "shot": 5,
+      "start": 37.754,
+      "end": 37.829,
+      "text": "yang"
+    },
+    {
+      "shot": 5,
+      "start": 37.904,
+      "end": 38.431,
+      "text": "berdekatan"
+    },
+    {
+      "shot": 5,
+      "start": 38.506,
+      "end": 38.957,
+      "text": "terlihat"
+    },
+    {
+      "shot": 5,
+      "start": 39.032,
+      "end": 39.258,
+      "text": "seperti"
+    },
+    {
+      "shot": 5,
+      "start": 39.333,
+      "end": 39.784,
+      "text": "satu."
+    },
+    {
+      "shot": 5,
+      "start": 40.236,
+      "end": 40.461,
+      "text": "Saat"
+    },
+    {
+      "shot": 5,
+      "start": 40.536,
+      "end": 40.837,
+      "text": "pesawat"
+    },
+    {
+      "shot": 5,
+      "start": 40.912,
+      "end": 41.288,
+      "text": "naik"
+    },
+    {
+      "shot": 5,
+      "start": 41.364,
+      "end": 41.439,
+      "text": "dan"
+    },
+    {
+      "shot": 5,
+      "start": 41.514,
+      "end": 41.74,
+      "text": "sudut"
+    },
+    {
+      "shot": 5,
+      "start": 41.815,
+      "end": 42.266,
+      "text": "kameranya"
+    },
+    {
+      "shot": 5,
+      "start": 42.341,
+      "end": 43.018,
+      "text": "berubah,"
+    },
+    {
+      "shot": 5,
+      "start": 43.093,
+      "end": 43.394,
+      "text": "jarak"
+    },
+    {
+      "shot": 5,
+      "start": 43.432,
+      "end": 43.469,
+      "text": "di"
+    },
+    {
+      "shot": 5,
+      "start": 43.544,
+      "end": 43.77,
+      "text": "antara"
+    },
+    {
+      "shot": 5,
+      "start": 43.845,
+      "end": 44.372,
+      "text": "keduanya"
+    },
+    {
+      "shot": 5,
+      "start": 44.522,
+      "end": 44.748,
+      "text": "jadi"
+    },
+    {
+      "shot": 5,
+      "start": 44.823,
+      "end": 44.973,
+      "text": "lebih"
+    },
+    {
+      "shot": 5,
+      "start": 45.048,
+      "end": 45.725,
+      "text": "jelas."
+    },
+    {
+      "shot": 6,
+      "start": 46.25,
+      "end": 46.579,
+      "text": "Bagian"
+    },
+    {
+      "shot": 6,
+      "start": 46.645,
+      "end": 46.711,
+      "text": "yang"
+    },
+    {
+      "shot": 6,
+      "start": 46.777,
+      "end": 47.106,
+      "text": "kelihatan"
+    },
+    {
+      "shot": 6,
+      "start": 47.172,
+      "end": 47.435,
+      "text": "seperti"
+    },
+    {
+      "shot": 6,
+      "start": 47.501,
+      "end": 47.961,
+      "text": "menyelam"
+    },
+    {
+      "shot": 6,
+      "start": 48.093,
+      "end": 48.62,
+      "text": "ternyata"
+    },
+    {
+      "shot": 6,
+      "start": 48.751,
+      "end": 49.08,
+      "text": "paling"
+    },
+    {
+      "shot": 6,
+      "start": 49.146,
+      "end": 49.739,
+      "text": "menipu."
+    },
+    {
+      "shot": 6,
+      "start": 49.936,
+      "end": 50.199,
+      "text": "Menurut"
+    },
+    {
+      "shot": 6,
+      "start": 50.265,
+      "end": 51.121,
+      "text": "rekonstruksi,"
+    },
+    {
+      "shot": 6,
+      "start": 51.187,
+      "end": 51.582,
+      "text": "keduanya"
+    },
+    {
+      "shot": 6,
+      "start": 51.713,
+      "end": 51.911,
+      "text": "masih"
+    },
+    {
+      "shot": 6,
+      "start": 51.977,
+      "end": 52.042,
+      "text": "di"
+    },
+    {
+      "shot": 6,
+      "start": 52.141,
+      "end": 52.24,
+      "text": "atas"
+    },
+    {
+      "shot": 6,
+      "start": 52.306,
+      "end": 52.964,
+      "text": "daratan."
+    },
+    {
+      "shot": 6,
+      "start": 53.161,
+      "end": 53.359,
+      "text": "Saat"
+    },
+    {
+      "shot": 6,
+      "start": 53.425,
+      "end": 53.622,
+      "text": "laut"
+    },
+    {
+      "shot": 6,
+      "start": 53.655,
+      "end": 53.885,
+      "text": "muncul"
+    },
+    {
+      "shot": 6,
+      "start": 53.951,
+      "end": 54.017,
+      "text": "di"
+    },
+    {
+      "shot": 6,
+      "start": 54.116,
+      "end": 54.609,
+      "text": "latar,"
+    },
+    {
+      "shot": 6,
+      "start": 54.708,
+      "end": 55.004,
+      "text": "kontras"
+    },
+    {
+      "shot": 6,
+      "start": 55.037,
+      "end": 55.07,
+      "text": "di"
+    },
+    {
+      "shot": 6,
+      "start": 55.136,
+      "end": 55.399,
+      "text": "kamera"
+    },
+    {
+      "shot": 6,
+      "start": 55.465,
+      "end": 55.992,
+      "text": "inframerah"
+    },
+    {
+      "shot": 6,
+      "start": 56.058,
+      "end": 56.716,
+      "text": "melemah."
+    },
+    {
+      "shot": 7,
+      "start": 57.25,
+      "end": 57.59,
+      "text": "Dugaan"
+    },
+    {
+      "shot": 7,
+      "start": 57.658,
+      "end": 57.975,
+      "text": "utama"
+    },
+    {
+      "shot": 7,
+      "start": 58.066,
+      "end": 59.085,
+      "text": "AARO:"
+    },
+    {
+      "shot": 7,
+      "start": 59.493,
+      "end": 59.697,
+      "text": "dua"
+    },
+    {
+      "shot": 7,
+      "start": 59.765,
+      "end": 60.105,
+      "text": "lampion"
+    },
+    {
+      "shot": 7,
+      "start": 60.173,
+      "end": 60.785,
+      "text": "terbang."
+    },
+    {
+      "shot": 7,
+      "start": 60.989,
+      "end": 61.328,
+      "text": "Ukuran"
+    },
+    {
+      "shot": 7,
+      "start": 61.396,
+      "end": 61.464,
+      "text": "dan"
+    },
+    {
+      "shot": 7,
+      "start": 61.532,
+      "end": 61.736,
+      "text": "jejak"
+    },
+    {
+      "shot": 7,
+      "start": 61.804,
+      "end": 62.212,
+      "text": "panasnya"
+    },
+    {
+      "shot": 7,
+      "start": 62.28,
+      "end": 62.858,
+      "text": "cocok."
+    },
+    {
+      "shot": 7,
+      "start": 63.028,
+      "end": 63.368,
+      "text": "Tapi"
+    },
+    {
+      "shot": 7,
+      "start": 63.436,
+      "end": 63.843,
+      "text": "gambarnya"
+    },
+    {
+      "shot": 7,
+      "start": 63.911,
+      "end": 64.183,
+      "text": "terlalu"
+    },
+    {
+      "shot": 7,
+      "start": 64.251,
+      "end": 64.591,
+      "text": "buram"
+    },
+    {
+      "shot": 7,
+      "start": 64.659,
+      "end": 64.795,
+      "text": "untuk"
+    },
+    {
+      "shot": 7,
+      "start": 64.863,
+      "end": 65.407,
+      "text": "memastikan"
+    },
+    {
+      "shot": 7,
+      "start": 65.475,
+      "end": 65.747,
+      "text": "benda"
+    },
+    {
+      "shot": 7,
+      "start": 65.883,
+      "end": 66.019,
+      "text": "apa"
+    },
+    {
+      "shot": 7,
+      "start": 66.087,
+      "end": 66.155,
+      "text": "yang"
+    },
+    {
+      "shot": 7,
+      "start": 66.223,
+      "end": 66.63,
+      "text": "sebenarnya"
+    },
+    {
+      "shot": 7,
+      "start": 66.698,
+      "end": 67.038,
+      "text": "tertangkap"
+    },
+    {
+      "shot": 7,
+      "start": 67.072,
+      "end": 67.718,
+      "text": "kamera."
+    },
+    {
+      "shot": 8,
+      "start": 68.2,
+      "end": 68.47,
+      "text": "Putar"
+    },
+    {
+      "shot": 8,
+      "start": 68.537,
+      "end": 68.739,
+      "text": "lagi"
+    },
+    {
+      "shot": 8,
+      "start": 68.807,
+      "end": 69.076,
+      "text": "bagian"
+    },
+    {
+      "shot": 8,
+      "start": 69.143,
+      "end": 69.716,
+      "text": "terakhir."
+    },
+    {
+      "shot": 8,
+      "start": 69.885,
+      "end": 70.357,
+      "text": "Objeknya"
+    },
+    {
+      "shot": 8,
+      "start": 70.424,
+      "end": 70.626,
+      "text": "masih"
+    },
+    {
+      "shot": 8,
+      "start": 70.66,
+      "end": 70.693,
+      "text": "di"
+    },
+    {
+      "shot": 8,
+      "start": 70.761,
+      "end": 70.896,
+      "text": "atas"
+    },
+    {
+      "shot": 8,
+      "start": 70.963,
+      "end": 71.671,
+      "text": "daratan."
+    },
+    {
+      "shot": 8,
+      "start": 71.839,
+      "end": 72.041,
+      "text": "Yang"
+    },
+    {
+      "shot": 8,
+      "start": 72.109,
+      "end": 72.446,
+      "text": "hilang"
+    },
+    {
+      "shot": 8,
+      "start": 72.513,
+      "end": 73.322,
+      "text": "kontrasnya,"
+    },
+    {
+      "shot": 8,
+      "start": 73.355,
+      "end": 73.591,
+      "text": "bukan"
+    },
+    {
+      "shot": 8,
+      "start": 73.625,
+      "end": 74.467,
+      "text": "bendanya."
+    }
+  ]
+}

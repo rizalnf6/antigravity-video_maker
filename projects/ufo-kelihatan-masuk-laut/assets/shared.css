@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #141210;
+  font-family: "Inter", system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+#cam {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  perspective: 1050px;
+  transform-origin: 50% 50%;
+}
+
+.bg-cover {
+  position: absolute;
+  inset: -140px;
+  width: 1360px;
+  height: 2200px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(10, 10, 10, 0.36) 1.4px, transparent 1.9px);
+  background-size: 6px 6px;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Distinct Editorial Classification Stamps (QA Rule 1: Rekaman Asli vs Rekonstruksi vs Ilustrasi) */
+.stamp-bar {
+  position: absolute;
+  top: 96px;
+  left: 84px;
+  right: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 24;
+  pointer-events: none;
+}
+
+.doc-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.stamp-rekaman {
+  background: #efe3cc;
+  color: #8c241b;
+  border: 3px solid #8c241b;
+  transform: rotate(-1.1deg);
+}
+.look-a .stamp-rekaman {
+  background: #171212;
+  color: #f4ebe8;
+  border: 3px solid #e04f44;
+}
+.stamp-rekaman::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: #c92b22;
+  display: inline-block;
+}
+
+.stamp-rekonstruksi {
+  background: #e8dcc0;
+  color: #4b3410;
+  border: 3px solid #7d5918;
+  transform: rotate(0.9deg);
+}
+.look-a .stamp-rekonstruksi {
+  background: #16140f;
+  color: #f4dc9e;
+  border: 3px solid #c9a24b;
+}
+.stamp-rekonstruksi::before {
+  content: "▲";
+  font-size: 18px;
+  color: #b58324;
+}
+
+.stamp-ilustrasi {
+  background: #0d1924;
+  color: #bde4fa;
+  border: 3px solid #3595cc;
+  transform: rotate(-0.8deg);
+}
+.stamp-ilustrasi::before {
+  content: "◈";
+  font-size: 20px;
+  color: #46aee8;
+}
+
+.stamp-case-code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  padding: 8px 14px;
+  border: 2px solid rgba(28, 20, 13, 0.45);
+  background: rgba(236, 224, 198, 0.85);
+  color: #2b2117;
+}
+.look-a .stamp-case-code {
+  border-color: rgba(232, 231, 227, 0.35);
+  background: rgba(14, 16, 20, 0.84);
+  color: #cfc9bc;
+}
+
+/* Safe-zoned Lower-Third Editorial Caption Strip (1080px mobile readable, never overlaps mid-stage visuals) */
+.caption-zone {
+  position: absolute;
+  left: 86px;
+  right: 86px;
+  bottom: 140px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.caption-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 900px;
+  padding: 14px 26px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: #f6f2e8;
+  background: rgba(14, 12, 10, 0.88);
+  border: 2px solid rgba(236, 222, 194, 0.28);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+}
+
+.look-a .caption-text {
+  background: rgba(8, 10, 14, 0.90);
+  border-color: rgba(190, 220, 245, 0.25);
+  color: #f4f2ec;
+}
+
+.hero-word {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+}
+
+.serif-editorial {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+}
+
+.mono-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: lining-nums tabular-nums;
+}
