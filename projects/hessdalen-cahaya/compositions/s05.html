@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S05 — Foto Punya Batas (Ilustrasi Optik)</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(70, 174, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 174, 232, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #optic-card {
+      position: absolute;
+      left: 64px;
+      top: 225px;
+      width: 952px;
+      height: 1180px;
+      background: #0b1118;
+      border: 4px solid #3595cc;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), inset 0 0 60px rgba(70, 174, 232, 0.14);
+      padding: 36px;
+      z-index: 10;
+    }
+    .optic-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #284159;
+      padding-bottom: 16px;
+    }
+    .optic-hdr .h { font-size: 56px; color: #bde4fa; line-height: 0.98; }
+    .optic-hdr .s { font-size: 19px; font-weight: 700; color: #7eb6d9; }
+
+    #optic-svg {
+      width: 880px;
+      height: 670px;
+      margin-top: 20px;
+    }
+
+    /* Tactile scale ruler sliding over perspective cone */
+    #scale-ruler {
+      position: absolute;
+      left: 110px;
+      top: 790px;
+      width: 740px;
+      z-index: 22;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.78));
+      pointer-events: none;
+    }
+
+    .optic-footer {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 32px;
+      display: flex;
+      gap: 20px;
+    }
+    .of-box {
+      flex: 1;
+      padding: 18px 20px;
+      border: 2px solid #31526e;
+      background: #101924;
+    }
+    .of-box .k { font-size: 17px; color: #7eb6d9; font-weight: 700; letter-spacing: 0.08em; }
+    .of-box .v { margin-top: 6px; font-family: "Oswald", sans-serif; font-size: 36px; color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s05" data-start="43.0" data-duration="11.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-ilustrasi">ILUSTRASI</div>
+        <div class="stamp-case-code">BATAS SUDUT PANDANG 1 KAMERA</div>
+      </div>
+
+      <div id="optic-card" data-layout-allow-overlap>
+        <div class="optic-hdr">
+          <div class="hero-word h">SATU FOTO ≠ UKURAN &amp; JARAK</div>
+          <div class="mono-tag s">PROYEKSI PERSPEKTIF 2D</div>
+        </div>
+
+        <svg id="optic-svg" viewBox="0 0 880 670" data-layout-ignore>
+          <!-- Camera Sensor & Lens on Left -->
+          <rect x="30" y="255" width="76" height="120" rx="8" fill="#182738" stroke="#5ec2f2" stroke-width="4" />
+          <polygon points="106,290 132,272 132,358 106,340" fill="#294662" stroke="#5ec2f2" stroke-width="3" />
+          <text x="68" y="405" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="20" fill="#8ccbf0">1 KAMERA</text>
+
+          <!-- Shared Angular Cone (Same apparent angle theta!) -->
+          <polygon points="132,315 740,175 740,455" fill="rgba(94, 194, 242, 0.12)" stroke="#5ec2f2" stroke-width="3" stroke-dasharray="12 8" />
+
+          <!-- Light 1: Small & Near (centered neatly inside cone at x=330) -->
+          <g id="near-orb">
+            <circle cx="330" cy="315" r="46" fill="rgba(255, 210, 110, 0.25)" />
+            <circle cx="330" cy="315" r="30" fill="#fff0b8" stroke="#f5a638" stroke-width="4" />
+          </g>
+          <text x="330" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="21" fill="#f5a638">KECIL &amp; DEKAT</text>
+
+          <!-- Light 2: Large & Far (fills EXACT same cone height at x=660) -->
+          <g id="far-orb">
+            <circle cx="660" cy="315" r="118" fill="rgba(255, 130, 80, 0.22)" />
+            <circle cx="660" cy="315" r="96" fill="#ffd4a8" stroke="#ff6b4a" stroke-width="5" />
+          </g>
+          <text x="660" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="21" fill="#ff8f75">BESAR &amp; JAUH</text>
+
+          <!-- Right-side Projected Image Result: IDENTICAL apparent spot! -->
+          <rect x="756" y="130" width="110" height="370" fill="#0d151e" stroke="#f4dc9e" stroke-width="3" />
+          <text x="811" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="18" fill="#f4dc9e">DI FOTO:</text>
+          <circle cx="811" cy="245" r="24" fill="#fff3c4" stroke="#f5a638" stroke-width="3" />
+          <circle cx="811" cy="385" r="24" fill="#fff3c4" stroke="#ff6b4a" stroke-width="3" />
+          <text x="811" y="322" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="22" fill="#f4dc9e">SAMA!</text>
+        </svg>
+
+        <div class="optic-footer mono-tag">
+          <div class="of-box">
+            <div class="k">KECIL + DEKAT</div>
+            <div class="v" style="color:#f5a638;">TAMPAK IDENTIK</div>
+          </div>
+          <div class="of-box">
+            <div class="k">BESAR + JAUH</div>
+            <div class="v" style="color:#ff8f75;">BUTUH PENGUKUR JARAK</div>
+          </div>
+        </div>
+      </div>
+
+      <img id="scale-ruler" src="../assets/ruler_prop.png" alt="Penggaris Skala Optik" data-layout-ignore />
+    </div>
+
+    <div class="caption-zone look-a" id="capz-5" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 11.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Arrival from S04 whip-slide (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { x: 560, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Highlight near vs far light sources sequentially
+      cTl.fromTo("#near-orb", { scale: 0.7 }, { scale: 1.0, duration: 0.45, ease: "back.out(1.5)" }, 2.20);
+      cTl.fromTo("#far-orb", { scale: 0.7 }, { scale: 1.0, duration: 0.45, ease: "back.out(1.5)" }, 4.60);
+
+      // Slide tactile drafting ruler across diagram (matches ruler slide Foley at 3.8s & 6.9s!)
+      cTl.fromTo("#scale-ruler", { x: -420, y: 40, rotation: -3 }, { x: 20, y: -15, rotation: 0, duration: 0.65, ease: "power3.out" }, 3.80);
+      cTl.to("#scale-ruler", { x: 165, y: -45, rotation: 1.5, duration: 0.65, ease: "power2.inOut" }, 6.90);
+
+      // Speed-blur slide exit left into S06 (10.74 -> 11.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 10.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 5, "capz-5");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S04 — Yang Sebenarnya Tercatat</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .head-s4 {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 196px;
+      z-index: 12;
+    }
+    .head-s4 .h {
+      font-size: 74px;
+      color: #1c140d;
+      line-height: 0.98;
+    }
+    .head-s4 .sub {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #6b261d;
+    }
+
+    /* Left half: Authentic vertical column crop preserved top-to-bottom (6 -> E -> Q -> U -> J -> 5) */
+    #col-sheet {
+      position: absolute;
+      left: 72px;
+      top: 390px;
+      width: 450px;
+      height: 1020px;
+      background: #faf6ea;
+      border: 4px solid #35281c;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
+      padding: 24px;
+      z-index: 8;
+    }
+    .col-crop-wrap {
+      position: relative;
+      width: 100%;
+      height: 830px;
+      border: 2px solid #75644b;
+      overflow: hidden;
+      background: #fff;
+    }
+    .col-crop-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+    }
+    /* Thin moving highlight cursor framing ONLY the exterior of the active character row */
+    #row-cursor {
+      position: absolute;
+      left: 148px;
+      top: 170px;
+      width: 78px;
+      height: 68px;
+      border: 4px solid #b52118;
+      background: rgba(181, 33, 24, 0.10);
+      box-shadow: 0 0 0 3px rgba(250, 246, 234, 0.85);
+      z-index: 14;
+    }
+    .col-foot {
+      margin-top: 18px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #2b2117;
+      text-align: center;
+    }
+
+    /* Right half: Clean vertical decoding ladder aligned row-for-row top-to-bottom */
+    #decode-panel {
+      position: absolute;
+      left: 556px;
+      right: 72px;
+      top: 390px;
+      height: 1020px;
+      background: #efe3cc;
+      border: 4px solid #35281c;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 8;
+    }
+    .panel-hdr {
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b261d;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid #8a785c;
+      padding-bottom: 12px;
+    }
+    .snr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border: 2px solid rgba(53, 40, 28, 0.28);
+      background: rgba(250, 246, 234, 0.72);
+      color: #2b2117;
+      transition: none;
+    }
+    .snr-row.active-peak {
+      border: 4px solid #b52118;
+      background: #f9eadf;
+    }
+    .snr-ch {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 46px;
+      font-weight: 700;
+      width: 58px;
+    }
+    .snr-bar-wrap {
+      flex: 1;
+      height: 20px;
+      background: rgba(53, 40, 28, 0.14);
+      margin: 0 16px;
+      position: relative;
+    }
+    .snr-bar {
+      height: 100%;
+      background: #7c5c26;
+      width: 0%;
+    }
+    .snr-row.peak .snr-bar {
+      background: #b52118;
+    }
+    .snr-val {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      width: 72px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s04" data-start="26.0" data-duration="9.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="halftone" data-layout-ignore></div>
+
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP BIG EAR</div>
+        <div class="stamp-case-code">URUTAN VERTIKAL CETAKAN</div>
+      </div>
+
+      <div class="head-s4" data-layout-allow-overlap>
+        <div class="hero-word h">BUKAN SANDI. INI DATA.</div>
+        <div class="mono-tag sub">BACA ATAS KE BAWAH • TIAP BARIS = 12 DETIK INTERVAL</div>
+      </div>
+
+      <div id="col-sheet" data-layout-allow-overlap>
+        <div class="col-crop-wrap">
+          <img src="../assets/wow_6equj5_col.jpg" alt="Kolom 6EQUJ5 Asli" data-layout-ignore />
+          <div id="row-cursor"></div>
+        </div>
+        <div class="mono-tag col-foot">KOLOM ASLI • 6 → E → Q → U → J → 5</div>
+      </div>
+
+      <div id="decode-panel" data-layout-allow-overlap>
+        <div class="mono-tag panel-hdr">SKALA KEKUATAN (SNR)</div>
+        <div class="snr-row" id="r-0"><span class="snr-ch">6</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-0"></div></div><span class="snr-val">6×</span></div>
+        <div class="snr-row" id="r-1"><span class="snr-ch">E</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-1"></div></div><span class="snr-val">14×</span></div>
+        <div class="snr-row" id="r-2"><span class="snr-ch">Q</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-2"></div></div><span class="snr-val">26×</span></div>
+        <div class="snr-row peak" id="r-3"><span class="snr-ch">U</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-3"></div></div><span class="snr-val">30× ★</span></div>
+        <div class="snr-row" id="r-4"><span class="snr-ch">J</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-4"></div></div><span class="snr-val">19×</span></div>
+        <div class="snr-row" id="r-5"><span class="snr-ch">5</span><div class="snr-bar-wrap"><div class="snr-bar" id="b-5"></div></div><span class="snr-val">5×</span></div>
+        <div class="mono-tag" style="font-size:18px; color:#5a4632; border-top:2px solid #8a785c; padding-top:10px;">
+          PUNCAK TERCATAT DI KARAKTER "U" (≈30× NOISE)
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone" id="capz-4" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 9.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Arrival from S03 (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { scale: 1.18, filter: "blur(12px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Sequential vertical steps 6 -> E -> Q -> U (HOLD!) -> J -> 5 matching 6 audio ticks!
+      // Row Y positions in .col-crop-wrap (830px tall) over wow_6equj5_col.jpg
+      // Exact pixel-measured vertical rows (81px pitch) matching 6 -> E -> Q -> U (HOLD) -> J -> 5
+      const steps = [
+        { t: 1.45, y: 170, pct: "22%" }, // 6 (6x)
+        { t: 2.30, y: 248, pct: "47%" }, // E (14x)
+        { t: 3.15, y: 330, pct: "87%" }, // Q (26x)
+        { t: 4.05, y: 412, pct: "100%", peak: true }, // U (30x — HOLD 1.8s!)
+        { t: 5.85, y: 494, pct: "63%" }, // J (19x)
+        { t: 6.75, y: 574, pct: "22%", last: true }, // 5 (5x — decay endpoint reaches by 32.9s!)
+      ];
+
+      steps.forEach((st, i) => {
+        cTl.to("#row-cursor", { top: st.y, duration: 0.16, ease: "power3.out" }, st.t);
+        cTl.to("#b-" + i, { width: st.pct, duration: 0.22, ease: "power2.out" }, st.t);
+        // Emphasize active row while keeping completed bars visible; keep peak marker subtle after U
+        if (i > 0) {
+          cTl.to("#r-" + (i - 1), { scale: 1.0, borderColor: "rgba(53, 40, 28, 0.38)", backgroundColor: "rgba(250, 246, 234, 0.85)", duration: 0.15 }, st.t);
+        }
+        if (st.peak || st.last) {
+          cTl.to("#r-" + i, { backgroundColor: "#f7dfd8", borderColor: "#b52118", scale: 1.04, duration: 0.18 }, st.t);
+        } else {
+          cTl.to("#r-" + i, { backgroundColor: "#f7eedb", borderColor: "#5c431f", scale: 1.02, duration: 0.18 }, st.t);
+        }
+      });
+
+      // Keep final frame crisp & unblurred (8.30 -> 9.00s) so S05's Torn-Paper Rip matches pixel-for-pixel!
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 4, "capz-4");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

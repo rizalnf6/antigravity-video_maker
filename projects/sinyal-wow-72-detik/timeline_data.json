@@ -1,0 +1,1040 @@
+{
+  "duration": 72.0,
+  "split_at": 35.0,
+  "loudness_lufs": "-14.41",
+  "true_peak_dbtp": "-1.24",
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 8.0,
+      "vo_start": 0.25,
+      "vo_end": 7.654,
+      "text": "Sebuah teleskop menangkap sinyal aneh selama tujuh puluh dua detik. Jejaknya tertinggal di kertas: enam karakter dan satu tulisan tangan."
+    },
+    {
+      "shot": 2,
+      "start": 8.0,
+      "end": 17.0,
+      "vo_start": 8.25,
+      "vo_end": 16.657,
+      "text": "Lima belas Agustus seribu sembilan ratus tujuh puluh tujuh. Teleskop Big Ear di Ohio sedang memantau langit untuk mencari sinyal radio yang tidak biasa."
+    },
+    {
+      "shot": 3,
+      "start": 17.0,
+      "end": 26.0,
+      "vo_start": 17.2,
+      "vo_end": 25.653,
+      "text": "Beberapa hari kemudian, Jerry Ehman memeriksa hasil cetaknya. Dia melingkari enam karakter dalam satu kolom, lalu menulis 'Wow!' di sebelahnya."
+    },
+    {
+      "shot": 4,
+      "start": 26.0,
+      "end": 35.0,
+      "vo_start": 26.2,
+      "vo_end": 34.66,
+      "text": "Enam karakter itu bukan sandi. Masing-masing mencatat kekuatan sinyal dalam satu interval. Baca dari atas ke bawah: sinyalnya menguat, mencapai puncak, lalu melemah."
+    },
+    {
+      "shot": 5,
+      "start": 35.0,
+      "end": 45.0,
+      "vo_start": 35.45,
+      "vo_end": 44.646,
+      "text": "Sekitar tujuh puluh dua detik adalah waktu sinyal itu tertangkap. Karena Bumi berputar, satu titik di langit cuma sebentar berada dalam jangkauan pandang teleskop."
+    },
+    {
+      "shot": 6,
+      "start": 45.0,
+      "end": 55.0,
+      "vo_start": 45.25,
+      "vo_end": 54.654,
+      "text": "Pengamatan berikutnya belum menangkap sinyal yang sama. Tim Arecibo Wow mengusulkan satu kemungkinan: pancaran radio dari awan hidrogen yang sesaat menguat."
+    },
+    {
+      "shot": 7,
+      "start": 55.0,
+      "end": 64.0,
+      "vo_start": 55.3,
+      "vo_end": 63.46,
+      "text": "Itu masih dugaan. Kita tahu sinyalnya tercatat, tapi data yang ada belum cukup untuk memastikan dari mana asalnya."
+    },
+    {
+      "shot": 8,
+      "start": 64.0,
+      "end": 72.0,
+      "vo_start": 64.25,
+      "vo_end": 68.793,
+      "text": "Kalau kamu yang menemukan catatan ini, menurutmu sinyalnya datang dari mana?"
+    }
+  ],
+  "captions": [
+    {
+      "shot": 1,
+      "start": 0.25,
+      "end": 0.501,
+      "text": "Sebuah"
+    },
+    {
+      "shot": 1,
+      "start": 0.564,
+      "end": 1.003,
+      "text": "teleskop"
+    },
+    {
+      "shot": 1,
+      "start": 1.065,
+      "end": 1.316,
+      "text": "menangkap"
+    },
+    {
+      "shot": 1,
+      "start": 1.379,
+      "end": 1.567,
+      "text": "sinyal"
+    },
+    {
+      "shot": 1,
+      "start": 1.692,
+      "end": 1.943,
+      "text": "aneh"
+    },
+    {
+      "shot": 1,
+      "start": 2.006,
+      "end": 2.319,
+      "text": "selama"
+    },
+    {
+      "shot": 1,
+      "start": 2.445,
+      "end": 2.696,
+      "text": "tujuh"
+    },
+    {
+      "shot": 1,
+      "start": 2.758,
+      "end": 2.884,
+      "text": "puluh"
+    },
+    {
+      "shot": 1,
+      "start": 2.947,
+      "end": 3.009,
+      "text": "dua"
+    },
+    {
+      "shot": 1,
+      "start": 3.072,
+      "end": 3.448,
+      "text": "detik."
+    },
+    {
+      "shot": 1,
+      "start": 3.762,
+      "end": 4.138,
+      "text": "Jejaknya"
+    },
+    {
+      "shot": 1,
+      "start": 4.201,
+      "end": 4.577,
+      "text": "tertinggal"
+    },
+    {
+      "shot": 1,
+      "start": 4.64,
+      "end": 4.703,
+      "text": "di"
+    },
+    {
+      "shot": 1,
+      "start": 4.734,
+      "end": 5.455,
+      "text": "kertas:"
+    },
+    {
+      "shot": 1,
+      "start": 5.518,
+      "end": 5.643,
+      "text": "enam"
+    },
+    {
+      "shot": 1,
+      "start": 5.706,
+      "end": 6.145,
+      "text": "karakter"
+    },
+    {
+      "shot": 1,
+      "start": 6.27,
+      "end": 6.458,
+      "text": "dan"
+    },
+    {
+      "shot": 1,
+      "start": 6.521,
+      "end": 6.772,
+      "text": "satu"
+    },
+    {
+      "shot": 1,
+      "start": 6.835,
+      "end": 7.148,
+      "text": "tulisan"
+    },
+    {
+      "shot": 1,
+      "start": 7.18,
+      "end": 7.713,
+      "text": "tangan."
+    },
+    {
+      "shot": 2,
+      "start": 8.25,
+      "end": 8.458,
+      "text": "Lima"
+    },
+    {
+      "shot": 2,
+      "start": 8.493,
+      "end": 8.597,
+      "text": "belas"
+    },
+    {
+      "shot": 2,
+      "start": 8.736,
+      "end": 9.222,
+      "text": "Agustus"
+    },
+    {
+      "shot": 2,
+      "start": 9.291,
+      "end": 9.5,
+      "text": "seribu"
+    },
+    {
+      "shot": 2,
+      "start": 9.569,
+      "end": 9.847,
+      "text": "sembilan"
+    },
+    {
+      "shot": 2,
+      "start": 9.916,
+      "end": 10.124,
+      "text": "ratus"
+    },
+    {
+      "shot": 2,
+      "start": 10.263,
+      "end": 10.471,
+      "text": "tujuh"
+    },
+    {
+      "shot": 2,
+      "start": 10.541,
+      "end": 10.61,
+      "text": "puluh"
+    },
+    {
+      "shot": 2,
+      "start": 10.68,
+      "end": 11.443,
+      "text": "tujuh."
+    },
+    {
+      "shot": 2,
+      "start": 11.513,
+      "end": 11.929,
+      "text": "Teleskop"
+    },
+    {
+      "shot": 2,
+      "start": 11.999,
+      "end": 12.138,
+      "text": "Big"
+    },
+    {
+      "shot": 2,
+      "start": 12.207,
+      "end": 12.346,
+      "text": "Ear"
+    },
+    {
+      "shot": 2,
+      "start": 12.415,
+      "end": 12.485,
+      "text": "di"
+    },
+    {
+      "shot": 2,
+      "start": 12.728,
+      "end": 12.971,
+      "text": "Ohio"
+    },
+    {
+      "shot": 2,
+      "start": 13.04,
+      "end": 13.248,
+      "text": "sedang"
+    },
+    {
+      "shot": 2,
+      "start": 13.352,
+      "end": 13.665,
+      "text": "memantau"
+    },
+    {
+      "shot": 2,
+      "start": 13.734,
+      "end": 14.081,
+      "text": "langit"
+    },
+    {
+      "shot": 2,
+      "start": 14.151,
+      "end": 14.359,
+      "text": "untuk"
+    },
+    {
+      "shot": 2,
+      "start": 14.429,
+      "end": 14.706,
+      "text": "mencari"
+    },
+    {
+      "shot": 2,
+      "start": 14.776,
+      "end": 15.053,
+      "text": "sinyal"
+    },
+    {
+      "shot": 2,
+      "start": 15.123,
+      "end": 15.47,
+      "text": "radio"
+    },
+    {
+      "shot": 2,
+      "start": 15.539,
+      "end": 15.678,
+      "text": "yang"
+    },
+    {
+      "shot": 2,
+      "start": 15.817,
+      "end": 16.025,
+      "text": "tidak"
+    },
+    {
+      "shot": 2,
+      "start": 16.095,
+      "end": 16.719,
+      "text": "biasa."
+    },
+    {
+      "shot": 3,
+      "start": 17.2,
+      "end": 17.602,
+      "text": "Beberapa"
+    },
+    {
+      "shot": 3,
+      "start": 17.669,
+      "end": 17.737,
+      "text": "hari"
+    },
+    {
+      "shot": 3,
+      "start": 17.804,
+      "end": 18.474,
+      "text": "kemudian,"
+    },
+    {
+      "shot": 3,
+      "start": 18.541,
+      "end": 18.742,
+      "text": "Jerry"
+    },
+    {
+      "shot": 3,
+      "start": 18.81,
+      "end": 19.145,
+      "text": "Ehman"
+    },
+    {
+      "shot": 3,
+      "start": 19.212,
+      "end": 19.614,
+      "text": "memeriksa"
+    },
+    {
+      "shot": 3,
+      "start": 19.681,
+      "end": 19.95,
+      "text": "hasil"
+    },
+    {
+      "shot": 3,
+      "start": 20.017,
+      "end": 20.553,
+      "text": "cetaknya."
+    },
+    {
+      "shot": 3,
+      "start": 20.956,
+      "end": 21.157,
+      "text": "Dia"
+    },
+    {
+      "shot": 3,
+      "start": 21.224,
+      "end": 21.693,
+      "text": "melingkari"
+    },
+    {
+      "shot": 3,
+      "start": 21.76,
+      "end": 21.894,
+      "text": "enam"
+    },
+    {
+      "shot": 3,
+      "start": 21.962,
+      "end": 22.364,
+      "text": "karakter"
+    },
+    {
+      "shot": 3,
+      "start": 22.431,
+      "end": 22.632,
+      "text": "dalam"
+    },
+    {
+      "shot": 3,
+      "start": 22.699,
+      "end": 22.9,
+      "text": "satu"
+    },
+    {
+      "shot": 3,
+      "start": 22.967,
+      "end": 23.437,
+      "text": "kolom,"
+    },
+    {
+      "shot": 3,
+      "start": 23.504,
+      "end": 23.705,
+      "text": "lalu"
+    },
+    {
+      "shot": 3,
+      "start": 23.772,
+      "end": 24.108,
+      "text": "menulis"
+    },
+    {
+      "shot": 3,
+      "start": 24.309,
+      "end": 24.912,
+      "text": "'Wow!'"
+    },
+    {
+      "shot": 3,
+      "start": 24.946,
+      "end": 24.979,
+      "text": "di"
+    },
+    {
+      "shot": 3,
+      "start": 25.046,
+      "end": 25.717,
+      "text": "sebelahnya."
+    },
+    {
+      "shot": 4,
+      "start": 26.2,
+      "end": 26.371,
+      "text": "Enam"
+    },
+    {
+      "shot": 4,
+      "start": 26.428,
+      "end": 26.714,
+      "text": "karakter"
+    },
+    {
+      "shot": 4,
+      "start": 26.771,
+      "end": 26.999,
+      "text": "itu"
+    },
+    {
+      "shot": 4,
+      "start": 27.056,
+      "end": 27.228,
+      "text": "bukan"
+    },
+    {
+      "shot": 4,
+      "start": 27.285,
+      "end": 27.684,
+      "text": "sandi."
+    },
+    {
+      "shot": 4,
+      "start": 27.97,
+      "end": 28.427,
+      "text": "Masing-masing"
+    },
+    {
+      "shot": 4,
+      "start": 28.484,
+      "end": 28.769,
+      "text": "mencatat"
+    },
+    {
+      "shot": 4,
+      "start": 28.826,
+      "end": 29.112,
+      "text": "kekuatan"
+    },
+    {
+      "shot": 4,
+      "start": 29.169,
+      "end": 29.454,
+      "text": "sinyal"
+    },
+    {
+      "shot": 4,
+      "start": 29.511,
+      "end": 29.74,
+      "text": "dalam"
+    },
+    {
+      "shot": 4,
+      "start": 29.797,
+      "end": 29.968,
+      "text": "satu"
+    },
+    {
+      "shot": 4,
+      "start": 30.025,
+      "end": 30.568,
+      "text": "interval."
+    },
+    {
+      "shot": 4,
+      "start": 30.71,
+      "end": 30.939,
+      "text": "Baca"
+    },
+    {
+      "shot": 4,
+      "start": 30.996,
+      "end": 31.11,
+      "text": "dari"
+    },
+    {
+      "shot": 4,
+      "start": 31.167,
+      "end": 31.396,
+      "text": "atas"
+    },
+    {
+      "shot": 4,
+      "start": 31.453,
+      "end": 31.481,
+      "text": "ke"
+    },
+    {
+      "shot": 4,
+      "start": 31.51,
+      "end": 32.081,
+      "text": "bawah:"
+    },
+    {
+      "shot": 4,
+      "start": 32.138,
+      "end": 32.423,
+      "text": "sinyalnya"
+    },
+    {
+      "shot": 4,
+      "start": 32.48,
+      "end": 33.051,
+      "text": "menguat,"
+    },
+    {
+      "shot": 4,
+      "start": 33.08,
+      "end": 33.337,
+      "text": "mencapai"
+    },
+    {
+      "shot": 4,
+      "start": 33.394,
+      "end": 33.965,
+      "text": "puncak,"
+    },
+    {
+      "shot": 4,
+      "start": 33.993,
+      "end": 34.193,
+      "text": "lalu"
+    },
+    {
+      "shot": 4,
+      "start": 34.222,
+      "end": 34.707,
+      "text": "melemah."
+    },
+    {
+      "shot": 5,
+      "start": 35.45,
+      "end": 35.818,
+      "text": "Sekitar"
+    },
+    {
+      "shot": 5,
+      "start": 35.892,
+      "end": 36.076,
+      "text": "tujuh"
+    },
+    {
+      "shot": 5,
+      "start": 36.112,
+      "end": 36.26,
+      "text": "puluh"
+    },
+    {
+      "shot": 5,
+      "start": 36.333,
+      "end": 36.407,
+      "text": "dua"
+    },
+    {
+      "shot": 5,
+      "start": 36.48,
+      "end": 36.922,
+      "text": "detik"
+    },
+    {
+      "shot": 5,
+      "start": 36.996,
+      "end": 37.29,
+      "text": "adalah"
+    },
+    {
+      "shot": 5,
+      "start": 37.327,
+      "end": 37.658,
+      "text": "waktu"
+    },
+    {
+      "shot": 5,
+      "start": 37.695,
+      "end": 37.952,
+      "text": "sinyal"
+    },
+    {
+      "shot": 5,
+      "start": 38.026,
+      "end": 38.1,
+      "text": "itu"
+    },
+    {
+      "shot": 5,
+      "start": 38.173,
+      "end": 38.946,
+      "text": "tertangkap."
+    },
+    {
+      "shot": 5,
+      "start": 39.13,
+      "end": 39.351,
+      "text": "Karena"
+    },
+    {
+      "shot": 5,
+      "start": 39.424,
+      "end": 39.572,
+      "text": "Bumi"
+    },
+    {
+      "shot": 5,
+      "start": 39.645,
+      "end": 40.528,
+      "text": "berputar,"
+    },
+    {
+      "shot": 5,
+      "start": 40.602,
+      "end": 40.749,
+      "text": "satu"
+    },
+    {
+      "shot": 5,
+      "start": 40.823,
+      "end": 41.044,
+      "text": "titik"
+    },
+    {
+      "shot": 5,
+      "start": 41.117,
+      "end": 41.191,
+      "text": "di"
+    },
+    {
+      "shot": 5,
+      "start": 41.264,
+      "end": 41.632,
+      "text": "langit"
+    },
+    {
+      "shot": 5,
+      "start": 41.669,
+      "end": 41.853,
+      "text": "cuma"
+    },
+    {
+      "shot": 5,
+      "start": 41.927,
+      "end": 42.442,
+      "text": "sebentar"
+    },
+    {
+      "shot": 5,
+      "start": 42.516,
+      "end": 42.81,
+      "text": "berada"
+    },
+    {
+      "shot": 5,
+      "start": 42.847,
+      "end": 43.031,
+      "text": "dalam"
+    },
+    {
+      "shot": 5,
+      "start": 43.104,
+      "end": 43.472,
+      "text": "jangkauan"
+    },
+    {
+      "shot": 5,
+      "start": 43.62,
+      "end": 43.914,
+      "text": "pandang"
+    },
+    {
+      "shot": 5,
+      "start": 43.988,
+      "end": 44.724,
+      "text": "teleskop."
+    },
+    {
+      "shot": 6,
+      "start": 45.25,
+      "end": 45.684,
+      "text": "Pengamatan"
+    },
+    {
+      "shot": 6,
+      "start": 45.756,
+      "end": 46.335,
+      "text": "berikutnya"
+    },
+    {
+      "shot": 6,
+      "start": 46.479,
+      "end": 46.696,
+      "text": "belum"
+    },
+    {
+      "shot": 6,
+      "start": 46.768,
+      "end": 47.13,
+      "text": "menangkap"
+    },
+    {
+      "shot": 6,
+      "start": 47.166,
+      "end": 47.419,
+      "text": "sinyal"
+    },
+    {
+      "shot": 6,
+      "start": 47.492,
+      "end": 47.564,
+      "text": "yang"
+    },
+    {
+      "shot": 6,
+      "start": 47.636,
+      "end": 47.998,
+      "text": "sama."
+    },
+    {
+      "shot": 6,
+      "start": 48.432,
+      "end": 48.576,
+      "text": "Tim"
+    },
+    {
+      "shot": 6,
+      "start": 48.648,
+      "end": 49.082,
+      "text": "Arecibo"
+    },
+    {
+      "shot": 6,
+      "start": 49.227,
+      "end": 49.372,
+      "text": "Wow"
+    },
+    {
+      "shot": 6,
+      "start": 49.419,
+      "end": 49.95,
+      "text": "mengusulkan"
+    },
+    {
+      "shot": 6,
+      "start": 50.095,
+      "end": 50.312,
+      "text": "satu"
+    },
+    {
+      "shot": 6,
+      "start": 50.384,
+      "end": 51.252,
+      "text": "kemungkinan:"
+    },
+    {
+      "shot": 6,
+      "start": 51.36,
+      "end": 51.685,
+      "text": "pancaran"
+    },
+    {
+      "shot": 6,
+      "start": 51.758,
+      "end": 52.119,
+      "text": "radio"
+    },
+    {
+      "shot": 6,
+      "start": 52.192,
+      "end": 52.336,
+      "text": "dari"
+    },
+    {
+      "shot": 6,
+      "start": 52.408,
+      "end": 52.625,
+      "text": "awan"
+    },
+    {
+      "shot": 6,
+      "start": 52.698,
+      "end": 53.204,
+      "text": "hidrogen"
+    },
+    {
+      "shot": 6,
+      "start": 53.348,
+      "end": 53.493,
+      "text": "yang"
+    },
+    {
+      "shot": 6,
+      "start": 53.565,
+      "end": 54.072,
+      "text": "sesaat"
+    },
+    {
+      "shot": 6,
+      "start": 54.108,
+      "end": 54.65,
+      "text": "menguat."
+    },
+    {
+      "shot": 7,
+      "start": 55.3,
+      "end": 55.5,
+      "text": "Itu"
+    },
+    {
+      "shot": 7,
+      "start": 55.54,
+      "end": 55.78,
+      "text": "masih"
+    },
+    {
+      "shot": 7,
+      "start": 55.82,
+      "end": 56.7,
+      "text": "dugaan."
+    },
+    {
+      "shot": 7,
+      "start": 56.9,
+      "end": 57.14,
+      "text": "Kita"
+    },
+    {
+      "shot": 7,
+      "start": 57.22,
+      "end": 57.54,
+      "text": "tahu"
+    },
+    {
+      "shot": 7,
+      "start": 57.62,
+      "end": 58.02,
+      "text": "sinyalnya"
+    },
+    {
+      "shot": 7,
+      "start": 58.14,
+      "end": 59.06,
+      "text": "tercatat,"
+    },
+    {
+      "shot": 7,
+      "start": 59.1,
+      "end": 59.38,
+      "text": "tapi"
+    },
+    {
+      "shot": 7,
+      "start": 59.46,
+      "end": 59.7,
+      "text": "data"
+    },
+    {
+      "shot": 7,
+      "start": 59.78,
+      "end": 59.94,
+      "text": "yang"
+    },
+    {
+      "shot": 7,
+      "start": 60.02,
+      "end": 60.34,
+      "text": "ada"
+    },
+    {
+      "shot": 7,
+      "start": 60.42,
+      "end": 60.66,
+      "text": "belum"
+    },
+    {
+      "shot": 7,
+      "start": 60.74,
+      "end": 61.14,
+      "text": "cukup"
+    },
+    {
+      "shot": 7,
+      "start": 61.22,
+      "end": 61.38,
+      "text": "untuk"
+    },
+    {
+      "shot": 7,
+      "start": 61.46,
+      "end": 62.02,
+      "text": "memastikan"
+    },
+    {
+      "shot": 7,
+      "start": 62.1,
+      "end": 62.26,
+      "text": "dari"
+    },
+    {
+      "shot": 7,
+      "start": 62.42,
+      "end": 62.66,
+      "text": "mana"
+    },
+    {
+      "shot": 7,
+      "start": 62.74,
+      "end": 63.54,
+      "text": "asalnya."
+    },
+    {
+      "shot": 8,
+      "start": 64.25,
+      "end": 64.474,
+      "text": "Kalau"
+    },
+    {
+      "shot": 8,
+      "start": 64.548,
+      "end": 64.847,
+      "text": "kamu"
+    },
+    {
+      "shot": 8,
+      "start": 64.921,
+      "end": 64.996,
+      "text": "yang"
+    },
+    {
+      "shot": 8,
+      "start": 65.07,
+      "end": 65.443,
+      "text": "menemukan"
+    },
+    {
+      "shot": 8,
+      "start": 65.518,
+      "end": 65.816,
+      "text": "catatan"
+    },
+    {
+      "shot": 8,
+      "start": 65.891,
+      "end": 66.488,
+      "text": "ini,"
+    },
+    {
+      "shot": 8,
+      "start": 66.562,
+      "end": 67.159,
+      "text": "menurutmu"
+    },
+    {
+      "shot": 8,
+      "start": 67.383,
+      "end": 67.83,
+      "text": "sinyalnya"
+    },
+    {
+      "shot": 8,
+      "start": 67.905,
+      "end": 68.054,
+      "text": "datang"
+    },
+    {
+      "shot": 8,
+      "start": 68.129,
+      "end": 68.278,
+      "text": "dari"
+    },
+    {
+      "shot": 8,
+      "start": 68.464,
+      "end": 68.875,
+      "text": "mana?"
+    }
+  ]
+}

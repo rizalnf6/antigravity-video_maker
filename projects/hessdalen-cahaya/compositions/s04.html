@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S04 — Nggak Semua Punya Data yang Sama</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(70, 174, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 174, 232, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #crt-table-screen {
+      position: absolute;
+      left: 64px;
+      top: 220px;
+      width: 952px;
+      height: 1120px;
+      background: #0b1118;
+      border: 5px solid #2b3542;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), inset 0 0 60px rgba(70, 174, 232, 0.14);
+      padding: 32px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .crt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #283a4d;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .crt-top .h { font-size: 48px; color: #eaf5fc; }
+    .crt-top .tag { font-size: 19px; color: #7eb6d9; font-weight: 700; }
+
+    /* Two Rating Columns (G vs F) Side-by-Side */
+    .cols-grid {
+      display: flex;
+      gap: 24px;
+    }
+    .idx-panel {
+      flex: 1;
+      padding: 24px;
+      background: #101924;
+      border: 3px solid #2c435a;
+      color: #dce9f5;
+    }
+    .idx-panel.lit-g { border-color: #46aee8; box-shadow: 0 0 28px rgba(70, 174, 232, 0.25); }
+    .idx-panel.lit-f { border-color: #f5a638; box-shadow: 0 0 28px rgba(245, 166, 56, 0.25); }
+    .idx-k { font-size: 18px; color: #7eb6d9; font-weight: 700; letter-spacing: 0.08em; }
+    .idx-panel.f .idx-k { color: #f6b85c; }
+    .idx-t { margin-top: 8px; font-family: "Oswald", sans-serif; font-size: 46px; line-height: 1.02; color: #fff; }
+    .idx-bars { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 18px; }
+    .ib-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .ib-track { flex: 1; height: 14px; background: rgba(255, 255, 255, 0.1); }
+    .ib-fill-g { height: 100%; background: #46aee8; }
+    .ib-fill-f { height: 100%; background: #f5a638; }
+
+    /* Separated Data Warning & Radar Example (NEVER paired as same event!) */
+    .sep-row {
+      margin-top: 26px;
+      padding: 20px 22px;
+      background: #151820;
+      border: 3px solid #e04f44;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .sep-row img {
+      width: 240px;
+      height: 180px;
+      object-fit: cover;
+      border: 2px solid #6b7685;
+    }
+    .sep-txt .warn-k { font-size: 19px; font-weight: 700; color: #f49b94; letter-spacing: 0.08em; }
+    .sep-txt .warn-v { margin-top: 8px; font-family: "Oswald", sans-serif; font-size: 38px; line-height: 1.06; color: #f4f2ec; }
+    .sep-txt .warn-d { margin-top: 8px; font-size: 18px; color: #b7c2cf; }
+
+    /* Torn-Paper Rip from S03 Look B final frame */
+    .tear-half {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: url("../assets/s03_final_snap_lookb.jpg") center/cover no-repeat;
+      z-index: 42;
+      pointer-events: none;
+    }
+    #tear-left {
+      clip-path: polygon(0% 0%, 51% 0%, 48% 12%, 53% 24%, 47% 37%, 52% 49%, 48% 62%, 53% 75%, 47% 88%, 51% 100%, 0% 100%);
+      transform-origin: 25% 50%;
+    }
+    #tear-right {
+      clip-path: polygon(51% 0%, 100% 0%, 100% 100%, 51% 100%, 47% 88%, 53% 75%, 48% 62%, 52% 49%, 47% 37%, 53% 24%, 48% 12%);
+      transform-origin: 75% 50%;
+    }
+    .tear-fiber-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s04" data-start="31.0" data-duration="12.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">TABEL PENILAIAN 1984</div>
+        <div class="stamp-case-code">DUA INDEKS TERPISAH</div>
+      </div>
+
+      <div id="crt-table-screen" data-layout-allow-overlap>
+        <div class="crt-top">
+          <div class="hero-word h">KEKUATAN BUKTI BEDA-BEDA</div>
+          <div class="mono-tag tag">§3.1 HPREPORT84</div>
+        </div>
+
+        <div class="cols-grid">
+          <!-- Column G: Detail Completeness -->
+          <div class="idx-panel" id="col-g">
+            <div class="idx-k mono-tag">KOLOM 1 • INDEKS G1–G10</div>
+            <div class="idx-t">KELENGKAPAN DETAIL</div>
+            <div class="idx-bars mono-tag">
+              <div class="ib-row"><span>G1–G3 (Minim)</span><div class="ib-track"><div class="ib-fill-g" style="width:45%"></div></div><span>48</span></div>
+              <div class="ib-row"><span>G4–G6 (Sedang)</span><div class="ib-track"><div class="ib-fill-g" style="width:48%"></div></div><span>50</span></div>
+              <div class="ib-row"><span>G7–G9 (Detail)</span><div class="ib-track"><div class="ib-fill-g" style="width:85%"></div></div><span>90</span></div>
+            </div>
+          </div>
+
+          <!-- Column F: Strangeness / Known-Light Probability -->
+          <div class="idx-panel f" id="col-f">
+            <div class="idx-k mono-tag">KOLOM 2 • INDEKS F1–F10</div>
+            <div class="idx-t">KEMUNGKINAN PENJELASAN</div>
+            <div class="idx-bars mono-tag">
+              <div class="ib-row"><span>F1–F4 (Dikenal)</span><div class="ib-track"><div class="ib-fill-f" style="width:92%"></div></div><span>135</span></div>
+              <div class="ib-row"><span>F5–F8 (Proyek)</span><div class="ib-track"><div class="ib-fill-f" style="width:36%"></div></div><span>47</span></div>
+              <div class="ib-row"><span>F9–F10 (Kuat)</span><div class="ib-track"><div class="ib-fill-f" style="width:8%"></div></div><span>6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strict Separation Rule: Do not mix unrelated photo and radar observations -->
+        <div class="sep-row">
+          <img src="../assets/radar_sep_1984.jpg" alt="Contoh Data Radar 1984 Terpisah" data-layout-ignore />
+          <div class="sep-txt">
+            <div class="warn-k mono-tag">CATATAN METODE • DATA TERPISAH</div>
+            <div class="warn-v">FOTO &amp; RADAR TIDAK DIPASANGKAN SEMBARANGAN</div>
+            <div class="warn-d mono-tag">CONTOH RADAR INI BERASAL DARI PENGAMATAN LAIN (JAN 1984).</div>
+          </div>
+        </div>
+
+        <div class="mono-tag" style="padding:18px 22px; background:#101924; border:2px solid #2c435a; display:flex; justify-content:space-between; align-items:center; color:#cfe3f4; font-size:20px; font-weight:700;">
+          <span>F9–F10 + DETAIL TINGGI (G7–G9):</span>
+          <span style="color:#f5a638; font-size:28px;">HANYA 4 LAPORAN</span>
+        </div>
+      </div>
+
+      <!-- Torn-Paper Rip Halves from S03 final frame -->
+      <div class="tear-half" id="tear-left" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-l" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="tear-half" id="tear-right" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-r" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-4" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 12.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Torn-Paper Rip opens CRT grid (clean at t=0, white edges & rip at 0.02s)
+      cTl.set("#edge-l", { opacity: 1 }, 0.02);
+      cTl.set("#edge-r", { opacity: 1 }, 0.02);
+      cTl.to("#tear-left", { x: -660, rotation: -12, duration: 0.44, ease: "power2.inOut" }, 0.02);
+      cTl.to("#tear-right", { x: 660, rotation: 12, duration: 0.44, ease: "power2.inOut" }, 0.02);
+      cTl.set("#tear-left", { opacity: 0 }, 0.48);
+      cTl.set("#tear-right", { opacity: 0 }, 0.48);
+
+      // Highlight Column G (kelengkapan detail) at t=4.8s, then Column F (kemungkinan penjelasan) at t=7.4s
+      cTl.to("#col-g", { borderColor: "#46aee8", scale: 1.03, backgroundColor: "#142436", duration: 0.35, ease: "power3.out" }, 4.80);
+      cTl.to("#col-g", { scale: 1.0, borderColor: "#2c435a", backgroundColor: "#101924", duration: 0.35 }, 7.20);
+      cTl.to("#col-f", { borderColor: "#f5a638", scale: 1.03, backgroundColor: "#241d12", duration: 0.35, ease: "power3.out" }, 7.30);
+
+      // Whip-slide exit left into S05 (11.74 -> 12.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 11.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 4, "capz-4");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

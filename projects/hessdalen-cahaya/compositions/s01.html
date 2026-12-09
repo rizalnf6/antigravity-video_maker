@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S01 — Hook: 53 Laporan Cahaya</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .cover-lockup {
+      position: absolute;
+      top: 196px;
+      left: 84px;
+      right: 84px;
+      text-align: center;
+      z-index: 22;
+      pointer-events: none;
+    }
+    .cover-title {
+      font-size: 102px;
+      line-height: 0.94;
+      color: #1c140d;
+      text-shadow: 0 3px 0 rgba(255, 248, 232, 0.75);
+    }
+    .cover-sub {
+      margin-top: 10px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: #7c241b;
+    }
+
+    /* Phase 1: First Archival Photo (18 Feb 1984, Roar Wister RW1/15) */
+    #first-photo-card {
+      position: absolute;
+      left: 72px;
+      top: 450px;
+      width: 936px;
+      height: 820px;
+      background: #f5eedb;
+      border: 4px solid #35281c;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
+      padding: 26px;
+      z-index: 14;
+      transform-origin: 50% 45%;
+    }
+    .first-img-wrap {
+      width: 100%;
+      height: 640px;
+      border: 3px solid #2b2117;
+      background: #14171a;
+      overflow: hidden;
+    }
+    .first-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .first-meta {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 21px;
+      font-weight: 700;
+      color: #2b2117;
+    }
+    .date-pill {
+      padding: 6px 14px;
+      border: 2px solid #8c241b;
+      color: #8c241b;
+      background: #fbf4e4;
+    }
+
+    /* Phase 2: Pull-out 3x2 Contact Sheet revealed underneath */
+    #contact-sheet-card {
+      position: absolute;
+      left: 64px;
+      top: 432px;
+      width: 952px;
+      height: 980px;
+      background: #1c1916;
+      border: 5px solid #3c3227;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48);
+      padding: 28px;
+      z-index: 8;
+      opacity: 0;
+    }
+    .cs-hdr {
+      display: flex;
+      justify-content: space-between;
+      color: #e9dfc6;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .cs-cell {
+      background: #282420;
+      border: 2px solid #594c3d;
+      padding: 10px;
+    }
+    .cs-cell .cs-bg-img {
+      width: 100%;
+      height: 205px;
+      background-size: cover;
+      background-position: center;
+      display: block;
+    }
+    .cs-cell img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+    }
+    .cs-cell .cap {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #dfd2b5;
+      letter-spacing: 0.04em;
+    }
+
+    #inspect-hand {
+      position: absolute;
+      right: -130px;
+      top: 960px;
+      width: 490px;
+      z-index: 24;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(-8px 16px 20px rgba(0, 0, 0, 0.42));
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s01" data-start="0.0" data-duration="9.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="halftone" data-layout-ignore></div>
+
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP PROJECT HESSDALEN</div>
+        <div class="stamp-case-code">LAPORAN 1984</div>
+      </div>
+
+      <!-- Cover Headline cleanly legible at Frame 0 -->
+      <div class="cover-lockup" data-layout-allow-overlap>
+        <div class="hero-word cover-title">53 LAPORAN CAHAYA</div>
+        <div class="mono-tag cover-sub">NORWEGIA • PENGAMATAN LAPANGAN 1984</div>
+      </div>
+
+      <!-- Phase 1: First Dated Archive Photo -->
+      <div id="first-photo-card" data-layout-allow-overlap>
+        <div class="first-img-wrap">
+          <img src="../assets/h_photo_1984_a15.jpg" alt="Foto Arsip Hessdalen 18 Feb 1984" data-layout-ignore />
+        </div>
+        <div class="first-meta mono-tag">
+          <span class="date-pill">18 FEB 1984 • 20:18</span>
+          <span>FOTO: ROAR WISTER (RW1/15)</span>
+        </div>
+      </div>
+
+      <!-- Phase 2: 6-frame Dated Archival Contact Sheet -->
+      <div id="contact-sheet-card" data-layout-allow-overlap>
+        <div class="cs-hdr mono-tag">
+          <span>LEMBAR KONTAK ARSIP • JAN–FEB 1984</span>
+          <span style="color:#f4dc9e;">6 BINGKAI TERCATAT</span>
+        </div>
+        <div class="cs-grid">
+          <div class="cs-cell">
+            <div class="cs-bg-img" style="background-image:url('../assets/h_photo_1984_a15.jpg');" data-layout-ignore></div>
+            <div class="cap mono-tag">18 FEB 1984 • 20:18 (A15)</div>
+          </div>
+          <div class="cs-cell">
+            <img src="../assets/h_photo_1984_a16.jpg" alt="18 Feb 1984 Frame 16" data-layout-ignore />
+            <div class="cap mono-tag">18 FEB 1984 • 20:18 (A16)</div>
+          </div>
+          <div class="cs-cell">
+            <img src="../assets/h_photo_1984_a17.jpg" alt="18 Feb 1984 Frame 17" data-layout-ignore />
+            <div class="cap mono-tag">18 FEB 1984 • 20:19 (A17)</div>
+          </div>
+          <div class="cs-cell">
+            <img src="../assets/h_photo_1984_a18.jpg" alt="18 Feb 1984 Frame 18" data-layout-ignore />
+            <div class="cap mono-tag">18 FEB 1984 • 20:19 (A18)</div>
+          </div>
+          <div class="cs-cell">
+            <img src="../assets/h_photo_1984_a12.jpg" alt="21 Feb 1984 19:23" data-layout-ignore />
+            <div class="cap mono-tag">21 FEB 1984 • 19:23 (A12)</div>
+          </div>
+          <div class="cs-cell">
+            <img src="../assets/h_photo_1984_a20.jpg" alt="Finnsåhøgda 1984" data-layout-ignore />
+            <div class="cap mono-tag">FINNSÅHØGDA • 1984 (A20)</div>
+          </div>
+        </div>
+      </div>
+
+      <img id="inspect-hand" src="../assets/hand_point.png" alt="Tangan meninjau lembar kontak" data-layout-ignore />
+    </div>
+
+    <div class="caption-zone" id="capz-1" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 9.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Gentle entrance pull of first archive photo (0.00 -> 1.15s)
+      cTl.fromTo("#first-photo-card", { x: 160, y: 46, rotation: 2.2, scale: 1.02 }, { x: 0, y: 0, rotation: -0.6, scale: 1.0, duration: 1.10, ease: "power3.out" }, 0);
+
+      // Pull out from first photo into full 6-frame archival contact sheet (t=3.95s)
+      cTl.set("#contact-sheet-card", { opacity: 1 }, 3.85);
+      cTl.fromTo("#contact-sheet-card", { scale: 1.24, y: 80 }, { scale: 1.0, y: 0, duration: 0.70, ease: "power4.out" }, 3.85);
+      cTl.to("#first-photo-card", { x: -305, y: 40, scale: 0.36, rotation: -1.8, opacity: 0, duration: 0.55, ease: "power3.in" }, 3.85);
+
+      // Hand enters from right edge to examine contact sheet (wrist stays offscreen)
+      cTl.set("#inspect-hand", { opacity: 1 }, 4.55);
+      cTl.fromTo("#inspect-hand", { x: 240, y: 80 }, { x: -30, y: 0, duration: 0.65, ease: "power3.out" }, 4.55);
+
+      // Speed-blur slide exit left into S02 (8.74 -> 9.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 8.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 1, "capz-1");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

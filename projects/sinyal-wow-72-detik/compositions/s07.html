@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S07 — Apa yang Belum Kita Tahu?</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Authentic printout resting cleanly on archival board inside CRT Look A */
+    #final-scan-card {
+      position: absolute;
+      left: 68px;
+      top: 230px;
+      width: 944px;
+      height: 620px;
+      background: #f5eedb;
+      border: 4px solid #d5cab2;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72);
+      padding: 20px;
+      z-index: 8;
+    }
+    #final-scan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Exterior bracket focusing 6EQUJ5 (no fill over characters) */
+    #eq-bracket {
+      position: absolute;
+      left: 382px;
+      top: 104px;
+      width: 106px;
+      height: 274px;
+      border: 4px solid #c92b22;
+      border-radius: 54px;
+      box-shadow: 0 0 0 4px rgba(245, 238, 219, 0.55);
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Red-Ink Hollow Portal shrinking CRT graph directly back into 6EQUJ5 ink circle */
+    #ink-portal {
+      position: absolute;
+      left: 446px;
+      top: 470px;
+      width: 240px;
+      height: 240px;
+      margin-left: -120px;
+      margin-top: -120px;
+      border-radius: 50%;
+      border: 14px solid #c92b22;
+      background: #0b1118;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 9999px rgba(10, 14, 20, 0.76);
+      z-index: 22;
+      transform: scale(5.2);
+      transform-origin: 50% 50%;
+    }
+    #portal-graph-inner {
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Statement plaque cleanly beneath printout */
+    #uncertain-plaque {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 900px;
+      padding: 36px 40px;
+      background: #14181f;
+      border: 4px solid #e04f44;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      z-index: 16;
+      opacity: 0;
+    }
+    .plaque-k {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f49b94;
+    }
+    .plaque-v {
+      margin-top: 12px;
+      font-size: 74px;
+      line-height: 0.98;
+      color: #f4f2ec;
+    }
+    .plaque-sub {
+      margin-top: 14px;
+      font-size: 21px;
+      color: #b7c2cf;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s07" data-start="55.0" data-duration="9.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP BIG EAR</div>
+        <div class="stamp-case-code">STATUS DATA: TERCATAT</div>
+      </div>
+
+      <div id="final-scan-card" data-layout-allow-overlap>
+        <img src="../assets/wow_scan_closeup.jpg" alt="6EQUJ5 Asli" data-layout-ignore />
+        <div id="eq-bracket"></div>
+      </div>
+
+      <!-- Hollow Ink-Circle Portal shrinking CRT graph straight back into 6EQUJ5 -->
+      <div id="ink-portal" data-layout-ignore>
+        <div id="portal-graph-inner">
+          <svg viewBox="0 0 240 240" width="240" height="240" data-layout-ignore>
+            <rect width="240" height="240" fill="#0b1118" />
+            <line x1="25" y1="185" x2="215" y2="185" stroke="#31495f" stroke-width="2" />
+            <path d="M 35 165 C 70 145, 95 45, 120 42 C 145 45, 170 155, 205 170" fill="none" stroke="#f5a638" stroke-width="5" />
+            <circle cx="120" cy="42" r="7" fill="#ff6b4a" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="uncertain-plaque" data-layout-allow-overlap>
+        <div class="mono-tag plaque-k">KESIMPULAN SAAT INI</div>
+        <div class="hero-word plaque-v">ASAL SINYAL BELUM DIPASTIKAN</div>
+        <div class="mono-tag plaque-sub">DATA 1977 TERLALU KASAR UNTUK MENUNJUK SUMBER TUNGGAL</div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-7" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 9.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Hollow Ink-Circle Portal shrinks CRT graph directly into 6EQUJ5 red circle (0.00 -> 1.15s)
+      cTl.fromTo("#ink-portal", { scale: 5.2, opacity: 1 }, { scale: 0.26, opacity: 0.92, duration: 1.05, ease: "power3.inOut" }, 0);
+      cTl.to("#ink-portal", { opacity: 0, duration: 0.25 }, 1.05);
+      cTl.set("#eq-bracket", { opacity: 1 }, 1.10);
+
+      // Statement plaque slams in cleanly underneath scan (t=1.65s)
+      cTl.set("#uncertain-plaque", { opacity: 1 }, 1.65);
+      cTl.fromTo("#uncertain-plaque", { y: 260, rotationX: 22, scale: 1.08 }, { y: 0, rotationX: 0, scale: 1.0, duration: 0.45, ease: "power4.out" }, 1.65);
+
+      // Hold 6EQUJ5 & plaque cleanly through 9.00s so S8 inherits exact scan smoothly!
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 7, "capz-7");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

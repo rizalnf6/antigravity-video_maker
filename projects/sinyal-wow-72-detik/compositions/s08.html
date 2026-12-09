@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S08 — Lempar Balik ke Penonton</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Keep the exact authentic Big Ear scan on screen from S07 */
+    #closing-scan-card {
+      position: absolute;
+      left: 68px;
+      top: 230px;
+      width: 944px;
+      height: 620px;
+      background: #f5eedb;
+      border: 4px solid #d5cab2;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72);
+      padding: 20px;
+      z-index: 8;
+      transform-origin: 0% 0%;
+    }
+    #closing-scan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Closing open question placed in clear space beside/below scan (clears right UI & bottom caption zone) */
+    #question-block {
+      position: absolute;
+      left: 84px;
+      right: 112px;
+      top: 860px;
+      padding: 36px 40px;
+      background: rgba(14, 18, 24, 0.94);
+      border: 4px solid #f4dc9e;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+      z-index: 16;
+      opacity: 0;
+    }
+    .q-kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #bde4fa;
+    }
+    .q-main {
+      margin-top: 14px;
+      font-size: 84px;
+      line-height: 0.96;
+      color: #f4dc9e;
+    }
+    .q-credit {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid rgba(244, 220, 158, 0.28);
+      font-size: 20px;
+      font-weight: 700;
+      color: #c6d0dc;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s08" data-start="64.0" data-duration="8.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP BIG EAR • 1977</div>
+        <div class="stamp-case-code">TERBUKA UNTUK DISKUSI</div>
+      </div>
+
+      <div id="closing-scan-card" data-layout-allow-overlap>
+        <img src="../assets/wow_scan_closeup.jpg" alt="Catatan Asli Wow! Signal" data-layout-ignore />
+      </div>
+
+      <div id="question-block" data-layout-allow-overlap>
+        <div class="mono-tag q-kicker">PERTANYAAN TERBUKA</div>
+        <div class="hero-word q-main">MENURUTMU, SINYALNYA DARI MANA?</div>
+        <div class="mono-tag q-credit">
+          <span>ARSIP: BIG EAR / ARECIBO WOW!</span>
+          <span>6EQUJ5 • 72 DETIK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-8" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 8.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Smoothly shift scan slightly higher/left to open generous clean space for the question
+      cTl.to("#closing-scan-card", { y: -26, scale: 0.96, duration: 0.75, ease: "power3.out" }, 0.15);
+
+      // Reveal question cleanly by t=0.25s (64.25s) so no dead empty lower stage appears & holds > 6.5s!
+      cTl.set("#question-block", { opacity: 1 }, 0.25);
+      cTl.fromTo("#question-block", { y: 180, scale: 1.06 }, { y: 0, scale: 1.0, duration: 0.45, ease: "power4.out" }, 0.25);
+
+      // Final 3.2+ seconds (4.80 -> 8.00s): ZERO motion, ZERO follow card, let the question hang cleanly!
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 8, "capz-8");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s08"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

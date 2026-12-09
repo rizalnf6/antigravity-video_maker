@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S01 — Enam Karakter</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .cover-lockup {
+      position: absolute;
+      top: 192px;
+      left: 84px;
+      right: 84px;
+      text-align: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .cover-title {
+      font-size: 98px;
+      line-height: 0.94;
+      color: #1c140d;
+      text-shadow: 0 3px 0 rgba(255, 248, 232, 0.72);
+    }
+    .cover-sub {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #6b261d;
+    }
+
+    /* Main pulled archival printout sheet */
+    #sheet-wrap {
+      position: absolute;
+      left: 72px;
+      top: 430px;
+      width: 936px;
+      height: 1040px;
+      background: #f5eedb;
+      border: 4px solid #35281c;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
+      z-index: 8;
+      transform-origin: 50% 50%;
+    }
+    #sheet-cam {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+    }
+    #scan-full-img {
+      position: absolute;
+      inset: 22px;
+      width: 892px;
+      height: 760px;
+      object-fit: contain;
+      background: #faf6eb;
+    }
+    #scan-close-img {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 150px;
+      width: 892px;
+      height: 520px;
+      object-fit: cover;
+      opacity: 0;
+      border: 2px solid rgba(53, 40, 28, 0.35);
+    }
+    .sheet-caption-bar {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 24px;
+      padding: 16px 20px;
+      border-top: 2px solid #8a785c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #2b2117;
+      font-size: 20px;
+      font-weight: 700;
+      background: rgba(240, 232, 212, 0.96);
+      z-index: 12;
+    }
+
+    /* Hand pulling the paper in from right viewport edge (wrist stays offscreen) */
+    #pull-hand {
+      position: absolute;
+      right: -110px;
+      top: 860px;
+      width: 520px;
+      z-index: 22;
+      pointer-events: none;
+      filter: drop-shadow(-8px 16px 20px rgba(0, 0, 0, 0.38));
+    }
+
+    /* Focus callout ring highlights 6EQUJ5 then Wow! */
+    #focus-callout {
+      position: absolute;
+      left: 386px;
+      top: 258px;
+      width: 112px;
+      height: 280px;
+      border: 5px solid #b52118;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(245, 238, 219, 0.65);
+      opacity: 0;
+      z-index: 14;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s01" data-start="0.0" data-duration="8.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="halftone" data-layout-ignore></div>
+
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP BIG EAR</div>
+        <div class="stamp-case-code">15 AGUSTUS 1977</div>
+      </div>
+
+      <!-- Cover Text visible cleanly at Frame 0 -->
+      <div class="cover-lockup" id="cover-lock" data-layout-allow-overlap>
+        <div class="hero-word cover-title">72 DETIK. DARI MANA?</div>
+        <div class="mono-tag cover-sub">SALINAN CETAK RADIO OBSERVATORIUM OHIO</div>
+      </div>
+
+      <div id="sheet-wrap" data-layout-allow-overlap>
+        <div id="sheet-cam">
+          <img id="scan-full-img" src="../assets/wow_scan_full.jpg" alt="Cetakan Asli Big Ear 1977" data-layout-ignore />
+          <img id="scan-close-img" src="../assets/wow_scan_closeup.jpg" alt="Detail 6EQUJ5 dan Wow!" data-layout-ignore />
+          <div id="focus-callout"></div>
+        </div>
+        <div class="sheet-caption-bar mono-tag">
+          <span id="sheet-note-l">LEMBAR KOMPUTER BIG EAR</span>
+          <span id="sheet-note-r">1420.456 MHz</span>
+        </div>
+      </div>
+
+      <img id="pull-hand" src="../assets/hand_point.png" alt="Tangan menarik salinan cetak" data-layout-ignore />
+    </div>
+
+    <div class="caption-zone" id="capz-1" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 8.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // t=0..1.45s: Hand pulls authentic printout from right onto desk center
+      cTl.fromTo("#sheet-wrap", { x: 260, rotation: 3.5, scale: 0.96 }, { x: 0, rotation: -0.8, scale: 1.0, duration: 1.35, ease: "power3.out" }, 0);
+      cTl.fromTo("#pull-hand", { x: 260, y: 120 }, { x: -30, y: 0, duration: 1.35, ease: "power3.out" }, 0);
+      cTl.to("#pull-hand", { x: 340, duration: 0.55, ease: "power3.in" }, 1.65);
+
+      // t=2.20..4.90s: Cross-reveal close-up & push in onto red-ink circle 6EQUJ5
+      cTl.to("#scan-close-img", { opacity: 1, duration: 0.45, ease: "power2.out" }, 2.10);
+      cTl.fromTo("#sheet-cam", { scale: 1.0, x: 0, y: 0 }, { scale: 1.52, x: 25, y: 35, duration: 1.85, ease: "power2.inOut" }, 2.40);
+      cTl.set("#focus-callout", { opacity: 1 }, 2.95);
+      cTl.fromTo("#focus-callout", { scale: 1.25 }, { scale: 1.0, duration: 0.35, ease: "back.out(1.6)" }, 2.95);
+      cTl.set("#sheet-note-l", { textContent: "LINGKARAN MERAH: 6EQUJ5" }, 2.95);
+
+      // t=4.90..7.70s: Pan right (canvas shifts +x -> focuses left handwritten "Wow!")
+      cTl.to("#focus-callout", { opacity: 0, duration: 0.20 }, 4.85);
+      cTl.to("#sheet-cam", { scale: 1.72, x: 320, y: 20, duration: 1.35, ease: "power3.inOut" }, 4.95);
+      cTl.set("#sheet-note-l", { textContent: "CATATAN TEPI: \"Wow!\"" }, 5.10);
+
+      // Speed-blur slide left into S02 (7.74 -> 8.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 7.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 1, "capz-1");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

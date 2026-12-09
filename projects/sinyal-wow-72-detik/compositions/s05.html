@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S05 — Kenapa Cuma 72 Detik?</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(70, 174, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 174, 232, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #crt-monitor {
+      position: absolute;
+      left: 64px;
+      top: 230px;
+      width: 952px;
+      height: 1180px;
+      background: #0b1118;
+      border: 6px solid #2b3542;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), inset 0 0 60px rgba(70, 174, 232, 0.14);
+      overflow: hidden;
+      z-index: 10;
+    }
+    .crt-bezel-hdr {
+      height: 66px;
+      background: #141c26;
+      border-bottom: 2px solid #2a3a4c;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8ccbf0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Phase 1 inside CRT: 6 data points & bell curve */
+    #phase-curve {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 66px;
+      bottom: 120px;
+      padding: 36px;
+    }
+    .curve-title {
+      font-size: 54px;
+      color: #eaf5fc;
+      line-height: 1.0;
+    }
+    .curve-sub {
+      margin-top: 8px;
+      font-size: 21px;
+      color: #7eb6d9;
+    }
+    #crt-svg-curve {
+      width: 880px;
+      height: 680px;
+      margin-top: 22px;
+    }
+
+    /* Phase 2 inside CRT: Rotating Earth Sky Drift Across Fixed Beam */
+    #phase-transit {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 66px;
+      bottom: 120px;
+      padding: 36px;
+      opacity: 0;
+    }
+    #crt-svg-beam {
+      width: 880px;
+      height: 700px;
+      margin-top: 18px;
+    }
+
+    .crt-footer-note {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 118px;
+      background: #111822;
+      border-top: 2px solid #2a3a4c;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cf-box {
+      flex: 1;
+    }
+    .cf-k { font-size: 17px; color: #7eb6d9; letter-spacing: 0.08em; }
+    .cf-v { margin-top: 4px; font-family: "Oswald", sans-serif; font-size: 33px; color: #f6b85c; }
+
+    /* Pixel-Exact Torn-Paper Rip Halves from S04 final frame (Look B pre-baked) */
+    .tear-half {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: url("../assets/s04_final_snap_lookb.jpg") center/cover no-repeat;
+      z-index: 42;
+      pointer-events: none;
+    }
+    #tear-left {
+      clip-path: polygon(0% 0%, 51% 0%, 48% 12%, 53% 24%, 47% 37%, 52% 49%, 48% 62%, 53% 75%, 47% 88%, 51% 100%, 0% 100%);
+      transform-origin: 25% 50%;
+    }
+    #tear-right {
+      clip-path: polygon(51% 0%, 100% 0%, 100% 100%, 51% 100%, 47% 88%, 53% 75%, 48% 62%, 52% 49%, 47% 37%, 53% 24%, 48% 12%);
+      transform-origin: 75% 50%;
+    }
+    .tear-fiber-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s05" data-start="35.0" data-duration="10.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-ilustrasi">ILUSTRASI CARA TELESKOP MENGAMATI</div>
+        <div class="stamp-case-code">MODUS SCAN BUMI</div>
+      </div>
+
+      <div id="crt-monitor" data-layout-allow-overlap>
+        <div class="crt-bezel-hdr mono-tag">
+          <span>TELEMETRI INTENSITAS • 1420 MHz</span>
+          <span>ΔT ≈ 72 DETIK</span>
+        </div>
+
+        <!-- Phase 1: 6 Data Points & Intensity Curve -->
+        <div id="phase-curve">
+          <div class="hero-word curve-title">KURVA INTENSITAS 6 TITIK</div>
+          <div class="mono-tag curve-sub">MASING-MASING TITIK = INTEGRASI 12 DETIK</div>
+          <svg id="crt-svg-curve" viewBox="0 0 880 680" data-layout-ignore>
+            <!-- Grid -->
+            <line x1="80" y1="560" x2="820" y2="560" stroke="#31495f" stroke-width="3" />
+            <line x1="80" y1="80" x2="80" y2="560" stroke="#31495f" stroke-width="3" />
+            <line x1="80" y1="400" x2="820" y2="400" stroke="#223548" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="80" y1="240" x2="820" y2="240" stroke="#223548" stroke-width="2" stroke-dasharray="8 8" />
+            <!-- Smooth Bell Curve matching 6, 14, 26, 30, 19, 5 -->
+            <path id="wow-curve" d="M 150 472 C 230 430, 310 210, 450 112 C 570 112, 650 385, 740 486" fill="none" stroke="#f5a638" stroke-width="7" stroke-linecap="round" />
+            <!-- 6 data dots & labels -->
+            <g id="pts-group" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="26" fill="#eaf5fc">
+              <circle cx="150" cy="472" r="14" fill="#5ec2f2" stroke="#0b1118" stroke-width="4" />
+              <text x="150" y="520" text-anchor="middle">6 (6×)</text>
+              <circle cx="270" cy="355" r="14" fill="#5ec2f2" stroke="#0b1118" stroke-width="4" />
+              <text x="270" y="405" text-anchor="middle">E (14×)</text>
+              <circle cx="390" cy="175" r="14" fill="#5ec2f2" stroke="#0b1118" stroke-width="4" />
+              <text x="390" y="140" text-anchor="middle">Q (26×)</text>
+              <circle cx="510" cy="118" r="17" fill="#ff6b4a" stroke="#fff" stroke-width="4" />
+              <text x="510" y="84" text-anchor="middle" fill="#ff8f75">U (30×)</text>
+              <circle cx="625" cy="278" r="14" fill="#5ec2f2" stroke="#0b1118" stroke-width="4" />
+              <text x="652" y="232" text-anchor="start">J (19×)</text>
+              <circle cx="740" cy="486" r="14" fill="#5ec2f2" stroke="#0b1118" stroke-width="4" />
+              <text x="740" y="534" text-anchor="middle">5 (5×)</text>
+            </g>
+            <!-- 72s window bracket -->
+            <line x1="150" y1="600" x2="740" y2="600" stroke="#f5a638" stroke-width="4" />
+            <line x1="150" y1="585" x2="150" y2="615" stroke="#f5a638" stroke-width="4" />
+            <line x1="740" y1="585" x2="740" y2="615" stroke="#f5a638" stroke-width="4" />
+            <text x="445" y="644" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="26" fill="#f5a638">JENDELA MELINTAS ≈ 72 DETIK</text>
+          </svg>
+        </div>
+
+        <!-- Phase 2: Fixed Telescope Beam + Rotating Sky Dot -->
+        <div id="phase-transit">
+          <div class="hero-word curve-title">ROTASI BUMI MENYAPU LANGIT</div>
+          <div class="mono-tag curve-sub">BIDANG PANDANG BIG EAR TETAP • TITIK LANGIT MELINTAS</div>
+          <svg id="crt-svg-beam" viewBox="0 0 880 700" data-layout-ignore>
+            <!-- Sky drift line -->
+            <line x1="70" y1="185" x2="810" y2="185" stroke="#31526e" stroke-width="3" stroke-dasharray="10 8" />
+            <text x="440" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="24" fill="#8ccbf0">ARAH GERAK TITIK LANGIT (ROTASI BUMI) →</text>
+            <!-- Fixed Beam Cone from Big Ear ground dish -->
+            <polygon points="440,595 270,150 610,150" fill="rgba(94, 194, 242, 0.14)" stroke="#5ec2f2" stroke-width="4" stroke-dasharray="12 8" />
+            <text x="440" y="420" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="24" fill="#bfe6fc">BIDANG PANDANG</text>
+            <text x="440" y="452" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="24" fill="#bfe6fc">TELESKOP (DIAM)</text>
+            <!-- Ground Dish symbol -->
+            <path d="M 355 595 Q 440 635 525 595" fill="none" stroke="#f5a638" stroke-width="8" stroke-linecap="round" />
+            <text x="440" y="655" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="22" fill="#f5a638">BIG EAR (BUMI BERPUTAR)</text>
+            <!-- Moving celestial source point across fixed beam -->
+            <g id="sky-dot-group">
+              <circle cx="150" cy="185" r="34" fill="rgba(255, 107, 74, 0.25)" stroke="#ff6b4a" stroke-width="3" />
+              <circle cx="150" cy="185" r="14" fill="#ffdf7a" stroke="#ff6b4a" stroke-width="4" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="crt-footer-note mono-tag">
+          <div class="cf-box">
+            <div class="cf-k">JENDELA PANDANG</div>
+            <div class="cf-v">≈ 72 DETIK SAJA</div>
+          </div>
+          <div class="cf-box">
+            <div class="cf-k">CATATAN PENTING</div>
+            <div class="cf-v" style="color:#bde4fa;">SUMBER BELUM TENTU PADAM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pixel-Exact Torn-Paper Rip from S04 final frame (clean at t=0, white fiber rims appear at 0.02s & rip wide apart) -->
+      <div class="tear-half" id="tear-left" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-l" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="tear-half" id="tear-right" data-layout-ignore>
+        <svg class="tear-fiber-svg" id="edge-r" viewBox="0 0 1080 1920" data-layout-ignore>
+          <polyline points="551,0 518,230 572,461 508,710 562,941 518,1190 572,1440 508,1690 551,1920" fill="none" stroke="#efe6d2" stroke-width="26" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-5" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 10.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Torn-Paper Rip opens Look A CRT (clean at t=0, rips at 0.02 -> 0.46s)
+      cTl.set("#edge-l", { opacity: 1 }, 0.02);
+      cTl.set("#edge-r", { opacity: 1 }, 0.02);
+      cTl.to("#tear-left", { x: -660, rotation: -12, duration: 0.44, ease: "power2.inOut" }, 0.02);
+      cTl.to("#tear-right", { x: 660, rotation: 12, duration: 0.44, ease: "power2.inOut" }, 0.02);
+      cTl.set("#tear-left", { opacity: 0 }, 0.48);
+      cTl.set("#tear-right", { opacity: 0 }, 0.48);
+
+      // Animate bell curve stroke inside Phase 1 (0.45 -> 2.40s)
+      const curveEl = document.getElementById("wow-curve");
+      const cLen = curveEl.getTotalLength();
+      curveEl.style.strokeDasharray = cLen;
+      curveEl.style.strokeDashoffset = cLen;
+      cTl.to(curveEl, { strokeDashoffset: 0, duration: 1.85, ease: "power2.inOut" }, 0.45);
+
+      // Slide to Phase 2: Fixed Telescope Beam + Moving Sky Dot (t=4.55s)
+      cTl.to("#phase-curve", { x: -950, opacity: 0, duration: 0.50, ease: "power3.in" }, 4.55);
+      cTl.set("#phase-transit", { opacity: 1 }, 4.65);
+      cTl.fromTo("#phase-transit", { x: 950 }, { x: 0, duration: 0.50, ease: "power4.out" }, 4.65);
+
+      // Celestial dot sweeps steadily across fixed Big Ear beam (5.20 -> 9.45s)
+      cTl.fromTo("#sky-dot-group", { x: 0 }, { x: 580, duration: 4.15, ease: "none" }, 5.20);
+
+      // Speed-blur slide exit left into S06 (9.74 -> 10.00s)
+      cTl.to("#cam", { x: -560, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 9.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 5, "capz-5");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S02 — Lokasi: Peta Lembah & Laporan 1984</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Underneath torn landscape photo: 1984 Technical Report Sheet */
+    #report84-page {
+      position: absolute;
+      left: 68px;
+      top: 235px;
+      width: 944px;
+      height: 1180px;
+      background: #f5eedb;
+      border: 4px solid #2b2117;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.36);
+      padding: 38px 42px;
+      z-index: 6;
+    }
+    .rep-hdr {
+      border-bottom: 4px solid #2b2117;
+      padding-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .rep-title {
+      font-size: 62px;
+      color: #1c140d;
+      line-height: 0.96;
+    }
+    .rep-code {
+      font-size: 20px;
+      font-weight: 700;
+      color: #8c241b;
+    }
+    .rep-meta-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .rep-box {
+      padding: 20px 22px;
+      border: 2px solid #7c6a50;
+      background: #faf4e6;
+    }
+    .rep-box .k { font-size: 18px; color: #78231c; font-weight: 700; letter-spacing: 0.08em; }
+    .rep-box .v { margin-top: 6px; font-family: "Oswald", sans-serif; font-size: 42px; color: #1c140d; line-height: 1.04; }
+    .rep-map-inset {
+      margin-top: 24px;
+      height: 520px;
+      border: 3px solid #35281c;
+      background: #ebe2ce;
+      padding: 14px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .rep-map-inset .rep-map-bg {
+      height: 100%;
+      width: 390px;
+      background: url("../assets/hessdalen_map_1984.jpg") center/cover no-repeat;
+      border: 2px solid #6b5a42;
+      flex-shrink: 0;
+    }
+    .rep-notes {
+      flex: 1;
+      color: #2b2117;
+    }
+    .rep-notes .nt { font-family: "Oswald", sans-serif; font-size: 40px; line-height: 1.05; }
+    .rep-notes .nd { margin-top: 12px; font-size: 21px; line-height: 1.4; font-weight: 600; color: #4a3a29; }
+
+    /* Phase 1 Top Layer: Valley Map + Torn Landscape Photo covering Report Page */
+    #valley-map-stage {
+      position: absolute;
+      left: 68px;
+      top: 235px;
+      width: 944px;
+      height: 1180px;
+      background: #efe3cc;
+      border: 4px solid #35281c;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      z-index: 14;
+    }
+    .map-col-left {
+      position: absolute;
+      left: 26px;
+      top: 26px;
+      width: 540px;
+      height: 1020px;
+      border: 3px solid #2b2117;
+      background: #f9f3e5;
+      overflow: hidden;
+    }
+    .map-col-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .map-info-right {
+      position: absolute;
+      left: 592px;
+      right: 26px;
+      top: 32px;
+    }
+    .map-info-right .h { font-size: 62px; color: #1c140d; line-height: 0.96; }
+    .map-info-right .p { margin-top: 14px; font-size: 21px; font-weight: 700; color: #6b261d; }
+    .map-info-right .tag {
+      margin-top: 22px;
+      padding: 14px;
+      border: 2px solid #8a785c;
+      background: #f9f3e5;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2b2117;
+    }
+    #valley-svg {
+      position: absolute;
+      inset: 0;
+      width: 540px;
+      height: 1020px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Landscape Photo Tear Halves overlaid before opening Report Page */
+    .land-half {
+      position: absolute;
+      left: 68px;
+      top: 235px;
+      width: 944px;
+      height: 1180px;
+      background: url("../assets/hessdalen_valley_photo.jpg") center/cover no-repeat;
+      border: 4px solid #2b2117;
+      z-index: 20;
+      opacity: 0;
+    }
+    #land-l {
+      clip-path: polygon(0% 0%, 51% 0%, 48% 14%, 53% 28%, 47% 44%, 52% 60%, 48% 76%, 53% 90%, 50% 100%, 0% 100%);
+      transform-origin: 25% 50%;
+    }
+    #land-r {
+      clip-path: polygon(51% 0%, 100% 0%, 100% 100%, 50% 100%, 53% 90%, 48% 76%, 52% 60%, 47% 44%, 53% 28%, 48% 14%);
+      transform-origin: 75% 50%;
+    }
+    .land-fiber {
+      position: absolute;
+      inset: 0;
+      width: 944px;
+      height: 1180px;
+      pointer-events: none;
+    }
+
+    #map-hand-pencil {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 780px;
+      z-index: 26;
+      pointer-events: none;
+      filter: drop-shadow(8px 16px 22px rgba(0, 0, 0, 0.38));
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s02" data-start="9.0" data-duration="11.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="halftone" data-layout-ignore></div>
+
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP PETA &amp; LAPORAN 1984</div>
+        <div class="stamp-case-code">HOLTÅLEN, NORWEGIA</div>
+      </div>
+
+      <!-- Revealed underneath landscape photo rip: 1984 Technical Report Sheet -->
+      <div id="report84-page" data-layout-allow-overlap>
+        <div class="rep-hdr">
+          <div class="hero-word rep-title">LAPORAN TEKNIS 1984</div>
+          <div class="mono-tag rep-code">PROJECT HESSDALEN</div>
+        </div>
+        <div class="rep-meta-grid">
+          <div class="rep-box">
+            <div class="k mono-tag">PERIODE LAPANGAN</div>
+            <div class="v">21 JAN – 26 FEB 1984</div>
+          </div>
+          <div class="rep-box">
+            <div class="k mono-tag">INSTRUMEN AKTIF</div>
+            <div class="v">KAMERA + RADAR + SPEKTRUM</div>
+          </div>
+        </div>
+        <div class="rep-map-inset">
+          <div class="rep-map-bg" data-layout-ignore></div>
+          <div class="rep-notes">
+            <div class="nt">CATATAN SISTEMATIS DI LEMBAH 12 KM</div>
+            <div class="nd">Mulai 1984, pengamatan diam dan bergerak dicatat terpisah beserta kualitas detail (G) dan penjelasan (F).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1: Authentic Valley Topo Map + Pencil Tracing -->
+      <div id="valley-map-stage" data-layout-allow-overlap>
+        <div class="map-col-left">
+          <img src="../assets/hessdalen_map_1984.jpg" alt="Peta Lembah Hessdalen 1984" data-layout-ignore />
+          <svg id="valley-svg" viewBox="0 0 540 1020" data-layout-ignore>
+            <path id="valley-track" d="M 275 840 C 260 735, 288 630, 268 525 C 258 455, 282 400, 276 360" fill="none" stroke="#b52118" stroke-width="6" stroke-dasharray="12 8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="map-info-right">
+          <div class="hero-word h">LEMBAH HESSDALEN</div>
+          <div class="mono-tag p">PANJANG ≈ 12 KM • NORWEGIA TENGAH</div>
+          <div class="tag mono-tag">1981–1984:<br/>CAHAYA DIAM &amp; BERGERAK</div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Landscape Photo drops in and RIPS open to reveal Report 1984 -->
+      <div class="land-half" id="land-l" data-layout-ignore>
+        <svg class="land-fiber" viewBox="0 0 944 1180" data-layout-ignore>
+          <polyline points="481,0 453,165 500,330 444,519 491,708 453,897 500,1062 472,1180" fill="none" stroke="#f2ead6" stroke-width="22" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="land-half" id="land-r" data-layout-ignore>
+        <svg class="land-fiber" viewBox="0 0 944 1180" data-layout-ignore>
+          <polyline points="481,0 453,165 500,330 444,519 491,708 453,897 500,1062 472,1180" fill="none" stroke="#f2ead6" stroke-width="22" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <img id="map-hand-pencil" src="../assets/hand_pencil.png" alt="Pensil menelusuri peta lembah" data-layout-ignore />
+    </div>
+
+    <div class="caption-zone" id="capz-2" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 11.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Whip-slide arrival from S01 (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { x: 560, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Hand-Follow-Path tracing north-south axis of Hessdalen valley on 1984 map (0.35 -> 4.65s)
+      const pathEl = document.getElementById("valley-track");
+      const L = pathEl.getTotalLength();
+      pathEl.style.strokeDasharray = L;
+      pathEl.style.strokeDashoffset = L;
+
+      const mapLeft = 68 + 26 + 3;
+      const mapTop = 235 + 26 + 3;
+      const handW = 780;
+      const handH = 780 * 0.72;
+      const tipX = handW * 0.0128;
+      const tipY = handH * 0.5485;
+
+      function placePencil(p) {
+        const pt = pathEl.getPointAtLength(p * L);
+        gsap.set("#map-hand-pencil", {
+          x: mapLeft + pt.x - tipX + 6,
+          y: mapTop + pt.y - tipY + 4,
+          rotation: -14 + p * 8,
+          opacity: 1
+        });
+      }
+
+      const drawState = { p: 0 };
+      placePencil(0);
+      cTl.to(drawState, {
+        p: 1,
+        duration: 4.10,
+        ease: "power1.inOut",
+        onUpdate: () => {
+          placePencil(drawState.p);
+          pathEl.style.strokeDashoffset = L * (1 - drawState.p);
+        }
+      }, 0.45);
+      cTl.to("#map-hand-pencil", { x: 820, y: 1120, opacity: 0, duration: 0.42, ease: "power3.in" }, 4.65);
+
+      // Landscape photo tosses onto map (t=5.25s) and rips open at t=6.55s to reveal 1984 Report page!
+      cTl.set("#land-l", { opacity: 1 }, 5.25);
+      cTl.set("#land-r", { opacity: 1 }, 5.25);
+      cTl.fromTo(["#land-l", "#land-r"], { y: 380, scale: 1.12 }, { y: 0, scale: 1.0, duration: 0.48, ease: "power4.out" }, 5.25);
+      cTl.set("#valley-map-stage", { opacity: 0 }, 5.75);
+
+      cTl.to("#land-l", { x: -640, rotation: -11, opacity: 0, duration: 0.55, ease: "power2.inOut" }, 6.55);
+      cTl.to("#land-r", { x: 640, rotation: 11, opacity: 0, duration: 0.55, ease: "power2.inOut" }, 6.55);
+
+      // Speed-blur zoom exit into S03 (10.74 -> 11.00s)
+      cTl.to("#cam", { scale: 1.20, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 10.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 2, "capz-2");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

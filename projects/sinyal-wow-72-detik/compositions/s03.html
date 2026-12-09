@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S03 — Kenapa Namanya Wow!</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    #ehman-desk-card {
+      position: absolute;
+      left: 64px;
+      top: 295px;
+      width: 952px;
+      height: 1080px;
+      background: #f5eedb;
+      border: 4px solid #35281c;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.36);
+      padding: 36px;
+      z-index: 8;
+    }
+    .tape-tl {
+      position: absolute;
+      left: 28px;
+      top: -22px;
+      width: 170px;
+      height: 54px;
+      background: url("../assets/tape_strip.png") center/contain no-repeat;
+      transform: rotate(-14deg);
+      z-index: 18;
+    }
+    .tape-tr {
+      position: absolute;
+      right: 28px;
+      top: -22px;
+      width: 170px;
+      height: 54px;
+      background: url("../assets/tape_strip.png") center/contain no-repeat;
+      transform: rotate(12deg);
+      z-index: 18;
+    }
+    .ehman-title {
+      font-size: 56px;
+      color: #1c140d;
+      margin-bottom: 14px;
+    }
+    .ehman-sub {
+      font-size: 21px;
+      color: #6b533b;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .scan-box {
+      position: relative;
+      width: 880px;
+      height: 500px;
+      border: 3px solid #4a3a29;
+      background: #faf6ea;
+      overflow: hidden;
+    }
+    .scan-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Editorial pointer guide SVG placed cleanly OUTSIDE 6EQUJ5 & Wow! — never overwrites handwritten notes */
+    #guide-svg {
+      position: absolute;
+      inset: 0;
+      width: 880px;
+      height: 500px;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    #callout-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .note-box {
+      flex: 1;
+      padding: 18px 20px;
+      border: 2px solid #8a785c;
+      background: rgba(235, 224, 198, 0.85);
+      color: #1c140d;
+    }
+    .note-box .k { font-size: 18px; color: #78231c; font-weight: 700; letter-spacing: 0.08em; }
+    .note-box .v { margin-top: 6px; font-family: "Oswald", sans-serif; font-size: 38px; line-height: 1.05; }
+
+    /* Hand-Follow-Path photographic hand + pen */
+    #hand-pen {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 560px;
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(8px 16px 22px rgba(0, 0, 0, 0.38));
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s03" data-start="17.0" data-duration="9.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/parchment_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam">
+      <div class="halftone" data-layout-ignore></div>
+
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP BIG EAR</div>
+        <div class="stamp-case-code">CATATAN JERRY EHMAN</div>
+      </div>
+
+      <div id="ehman-desk-card" data-layout-allow-overlap>
+        <div class="tape-tl" data-layout-ignore></div>
+        <div class="tape-tr" data-layout-ignore></div>
+
+        <div class="hero-word ehman-title">KENAPA NAMANYA "WOW!"?</div>
+        <div class="mono-tag ehman-sub">TULISAN TANGAN ASLI JERRY EHMAN • AGUSTUS 1977</div>
+
+        <div class="scan-box">
+          <!-- Untouched authentic printout scan; red ink circle + handwritten Wow! never obscured -->
+          <img src="../assets/wow_scan_closeup.jpg" alt="6EQUJ5 dan tulisan Wow!" data-layout-ignore />
+          <svg id="guide-svg" viewBox="0 0 880 500" data-layout-ignore>
+            <!-- Editorial bracket/pointer track strictly around the exterior of 6EQUJ5 & below Wow! -->
+            <path id="guide-track" d="M 465 110 C 490 210, 490 315, 450 355 C 380 390, 225 385, 165 360" fill="none" stroke="rgba(168, 32, 24, 0.55)" stroke-width="4" stroke-dasharray="10 8" />
+          </svg>
+        </div>
+
+        <div id="callout-footer">
+          <div class="note-box">
+            <div class="k mono-tag">KOLOM TERLINGKARI</div>
+            <div class="v">6EQUJ5 (ASLI)</div>
+          </div>
+          <div class="note-box">
+            <div class="k mono-tag">REAKSI DI PINGGIR</div>
+            <div class="v">TULISAN "Wow!"</div>
+          </div>
+        </div>
+      </div>
+
+      <img id="hand-pen" src="../assets/hand_red_pen.png" alt="Tangan menunjuk catatan asli" data-layout-ignore />
+    </div>
+
+    <div class="caption-zone" id="capz-3" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 9.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Arrival from S02 zoom-dive (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { scale: 1.24, filter: "blur(12px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Hand-Follow-Path calibrated to nib tip [0.0128, 0.5485] tracing cleanly outside 6EQUJ5 -> Wow!
+      const pathEl = document.getElementById("guide-track");
+      const L = pathEl.getTotalLength();
+      pathEl.style.strokeDasharray = L;
+      pathEl.style.strokeDashoffset = L;
+
+      const scanLeft = 64 + 36 + 3;
+      const scanTop = 295 + 148;
+      const handW = 560;
+      const handH = 560 * 0.72; // aspect ratio matching hand_red_pen
+      const tipX = handW * 0.0128;
+      const tipY = handH * 0.5485;
+
+      function placeHand(p) {
+        const pt = pathEl.getPointAtLength(p * L);
+        gsap.set("#hand-pen", {
+          x: scanLeft + pt.x - tipX + 8,
+          y: scanTop + pt.y - tipY + 4,
+          rotation: -8 + p * 12,
+          opacity: 1
+        });
+      }
+
+      const drawState = { p: 0 };
+      placeHand(0);
+      cTl.fromTo("#hand-pen", { x: 820, y: 1120 }, { duration: 0.50, ease: "power3.out" }, 0.35);
+      cTl.to(drawState, {
+        p: 1,
+        duration: 4.30,
+        ease: "power1.inOut",
+        onUpdate: () => {
+          placeHand(drawState.p);
+          pathEl.style.strokeDashoffset = L * (1 - drawState.p);
+        }
+      }, 0.90);
+
+      // Move hand off-stage by t=5.65s so >= 3.0 full seconds hold intact circle & "Wow!" unobscured!
+      cTl.to("#hand-pen", { x: 840, y: 1180, opacity: 0, duration: 0.45, ease: "power3.in" }, 5.25);
+
+      // Hold intact from 5.70s -> 8.74s (3.04s clear view of red circle & handwritten Wow!)
+      cTl.to("#cam", { scale: 1.18, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 8.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 12);
+      window.CollageHelpers.mountCaptions(tl, 3, "capz-3");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

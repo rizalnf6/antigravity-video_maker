@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S07 — Interaksi: Jarak / Gerak / Warna</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Return cleanly to First Archive Photo (18 Feb 1984) */
+    #return-photo-card {
+      position: absolute;
+      left: 72px;
+      top: 225px;
+      width: 936px;
+      height: 580px;
+      background: #f5eedb;
+      border: 4px solid #d5cab2;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72);
+      padding: 22px;
+      z-index: 10;
+    }
+    .ret-img-wrap {
+      width: 100%;
+      height: 455px;
+      border: 2px solid #2b2117;
+      background: #14171a;
+      overflow: hidden;
+    }
+    .ret-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ret-meta {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2b2117;
+    }
+
+    /* Interactive Question + JARAK / GERAK / WARNA Chips (clears right rail & bottom caption zone!) */
+    #choice-panel {
+      position: absolute;
+      left: 72px;
+      right: 112px;
+      top: 845px;
+      padding: 32px 36px;
+      background: rgba(14, 18, 24, 0.94);
+      border: 4px solid #f4dc9e;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.74);
+      z-index: 16;
+    }
+    .q-k { font-size: 19px; font-weight: 700; color: #bde4fa; letter-spacing: 0.12em; }
+    .q-h { margin-top: 10px; font-size: 68px; line-height: 0.98; color: #f4dc9e; }
+    .tri-row {
+      margin-top: 26px;
+      display: flex;
+      gap: 16px;
+    }
+    .tri-chip {
+      flex: 1;
+      padding: 20px 12px;
+      text-align: center;
+      background: #17212e;
+      border: 3px solid #46aee8;
+      font-family: "Oswald", sans-serif;
+      font-size: 50px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      opacity: 0;
+    }
+    .q-foot {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 2px solid rgba(244, 220, 158, 0.28);
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 700;
+      color: #c2ccd8;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s07" data-start="64.0" data-duration="8.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">KEMBALI KE FOTO PERTAMA</div>
+        <div class="stamp-case-code">18 FEB 1984</div>
+      </div>
+
+      <div id="return-photo-card" data-layout-allow-overlap>
+        <div class="ret-img-wrap">
+          <img src="../assets/h_photo_1984_a15.jpg" alt="Foto Pertama 18 Feb 1984" data-layout-ignore />
+        </div>
+        <div class="ret-meta mono-tag">
+          <span>18 FEB 1984 • 20:18</span>
+          <span>ROAR WISTER (RW1/15)</span>
+        </div>
+      </div>
+
+      <div id="choice-panel" data-layout-allow-overlap>
+        <div class="mono-tag q-k">JIKA KAMU JAGA POS MALAM ITU:</div>
+        <div class="hero-word q-h">KAMU BAKAL UKUR APA DULU?</div>
+        <div class="tri-row">
+          <div class="tri-chip" id="ch-jarak">JARAK</div>
+          <div class="tri-chip" id="ch-gerak">GERAK</div>
+          <div class="tri-chip" id="ch-warna">WARNA</div>
+        </div>
+        <div class="mono-tag q-foot">
+          <span>ARSIP: PROJECT HESSDALEN (1984 / AMS 2003)</span>
+          <span>53 LAPORAN KATEGORI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-7" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 8.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Arrival from S06 zoom exit (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { scale: 1.18, filter: "blur(12px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Pop JARAK / GERAK / WARNA synced with VO (~2.7s - 4.3s), leaving >=3.14s undisturbed hold (4.86 -> 8.00s)!
+      cTl.set("#ch-jarak", { opacity: 1 }, 2.65);
+      cTl.fromTo("#ch-jarak", { scale: 1.25 }, { scale: 1.0, duration: 0.24, ease: "back.out(1.7)" }, 2.65);
+
+      cTl.set("#ch-gerak", { opacity: 1 }, 3.25);
+      cTl.fromTo("#ch-gerak", { scale: 1.25 }, { scale: 1.0, duration: 0.24, ease: "back.out(1.7)" }, 3.25);
+
+      cTl.set("#ch-warna", { opacity: 1 }, 3.85);
+      cTl.fromTo("#ch-warna", { scale: 1.25 }, { scale: 1.0, duration: 0.24, ease: "back.out(1.7)" }, 3.85);
+
+      // Hold 4.86 -> 8.00s completely clean & steady ("tahan pertanyaan tiga detik")!
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 7, "capz-7");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>

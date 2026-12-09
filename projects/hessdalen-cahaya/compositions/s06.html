@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>S06 — Bukti Tambahan: Tabel 1984 vs Stasiun Otomatis</title>
+  <link rel="stylesheet" href="../assets/shared.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/captions_data.js"></script>
+  <script src="../assets/shared.js"></script>
+  <style>
+    /* Top-left reference panel: 1984 Table (Year stamped explicitly!) */
+    #era-1984-card {
+      position: absolute;
+      left: 68px;
+      top: 220px;
+      width: 440px;
+      height: 410px;
+      background: #efe3cc;
+      border: 4px solid #8c241b;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72);
+      padding: 24px;
+      color: #1c140d;
+      z-index: 10;
+    }
+    .yr-chip-84 {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #8c241b;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .e84-h { margin-top: 16px; font-family: "Oswald", sans-serif; font-size: 52px; line-height: 0.98; }
+    .e84-d { margin-top: 14px; font-size: 19px; font-weight: 700; color: #4a3a29; line-height: 1.35; }
+
+    /* Right panel: Blue Box Automatic Measurement Station (1998-2025) */
+    #era-ams-station {
+      position: absolute;
+      left: 536px;
+      right: 68px;
+      top: 220px;
+      height: 410px;
+      background: #101924;
+      border: 4px solid #3595cc;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72);
+      padding: 18px;
+      z-index: 12;
+      opacity: 0;
+    }
+    #era-ams-station img {
+      width: 100%;
+      height: 268px;
+      object-fit: cover;
+      border: 2px solid #4d6b88;
+    }
+    .yr-badge-ams {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #bde4fa;
+    }
+
+    /* Bottom row: Dated 2003 AMS Alarm Snapshots (2 cameras side-by-side) */
+    .ams-snaps-row {
+      position: absolute;
+      left: 68px;
+      right: 68px;
+      top: 665px;
+      height: 540px;
+      display: flex;
+      gap: 24px;
+      z-index: 14;
+    }
+    .ams-card {
+      flex: 1;
+      background: #141920;
+      border: 3px solid #c9a24b;
+      padding: 18px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.74);
+      opacity: 0;
+    }
+    .ams-card img {
+      width: 100%;
+      height: 388px;
+      object-fit: cover;
+      border: 2px solid #3f4b5a;
+    }
+    .ams-cap {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 700;
+      color: #f4dc9e;
+    }
+
+    #compare-rule-bar {
+      position: absolute;
+      left: 68px;
+      right: 68px;
+      top: 1240px;
+      padding: 22px 30px;
+      background: #10161e;
+      border: 4px solid #3595cc;
+      color: #eaf5fc;
+      text-align: center;
+      z-index: 16;
+      opacity: 0;
+    }
+    #compare-rule-bar .t { font-family: "Oswald", sans-serif; font-size: 46px; letter-spacing: 0.03em; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="s06" data-start="54.0" data-duration="10.0" data-width="1080" data-height="1920" data-fps="30">
+    <img class="bg-cover" src="../assets/crt_desk_bg.jpg" alt="" data-layout-ignore />
+    <div id="cam" class="look-a">
+      <div class="stamp-bar" data-layout-allow-overlap>
+        <div class="doc-stamp stamp-arsip">ARSIP LINTAS ERA</div>
+        <div class="stamp-case-code">1984 → STASIUN OTOMATIS</div>
+      </div>
+
+      <!-- 1984 Table Reference -->
+      <div id="era-1984-card" data-layout-allow-overlap>
+        <span class="mono-tag yr-chip-84">TAHUN 1984</span>
+        <div class="e84-h">TABEL LAPORAN MANUAL</div>
+        <div class="e84-d mono-tag">188 LAPORAN LAPANGAN (53 KATEGORI PROYEK). DATA DIKUMPULKAN SECARA MANUAL.</div>
+      </div>
+
+      <!-- 1998–2025 AMS Blue Box Observatory -->
+      <div id="era-ams-station" data-layout-allow-overlap>
+        <img src="../assets/ams_bluebox_2025.jpg" alt="Stasiun Otomatis Blue Box" data-layout-ignore />
+        <div class="yr-badge-ams mono-tag">
+          <span>BLUE BOX (AMS)</span>
+          <span style="color:#f4dc9e;">1998–2025</span>
+        </div>
+      </div>
+
+      <!-- 2003 AMS Alarm Snapshots (Year stamped on EVERY image!) -->
+      <div class="ams-snaps-row" data-layout-allow-overlap>
+        <div class="ams-card" id="ams-c1">
+          <img src="../assets/ams_cam_2003.jpg" alt="AMS Cam 1 - 28 Jan 2003" data-layout-ignore />
+          <div class="ams-cap mono-tag">
+            <span>28 JAN 2003 • 19:14</span>
+            <span>KAMERA AMS #1</span>
+          </div>
+        </div>
+        <div class="ams-card" id="ams-c2">
+          <img src="../assets/ams_cam2_2003.jpg" alt="AMS Cam 2 - 28 Jan 2003" data-layout-ignore />
+          <div class="ams-cap mono-tag">
+            <span>28 JAN 2003 • 19:14</span>
+            <span>KAMERA AMS #2</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="compare-rule-bar" data-layout-allow-overlap>
+        <div class="t">PASTIKAN TAHUN &amp; ALATNYA SETARA SEBELUM DIBANDINGKAN</div>
+      </div>
+    </div>
+
+    <div class="caption-zone look-a" id="capz-6" data-layout-allow-overlap>
+      <div class="caption-text" id="caption-el"></div>
+    </div>
+
+    <script>
+      const DUR = 10.0;
+      const tl = gsap.timeline({ paused: true });
+      const cTl = gsap.timeline({ paused: true });
+
+      // Arrival from S05 whip-slide (0.00 -> 0.26s)
+      cTl.fromTo("#cam", { x: 560, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0);
+
+      // Cut/Pop Blue Box station card in beside 1984 Table earlier (t=0.80s)
+      cTl.set("#era-ams-station", { opacity: 1 }, 0.80);
+      cTl.fromTo("#era-ams-station", { x: 320, scale: 1.08 }, { x: 0, scale: 1.0, duration: 0.40, ease: "power4.out" }, 0.80);
+
+      // Shutter-Pop AMS Snapshot Cam 1 (t=2.80s) & Cam 2 (t=5.20s)
+      cTl.set("#ams-c1", { opacity: 1 }, 2.80);
+      cTl.fromTo("#ams-c1", { scale: 1.18, y: 120 }, { scale: 1.0, y: 0, duration: 0.35, ease: "power4.out" }, 2.80);
+      cTl.set("#ams-c2", { opacity: 1 }, 5.20);
+      cTl.fromTo("#ams-c2", { scale: 1.18, y: 120 }, { scale: 1.0, y: 0, duration: 0.35, ease: "power4.out" }, 5.20);
+
+      // Rule callout bar slides in cleanly (t=5.65s)
+      cTl.set("#compare-rule-bar", { opacity: 1 }, 5.65);
+      cTl.fromTo("#compare-rule-bar", { y: 90 }, { y: 0, duration: 0.36, ease: "power3.out" }, 5.65);
+
+      // Speed-blur zoom exit into S07 (9.74 -> 10.00s)
+      cTl.to("#cam", { scale: 1.18, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 9.74);
+
+      window.CollageHelpers.bindSteppedCollage(tl, cTl, DUR, 10);
+      window.CollageHelpers.mountCaptions(tl, 6, "capz-6");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06"] = tl;
+      tl.seek(0);
+    </script>
+  </div>
+</body>
+</html>
