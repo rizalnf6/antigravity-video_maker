@@ -1,0 +1,274 @@
+{
+  "kitVersion": 1,
+  "title": "RAFA EP. 01 · CUTI DI KALENDER, JAGA DI GRUP",
+  "lang": "en",
+  "video": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\rafa_ep01_cuti.mp4",
+  "cover": {
+    "shotId": "s1d_hook_laptop",
+    "tSec": 8.45,
+    "reasonEn": "set in publish.cover",
+    "reasonZh": "由 publish.cover 指定",
+    "native": false,
+    "title": "CUTI, TAPI DISURUH *STANDBY*",
+    "titlePosition": "top",
+    "width": 1080,
+    "height": 1920,
+    "explicit": true
+  },
+  "delivery": {
+    "status": "WARN",
+    "checks": [
+      {
+        "id": "format",
+        "gate": "Format / 画面格式",
+        "status": "PASS",
+        "reasonEn": "h264 yuv420p, 1080x1920 at 24 fps.",
+        "reasonZh": "h264 yuv420p，1080x1920，24 帧。",
+        "at": []
+      },
+      {
+        "id": "colour",
+        "gate": "Colour / 色彩标记",
+        "status": "PASS",
+        "reasonEn": "Tagged BT.709, limited range.",
+        "reasonZh": "已标记 BT.709（有限范围）。",
+        "at": []
+      },
+      {
+        "id": "faststart",
+        "gate": "Fast Start / 快速起播",
+        "status": "PASS",
+        "reasonEn": "The index is at the front of the file: it plays while it loads.",
+        "reasonZh": "索引在文件开头，边下边播。",
+        "at": []
+      },
+      {
+        "id": "audio",
+        "gate": "Audio Format / 音频格式",
+        "status": "PASS",
+        "reasonEn": "aac, 2 channels, 48000 Hz.",
+        "reasonZh": "aac，2 声道，48000 Hz。",
+        "at": []
+      },
+      {
+        "id": "loudness",
+        "gate": "Loudness / 响度",
+        "status": "PASS",
+        "reasonEn": "-14.2 LUFS integrated, true peak -2.0 dBFS.",
+        "reasonZh": "响度 -14.2 LUFS，真峰值 -2.0 dBFS。",
+        "at": []
+      },
+      {
+        "id": "silence",
+        "gate": "Silence / 静音段",
+        "status": "WARN",
+        "reasonEn": "Silent at 77.8s-80.1s. Put room sound or music under these moments (a pause before a punchline still needs air).",
+        "reasonZh": "静音段：77.8s-80.1s。请在这些位置垫环境声或音乐（包袱前的停顿也要有底噪）。",
+        "at": [
+          77.77
+        ]
+      },
+      {
+        "id": "black",
+        "gate": "Black Frames / 黑帧",
+        "status": "PASS",
+        "reasonEn": "No unplanned black frames.",
+        "reasonZh": "没有计划外的黑帧。",
+        "at": []
+      },
+      {
+        "id": "frozen",
+        "gate": "Frozen Picture / 画面静止",
+        "status": "PASS",
+        "reasonEn": "The picture keeps moving.",
+        "reasonZh": "画面一直在动。",
+        "at": []
+      },
+      {
+        "id": "exposure",
+        "gate": "Brightness / 明暗",
+        "status": "PASS",
+        "reasonEn": "Mean brightness 0.58, saturation 0.28.",
+        "reasonZh": "平均亮度 0.58，饱和度 0.28。",
+        "at": []
+      },
+      {
+        "id": "opening",
+        "gate": "Opening 1.5 s / 开场 1.5 秒",
+        "status": "PASS",
+        "reasonEn": "The opening is bright and moving.",
+        "reasonZh": "开场明亮、画面在动。",
+        "at": []
+      }
+    ],
+    "metrics": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "durationSec": 80.08,
+      "sizeMB": 20.94,
+      "bitrateKbps": 2193,
+      "loudnessLufs": -14.2,
+      "loudnessRange": 3.9,
+      "truePeakDb": -2,
+      "silentSec": 2.33,
+      "brightness": 0.582,
+      "saturation": 0.283,
+      "openingBrightness": 0.526
+    }
+  },
+  "shareability": {
+    "status": "PASS",
+    "checks": [
+      {
+        "gate": "Opening Frame / 开场画面",
+        "status": "PASS",
+        "reasonEn": "A character is on screen in the opening shot.",
+        "reasonZh": "开场镜头里就有角色。",
+        "shots": []
+      },
+      {
+        "gate": "Hook Text / 钩子文字",
+        "status": "PASS",
+        "reasonEn": "Hook text is set.",
+        "reasonZh": "已设置钩子文字。",
+        "shots": []
+      },
+      {
+        "gate": "Captions / 字幕",
+        "status": "PASS",
+        "reasonEn": "Captions are on.",
+        "reasonZh": "字幕已开启。",
+        "shots": []
+      },
+      {
+        "gate": "Sound / 声音",
+        "status": "PASS",
+        "reasonEn": "The cut is never silent (score, effects or voice).",
+        "reasonZh": "全程有声音（配乐、音效或语音）。",
+        "shots": []
+      },
+      {
+        "gate": "Pacing / 换画面频率",
+        "status": "PASS",
+        "reasonEn": "Median shot length 2.6s.",
+        "reasonZh": "镜头时长中位数 2.6 秒。",
+        "shots": []
+      },
+      {
+        "gate": "Places / 场景集中度",
+        "status": "PASS",
+        "reasonEn": "10 place(s); 67% of cuts stay in the same place.",
+        "reasonZh": "10 个场景，67% 的剪辑留在同一场景。",
+        "shots": []
+      },
+      {
+        "gate": "Shot Mix / 景别配比",
+        "status": "PASS",
+        "reasonEn": "11% close-ups, 21% of shots with two or more characters.",
+        "reasonZh": "特写占 11%，21% 的镜头有两个及以上角色同框。",
+        "shots": []
+      },
+      {
+        "gate": "Cast / 角色数量",
+        "status": "PASS",
+        "reasonEn": "3 cast member(s).",
+        "reasonZh": "3 个角色。",
+        "shots": []
+      },
+      {
+        "gate": "Ending / 结尾互动",
+        "status": "PASS",
+        "reasonEn": "The ending gives viewers something to answer or wait for.",
+        "reasonZh": "结尾给了观众可以回答或期待的东西。",
+        "shots": []
+      }
+    ],
+    "metrics": {
+      "shots": 28,
+      "totalSec": 80.1,
+      "medianShotSec": 2.6,
+      "places": 10,
+      "samePlaceCutShare": 0.667,
+      "closeUpShare": 0.107,
+      "togetherShare": 0.214,
+      "cast": 3
+    }
+  },
+  "copy": {
+    "lang": "en",
+    "titles": [
+      "CUTI, TAPI DISURUH STANDBY",
+      "RAFA EP. 01 · CUTI DI KALENDER, JAGA DI GRUP"
+    ],
+    "description": "Rafa sudah menyiapkan serah terima sebelum cuti. Begitu laporan bermasalah, timnya baru sadar siapa yang sebenarnya harus mengambil keputusan.",
+    "hashtags": [
+      "#RafaEp01",
+      "#KomediKantor",
+      "#AnakIT",
+      "#RobloxAnimasi",
+      "#CutiKerja",
+      "#roblox",
+      "#funny",
+      "#robloxmemes"
+    ],
+    "commentPrompt": "Di kantor lo, kalau laptop masih wajib dibawa, itu cuti atau standby?",
+    "pinnedComment": "Di kantor lo, kalau laptop masih wajib dibawa, itu cuti atau standby?",
+    "platforms": [
+      {
+        "id": "tiktok",
+        "label": "TikTok",
+        "title": "CUTI, TAPI DISURUH STANDBY",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "Set cover.jpg as the cover; the profile grid crops it to the centre."
+      },
+      {
+        "id": "shorts",
+        "label": "YouTube Shorts",
+        "title": "CUTI, TAPI DISURUH STANDBY",
+        "titleMax": 100,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "The title is the only text most viewers see: put the hook in it."
+      },
+      {
+        "id": "reels",
+        "label": "Instagram Reels",
+        "title": "CUTI, TAPI DISURUH STANDBY",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "Set cover.jpg as the cover; the profile grid crops it to the centre."
+      }
+    ],
+    "other": {
+      "lang": "zh",
+      "titles": [
+        "CUTI, TAPI DISURUH STANDBY",
+        "RAFA EP. 01 · CUTI DI KALENDER, JAGA DI GRUP"
+      ],
+      "hashtags": [
+        "#RafaEp01",
+        "#KomediKantor",
+        "#AnakIT",
+        "#RobloxAnimasi",
+        "#CutiKerja",
+        "#roblox",
+        "#搞笑",
+        "#沙雕动画"
+      ]
+    }
+  },
+  "files": {
+    "cover": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\cover.jpg",
+    "cover3x4": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\cover_3x4.jpg",
+    "coverClean": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\cover_clean.jpg",
+    "openingStrip": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\opening_strip.jpg",
+    "contactSheet": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\contact_sheet.jpg",
+    "markdown": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\publish.md",
+    "json": "E:\\agentic_video\\projects\\rafa-ep01-cuti\\out\\publish\\publish.json"
+  },
+  "status": "WARN"
+}

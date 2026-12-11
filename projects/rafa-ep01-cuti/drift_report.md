@@ -1,0 +1,49 @@
+# Package Drift Audit: `PASS`
+
+- **Geometry Gates (1–8)**: `PASS`
+- **Acting & Readability Gates (9–10)**: `PASS`
+- **Cinematic Grammar Gate (11)**: `PASS`
+- **Shareability Gate (12, advisory)**: `PASS`
+- **Story Arc Gate (13, advisory)**: `INFO`
+  - INFO Opening question / 开头的问题: No question and no look ahead in the first three seconds. Open on a question, a threat, a goal or a moment from later. If the hook text is a statement, check that it leaves something the viewer wants to find out.
+  - INFO Opening motion / 开头动不动: In the first second nobody covers more than 0 body heights or swings a joint more than 3°, and the camera holds or drifts: on a feed it looks like a still picture. Open in the middle of the film's own action, at its peak (a fall, a grab, an arrival, a crowd), not on the moment before it.
+  - INFO First trouble / 麻烦来得早不早: Nothing goes wrong until 24.6s (31%). Until then the viewer is watching a situation, not a story. Bring the first problem inside the first 14 seconds, or open on it.
+  - INFO Attention gaps / 注意力空档: 1 stretch with nothing new at all, the longest 9.7s (0s–9.7s). Give the viewer something new there: a turn, an arrival, a detail that changes the meaning, or cut the stretch.
+  - INFO Room around turns / 转折后的反应: The story cuts away before anyone reacts: s4a_damar_voicenote, s5c_damar_send. A turn lands on the face that takes it in: hold for a reaction before moving on.
+  - INFO Hero's fortune / 主角的起落: Rafa never goes from winning to losing or back (things only go badly). Let them get what they want and lose it, or lose and then find a way.
+  - INFO Rise and fall / 张力起伏: Tension stays between 0.4 and 0.47: the film plays at one level. Put a quiet beat before the strongest moments and let scenes end higher than they start.
+  - INFO Sag / 塌下去的一段: Tension stays low for 12.8s (9.3s–22s). Shorten it, or put a small problem inside it.
+  - INFO Scene endings / 每场戏的结尾: Scene 1, 3 ends with nothing open: no turn, no question, nobody arriving in its last 6 seconds. A scene change is where viewers leave. End the scene on the thing that makes the next one necessary.
+- Shots: `28` (Unique actions: `28`)
+- Duplicate shots: `0`
+- Constraint violations: `0`
+- Avatar 64x64 thumbnail contrast: `damar_avatar.png` (stdDev=72.54), `niko_avatar.png` (stdDev=81.3), `rafa_avatar.png` (stdDev=90.63)
+
+- Shot s1a_hook_card: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s1b_hook_notif: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s1c_hook_syarat: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s1d_hook_laptop: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s2a_handover_slide: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s2b_handover_question_a: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s2b_handover_question_b: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s2c_damar_promise: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s3a_home_coffee: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s3b_niko_compare: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s3c_niko_hold: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s4a_damar_alerts: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s4a_damar_voicenote: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s4b_rafa_checks_phone: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s4c_rafa_option_a: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s4c_rafa_option_b: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s5a_damar_concern: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s5b_niko_label: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s5b_niko_followup: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s5c_damar_send: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s6a_home_replies: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s6b_group_update: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s6c_rafa_coffee_peace: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s7a_back_question: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s7b_rafa_points_note: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s7c_laptop_shut_pause: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s8a_walk_out: **PASS** (Geometry: `PASS`, Acting: `PASS`)
+- Shot s8b_end_card: **PASS** (Geometry: `PASS`, Acting: `PASS`)

@@ -16,6 +16,7 @@ All skills are installed locally at project scope in `.agents/skills/`:
    - `documentary-collage-motion` (`.agents/plugins/documentary-collage-motion/`) — Studio-grade 9:16 mixed-media documentary collage engine (HyperFrames + GSAP Speed-Graph physical entrances, Speed-Blur Seam Law, 35mm `archive.org` rotoscoping via `roto_studio.py`, `tactile_studio.py`, `synth_foley.py`, Blender PBR props, Look A 10fps CRT / Look B 12fps Parchment grading, and 3-Gate visual QA via `collage-qa-reviewer`).
    - `threejs-*` (13 skills) — Three.js r186 & WebGPU/TSL (`threejs-fundamentals`, `threejs-animation`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-textures`, `threejs-loaders`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`, `threejs-performance`, `threejs-react-three-fiber`, `threejs-asset-pipeline`).
    - `still-to-film` — WebGL2 depth-parallax camera (`HyperFrames`), depth plates, water/energy masks, finishing & QA.
+   - `roblox-style-video` — Zero-dependency local 3D engine & director for R6/R15 blocky Roblox-style character shorts (9:16 MP4/GIF, turnaround sheets, storyboards, anti-drift lint `drift_check.mjs`, `.luau` Roblox Studio export, optional Blender/I2V prompts, and native mixing for `dialogue[].audio` VO files).
 4. **Verification & Rendering**
    - `webapp-testing` — Playwright automation (`scripts/with_server.py`) for DOM checks, console logs, and screenshots.
    - `bang-motion/scripts/snap.mjs` & `export-frames.mjs` — Frame-accurate timeline snapshots and 60fps PNG sequence -> MP4 export.
@@ -35,6 +36,7 @@ When the user provides a reference video or asks to build a new video project:
      - **9:16 Documentary Mixed-Media Collage**: follow `documentary-collage-motion` (HyperFrames `compositions/*.html`, `roto_studio.py`, `tactile_studio.py`, `style_grade.py`, `audit_motion.py`, and 3-Gate QA with `collage-qa-reviewer`).
      - **3D Scenes / Shaders / Product Renders**: follow `threejs-*` r186 APIs (WebGLRenderer or WebGPURenderer + TSL) and integrate with timeline-driven `seek(t)`.
      - **Still-to-Film / Depth Parallax**: follow `still-to-film` (`prep_plate.py`, `HyperFrames`, `finish.py`, `flash_check.py`).
+     - **Roblox-Style Blocky 3D Character Videos**: follow `roblox-style-video` (`.agents/skills/roblox-style-video/scripts/` — `director.mjs` for 60–120s screenplays, `avatar_spec.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs` with `.venv\Scripts` on `PATH` for `ffmpeg`, and optional `export_roblox_studio.mjs`). For Indonesian/custom voiceovers, generate per-line audio via ElevenLabs (`lib/elevenlabs_tts.py` / `lib/elevenlabs.js`, default Nara `kpuGiOkiaFKT5KG9iFbD`) and wire each clip into `dialogue[].audio` (automatically mixed with 10 dB ducking and lip-sync decal swaps).
 4. **Verify & Export**
    - Never judge motion from code alone. Capture key timestamp snapshots (`snap.mjs` or Playwright via `webapp-testing`) and inspect them visually.
    - Export to MP4 (`export-frames.mjs` + `ffmpeg`) only when requested or for final delivery.

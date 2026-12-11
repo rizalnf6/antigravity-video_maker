@@ -64,6 +64,14 @@
       "source": "elevenlabs/skills",
       "sourceType": "github"
     },
+    "roblox-style-video": {
+      "commit": "1b39b291748133b80ed21f2fa67ad5b58ddb0456",
+      "computedHash": "e5230e97eb2dca120144b143d53164e652a7e76099cd20d225692bf8b14e96e1",
+      "installMode": "copy",
+      "skillPath": "skills/roblox-style-video/SKILL.md",
+      "source": "yuzhang-zhong/roblox-style-video",
+      "sourceType": "github"
+    },
     "setup-api-key": {
       "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
       "computedHash": "a2ba053366a4c07c6f845c3673f6d2aea97a8a9a45f91806c80405f8bf429af8",

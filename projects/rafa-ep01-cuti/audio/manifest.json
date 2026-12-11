@@ -1,0 +1,119 @@
+{
+  "s1_rafa_vo": {
+    "scene": "S1",
+    "speaker": "rafa",
+    "mode": "vo",
+    "phone_fx": false,
+    "duration": 9.12,
+    "file": "audio/s1_rafa_vo.wav",
+    "text": "Gue masuk IT tahun 2018. Tahun 2026, cuti gue masih pakai syarat: jangan jauh-jauh dari laptop."
+  },
+  "s2_rafa_dlg": {
+    "scene": "S2",
+    "speaker": "rafa",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 7.378,
+    "file": "audio/s2_rafa_dlg.wav",
+    "text": "Panduan udah gue kirim. Niko bisa cek laporan. Kalau divisi lain minta kirim angka sementara, siapa yang mutusin, Pak?"
+  },
+  "s2_damar_dlg": {
+    "scene": "S2",
+    "speaker": "damar",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 3.486,
+    "file": "audio/s2_damar_dlg.wav",
+    "text": "Tulis nama saya. Kalau mendesak, saya putuskan."
+  },
+  "s3_rafa_vo": {
+    "scene": "S3",
+    "speaker": "rafa",
+    "mode": "vo",
+    "phone_fx": false,
+    "duration": 7.791,
+    "file": "audio/s3_rafa_vo.wav",
+    "text": "Rabu pagi gue baru mau ngopi. Niko bilang angka di laporan beda sama sumbernya. Dia udah tahan pengiriman."
+  },
+  "s4_damar_vn": {
+    "scene": "S4",
+    "speaker": "damar",
+    "mode": "voicemail",
+    "phone_fx": true,
+    "duration": 4.409,
+    "file": "audio/s4_damar_vn.wav",
+    "text": "Raf, bisa masuk sebentar? Yang minta laporan udah nanya dua kali."
+  },
+  "s4_rafa_dlg": {
+    "scene": "S4",
+    "speaker": "rafa",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 6.829,
+    "file": "audio/s4_rafa_dlg.wav",
+    "text": "Niko udah cek, Pak. Dia nunggu keputusan Bapak: pakai angka terakhir yang valid, atau tunggu data baru?"
+  },
+  "s5_damar_dlg1": {
+    "scene": "S5",
+    "speaker": "damar",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 3.823,
+    "file": "audio/s5_damar_dlg1.wav",
+    "text": "Kalau kirim angka lama, nanti dikira angka hari ini."
+  },
+  "s5_niko_dlg": {
+    "scene": "S5",
+    "speaker": "niko",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 4.219,
+    "file": "audio/s5_niko_dlg.wav",
+    "text": "Gue bisa tulis tanggal datanya di atas, Pak. Versi baru nyusul setelah dicek."
+  },
+  "s5_damar_dlg2": {
+    "scene": "S5",
+    "speaker": "damar",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 2.407,
+    "file": "audio/s5_damar_dlg2.wav",
+    "text": "Oke. Saya yang kabarin divisinya."
+  },
+  "s6_rafa_vo": {
+    "scene": "S6",
+    "speaker": "rafa",
+    "mode": "vo",
+    "phone_fx": false,
+    "duration": 7.6,
+    "file": "audio/s6_rafa_vo.wav",
+    "text": "Niko yang ngecek. Pak Damar yang ambil keputusan. Gue cuma lihat dua orang itu akhirnya ngobrol di grup yang sama."
+  },
+  "s7_damar_dlg": {
+    "scene": "S7",
+    "speaker": "damar",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 2.64,
+    "file": "audio/s7_damar_dlg.wav",
+    "text": "Cuti berikutnya, backup-nya siapa, Raf?"
+  },
+  "s7_rafa_dlg": {
+    "scene": "S7",
+    "speaker": "rafa",
+    "mode": "dialog",
+    "phone_fx": false,
+    "duration": 5.816,
+    "file": "audio/s7_rafa_dlg.wav",
+    "text": "Cek laporan: Niko. Yang mutusin: Bapak. Laptop gue: di sini."
+  },
+  "s8_rafa_vo": {
+    "scene": "S8",
+    "speaker": "rafa",
+    "mode": "vo",
+    "phone_fx": false,
+    "duration": 5.515,
+    "file": "audio/s8_rafa_vo.wav",
+    "text": "Di kantor lo, kalau laptop masih wajib dibawa, itu cuti atau standby?"
+  }
+}

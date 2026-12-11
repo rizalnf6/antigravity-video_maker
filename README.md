@@ -13,6 +13,7 @@ Workspace ini mendukung berbagai format video (16:9, 9:16, maupun 1:1) tanpa har
 | **Promo Produk, Opener, SaaS Tour & Kinetic Typography** | `bang-motion` (`references/opener-konsep.md`) | 19 konsep terstruktur: tur di dalam UI, before/after split, makro produk, estafet benda, tipografi lirik/kinetik mengikuti audio, bumper logo (3–8 dtk), intro/outro kanal, & lower-third. | `.agents/skills/bang-motion/assets/starter-opener.html` |
 | **Still-to-Film (2.5D Depth Parallax)** | `still-to-film` + `shot-director` | Mengubah foto atau gambar AI diam menjadi film sinematik dengan depth map (`Depth Anything V2`), upscale 4x, kamera WebGL2 (`HyperFrames`), animasi air/energi/sprite, & opsional CG Blender. | `.agents/skills/still-to-film/templates/depth-shot/` |
 | **3D Scenes, Shaders & Product Render** | `threejs-*` (13 skill) | Adegan 3D WebGL / WebGPU + TSL, animasi glTF/skeletal, partikel, dan post-processing (*bloom*, *DoF*) yang disinkronkan ke timeline deterministik `seek(t)`. | `series/chinese-indonesian-100/template.html` |
+| **Roblox-Style Blocky 3D Video (R6 / R15)** | `roblox-style-video` | Video pendek & cerita 9:16 dengan semua karakter blocky R6/R15 (Noob, Bacon, Y2K, custom look), dialog + bubble chat, akting & ekspresi 2D decal, soundtrack/SFX, atau VO ElevenLabs (`dialogue[].audio`), render MP4/GIF lokal offline tanpa Roblox Studio, plus export `.luau` & prompt I2V (Kling/Sora/Seedance/Hailuo). | `.agents/skills/roblox-style-video/templates/` |
 | **Remix Video Referensi** | `watch` + `rea-video` + `shot-director` | Bedah video URL/lokal menjadi breakdown per shot (`VIDEO.md` + `report.html`), lalu adaptasi ritme & bahasanya ke salah satu engine di atas. | `references/*` |
 | **Audio, VO & Dubbing** | `elevenlabs` skills + `synth_foley.py` | Voiceover TTS (default Nara `kpuGiOkiaFKT5KG9iFbD`, `eleven_v4`), sound effects, musik latar, isolasi vokal, voice changer, dan dubbing. | `lib/elevenlabs_tts.py`, `lib/elevenlabs.js` |
 
@@ -23,6 +24,7 @@ Workspace ini mendukung berbagai format video (16:9, 9:16, maupun 1:1) tanpa har
 - **Demo aplikasi, SaaS, peluncuran produk, atau tipografi musik/event** → pakai `bang-motion` (`starter-opener.html`) dengan salah satu dari 19 konsep non-template.
 - **Trailer atau video puitis/sinematik dari kumpulan foto/ilustrasi AI** → pakai `still-to-film`.
 - **Visualisasi objek 3D interaktif, makanan/produk 3D, atau shader** → pakai `threejs-*`.
+- **Video cerita/skit/animasi dengan semua karakter bergaya Roblox (R6/R15)** → pakai `roblox-style-video`.
 
 ### Contoh Prompt untuk Memulai Proyek Baru
 
@@ -36,10 +38,12 @@ Workspace ini mendukung berbagai format video (16:9, 9:16, maupun 1:1) tanpa har
   > *"Buatkan opener/promo produk 16:9 berdurasi 30 detik untuk aplikasi [nama/deskripsi] menggunakan konsep Perjalanan di dalam UI atau Sebelum/Sesudah."*
 - **Still-to-Film (2.5D Parallax)**:
   > *"Ubah 6 gambar ilustrasi di folder `projects/tes-film/assets/` menjadi video trailer 9:16 2.5D depth-parallax dengan still-to-film dan shot-director."*
+- **Roblox-Style Blocky 3D Video (`roblox-style-video`)**:
+  > *"Buatkan video pendek 9:16 bergaya Roblox berdurasi 30 detik tentang dua karakter R6 berebut kursi terakhir di kereta, lengkap dengan dialog bahasa Indonesia (VO Nara ElevenLabs), subtitle, dan render MP4 final."*
 
 ## Directory Layout
 
-- `.agents/skills/` — Installed Agent Skills (`watch`, `rea-video`, `shot-director`, `still-to-film`, `bang-motion`, `webapp-testing`, ElevenLabs audio/TTS skills, and 13 `threejs-*` skills).
+- `.agents/skills/` — Installed Agent Skills (`watch`, `rea-video`, `shot-director`, `still-to-film`, `bang-motion`, `roblox-style-video`, `webapp-testing`, ElevenLabs audio/TTS skills, and 13 `threejs-*` skills).
 - `.agents/plugins/` — Installed Antigravity plugin bundles (`documentary-collage-motion` with HyperFrames workflows, `roto_studio.py`, `tactile_studio.py`, `style_grade.py`, `audit_motion.py`, `synth_foley.py`, `archive_fetcher.py`, and `collage-qa-reviewer`).
 - `references/` — Reference videos and their `VIDEO.md` / `report.html` breakdowns so styles can be reused across projects.
 - `projects/` — Individual video projects (`projects/<name>/`), each with its brief, shot list, source composition, and exports.
@@ -69,3 +73,4 @@ Workspace ini mendukung berbagai format video (16:9, 9:16, maupun 1:1) tanpa har
 3. **Preview & export**:
    - **Bang-Motion / Three.js**: Open `index.html?debug=1` to scrub frames interactively, snapshot with `node .agents/skills/bang-motion/scripts/snap.mjs` or Playwright (`webapp-testing`), and export 60fps PNGs with `export-frames.mjs` + `ffmpeg`.
    - **Documentary Collage (`HyperFrames`)**: Lint with `npx -y hyperframes lint <project_dir>`, inspect snapshots with `npx -y hyperframes snapshot`, render with `npx -y hyperframes render`, and grade with `style_grade.py`.
+   - **Roblox-Style Video (`roblox-style-video`)**: Direct a script with `node .agents/skills/roblox-style-video/scripts/director.mjs`, audit with `drift_check.mjs`, and render locally to MP4/GIF with `node .agents/skills/roblox-style-video/scripts/render_preview.mjs --spec <episode.json> --out-dir <dir>` (prepend `.venv\Scripts` to `PATH` for `ffmpeg`).

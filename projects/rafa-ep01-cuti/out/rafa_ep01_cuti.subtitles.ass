@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Microsoft YaHei,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,1,0,1,7,3,2,173,173,480,1
+Style: CaptionLat,Microsoft YaHei,69,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,0,0,1,6,3,2,173,173,480,1
+Style: CaptionEn,Microsoft YaHei,52,&H00F1F5F9,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,173,173,480,1
+Style: BubbleBox,Microsoft YaHei,20,&H00FFFFFF,&H00FFFFFF,&H00303030,&H64000000,0,0,0,0,100,100,0,0,1,3,4,7,0,0,0,1
+Style: BubbleText,Microsoft YaHei,58,&H00262626,&H00262626,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Title,Microsoft YaHei,108,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,2,0,1,8,4,5,40,40,0,1
+Style: TitleSub,Microsoft YaHei,54,&H00E2E8F0,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,5,0,5,40,40,0,1
+Style: Hook,Microsoft YaHei,90,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,9,4,8,173,173,230,1
+Style: Bar,Microsoft YaHei,20,&H0015CCFA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Sticker,Microsoft YaHei,96,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,10,6,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 5,0:00:00.00,0:00:02.29,Hook,,0,0,0,,{\fad(120,200)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}CUTI, TAPI\NDISURUH {\c&HFFFFFF&}STANDBY{\c}
+Dialogue: 2,0:00:00.15,0:00:02.44,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Gue masuk IT tahun 2018.
+Dialogue: 2,0:00:02.50,0:00:04.70,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Tahun 2026,
+Dialogue: 2,0:00:04.90,0:00:07.10,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}cuti masih pakai syarat:
+Dialogue: 2,0:00:07.20,0:00:09.59,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}jangan jauh dari laptop.
+Dialogue: 2,0:00:09.84,0:00:12.75,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Panduan udah gue kirim.\NNiko cek laporan.
+Dialogue: 2,0:00:12.79,0:00:15.19,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Kalau divisi\Nminta angka,
+Dialogue: 2,0:00:15.29,0:00:17.50,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}siapa yang mutusin, Pak?
+Dialogue: 2,0:00:17.84,0:00:21.33,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Tulis nama saya.\NSaya putuskan.
+Dialogue: 2,0:00:21.64,0:00:24.55,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Rabu pagi\Ngue baru ngopi.
+Dialogue: 2,0:00:24.60,0:00:27.30,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Angka laporan\Nbeda sama sumber.
+Dialogue: 2,0:00:27.40,0:00:29.70,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Dia udah\Ntahan pengiriman.
+Dialogue: 2,0:00:30.15,0:00:32.35,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Raf, bisa\Nmasuk sebentar?
+Dialogue: 2,0:00:32.40,0:00:34.80,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Laporan udah\Nditanya dua kali.
+Dialogue: 2,0:00:35.15,0:00:38.05,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Niko udah cek, Pak.
+Dialogue: 2,0:00:38.10,0:00:40.10,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Dia nunggu\Nkeputusan Bapak:
+Dialogue: 2,0:00:40.20,0:00:42.40,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}angka valid,\Natau tunggu?
+Dialogue: 2,0:00:42.65,0:00:46.47,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Kirim angka lama,\Ndikira hari ini.
+Dialogue: 2,0:00:46.75,0:00:49.10,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Gue tulis\Ntanggal datanya, Pak.
+Dialogue: 2,0:00:49.20,0:00:51.20,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Versi baru menyusul.
+Dialogue: 2,0:00:51.55,0:00:53.95,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Oke. Saya\Nkabarin divisinya.
+Dialogue: 2,0:00:54.35,0:00:56.55,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Niko ngecek.\NPak Damar mutusin.
+Dialogue: 2,0:00:56.60,0:00:58.75,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Dua orang itu ngobrol,
+Dialogue: 2,0:00:58.90,0:01:01.70,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}di grup yang sama.
+Dialogue: 2,0:01:02.35,0:01:04.99,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Cuti berikutnya,\Nbackup siapa?
+Dialogue: 2,0:01:05.45,0:01:08.59,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Cek: Niko. Mutusin:\NBapak.
+Dialogue: 2,0:01:08.70,0:01:11.04,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Laptop gue: di sini.
+Dialogue: 2,0:01:12.25,0:01:15.45,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}Kalau laptop\Nwajib dibawa,
+Dialogue: 2,0:01:15.60,0:01:17.90,CaptionLat,,0,0,480,,{\fad(60,90)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}itu cuti atau standby?
+Dialogue: 7,0:00:00.15,0:00:02.25,Sticker,,0,0,0,,{\an5\pos(778,1075)\frz-4\fs96\c&H5EC522&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}CUTI: RABU
+Dialogue: 7,0:00:02.64,0:00:04.75,Sticker,,0,0,0,,{\an5\pos(540,269)\frz0\fs88\c&H15CCFA&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}LAPTOP DIBAWA, YA?
+Dialogue: 7,0:00:12.94,0:00:15.14,Sticker,,0,0,0,,{\an5\pos(367,480)\frz0\fs88\c&HFAA560&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}CEK: NIKO
+Dialogue: 7,0:00:15.49,0:00:17.50,Sticker,,0,0,0,,{\an5\pos(605,595)\frz0\fs88\c&H7171F8&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}KEPUTUSAN: DAMAR
+Dialogue: 7,0:00:27.85,0:00:29.75,Sticker,,0,0,0,,{\an5\pos(626,614)\frz-5\fs108\c&H4444EF&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}DITAHAN
+Dialogue: 7,0:00:30.15,0:00:32.05,Sticker,,0,0,0,,{\an5\pos(821,346)\frz4\fs81\c&H7171F8&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}DIVISI: ?
+Dialogue: 7,0:00:30.95,0:00:32.15,Sticker,,0,0,0,,{\an5\pos(821,499)\frz-3\fs84\c&H4444EF&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}DIVISI: ?!
+Dialogue: 7,0:00:32.50,0:00:34.70,Sticker,,0,0,0,,{\an5\pos(540,403)\frz0\fs84\c&HF8BD38&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}PESAN SUARA
+Dialogue: 7,0:00:38.35,0:00:40.05,Sticker,,0,0,0,,{\an5\pos(540,461)\frz0\fs84\c&H15CCFA&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}KEPUTUSAN: DAMAR
+Dialogue: 7,0:00:47.45,0:00:49.05,Sticker,,0,0,0,,{\an5\pos(518,499)\frz-2\fs92\c&H5EC522&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}DATA PER SELASA
+Dialogue: 7,0:00:49.25,0:00:51.15,Sticker,,0,0,0,,{\an5\pos(518,499)\frz-2\fs84\c&H5EC522&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}DATA PER SELASA
+Dialogue: 7,0:00:54.45,0:00:56.45,Sticker,,0,0,0,,{\an5\pos(540,269)\frz0\fs73\c&H80DE4A&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}LAPORAN SEMENTARA DIKIRIM
+Dialogue: 7,0:00:56.75,0:00:58.75,Sticker,,0,0,0,,{\an5\pos(540,269)\frz0\fs81\c&HFDC593&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}UPDATE MENYUSUL
+Dialogue: 7,0:01:05.50,0:01:08.40,Sticker,,0,0,0,,{\an5\pos(346,480)\frz0\fs84\c&HFAA560&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}CEK: NIKO
+Dialogue: 7,0:01:06.64,0:01:08.44,Sticker,,0,0,0,,{\an5\pos(605,634)\frz0\fs84\c&H7171F8&\fad(0,120)\fscx85\fscy85\t(0,90,\fscx106\fscy106)\t(90,180,\fscx100\fscy100)}KEPUTUSAN: DAMAR
+Dialogue: 6,0:01:15.65,0:01:19.90,Title,,0,0,0,,{\fad(160,220)\pos(540,883)\fs88}CUTI ATAU\NSTANDBY?

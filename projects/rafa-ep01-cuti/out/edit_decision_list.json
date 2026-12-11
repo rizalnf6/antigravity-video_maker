@@ -1,0 +1,600 @@
+{
+  "title": "RAFA EP. 01 · CUTI DI KALENDER, JAGA DI GRUP",
+  "durationSec": 80.1,
+  "fps": 24,
+  "render": {
+    "quality": "standard",
+    "plates": "360x640@24fps",
+    "delivery": "1080x1920@24fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 2.5,
+      "duration": 2.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "hook",
+      "camera": "medium close-up, eye-level, 48mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，48mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Gue masuk IT tahun 2018."
+        }
+      ],
+      "plates": 60
+    },
+    {
+      "shot": 2,
+      "start": 2.5,
+      "end": 4.9,
+      "duration": 2.4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "hook",
+      "camera": "close-up, eye-level, 55mm lens, tilt up to the subject",
+      "cameraZh": "近景特写，平视，55mm，上摇至主体",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Tahun 2026,"
+        }
+      ],
+      "plates": 58
+    },
+    {
+      "shot": 3,
+      "start": 4.9,
+      "end": 7.2,
+      "duration": 2.3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "hook",
+      "camera": "medium close-up, eye-level, 48mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，48mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "cuti masih pakai syarat:"
+        }
+      ],
+      "plates": 55
+    },
+    {
+      "shot": 4,
+      "start": 7.2,
+      "end": 9.7,
+      "duration": 2.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "setup",
+      "camera": "medium shot, high angle, 40mm lens, dolly pull-back",
+      "cameraZh": "中景，高角度俯拍，40mm，缓慢拉远",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "jangan jauh dari laptop."
+        }
+      ],
+      "plates": 60
+    },
+    {
+      "shot": 5,
+      "start": 9.7,
+      "end": 12.8,
+      "duration": 3.1,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "setup",
+      "camera": "full shot, eye-level, 35mm lens, lateral truck right",
+      "cameraZh": "全身景，平视，35mm，横移向右",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Panduan udah gue kirim. Niko cek laporan."
+        }
+      ],
+      "plates": 75
+    },
+    {
+      "shot": 6,
+      "start": 12.8,
+      "end": 15.3,
+      "duration": 2.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "setup",
+      "camera": "medium close-up, eye-level, 48mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，48mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Kalau divisi minta angka,"
+        }
+      ],
+      "plates": 60
+    },
+    {
+      "shot": 7,
+      "start": 15.3,
+      "end": 17.7,
+      "duration": 2.4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "setup",
+      "camera": "medium shot, high angle, 44mm lens, locked-off static camera",
+      "cameraZh": "中景，高角度俯拍，44mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "siapa yang mutusin, Pak?"
+        }
+      ],
+      "plates": 57
+    },
+    {
+      "shot": 8,
+      "start": 17.7,
+      "end": 21.5,
+      "duration": 3.8,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "setup",
+      "camera": "medium close-up, eye-level, 50mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，50mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Tulis nama saya. Saya putuskan."
+        }
+      ],
+      "plates": 97
+    },
+    {
+      "shot": 9,
+      "start": 21.5,
+      "end": 24.6,
+      "duration": 3.1,
+      "transitionIn": {
+        "type": "dissolve",
+        "sec": 0.5
+      },
+      "role": "setup",
+      "camera": "full shot, eye-level, 40mm lens, slow dolly push-in",
+      "cameraZh": "全身景，平视，40mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Rabu pagi gue baru ngopi."
+        }
+      ],
+      "plates": 81
+    },
+    {
+      "shot": 10,
+      "start": 24.6,
+      "end": 27.4,
+      "duration": 2.8,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "realize",
+      "camera": "full shot, eye-level, 42mm lens, lateral truck left",
+      "cameraZh": "全身景，平视，42mm，横移向左",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Angka laporan beda sama sumber."
+        }
+      ],
+      "plates": 67
+    },
+    {
+      "shot": 11,
+      "start": 27.4,
+      "end": 29.9,
+      "duration": 2.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "action",
+      "camera": "medium close-up, high angle, 50mm lens, slow dolly push-in",
+      "cameraZh": "中近景，高角度俯拍，50mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Dia udah tahan pengiriman."
+        }
+      ],
+      "plates": 60
+    },
+    {
+      "shot": 12,
+      "start": 29.9,
+      "end": 32.4,
+      "duration": 2.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "realize",
+      "camera": "full shot, eye-level, 40mm lens, slow dolly push-in",
+      "cameraZh": "全身景，平视，40mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Raf, bisa masuk sebentar?"
+        }
+      ],
+      "plates": 60
+    },
+    {
+      "shot": 13,
+      "start": 32.4,
+      "end": 35,
+      "duration": 2.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "realize",
+      "camera": "medium close-up, eye-level, 52mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，52mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Laporan udah ditanya dua kali."
+        }
+      ],
+      "plates": 62
+    },
+    {
+      "shot": 14,
+      "start": 35,
+      "end": 38.1,
+      "duration": 3.1,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reaction",
+      "camera": "full shot, eye-level, 42mm lens, locked-off static camera",
+      "cameraZh": "全身景，平视，42mm，固定机位",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Niko udah cek, Pak."
+        }
+      ],
+      "plates": 75
+    },
+    {
+      "shot": 15,
+      "start": 38.1,
+      "end": 40.2,
+      "duration": 2.1,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reaction",
+      "camera": "medium close-up, eye-level, 50mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，50mm，固定机位",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Dia nunggu keputusan Bapak:"
+        }
+      ],
+      "plates": 50
+    },
+    {
+      "shot": 16,
+      "start": 40.2,
+      "end": 42.5,
+      "duration": 2.3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reaction",
+      "camera": "close-up, high angle, 54mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，高角度俯拍，54mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "angka valid, atau tunggu?"
+        }
+      ],
+      "plates": 55
+    },
+    {
+      "shot": 17,
+      "start": 42.5,
+      "end": 46.6,
+      "duration": 4.1,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "standoff",
+      "camera": "full shot, eye-level, 38mm lens, locked-off static camera",
+      "cameraZh": "全身景，平视，38mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Kirim angka lama, dikira hari ini."
+        }
+      ],
+      "plates": 99
+    },
+    {
+      "shot": 18,
+      "start": 46.6,
+      "end": 49.2,
+      "duration": 2.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "action",
+      "camera": "medium close-up, eye-level, 50mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，50mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "niko",
+          "en": "Gue tulis tanggal datanya, Pak."
+        }
+      ],
+      "plates": 62
+    },
+    {
+      "shot": 19,
+      "start": 49.2,
+      "end": 51.4,
+      "duration": 2.2,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "action",
+      "camera": "medium shot, eye-level, 42mm lens, locked-off static camera",
+      "cameraZh": "中景，平视，42mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "niko",
+          "en": "Versi baru menyusul."
+        }
+      ],
+      "plates": 53
+    },
+    {
+      "shot": 20,
+      "start": 51.4,
+      "end": 54.2,
+      "duration": 2.8,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reveal",
+      "camera": "medium close-up, eye-level, 52mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，52mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Oke. Saya kabarin divisinya."
+        }
+      ],
+      "plates": 73
+    },
+    {
+      "shot": 21,
+      "start": 54.2,
+      "end": 56.6,
+      "duration": 2.4,
+      "transitionIn": {
+        "type": "dissolve",
+        "sec": 0.5
+      },
+      "role": "reveal",
+      "camera": "full shot, eye-level, 42mm lens, locked-off static camera",
+      "cameraZh": "全身景，平视，42mm，固定机位",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Niko ngecek. Pak Damar mutusin."
+        }
+      ],
+      "plates": 64
+    },
+    {
+      "shot": 22,
+      "start": 56.6,
+      "end": 58.9,
+      "duration": 2.3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reveal",
+      "camera": "close-up, eye-level, 52mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，52mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Dua orang itu ngobrol,"
+        }
+      ],
+      "plates": 55
+    },
+    {
+      "shot": 23,
+      "start": 58.9,
+      "end": 62.2,
+      "duration": 3.3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "celebrate",
+      "camera": "medium shot, eye-level, 44mm lens, dolly pull-back",
+      "cameraZh": "中景，平视，44mm，缓慢拉远",
+      "grade": "warm",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "di grup yang sama."
+        }
+      ],
+      "plates": 85
+    },
+    {
+      "shot": 24,
+      "start": 62.2,
+      "end": 65.3,
+      "duration": 3.1,
+      "transitionIn": {
+        "type": "dissolve",
+        "sec": 0.5
+      },
+      "role": "setup",
+      "camera": "full shot, eye-level, 38mm lens, locked-off static camera",
+      "cameraZh": "全身景，平视，38mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "damar",
+          "en": "Cuti berikutnya, backup siapa?"
+        }
+      ],
+      "plates": 81
+    },
+    {
+      "shot": 25,
+      "start": 65.3,
+      "end": 68.7,
+      "duration": 3.4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "reveal",
+      "camera": "medium close-up, eye-level, 48mm lens, locked-off static camera",
+      "cameraZh": "中近景，平视，48mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Cek: Niko. Mutusin: Bapak."
+        }
+      ],
+      "plates": 81
+    },
+    {
+      "shot": 26,
+      "start": 68.7,
+      "end": 72.1,
+      "duration": 3.4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "button",
+      "camera": "medium shot, eye-level, 45mm lens, locked-off static camera",
+      "cameraZh": "中景，平视，45mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Laptop gue: di sini."
+        }
+      ],
+      "plates": 82
+    },
+    {
+      "shot": 27,
+      "start": 72.1,
+      "end": 75.6,
+      "duration": 3.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "exit",
+      "camera": "full shot, eye-level, 35mm lens, locked-off static camera",
+      "cameraZh": "全身景，平视，35mm，固定机位",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "Kalau laptop wajib dibawa,"
+        }
+      ],
+      "plates": 84
+    },
+    {
+      "shot": 28,
+      "start": 75.6,
+      "end": 80.1,
+      "duration": 4.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "cta",
+      "camera": "medium shot, high angle, 45mm lens, slow dolly push-in",
+      "cameraZh": "中景，高角度俯拍，45mm，缓慢推近",
+      "grade": "neutral",
+      "dialogue": [
+        {
+          "speaker": "rafa",
+          "en": "itu cuti atau standby?"
+        }
+      ],
+      "plates": 108
+    }
+  ]
+}
